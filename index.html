@@ -3283,6 +3283,8 @@ body.rw-app-on .fr-pill{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 .gv-pair{display:grid!important;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:#fff8e6;border:1px solid #f5d27a;border-radius:6px;padding:10px 12px;font-weight:500!important}
 .gv-pair input{width:20px;height:20px;margin-top:2px}.gv-pair small{display:block;color:#5a5d64;margin-top:2px;font-size:.84rem}
 .rw-give label small{font-weight:500;color:#5a5d64}
+.so-amts{border:0;margin:0;padding:0;display:grid;gap:8px}.so-amts legend{font-weight:700;margin-bottom:6px}.so-amts legend small{font-weight:500;color:#5a5d64}
+.so-pay{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.so-wallets{display:inline-flex;gap:4px}.so-wallets b{background:#111;color:#fff;border-radius:4px;padding:3px 7px;font:700 .75rem/1 var(--body)}
 /* track screen: full width, no panel */
 body.rw-tv .rw-panel,body.rw-tv .rw-panelbtn{display:none!important}body.rw-tv .rw-app .rw-body{grid-template-columns:minmax(0,1fr)!important}
 /* phones and tablets: the panel slides over the stage */
@@ -6594,8 +6596,10 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
         <label for="so-name">Your name<input type="text" id="so-name" maxlength="60" placeholder="First name or team name" required></label>
         <label for="so-msg">Shout-out<textarea id="so-msg" maxlength="280" placeholder="Go Northside! Your whole family is cheering for you!" required></textarea></label>
         <p class="fine">Up to 280 characters. Our team reviews every shout-out before it appears on the screen.</p>
+        <fieldset class="gv-amts so-amts"><legend>Add a donation <small>(every shout-out supports our racers · $1 minimum)</small></legend><div class="gv-chips" id="soChips"></div><label class="gv-other" for="so-amt">Other amount<span class="gv-dollar"><b aria-hidden="true">$</b><input type="number" id="so-amt" min="1" max="100000" step="1" inputmode="decimal" placeholder="$1 or more"></span></label></fieldset>
+        <p class="fine so-pay"><span class="so-wallets" aria-hidden="true"><b>Apple Pay</b><b>Google Pay</b></span>Pay with Apple Pay, Google Pay or a card on Square’s secure checkout.</p>
         <p class="msg" id="soMsg" role="status"></p>
-        <div class="row"><button class="btn deep" type="submit" id="soSend">Send for review</button><button class="btn outline-red" type="button" id="soClose">Close</button></div>
+        <div class="row"><button class="btn deep" type="submit" id="soSend">Send shout-out · $2</button><button class="btn outline-red" type="button" id="soClose">Close</button></div>
       </div>
     </form>
   </div>
@@ -13653,27 +13657,53 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     if(pair&&!nm){out.textContent="Add your name so we can thank you on the screen.";$("#gv-name").focus();return}
     if(!c.link&&!em){out.textContent="Add your email so we can send you a way to complete your gift.";$("#gv-email").focus();return}
     if(!db()){out.textContent="Giving opens in a moment. Please try again.";return}
-    var win=c.link?window.open("","_blank"):null;$("#gvSend").disabled=true;out.textContent="One moment…";
-    db().rpc("race_gift",{p_name:nm||null,p_email:em||null,p_amount:amt,p_message:msg||null}).then(function(r){$("#gvSend").disabled=false;
-      if(r.error){if(win)win.close();out.textContent=r.error.message||"That didn’t go through. Please try again.";return}
-      var link=(r.data&&r.data.link)||c.link;
-      if(link){if(win&&!win.closed){try{win.opener=null}catch(x){}win.location.href=link}else{location.assign(link);return}}
-      out.textContent=link?"Thank you! Finish your $"+amt+" gift in the Square tab that just opened."+(pair?" Your shout-out appears after our team confirms it.":""):"Thank you! We’ll email you a way to complete your gift."+(pair?" Your shout-out appears after our team confirms it.":"");
+    $("#gvSend").disabled=true;out.textContent="One moment…";
+    payGift({p_name:nm||null,p_email:em||null,p_amount:amt,p_message:msg||null},c,function(err,how){$("#gvSend").disabled=false;
+      if(err){out.textContent=err;return}
+      out.textContent=how==="none"?"Thank you! We’ll email you a way to complete your gift."+(pair?" Your shout-out appears after our team confirms it.":""):"Thank you! Finish your $"+amt+" gift on Square’s checkout"+(how==="typed"?" (enter $"+amt+" there)":"")+"."+(pair?" Your shout-out appears after our team confirms it.":"");
       $("#gv-msg").value="";$("#gv-pair").checked=false;$("#gvMsgWrap").hidden=true});});
 
+  /* Gift → Square checkout. The race-checkout function makes a Square page with the amount filled in
+     (Apple Pay / Google Pay / card). If Square isn't connected there, fall back to the saved donation link. */
+  function payGift(args,c,done){
+    var win=c.link?window.open("","_blank"):null,d=db();
+    function go(url,how){if(win&&!win.closed){try{win.opener=null}catch(x){}win.location.href=url;done(null,how)}else location.assign(url)}
+    d.rpc("race_gift",args).then(function(r){
+      if(r.error){if(win)win.close();done(r.error.message||"That didn’t go through. Please try again.");return}
+      var id=r.data&&r.data.id,fallback=(r.data&&r.data.link)||c.link;
+      if(!fallback&&!id){if(win)win.close();done(null,"none");return}
+      var ask=(id&&d.functions&&d.functions.invoke)?d.functions.invoke("race-checkout",{body:{id:id}}):Promise.resolve({data:null});
+      ask.then(function(x){var u=x&&x.data&&x.data.url;
+        if(u){if(!win)win=window.open("","_blank");go(u,"exact")}
+        else if(fallback)go(fallback,"typed");
+        else{if(win)win.close();done(null,"none")}
+      },function(){if(fallback)go(fallback,"typed");else{if(win)win.close();done(null,"none")}});
+    });
+  }
+
   /* ---------- Shout-outs ---------- */
-  var so=$("#rwSo"),last=null;
-  function soOpen(o){so.hidden=!o; if(o){last=document.activeElement;$("#soMsg").textContent="";$("#so-name").focus()} else if(last) last.focus()}
+  var so=$("#rwSo"),last=null,soAmt=2;
+  function soTotal(){var o=$("#so-amt").value;return o!==""?+o:soAmt}
+  function soLabel(){var a=soTotal();$("#soSend").textContent=(a>=1)?"Send shout-out · $"+(Math.round(a*100)/100):"Send shout-out"}
+  function soOpen(o){so.hidden=!o; if(o){last=document.activeElement;$("#soMsg").textContent="";
+      $("#soChips").innerHTML=[2,5,10,20].map(function(a){return '<button type="button" class="gv-chip" data-soamt="'+a+'" aria-pressed="'+($("#so-amt").value===""&&soAmt===a)+'">$'+a+'</button>'}).join("");
+      $$("[data-soamt]",so).forEach(function(b){b.onclick=function(){soAmt=+b.getAttribute("data-soamt");$("#so-amt").value="";$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});soLabel()}});
+      soLabel();$("#so-name").focus()} else if(last) last.focus()}
+  $("#so-amt").addEventListener("input",function(){$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(this.value===""&&soAmt===+x.getAttribute("data-soamt")))},this);soLabel()});
   $("#soClose").addEventListener("click",function(){soOpen(false)});
   so.addEventListener("click",function(e){if(e.target===so)soOpen(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!so.hidden)soOpen(false)});
   $("#rwSoForm").addEventListener("submit",function(e){e.preventDefault();var n=$("#so-name").value.trim(),m=$("#so-msg").value.trim(),out=$("#soMsg");
+    var amt=Math.round(soTotal()*100)/100,c=S.donate||{};
     if(!n||!m){out.textContent="Add your name and a message.";return}
+    if(!(amt>=1)){out.textContent="Shout-outs come with a donation of at least $1.";$("#so-amt").focus();return}
+    if(amt>100000){out.textContent="Enter an amount up to $100,000.";$("#so-amt").focus();return}
     if(!db()){out.textContent="Shout-outs open on race day. Try again in a moment.";return}
-    $("#soSend").disabled=true;
-    db().from("shoutouts").insert({name:n.slice(0,60),message:m.slice(0,280),status:"pending"}).then(function(r){$("#soSend").disabled=false;
-      if(r.error){out.textContent="That didn’t send. Please try again.";return}
-      $("#so-msg").value="";out.textContent="Thanks! It will appear after our team reviews it.";});});
+    $("#soSend").disabled=true;out.textContent="One moment…";
+    payGift({p_name:n.slice(0,60),p_email:null,p_amount:amt,p_message:m.slice(0,280)},c,function(err,how){$("#soSend").disabled=false;
+      if(err){out.textContent=err;return}
+      $("#so-msg").value="";$("#so-amt").value="";soAmt=2;soLabel();$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-soamt")==="2"))});
+      out.textContent=how==="none"?"Thanks! Our team will reach out about your $"+amt+" donation. Your shout-out appears after it’s reviewed.":"Thanks! Finish your $"+amt+" donation on Square’s checkout"+(how==="typed"?" (enter $"+amt+" there)":"")+". Your shout-out appears after our team reviews it.";});});
 })();
 </script>
 

@@ -274,7 +274,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spirit p{max-width:48ch;color:#fbe6e8;line-height:1.65}
 .spirit .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .spirit-art{position:relative;align-self:stretch;display:grid;place-items:center;min-height:360px}
-.spirit-art::before{content:"";position:absolute;inset:-64px -50vw -64px 0;background:conic-gradient(rgba(255,255,255,.14) 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0) 0 0/46px 46px;transform:skewY(-6deg) rotate(-4deg);transform-origin:left}
+.spirit-art::before{content:"";pointer-events:none;position:absolute;inset:-64px -50vw -64px 0;background:conic-gradient(rgba(255,255,255,.14) 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0) 0 0/46px 46px;transform:skewY(-6deg) rotate(-4deg);transform-origin:left}
 .merch{position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .merch>div{width:156px;aspect-ratio:1;display:grid;place-content:center;text-align:center;gap:6px;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .15s;max-width:100%}
 .merch b{font:900 3.4rem/.9 var(--display);letter-spacing:-.01em}
@@ -1617,7 +1617,56 @@ a.ycell:hover{background:#fbe2e5}
 @media (max-width:380px){.fr-pill a,.fr-pill button{padding:9px 10px;font-size:.8rem}}
 /* preview copy only: keep the admin shortcuts clear of the "Preview copy" note on phones */
 @media (max-width:700px){body:has(.fr-test) .fr-pill{bottom:calc(62px + env(safe-area-inset-bottom,0px))}body:has(.fr-test) .fr-mode.up{bottom:calc(116px + env(safe-area-inset-bottom,0px))}}
-body.fr-editing{padding-bottom:70px}
+body.fr-editing{padding-bottom:150px}
+.fr-bar-l{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
+.fr-bar-l>b{display:flex;align-items:center;gap:8px}
+.fr-how{display:flex;flex-wrap:wrap;gap:4px 14px;color:#d9dbe0;font-size:.82rem}
+.fr-how em{font-style:normal;font-weight:700;color:#fff}
+.fr-save{font-size:.8rem;color:#9fe6b0;font-weight:700}
+.fr-bar .mini[disabled]{opacity:.45;cursor:not-allowed}
+.fr-helpbox{flex:1 0 100%;max-height:min(46vh,380px);overflow:auto;background:#fff;color:var(--ink);border-radius:6px;padding:12px 16px;font-size:.88rem;line-height:1.45}
+.fr-helpbox h3{font:800 1rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.fr-helpbox ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.fr-bar .fr-helpbox b,.fr-bar .fr-how b{font:inherit;font-weight:800;text-transform:none;letter-spacing:0}
+@media (max-width:700px){.fr-how{display:none}.fr-bar{font-size:.82rem;gap:8px}.fr-bar select.mini{max-width:140px}}
+body.fr-editing [data-cl]:not([data-ck]):hover{outline:1.5px dashed var(--red);outline-offset:3px}
+/* Menu for a button or link in edit mode */
+.fr-lkm{position:absolute;z-index:65;width:min(330px,calc(100vw - 16px));background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);font:500 .9rem/1.35 var(--body);text-align:left}
+.fr-lkm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:10px 40px 8px 12px;border-bottom:1px solid #e4e5e8;position:relative}
+.fr-lkm-h b{font:800 .95rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.fr-lkm-h span{color:#4a4d55;font-size:.82rem;word-break:break-word}
+.fr-lkm-h em{font-style:normal;color:var(--red-deep);font-weight:700}
+.fr-lkm .fr-x{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:transparent;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink);border-radius:4px}
+.fr-lkm .fr-x:hover{background:#f0f1f3}
+.fr-lkm-b{display:grid;padding:6px}
+.fr-lkm-b button{text-align:left;border:0;background:transparent;padding:10px 10px;border-radius:4px;font:700 .92rem/1.2 var(--body);color:var(--ink);cursor:pointer}
+.fr-lkm-b button:hover,.fr-lkm-b button:focus-visible{background:#ffe9eb;color:var(--red-deep);outline:none}
+.fr-lkm-f{display:grid;gap:8px;padding:10px 12px 12px}
+.fr-lkm-f label{display:grid;gap:4px;font-weight:700;font-size:.84rem}
+.fr-lkm-f label[hidden]{display:none}
+.fr-lkm-f input,.fr-lkm-f select{font:500 .92rem/1.2 var(--body);padding:8px;border:1.5px solid #b9bcc4;border-radius:4px;width:100%;box-sizing:border-box;background:#fff;color:var(--ink)}
+.fr-lkm-err{margin:0;color:#b00012;font-weight:700;font-size:.84rem}
+.fr-lkm-note{margin:0;color:#4a4d55;font-size:.8rem}
+.fr-lkm-row{display:flex;flex-wrap:wrap;gap:6px}
+/* Parts that come from Admin */
+body.fr-editing .fr-src{outline:2px dashed #2a6fdb!important;outline-offset:4px}
+.fr-srcl{position:absolute;left:0;top:0;width:0;height:0;z-index:57}
+.fr-srct{position:absolute;width:max-content;transform:translateY(calc(-100% - 6px));display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:min(420px,calc(100vw - 12px));background:#2a6fdb;color:#fff;border-radius:4px;padding:5px 6px 5px 9px;font:700 .76rem/1.25 var(--body);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.fr-srct button{border:0;background:#fff;color:#1d4fa3;border-radius:3px;padding:5px 8px;font:800 .74rem/1 var(--body);cursor:pointer;white-space:nowrap}
+.fr-srct button:hover{background:#e6efff}
+@keyframes frFlash{0%,100%{box-shadow:0 0 0 0 rgba(42,111,219,0)}30%{box-shadow:0 0 0 6px rgba(42,111,219,.55)}}
+.fr-flash{animation:frFlash 1.2s ease 2;border-radius:3px}
+/* Admin → Site edits → Change history */
+.ed-row header{flex-wrap:wrap;gap:4px 10px}
+.ed-meta{color:#4a4d55;font-size:.8rem;font-weight:600;flex:1 1 auto}
+.ed-acts{display:flex;gap:6px;flex-wrap:wrap}
+.ed-was{color:#5d606a;font-size:.84rem;margin-top:4px}
+.ed-warn{color:#b00012}
+.ed-bad{border-color:#e0a2a8!important;background:#fff6f7}
+.ed-th{width:56px;height:40px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:8px;border:1px solid #ddd}
+.ed-lost{border:2px solid #e3b341;background:#fffaf0;border-radius:6px;padding:12px 14px;margin:0 0 16px}
+.ed-lost h3{margin:0 0 4px}
+.ed-lost>p{margin:0 0 10px;color:#4a4d55}
 body.fr-editing [data-ck]{outline:1.5px dashed rgba(210,20,28,.55);outline-offset:2px;cursor:text}
 body.fr-editing a[data-ck]{cursor:pointer}
 body.fr-editing [data-ck]:hover{outline-color:var(--red);background:rgba(210,20,28,.06)}
@@ -1627,7 +1676,9 @@ body.fr-editing [data-ck][contenteditable="true"]:focus{outline:2px solid var(--
 .fr-test b{font:800 1rem/1 var(--display);text-transform:uppercase;color:#5b4500}
 .fr-test a,.fr-test button{font:700 .78rem/1 var(--body);color:#5b4500;background:#fff;border:1.5px solid #d9a400;border-radius:4px;padding:6px 8px;cursor:pointer;text-decoration:none}
 @media (max-width:600px){.fr-test span{display:none}.fr-test{padding:8px 10px}}
-body.fr-editing .fr-test{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.fr-editing .fr-test{bottom:calc(var(--frbar,84px) + 10px)}
+body.fr-editing .fr-toast{bottom:calc(var(--frbar,84px) + 12px)}
+body.fr-editing{padding-bottom:calc(var(--frbar,84px) + 40px)}
 .fr-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -3232,6 +3283,8 @@ body.rw-app-on .fr-pill{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 .gv-pair{display:grid!important;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:#fff8e6;border:1px solid #f5d27a;border-radius:6px;padding:10px 12px;font-weight:500!important}
 .gv-pair input{width:20px;height:20px;margin-top:2px}.gv-pair small{display:block;color:#5a5d64;margin-top:2px;font-size:.84rem}
 .rw-give label small{font-weight:500;color:#5a5d64}
+.so-amts{border:0;margin:0;padding:0;display:grid;gap:8px}.so-amts legend{font-weight:700;margin-bottom:6px}.so-amts legend small{font-weight:500;color:#5a5d64}
+.so-pay{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.so-wallets{display:inline-flex;gap:4px}.so-wallets b{background:#111;color:#fff;border-radius:4px;padding:3px 7px;font:700 .75rem/1 var(--body)}
 /* track screen: full width, no panel */
 body.rw-tv .rw-panel,body.rw-tv .rw-panelbtn{display:none!important}body.rw-tv .rw-app .rw-body{grid-template-columns:minmax(0,1fr)!important}
 /* phones and tablets: the panel slides over the stage */
@@ -5118,9 +5171,9 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
         <h2>Around the track</h2>
         <ul class="tr-links">
           <li><a href="#track-schedule"><b>Seasonal Fun Runs</b><small id="rhFun">Summer and fall runs at the track</small></a></li>
-          <li><a href="#about"><b>About Cronin Derby Downs</b><small>Our family story</small></a></li>
+          <li><a href="#about"><b>About Cronin Derby Downs</b><small>Our family story, Track History</small></a></li>
           <li><a href="#derby-racing"><b>About Derby Racing</b><small>How-tos, race day &amp; terms</small></a></li>
-          <li><a href="#racing-get-involved"><b>How to Get Involved</b><small>Steps to join and ways to take part</small></a></li>
+          <li><a href="#racing-get-involved"><b>How to Get Involved</b><small>Program Overview; Welcome new racers!</small></a></li>
         </ul>
       </section>
       <section class="panel" id="sanctioned-racers" aria-labelledby="sbdH">
@@ -6543,8 +6596,10 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
         <label for="so-name">Your name<input type="text" id="so-name" maxlength="60" placeholder="First name or team name" required></label>
         <label for="so-msg">Shout-out<textarea id="so-msg" maxlength="280" placeholder="Go Northside! Your whole family is cheering for you!" required></textarea></label>
         <p class="fine">Up to 280 characters. Our team reviews every shout-out before it appears on the screen.</p>
+        <fieldset class="gv-amts so-amts"><legend>Add a donation <small>(every shout-out supports our racers · $1 minimum)</small></legend><div class="gv-chips" id="soChips"></div><label class="gv-other" for="so-amt">Other amount<span class="gv-dollar"><b aria-hidden="true">$</b><input type="number" id="so-amt" min="1" max="100000" step="1" inputmode="decimal" placeholder="$1 or more"></span></label></fieldset>
+        <p class="fine so-pay"><span class="so-wallets" aria-hidden="true"><b>Apple Pay</b><b>Google Pay</b></span>Pay with Apple Pay, Google Pay or a card on Square’s secure checkout.</p>
         <p class="msg" id="soMsg" role="status"></p>
-        <div class="row"><button class="btn deep" type="submit" id="soSend">Send for review</button><button class="btn outline-red" type="button" id="soClose">Close</button></div>
+        <div class="row"><button class="btn deep" type="submit" id="soSend">Send shout-out · $2</button><button class="btn outline-red" type="button" id="soClose">Close</button></div>
       </div>
     </form>
   </div>
@@ -9288,7 +9343,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         return R({kids:Object.keys(fam).reduce(function(a,k){return a+fam[k]},0),families:Object.keys(fam).length,teams:Object.keys(teams).length,meals:meals,volunteer_visits:vv,sessions:Object.keys(days).length})}
       if(fn==="list_admins")return R([{email:"test-admin@flintracing.org",user_id:"test-admin"}].concat((T.extra_admins||[]).map(function(e){return{email:e,user_id:"u-"+e}})));
       if(fn==="admin_signout_log"){T.access_log=T.access_log||[];T.access_log.unshift({id:rid(),at:new Date().toISOString(),member_id:null,who:"Test Admin",action:"admin_sign_out",detail:"test-admin@flintracing.org"});save();return R(null)}
-      if(fn==="race_gift"){T.race_gifts=T.race_gifts||[];T.shoutouts=T.shoutouts||[];var gso=null;if(args.p_message){gso=rid();T.shoutouts.unshift({id:gso,name:args.p_name,message:args.p_message,status:"pending",donation:true,created_at:new Date().toISOString()})}
+      if(fn==="race_gift"){if(args.p_message&&!(+args.p_amount>=1))return Promise.resolve({data:null,error:{message:"Shout-outs come with a donation of at least $1."}});T.race_gifts=T.race_gifts||[];T.shoutouts=T.shoutouts||[];var gso=null;if(args.p_message){gso=rid();T.shoutouts.unshift({id:gso,name:args.p_name,message:args.p_message,status:"pending",donation:true,created_at:new Date().toISOString()})}
         var gid=rid();T.race_gifts.unshift({id:gid,created_at:new Date().toISOString(),name:args.p_name,email:args.p_email,amount:args.p_amount,message:args.p_message,shoutout_id:gso,status:"new"});save();
         var dc=(T.site_content||[]).filter(function(x){return x.key==="data|donate"})[0];return R({id:gid,shoutout:gso,link:dc?JSON.parse(dc.value).link:null})}
       if(fn==="race_lineup_fire"){T.race_show=T.race_show||[{id:1}];var rs=T.race_show[0];rs.screen="race";rs.takeover="lineup";rs.lineup_slots=String(args.p_slots||"");rs.lineup_at=new Date().toISOString();rs.lineup_step=0;rs.updated_at=rs.lineup_at;save();return R(true)}
@@ -9710,11 +9765,13 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     ".now-label",".now-col small",".now-col>a",".year-head h2",".bul-top h2",".contact-card dt",".hub b",".hub span",".hub em"].join(",");
   var DYN=["#slGrid","dialog.dr-dlg","#rgForm","#qDlg","#sbdDate","#sbdDlgDate","#sbdDlg","#qsDlg","#accAuth","#prtBox",".mem-in","#meBox","#regBox",".cs-dots",".gx-spec",".gx-fallback","#pdBox","#resLanes",".res-list","#crewBox","#wsBox","#kioskBox","#volBox","#phBox","#teBox","#newsList","#famMsg","#volMsg","#volDone","#rkBox","#tmBox","#rwSpot","#rwExtras","#rwAds","#rwHype","#rwOn","#rwCount","#rwWhen","#rwRun","#rwDivs","#rwView","#rwThanks","#gvChips","#gvSend","#gvFine","#gvMsg","#rwPanelBtn","#rwMine","#rwBanner","#rwProg","#rwLive","#rwTv","#soMsg","#nowDates","#sTrack","#dots","#listOut","#calOut","#fcount","#raceBoard","#bulList","#bulNotes","#bulMonth","#bulListTitle",
     "#yearGrid","#yearRange","#partnerWall",".spk-count",".spx-price","#rdCount","#rdCountLbl","#qCard","#flowCount","#cCount","#sCount","#stubTitle","#admBox","#mGrid","#mTitle",
+    "#slides","#rxNext","#campCards","#stemPollRes",
     "form","svg","script","style",".fr-bar",".crumbs"].join(",");
   function hash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
   var TAGGED=[], DEF={};
   var DATA=["dialog.dr-dlg","#rgForm","#qDlg","#sbdDate","#sbdDlgDate","#sbdDlg","#qsDlg","#accAuth","#prtBox",".mem-in","#meBox","#regBox",".cs-dots",".gx-spec",".gx-fallback","#pdBox","#resLanes",".res-list","#crewBox","#wsBox","#kioskBox","#volBox","#phBox","#teBox","#newsList","#famMsg","#volMsg","#volDone","#rkBox","#tmBox","#rwSpot","#rwExtras","#rwAds","#rwHype","#rwOn","#rwCount","#rwWhen","#rwRun","#rwDivs","#rwView","#rwThanks","#gvChips","#gvSend","#gvFine","#gvMsg","#rwPanelBtn","#rwMine","#rwBanner","#rwProg","#rwLive","#rwTv","#soMsg","#nowDates","#sTrack","#dots","#listOut","#calOut","#fcount","#raceBoard","#bulList","#bulNotes","#bulMonth","#bulListTitle",
     "#yearGrid","#yearRange","#partnerWall","#flowCount","#cCount","#sCount","#stubTitle","#admBox","#mGrid","#mTitle","#yr",
+    "#slides","#rxNext","#campCards","#stemPollRes",
     "script","style","svg",".fr-bar",".fr-test",".q-done","#qErr","option","select","textarea"].join(",");
   function scopes(){var out=[];var n=$("header.site-nav");if(n)out.push(["nav",n]);
     $$("main > .page").forEach(function(p){var id=p.getAttribute("data-page");if(id&&id!=="stub")out.push([id,p])});
@@ -9744,8 +9801,20 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         var base=name+"|img|"+hash(id); seen[base]=(seen[base]||0)+1;
         var k=base+(seen[base]>1?"|"+seen[base]:""); img.setAttribute("data-ci",k); DEF[k]=img.getAttribute("src"); TAGGED.push(img);
       });
+      /* links and link-buttons: where they go can be changed in edit mode ("Change where it goes") */
+      $$("a[href]",root).forEach(function(a){
+        if(a.closest(DYN)||a.closest(DATA)||a.matches("#nvAuth,#nvDash,a.util.dash")) return; /* these follow who is signed in */
+        var h=a.getAttribute("href")||""; if(!h||h==="#"||/^javascript:/i.test(h)) return;
+        var txt=(a.textContent||"").replace(/\s+/g," ").trim(), base=name+"|href|"+hash(h+"|"+txt); seen[base]=(seen[base]||0)+1;
+        var k=base+(seen[base]>1?"|"+seen[base]:""); a.setAttribute("data-cl",k); DEF[k]=h; a.__t0=a.getAttribute("target");
+      });
     });
   }
+  /* A saved link must be a page on this site (#…), a web address, an email or a phone number */
+  function okHref(h){h=String(h||"").trim();return /^#[A-Za-z0-9\-\/_]*$/.test(h)||/^https?:\/\/[^\s"<>]+$/i.test(h)||/^mailto:[^\s"<>]+$/i.test(h)||/^tel:[0-9+\-(). ]+$/i.test(h)}
+  function setHref(a,h){a.setAttribute("href",h);
+    if(/^https?:/i.test(h)){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}
+    else if(a.__t0==null){a.removeAttribute("target")}}
 
   /* ---------- Safe HTML for edited text ---------- */
   var OK_TAGS={B:1,STRONG:1,I:1,EM:1,BR:1,A:1,SMALL:1,SPAN:1};
@@ -9773,6 +9842,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     FR.recaptureForm();
     $$("[data-ci]").forEach(function(img){var k=img.getAttribute("data-ci"),v=CONTENT[k];
       if(v&&v.kind==="image"&&(/^https:\/\//.test(v.value)||(window.FR_TEST&&/^data:image\//.test(v.value)))){img.src=v.value;img.removeAttribute("srcset")} else if(!v&&DEF[k]&&img.getAttribute("src")!==DEF[k]) img.setAttribute("src",DEF[k]);});
+    $$("[data-cl]").forEach(function(a){var k=a.getAttribute("data-cl"),v=CONTENT[k];
+      if(v&&v.kind==="text"&&okHref(v.value)){a.__ov=1;if(a.getAttribute("href")!==v.value)setHref(a,v.value)} else if(a.__ov){a.__ov=0;setHref(a,DEF[k])}});
   }
 
   var AUTH_HASH=location.hash, AUTH_Q=new URLSearchParams(location.search);
@@ -9788,7 +9859,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function loadNotes(){return db.from("bulletin_notes").select("*").order("created_at").then(function(r){
     if(r.error) throw r.error; Object.keys(FR.NOTES).forEach(function(k){delete FR.NOTES[k]});
     r.data.forEach(function(n){(FR.NOTES[n.month]=FR.NOTES[n.month]||[]).push({from:n.author,text:n.body||"",file:n.file_url||null,fname:n.file_name||null})}); return r.data;})}
-  function loadContent(){return db.from("site_content").select("key,kind,value").then(function(r){
+  function loadContent(){return db.from("site_content").select("key,kind,value,updated_at,updated_by").then(function(r){
     if(r.error) throw r.error; CONTENT={}; r.data.forEach(function(c){CONTENT[c.key]=c}); applyContent(); applyDonate(); applySponsorPrices(); applyLeaders(); return r.data;})}
 
   var started=false;
@@ -9881,36 +9952,174 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       p.hidden=false;$("button",p).hidden=!IS_ADMIN;$(".gate-flag",p).hidden=!gateOn()}
     else if(p) p.hidden=true;}
 
-  /* ---------- Edit mode ---------- */
-  var EDITING=false, bar=null, imgBtn=null, imgEd=null, fileIn=null, imgTarget=null;
+  /* ---------- Edit mode ----------
+     Built to be hard to get wrong: words save when you click away; a button or link opens a small menu
+     (change the words / change where it goes / open it, so tabs and menus still work while editing);
+     a photo changes with a click or tap; "Undo last change" takes back any save made while editing;
+     parts of a page that come from Admin (dates, logos, stories, forms) wear a blue label that opens the right Admin tab. */
+  var EDITING=false, bar=null, imgBtn=null, imgEd=null, fileIn=null, imgTarget=null, UNDO=[], LKM=null, PASS=false, SRCL=null, SRCT=null;
+  function pageNames(){return Object.assign({},window.FR.NAMES||{},{home:"Home",about:"Our Story",participate:"Register / Inquire",admin:"Admin dashboard","news-page":"News & Stories",contact:"Contact",privacy:"Privacy","background-check":"Background Checks","join-our-team":"Join Our Team"})}
+  function pageList(){var NM=pageNames();return $$("main > .page").filter(function(p){return p.getAttribute("data-page")!=="stub"}).map(function(p){var id=p.getAttribute("data-page"),h=p.querySelector("h1");
+    return [id,NM[id]||(h?h.textContent.replace(/\s+/g," ").trim():id)]})}
+  function pageName(id){if(id==="nav")return "Top menu";if(id==="foot")return "Page footer";var x=pageList().filter(function(p){return p[0]===id})[0];return x?x[1]:id}
+  function hrefLabel(h){h=String(h||"");
+    if(h.charAt(0)==="#"){var id=h.slice(1).split("/")[0]||"home";return "the "+pageName(id)+" page"+(h.indexOf("/")>0?" ("+h.slice(h.indexOf("/")+1)+")":"")}
+    if(/^mailto:/i.test(h))return "an email to "+h.slice(7).split("?")[0];
+    if(/^tel:/i.test(h))return "a phone call to "+h.slice(4);
+    try{var u=new URL(h);return u.hostname.replace(/^www\./,"")+(u.pathname.length>1?u.pathname:"")}catch(e){return h}}
+  function findKey(k){return $('[data-ck="'+k+'"]')||$('[data-ci="'+k+'"]')||$('[data-cl="'+k+'"]')}
+  function flash(el){if(!el)return;try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){el.scrollIntoView()}el.classList.add("fr-flash");setTimeout(function(){el.classList.remove("fr-flash")},2600)}
+  function saving(m){var s=$("#frSave");if(s)s.textContent=m}
+  /* Undo: a snapshot of the saved value before each change, kept for this editing session */
+  function snap(key){var c=CONTENT[key];return {key:key,prev:c?{key:key,kind:c.kind,value:c.value,updated_at:c.updated_at,updated_by:c.updated_by}:null}}
+  function pushUndo(u){UNDO.push(u);if(UNDO.length>60)UNDO.shift();undoBtn()}
+  function undoBtn(){var b=$("#frUndo");if(b)b.disabled=!UNDO.length}
+  function undoLast(){var u=UNDO.pop();undoBtn();if(!u)return;saving("Undoing…");
+    var q=u.prev?db.from("site_content").upsert({key:u.key,kind:u.prev.kind,value:u.prev.value,updated_at:new Date().toISOString(),updated_by:USER.id}):db.from("site_content").delete().eq("key",u.key);
+    q.then(function(r){if(r.error)throw r.error;if(u.prev)CONTENT[u.key]=u.prev;else delete CONTENT[u.key];applyContent();FR.recaptureForm();
+      saving("✓ Undone. Visitors see the earlier version again.");toast("Undone");flash(findKey(u.key))})
+     .catch(function(){UNDO.push(u);undoBtn();saving("Couldn’t undo. Check your connection, then try again.");toast("Couldn’t undo. Check your connection.")})}
+  var HELP='<h3>How editing works</h3><ul>'+
+    '<li><b>Change words:</b> click words with a dashed red outline, type, then click anywhere else. It saves by itself, and visitors see it right away.</li>'+
+    '<li><b>Bold or italic:</b> select the words, then press Ctrl+B or Ctrl+I (⌘B or ⌘I on a Mac). <b>New line:</b> Shift+Enter. Enter on its own finishes.</li>'+
+    '<li><b>Buttons and links:</b> click one for choices: change the words, change where it goes, or open it. Use “Open it” to switch tabs or open menus while editing.</li>'+
+    '<li><b>Photos:</b> click a photo, then Replace photo or Crop / edit. Big phone photos are shrunk for you. iPhone HEIC photos must be saved as JPG first.</li>'+
+    '<li><b>Blue labels</b> mark dates, events, logos, stories and forms. Those come from Admin: click “Change it in Admin”.</li>'+
+    '<li><b>Made a mistake?</b> Click <b>Undo last change</b>. It works for everything you changed since you started editing. Older changes: Admin → Site edits → Change history.</li>'+
+    '<li><b>A box can’t be left empty.</b> Emptying one puts the original words back. To remove a whole section, ask Kendall.</li></ul>';
   function setEditing(on){
     if(on&&!IS_ADMIN) return; EDITING=!!on; document.body.classList.toggle("fr-editing",EDITING);
     $$("[data-ck]").forEach(function(el){if(EDITING&&!el.closest("a,button,summary,label")) el.setAttribute("contenteditable","true"); else el.removeAttribute("contenteditable")});
     if(EDITING&&!bar){bar=document.createElement("div");bar.className="fr-bar";
-      var NM=Object.assign({},window.FR.NAMES||{},{home:"Home",about:"Our Story",participate:"Register / Inquire",admin:"Admin dashboard","news-page":"News & Stories",contact:"Contact",privacy:"Privacy","background-check":"Background Checks","join-our-team":"Join Our Team"});
-      var opts=$$("main > .page").filter(function(p){return p.getAttribute("data-page")!=="stub"}).map(function(p){var id=p.getAttribute("data-page"),h=p.querySelector("h1");
-        return '<option value="'+id+'">'+esc(NM[id]||(h?h.textContent.replace(/\s+/g," ").trim():id))+'</option>'}).join("");
-      bar.innerHTML='<span><b>Editing</b> &nbsp;Click any words to change them, including buttons and links. Hover a photo to replace it, or crop, rotate or make it black and white. Changes save when you click away.</span><span class="btns"><label class="sr" for="frGo">Go to page</label><select id="frGo" class="mini">'+opts+'</select><a class="mini" href="#admin">Admin dashboard</a><button class="mini solid" type="button" id="frDone">Done editing</button></span>';
+      var opts=pageList().map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+'</option>'}).join("");
+      bar.innerHTML='<div class="fr-bar-l"><b>Editing</b><span class="fr-how"><span><em>Words:</em> click, type, click away</span><span><em>Buttons &amp; links:</em> click for choices</span><span><em>Photos:</em> click to replace</span></span>'+
+        '<span class="fr-save" id="frSave" role="status" aria-live="polite">Changes save by themselves.</span></div>'+
+        '<span class="btns"><label class="sr" for="frGo">Go to page</label><select id="frGo" class="mini">'+opts+'</select>'+
+        '<button class="mini" type="button" id="frUndo" disabled>↶ Undo last change</button><button class="mini" type="button" id="frHelp" aria-expanded="false" aria-controls="frHelpBox">Help</button>'+
+        '<a class="mini" href="#admin">Admin dashboard</a><button class="mini solid" type="button" id="frDone">Done editing</button></span>'+
+        '<div class="fr-helpbox" id="frHelpBox" hidden>'+HELP+'</div>';
       document.body.appendChild(bar); $("#frDone").onclick=function(){setEditing(false)};
-      $("#frGo").onchange=function(){location.hash="#"+this.value};}
-    if(EDITING&&$("#frGo")){var cur=(location.hash||"#home").slice(1);if($('#frGo option[value="'+cur+'"]'))$("#frGo").value=cur}
-    if(bar) bar.hidden=!EDITING; if(imgBtn&&!EDITING){imgBtn.hidden=true;if(imgEd)imgEd.hidden=true} updatePill();
+      $("#frGo").onchange=function(){location.hash="#"+this.value};
+      $("#frUndo").onclick=undoLast;
+      $("#frHelp").onclick=function(){var b=$("#frHelpBox"),o=b.hidden;b.hidden=!o;this.setAttribute("aria-expanded",String(o))};
+      /* the first time someone edits on this browser, the help opens by itself */
+      try{if(!localStorage.getItem("fr-edit-help")){$("#frHelpBox").hidden=false;$("#frHelp").setAttribute("aria-expanded","true");localStorage.setItem("fr-edit-help","1")}}catch(e){}}
+    if(EDITING&&$("#frGo")){var cur=(location.hash||"#home").slice(1).split("/")[0];if($('#frGo option[value="'+cur+'"]'))$("#frGo").value=cur}
+    if(bar) bar.hidden=!EDITING; if(imgBtn&&!EDITING){imgBtn.hidden=true;if(imgEd)imgEd.hidden=true}
+    if(!EDITING){closeLinkMenu();UNDO=[];} undoBtn(); drawSources(); updatePill();
   }
   document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("[data-ck]");if(EDITING&&el) el.__before=el.innerHTML});
   document.addEventListener("focusout",function(e){var el=e.target.closest&&e.target.closest("[data-ck]");if(!EDITING||!el)return;
     if(el.closest("a,button,summary,label")) el.removeAttribute("contenteditable");
     if(el.innerHTML!==el.__before) saveText(el);});
-  /* In edit mode, clicking words inside a link or button edits them instead of following it */
-  document.addEventListener("click",function(e){if(!EDITING||!e.target.closest||e.target.closest(".fr-bar,.fr-test,.fr-pill,.fr-imgbtn"))return;
-    var ed=e.target.closest("[data-ck]"); if(!ed||!ed.closest("a,button,summary,label")) return;
-    e.preventDefault(); e.stopPropagation();
-    if(ed.getAttribute("contenteditable")!=="true"){ed.setAttribute("contenteditable","true");ed.focus();}},true);
-  window.addEventListener("hashchange",function(){if(EDITING&&$("#frGo")){var cur=(location.hash||"#home").slice(1);if($('#frGo option[value="'+cur+'"]'))$("#frGo").value=cur}});
+  /* Pasting from Word, Google Docs or a web page brings plain words only (no odd fonts or colors) */
+  document.addEventListener("paste",function(e){if(!EDITING||!e.target.closest)return;var el=e.target.closest('[data-ck][contenteditable="true"]');if(!el)return;
+    var d=e.clipboardData||window.clipboardData;if(!d)return;e.preventDefault();var t=String(d.getData("text/plain")||"").replace(/\s*\r?\n\s*/g," ");
+    if(!(document.execCommand&&document.execCommand("insertText",false,t))){var sel=getSelection();if(sel.rangeCount){var r=sel.getRangeAt(0);r.deleteContents();r.insertNode(document.createTextNode(t));r.collapse(false)}}});
+  /* Leaving the page halfway through typing: ask first */
+  window.addEventListener("beforeunload",function(e){var a=document.activeElement;if(EDITING&&a&&a.matches&&a.matches('[data-ck][contenteditable="true"]')&&a.innerHTML!==a.__before){e.preventDefault();e.returnValue=""}});
+  /* In edit mode a click on a button or link opens a small menu instead of following it; a click on a photo shows its photo buttons */
+  document.addEventListener("click",function(e){if(!EDITING||!e.target.closest)return;
+    if(e.target.closest(".fr-bar,.fr-test,.fr-pill,.fr-imgbtn,.fr-lkm,.fr-srcl,.fr-mode,dialog"))return;
+    if(PASS){PASS=false;return}
+    if(LKM)closeLinkMenu();
+    var ctl=e.target.closest("a[href],button,summary,label,[role=tab]"),ed=e.target.closest("[data-ck]");
+    if(ctl&&ed&&ctl.contains(ed)&&ed.getAttribute("contenteditable")==="true"){e.preventDefault();return} /* typing inside a button: just move the cursor */
+    if(!ctl){var im=e.target.closest("[data-ci]");if(!im&&!ed){var host=e.target.closest("[data-img-host]");if(host)im=host.querySelector("[data-ci]")}
+      if(im){e.preventDefault();showImgBtn(im)}return}
+    var words=ed&&ctl.contains(ed)?ed:(ctl.matches("[data-ck]")?ctl:ctl.querySelector("[data-ck]")),link=ctl.matches("[data-cl]")?ctl:null,pic=ctl.querySelector("[data-ci]");
+    if(!words&&!link&&!pic)return; /* nothing editable on it (arrows, dates from Admin): it works as usual */
+    e.preventDefault();e.stopPropagation();openLinkMenu(ctl,words,link,pic)},true);
+  document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!EDITING)return;if(LKM){closeLinkMenu();return}var hb=$("#frHelpBox");if(hb&&!hb.hidden){hb.hidden=true;$("#frHelp").setAttribute("aria-expanded","false")}});
+  function closeLinkMenu(){if(LKM){LKM.remove();LKM=null}}
+  function openLinkMenu(c,words,link,pic){closeLinkMenu();
+    var isA=c.tagName==="A",h=link?link.getAttribute("href"):(c.getAttribute("href")||""),k=link&&link.getAttribute("data-cl"),changed=!!(k&&CONTENT[k]),ext=/^https?:/i.test(h);
+    var m=document.createElement("div");m.className="fr-lkm";m.setAttribute("role","dialog");m.setAttribute("aria-label",isA?"Link choices":"Button choices");
+    var pages=pageList().filter(function(p){return p[0]!=="admin"}),cur=h.charAt(0)==="#"?h:"",curBase=cur.slice(1).split("/")[0];
+    var opts=(cur&&cur.indexOf("/")>0?'<option value="'+esc(cur)+'">'+esc(hrefLabel(cur))+'</option>':"")+pages.map(function(p){return '<option value="#'+p[0]+'"'+(cur==="#"+p[0]?" selected":"")+'>'+esc(p[1])+'</option>'}).join("");
+    var typ=/^mailto:/i.test(h)?"mail":/^tel:/i.test(h)?"tel":ext?"web":"page";
+    m.innerHTML='<div class="fr-lkm-h"><b>'+(isA?"Link":"Button")+'</b>'+(isA&&h?'<span>Goes to '+esc(hrefLabel(h))+(changed?' <em>(changed)</em>':'')+'</span>':"")+'<button type="button" class="fr-x" aria-label="Close">×</button></div>'+
+      '<div class="fr-lkm-b">'+(words?'<button type="button" data-do="words">✎ Change the words</button>':"")+
+      (link?'<button type="button" data-do="href">🔗 Change where it goes</button>':"")+
+      (pic?'<button type="button" data-do="pic">🖼 Change the photo</button>':"")+
+      '<button type="button" data-do="open">'+(isA?(ext?"↗ Open it in a new tab":"→ Go there"):"▶ Press it")+'</button></div>'+
+      (link?'<form class="fr-lkm-f" hidden novalidate><label>Where should it go?<select class="mini" data-f="type"><option value="page">A page on this website</option><option value="web">A web address (another website)</option><option value="mail">An email address</option><option value="tel">A phone number</option></select></label>'+
+        '<label data-for="page">Page<select class="mini" data-f="page">'+opts+'</select></label>'+
+        '<label data-for="web">Web address<input type="url" data-f="web" placeholder="https://www.example.com" value="'+(ext?esc(h):"")+'"></label>'+
+        '<label data-for="mail">Email address<input type="email" data-f="mail" placeholder="info@flintsoapbox.org" value="'+(typ==="mail"?esc(h.slice(7).split("?")[0]):"")+'"></label>'+
+        '<label data-for="tel">Phone number<input type="tel" data-f="tel" placeholder="(810) 555-0123" value="'+(typ==="tel"?esc(h.slice(4)):"")+'"></label>'+
+        '<p class="fr-lkm-err" role="alert" hidden></p><p class="fr-lkm-note">Changes this one '+(isA?"link":"button")+' only.</p>'+
+        '<div class="fr-lkm-row"><button class="mini solid" type="submit">Save</button>'+(changed?'<button class="mini" type="button" data-do="orig">Put the original back</button>':"")+'<button class="mini" type="button" data-do="cancel">Cancel</button></div></form>':"");
+    document.body.appendChild(m);LKM=m;
+    var place=function(){var r=c.getBoundingClientRect(),w=m.offsetWidth,mh=m.offsetHeight,bh=bar&&!bar.hidden?bar.offsetHeight:0,
+        left=Math.min(Math.max(8,r.left),innerWidth-w-8),top=r.bottom+6;
+      if(top+mh>innerHeight-bh-8&&r.top-mh-6>8)top=r.top-mh-6;
+      m.style.left=Math.round(left+scrollX)+"px";m.style.top=Math.round(Math.max(8,top)+scrollY)+"px"};place();
+    $(".fr-x",m).onclick=closeLinkMenu;
+    $$("[data-do]",m).forEach(function(b){b.onclick=function(ev){ev.preventDefault();var d=b.getAttribute("data-do");
+      if(d==="words"){closeLinkMenu();words.setAttribute("contenteditable","true");words.focus();var rg=document.createRange();rg.selectNodeContents(words);rg.collapse(false);var s=getSelection();s.removeAllRanges();s.addRange(rg);saving("Type the new words, then click anywhere else to save.")}
+      else if(d==="open"){closeLinkMenu();PASS=true;c.click();setTimeout(function(){PASS=false},0)}
+      else if(d==="pic"){closeLinkMenu();showImgBtn(pic)}
+      else if(d==="href"){$(".fr-lkm-b",m).hidden=true;$("form",m).hidden=false;show();place();var f=$('[data-f="'+typ+'"]',m);if(f)f.focus()}
+      else if(d==="orig"){saveHref(link,DEF[k])}
+      else if(d==="cancel"){closeLinkMenu()}}});
+    if(!link)return;
+    var f=$("form",m),ty=$('[data-f="type"]',f),err=$(".fr-lkm-err",f);ty.value=typ;
+    function show(){$$("label[data-for]",f).forEach(function(l){l.hidden=l.getAttribute("data-for")!==ty.value});err.hidden=true}
+    f.oninput=function(){err.hidden=true};
+    ty.onchange=function(){show();place();var x=$('[data-f="'+ty.value+'"]',f);if(x)x.focus()};
+    f.onsubmit=function(ev){ev.preventDefault();var t=ty.value,v=String(($('[data-f="'+t+'"]',f)||{}).value||"").trim(),out="",bad="";
+      if(t==="page")out=v;
+      else if(t==="web"){if(v&&!/^[a-z]+:/i.test(v))v="https://"+v.replace(/^\/+/,"");out=v;if(!/^https?:\/\/[^\s"<>.]+\.[^\s"<>]+$/i.test(v))bad="That doesn’t look like a web address. It should look like www.example.com."}
+      else if(t==="mail"){v=v.replace(/^mailto:/i,"");out="mailto:"+v;if(!/^[^@\s"<>]+@[^@\s"<>]+\.[^@\s"<>]+$/.test(v))bad="That doesn’t look like an email address."}
+      else if(t==="tel"){v=v.replace(/^tel:/i,"");out="tel:"+v.replace(/[^0-9+]/g,"");if(v.replace(/[^0-9]/g,"").length<7)bad="Type the whole phone number, with the area code."}
+      if(!bad&&!okHref(out))bad="That address can’t be used. Check it and try again.";
+      if(bad){err.textContent=bad;err.hidden=false;place();return}
+      if(out===link.getAttribute("href")){closeLinkMenu();return}
+      saveHref(link,out)};
+    show();
+  }
+  function saveHref(a,val){var k=a.getAttribute("data-cl"),back=val===DEF[k],u=snap(k);closeLinkMenu();
+    if(back&&!CONTENT[k])return;saving("Saving…");
+    var p=back?db.from("site_content").delete().eq("key",k):db.from("site_content").upsert({key:k,kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id});
+    p.then(function(r){if(r.error)throw r.error;if(back)delete CONTENT[k];else CONTENT[k]={key:k,kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id};
+      pushUndo(u);applyContent();saving("✓ Saved. It now goes to "+hrefLabel(val)+".");toast(back?"Original link put back":"Link saved");flash(a)})
+     .catch(function(){saving("Not saved. Check your connection and try again.");toast("Couldn’t save. Check your connection.")})}
+  window.addEventListener("hashchange",function(){if(!EDITING)return;closeLinkMenu();if($("#frGo")){var cur=(location.hash||"#home").slice(1).split("/")[0];if($('#frGo option[value="'+cur+'"]'))$("#frGo").value=cur}
+    if(imgBtn){imgBtn.hidden=true;imgEd.hidden=true}setTimeout(drawSources,250)});
   document.addEventListener("keydown",function(e){if(EDITING&&e.key==="Enter"&&!e.shiftKey&&e.target.closest&&e.target.closest("[data-ck]")&&!/^P$|^LI$|^DD$/.test(e.target.tagName)){e.preventDefault();e.target.blur()}});
-  function saveText(el){var key=el.getAttribute("data-ck"),val=clean(el.innerHTML),def=clean(DEF[key]||"");
-    var p=(val===def||!val)?db.from("site_content").delete().eq("key",key):db.from("site_content").upsert({key:key,kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id});
-    p.then(function(r){if(r.error)throw r.error;if(val===def||!val){delete CONTENT[key];el.innerHTML=DEF[key]||""}else CONTENT[key]={key:key,kind:"text",value:val};FR.recaptureForm();toast(val===def||!val?"Restored the original":"Saved")})
-     .catch(function(){toast("Couldn’t save. Check your connection.")});}
+  function saveText(el){var key=el.getAttribute("data-ck"),val=clean(el.innerHTML),def=clean(DEF[key]||""),u=snap(key),
+      empty=!val.replace(/<[^>]+>/g,"").replace(/&nbsp;|\s/g,"").length,back=val===def||empty,
+      EMPTY="A box can’t be left empty, so the original words are back.";
+    if(back&&!CONTENT[key]){el.innerHTML=DEF[key]||"";if(empty){saving(EMPTY);toast(EMPTY)}return}
+    saving("Saving…");
+    var p=back?db.from("site_content").delete().eq("key",key):db.from("site_content").upsert({key:key,kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id});
+    p.then(function(r){if(r.error)throw r.error;
+      if(back){delete CONTENT[key];el.innerHTML=DEF[key]||""}else{CONTENT[key]={key:key,kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id};if(document.activeElement!==el)el.innerHTML=val}
+      pushUndo(u);FR.recaptureForm();saving(empty?EMPTY:back?"✓ Original words put back.":"✓ Saved. Visitors see it now.");toast(empty?EMPTY:back?"Original words put back":"Saved")})
+     .catch(function(){saving("Not saved. Check your connection, then click the words and try again.");toast("Couldn’t save. Check your connection.")});}
+  /* Parts of a page that come from Admin: a blue label says where to change them */
+  var SRC=[["#nowDates,#listOut,#calOut,#yearGrid,#bulList,#campCards","events","Dates and events come from Admin → Program events (race dates: Racing events)"],
+    ["#rxNext,#raceBoard,#sbdDate","racingev","Race dates come from Admin → Racing events"],
+    ["#bulNotes","notes","Monthly notes come from Admin → Bulletin"],
+    ["#sTrack,#partnerWall","partners","Logos come from Admin → Partners"],
+    ["#slides","home","Slideshow photos and captions come from Admin → Homepage"],
+    ["#slGrid","leaders","Student leaders come from Admin → Student leaders"],
+    ["#newsList","news","Stories come from Admin → News & Stories"],
+    ["#resLanes,.res-list","resources","Resource links come from Admin → Resources"],
+    ["#prtBox","printables","Flyers and forms come from Admin → Flyers & forms"],
+    ["#rgForm","","Official AASBD race form. Its wording can’t be changed here."],
+    ["#regBox","","Sign-up form. Ask Kendall to change this wording."]];
+  function drawSources(){clearInterval(SRCT);$$(".fr-src").forEach(function(x){x.classList.remove("fr-src")});
+    if(!EDITING){if(SRCL){SRCL.remove();SRCL=null}return}
+    if(!SRCL){SRCL=document.createElement("div");SRCL.className="fr-srcl";document.body.appendChild(SRCL);
+      SRCL.addEventListener("click",function(e){var b=e.target.closest("[data-srctab]");if(!b)return;var t=b.getAttribute("data-srctab");setEditing(false);TAB=t;ADMNAV=false;
+        if(location.hash==="#admin")renderAdmin(true);else location.hash="#admin"})}
+    var place=function(){if(!SRCL||!EDITING)return;var out=[];if(bar)document.documentElement.style.setProperty("--frbar",bar.offsetHeight+"px");
+      SRC.forEach(function(s){$$(s[0]).forEach(function(el){var r=el.getBoundingClientRect();if(r.width<24||r.height<12)return;el.classList.add("fr-src");
+        out.push('<div class="fr-srct" style="left:'+Math.round(Math.max(4,r.left)+scrollX)+'px;top:'+Math.round(r.top+scrollY)+'px"><span>'+esc(s[2])+'</span>'+(s[1]?'<button type="button" data-srctab="'+s[1]+'">Change it in Admin</button>':"")+'</div>')})});
+      var h=out.join("");if(SRCL.__h!==h){SRCL.innerHTML=h;SRCL.__h=h}};
+    place();SRCT=setInterval(place,1200)}
 
   /* Photo replace button */
   document.addEventListener("mouseover",function(e){if(!EDITING||!e.target.closest)return;if(e.target.closest(".fr-imgbtn"))return;var img=e.target.closest("[data-ci]");
@@ -9955,14 +10164,15 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       function(){var e=new Error("decode");e.userMsg="Couldn’t open that photo. Use a JPG, PNG or WebP picture.";throw e})}
   function uploadImg(img,file0){
     var key=img.getAttribute("data-ci"),path,file;
-    toast("Uploading…");
+    toast("Uploading…"); saving("Uploading the photo…");
     prepImage(file0).then(function(f){file=f;var ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
       path="content/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
       return db.storage.from("site-images").upload(path,file,{cacheControl:"31536000",upsert:false,contentType:file.type})}).then(function(r){
       if(r.error) throw r.error; var url=db.storage.from("site-images").getPublicUrl(path).data.publicUrl;
+      var u=snap(key);
       return db.from("site_content").upsert({key:key,kind:"image",value:url,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(r2){
-        if(r2.error) throw r2.error; CONTENT[key]={key:key,kind:"image",value:url}; img.src=url; img.removeAttribute("srcset"); toast("Photo replaced");});
-    }).catch(function(e){e&&e.userMsg?upErr(e):toast(navigator.onLine===false?"You’re offline. Reconnect and try again.":"Couldn’t save that photo. Check you’re still signed in, then try again.")});
+        if(r2.error) throw r2.error; CONTENT[key]={key:key,kind:"image",value:url,updated_at:new Date().toISOString(),updated_by:USER.id}; img.src=url; img.removeAttribute("srcset"); pushUndo(u); saving("✓ Photo replaced. Visitors see it now."); toast("Photo replaced");});
+    }).catch(function(e){saving("Photo not saved. See the message, then try again.");e&&e.userMsg?upErr(e):toast(navigator.onLine===false?"You’re offline. Reconnect and try again.":"Couldn’t save that photo. Check you’re still signed in, then try again.")});
   }
 
   /* ---------- Admin dashboard: side toolbar, search and sections ---------- */
@@ -13721,12 +13931,35 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     $$("[data-esub]",P).forEach(function(b){b.onclick=function(){EDSUB=b.getAttribute("data-esub");tabEdits()}});
   }
   function fit_(){if(window.fit_)window.fit_()}
-  function tabEditsHistory(P,sub){var keys=Object.keys(CONTENT).sort();
-    P.innerHTML=sub+(keys.length?'<p style="color:#4a4d55">Every change made with Edit the site. Restore puts the original back.</p>'+keys.map(function(k){var c=CONTENT[k],pg=k.split("|")[0];
-      if(k==="data|partners") return '<div class="inq"><header><b>Partners list</b><button class="mini red" type="button" data-k="'+esc(k)+'">Restore original</button></header><p>Partner logos were changed in the Partners tab.</p></div>';
-      return '<div class="inq"><header><b>'+esc(pg)+'</b><button class="mini red" type="button" data-k="'+esc(k)+'">Restore original</button></header>'+(c.kind==="image"?'<p>Photo replaced · <a href="'+esc(c.value)+'" target="_blank" rel="noopener">view</a></p>':'<p>'+esc(c.value.replace(/<[^>]+>/g,"").slice(0,160))+'</p>')+'</div>'}).join(""):'<p style="color:#4a4d55">No edits yet. Click Edit the site to start.</p>');
-    $$("button[data-k]",P).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-k");db.from("site_content").delete().eq("key",k).then(function(x){if(!x.error){delete CONTENT[k];applyContent()}toast(x.error?"Couldn’t restore":"Restored");tabEdits()})}});
+  var ADMNAMES=null;
+  function tabEditsHistory(P,sub){
+    if(!ADMNAMES){ADMNAMES={};db.rpc("list_accounts").then(function(r){(r&&r.data||[]).forEach(function(a){ADMNAMES[a.user_id]=String(a.full_name||"").split(" ")[0]||a.email});if(TAB==="edits"&&EDSUB==="history")tabEdits()},function(){})}
+    var who=function(id){return !id?"":USER&&id===USER.id?"you":ADMNAMES[id]||"another admin"};
+    var plain=function(v){var d=document.createElement("div");d.innerHTML=String(v||"").replace(/<br\s*\/?>/gi," ");return d.textContent.replace(/\s+/g," ").trim()};
+    var when=function(t){if(!t)return "";var d=new Date(t);if(isNaN(d))return "";return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:d.getFullYear()!==new Date().getFullYear()?"numeric":undefined})+" · "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})};
+    var keys=Object.keys(CONTENT).filter(function(k){return k.indexOf("data|")!==0}).sort(function(x,y){return String(CONTENT[y].updated_at||"").localeCompare(String(CONTENT[x].updated_at||""))});
+    var lost=keys.filter(function(k){return DEF[k]==null}),live=keys.filter(function(k){return DEF[k]!=null});
+    var row=function(k,isLost){var c=CONTENT[k],pg=k.split("|")[0],kd=c.kind==="image"?"Photo":k.split("|")[1]==="href"?"Link":"Words",txt=plain(c.value),blank=kd==="Words"&&!txt;
+      var body=kd==="Photo"?'<p><img class="ed-th" src="'+esc(c.value)+'" alt="" loading="lazy">Photo replaced</p>':
+        kd==="Link"?'<p>Now goes to <b>'+esc(hrefLabel(c.value))+'</b>'+(DEF[k]?' <span class="ed-was">(was '+esc(hrefLabel(DEF[k]))+')</span>':'')+'</p>':
+        blank?'<p><b class="ed-warn">This box was emptied by accident, so it shows nothing.</b> '+(isLost?'Safe to remove.':'Click Restore original to fix it.')+'</p>':
+        '<p>“'+esc(isLost?txt:txt.slice(0,240)+(txt.length>240?"…":""))+'”</p>'+(!isLost&&DEF[k]?'<p class="ed-was">Original: “'+esc(plain(DEF[k]).slice(0,160))+'”</p>':'');
+      var meta=[when(c.updated_at),c.updated_by?"by "+who(c.updated_by):""].filter(Boolean).join(" ");
+      return '<div class="inq ed-row'+(blank?" ed-bad":"")+'"><header><b>'+esc(pageName(pg))+' · '+kd+'</b><span class="ed-meta">'+esc(meta)+'</span><span class="ed-acts">'+
+        (isLost?(blank||kd!=="Words"?"":'<button class="mini" type="button" data-copy="'+esc(k)+'">Copy words</button>')+'<button class="mini red" type="button" data-k="'+esc(k)+'">Remove</button>':
+          '<button class="mini" type="button" data-show="'+esc(k)+'">Show me</button><button class="mini red" type="button" data-k="'+esc(k)+'">Restore original</button>')+'</span></header>'+body+'</div>'};
+    var partners=CONTENT["data|partners"]?'<div class="inq"><header><b>Partners list</b><button class="mini red" type="button" data-k="data|partners">Restore original</button></header><p>Partner logos were changed in the Partners tab.</p></div>':"";
+    P.innerHTML=sub+(lost.length?'<div class="ed-lost"><h3>'+lost.length+' saved change'+(lost.length>1?"s don’t":" doesn’t")+' show on the site</h3><p>The part of the page '+(lost.length>1?"they belonged":"it belonged")+' to was redesigned, so the website can’t find where '+(lost.length>1?"they go":"it goes")+'. Copy the words you still want, paste them back with Edit this page, then click Remove here.</p>'+lost.map(function(k){return row(k,true)}).join("")+'</div>':"")+
+      (live.length||partners?'<p style="color:#4a4d55">Every change made with Edit this page, newest first. <b>Show me</b> opens the page at that spot. <b>Restore original</b> puts back the first wording, photo or link.</p>'+live.map(function(k){return row(k,false)}).join("")+partners:
+        '<p style="color:#4a4d55">No edits yet. Open any page and click Edit this page to start.</p>');
+    $$("button[data-k]",P).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-k");db.from("site_content").delete().eq("key",k).then(function(x){if(!x.error){delete CONTENT[k];applyContent()}toast(x.error?"Couldn’t do that. Check your connection.":DEF[k]==null&&k.indexOf("data|")?"Removed":"Original put back");tabEdits()})}});
+    $$("button[data-show]",P).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-show"),pg=k.split("|")[0],go=pg==="nav"||pg==="foot"?(location.hash==="#admin"?"#home":location.hash):"#"+pg;
+      location.hash=go;setTimeout(function(){setEditing(true);flash(findKey(k))},400)}});
+    $$("button[data-copy]",P).forEach(function(b){b.onclick=function(){var t=plain(CONTENT[b.getAttribute("data-copy")].value);
+      var ok=function(){toast("Copied. Paste it with Edit this page.")},no=function(){window.prompt("Copy these words:",t)};
+      try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}});
   }
+
 })();
 </script>
 <script>
@@ -14032,27 +14265,53 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     if(pair&&!nm){out.textContent="Add your name so we can thank you on the screen.";$("#gv-name").focus();return}
     if(!c.link&&!em){out.textContent="Add your email so we can send you a way to complete your gift.";$("#gv-email").focus();return}
     if(!db()){out.textContent="Giving opens in a moment. Please try again.";return}
-    var win=c.link?window.open("","_blank"):null;$("#gvSend").disabled=true;out.textContent="One moment…";
-    db().rpc("race_gift",{p_name:nm||null,p_email:em||null,p_amount:amt,p_message:msg||null}).then(function(r){$("#gvSend").disabled=false;
-      if(r.error){if(win)win.close();out.textContent=r.error.message||"That didn’t go through. Please try again.";return}
-      var link=(r.data&&r.data.link)||c.link;
-      if(link){if(win&&!win.closed){try{win.opener=null}catch(x){}win.location.href=link}else{location.assign(link);return}}
-      out.textContent=link?"Thank you! Finish your $"+amt+" gift in the Square tab that just opened."+(pair?" Your shout-out appears after our team confirms it.":""):"Thank you! We’ll email you a way to complete your gift."+(pair?" Your shout-out appears after our team confirms it.":"");
+    $("#gvSend").disabled=true;out.textContent="One moment…";
+    payGift({p_name:nm||null,p_email:em||null,p_amount:amt,p_message:msg||null},c,function(err,how){$("#gvSend").disabled=false;
+      if(err){out.textContent=err;return}
+      out.textContent=how==="none"?"Thank you! We’ll email you a way to complete your gift."+(pair?" Your shout-out appears after our team confirms it.":""):"Thank you! Finish your $"+amt+" gift on Square’s checkout"+(how==="typed"?" (enter $"+amt+" there)":"")+"."+(pair?" Your shout-out appears after our team confirms it.":"");
       $("#gv-msg").value="";$("#gv-pair").checked=false;$("#gvMsgWrap").hidden=true});});
 
+  /* Gift → Square checkout. The race-checkout function makes a Square page with the amount filled in
+     (Apple Pay / Google Pay / card). If Square isn't connected there, fall back to the saved donation link. */
+  function payGift(args,c,done){
+    var win=c.link?window.open("","_blank"):null,d=db();
+    function go(url,how){if(win&&!win.closed){try{win.opener=null}catch(x){}win.location.href=url;done(null,how)}else location.assign(url)}
+    d.rpc("race_gift",args).then(function(r){
+      if(r.error){if(win)win.close();done(r.error.message||"That didn’t go through. Please try again.");return}
+      var id=r.data&&r.data.id,fallback=(r.data&&r.data.link)||c.link;
+      if(!fallback&&!id){if(win)win.close();done(null,"none");return}
+      var ask=(id&&d.functions&&d.functions.invoke)?d.functions.invoke("race-checkout",{body:{id:id}}):Promise.resolve({data:null});
+      ask.then(function(x){var u=x&&x.data&&x.data.url;
+        if(u){if(!win)win=window.open("","_blank");go(u,"exact")}
+        else if(fallback)go(fallback,"typed");
+        else{if(win)win.close();done(null,"none")}
+      },function(){if(fallback)go(fallback,"typed");else{if(win)win.close();done(null,"none")}});
+    });
+  }
+
   /* ---------- Shout-outs ---------- */
-  var so=$("#rwSo"),last=null;
-  function soOpen(o){so.hidden=!o; if(o){last=document.activeElement;$("#soMsg").textContent="";$("#so-name").focus()} else if(last) last.focus()}
+  var so=$("#rwSo"),last=null,soAmt=2;
+  function soTotal(){var o=$("#so-amt").value;return o!==""?+o:soAmt}
+  function soLabel(){var a=soTotal();$("#soSend").textContent=(a>=1)?"Send shout-out · $"+(Math.round(a*100)/100):"Send shout-out"}
+  function soOpen(o){so.hidden=!o; if(o){last=document.activeElement;$("#soMsg").textContent="";
+      $("#soChips").innerHTML=[2,5,10,20].map(function(a){return '<button type="button" class="gv-chip" data-soamt="'+a+'" aria-pressed="'+($("#so-amt").value===""&&soAmt===a)+'">$'+a+'</button>'}).join("");
+      $$("[data-soamt]",so).forEach(function(b){b.onclick=function(){soAmt=+b.getAttribute("data-soamt");$("#so-amt").value="";$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});soLabel()}});
+      soLabel();$("#so-name").focus()} else if(last) last.focus()}
+  $("#so-amt").addEventListener("input",function(){$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(this.value===""&&soAmt===+x.getAttribute("data-soamt")))},this);soLabel()});
   $("#soClose").addEventListener("click",function(){soOpen(false)});
   so.addEventListener("click",function(e){if(e.target===so)soOpen(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!so.hidden)soOpen(false)});
   $("#rwSoForm").addEventListener("submit",function(e){e.preventDefault();var n=$("#so-name").value.trim(),m=$("#so-msg").value.trim(),out=$("#soMsg");
+    var amt=Math.round(soTotal()*100)/100,c=S.donate||{};
     if(!n||!m){out.textContent="Add your name and a message.";return}
+    if(!(amt>=1)){out.textContent="Shout-outs come with a donation of at least $1.";$("#so-amt").focus();return}
+    if(amt>100000){out.textContent="Enter an amount up to $100,000.";$("#so-amt").focus();return}
     if(!db()){out.textContent="Shout-outs open on race day. Try again in a moment.";return}
-    $("#soSend").disabled=true;
-    db().from("shoutouts").insert({name:n.slice(0,60),message:m.slice(0,280),status:"pending"}).then(function(r){$("#soSend").disabled=false;
-      if(r.error){out.textContent="That didn’t send. Please try again.";return}
-      $("#so-msg").value="";out.textContent="Thanks! It will appear after our team reviews it.";});});
+    $("#soSend").disabled=true;out.textContent="One moment…";
+    payGift({p_name:n.slice(0,60),p_email:null,p_amount:amt,p_message:m.slice(0,280)},c,function(err,how){$("#soSend").disabled=false;
+      if(err){out.textContent=err;return}
+      $("#so-msg").value="";$("#so-amt").value="";soAmt=2;soLabel();$$("[data-soamt]",so).forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-soamt")==="2"))});
+      out.textContent=how==="none"?"Thanks! Our team will reach out about your $"+amt+" donation. Your shout-out appears after it’s reviewed.":"Thanks! Finish your $"+amt+" donation on Square’s checkout"+(how==="typed"?" (enter $"+amt+" there)":"")+". Your shout-out appears after our team reviews it.";});});
 })();
 </script>
 
