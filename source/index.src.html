@@ -4871,6 +4871,26 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .sm-more>summary:hover{border-color:#fff}
 .sm-more>summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
+/* Race Day areas + school lists: light cards, full-width rounded rows with a round check (Nov 30) */
+.smx .sav-area{background:#fff;border:0;border-radius:var(--r,10px);padding:16px 16px 18px;box-shadow:0 8px 0 #0004}
+.smx .sav-ah{margin-bottom:12px}
+.smx .sav-ah h4{color:#111}
+.smx .sav-panel{background:#fff;border:0;border-radius:var(--r,10px);box-shadow:0 8px 0 #0004}
+.smx .sav-panel h4{color:#111}
+.smx .sav-empty{color:#4a4d55}
+.av-menu .sav-area .av-chips,.av-menu .sav-schools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-left:0;margin-top:0}
+.av-menu .sav-schools{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:12px}
+.av-menu .sav-area .av-chip,.av-menu .sav-schools .av-chip{--sl-bd:transparent;--sl-bg:transparent;width:100%;display:flex;align-items:center;gap:10px;padding:12px 46px 12px 14px;border:1.5px solid #d6d8dd;border-radius:8px;background:#f5f6f8;color:#16171a;font-size:.95rem;text-align:left}
+.av-menu .sav-area .av-chip::before,.av-menu .sav-schools .av-chip::before{display:none}
+.av-menu .sav-area .av-chip::after,.av-menu .sav-schools .av-chip::after{top:50%;right:14px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:1.5px solid #9a9da5;background:#fff}
+.av-menu .sav-area .av-chip:hover,.av-menu .sav-schools .av-chip:hover{background:#fff;border-color:#16171a;transform:none}
+.av-menu .sav-area .av-chip[aria-pressed="true"],.av-menu .sav-schools .av-chip[aria-pressed="true"]{background:var(--red-deep);border-color:var(--red-deep);color:#fff;transform:none}
+.av-menu .sav-area .av-chip[aria-pressed="true"]::after,.av-menu .sav-schools .av-chip[aria-pressed="true"]::after{content:"✓";border-color:#fff;background:#fff;color:var(--red-deep);font:800 12px/17px var(--body);text-align:center}
+.av-menu .sav-area .av-chip .sav-tag,.av-menu .sav-schools .av-chip .sav-tag{margin-left:auto}
+.av-menu .sav-area .av-chip.sav-taken,.av-menu .sav-schools .av-chip.sav-taken{opacity:1;background:#ececef;color:#7a7d85;border-color:#e2e3e7}
+.av-menu .sav-area .av-chip.sav-taken::after,.av-menu .sav-schools .av-chip.sav-taken::after{border-color:#c8cad0;background:#ececef}
+.av-menu .sav-area .av-chip:first-child{font-weight:800}
+
 .sav-adm fieldset{border:1px solid #dcdde1;border-radius:8px;padding:12px 14px 14px;margin:0 0 14px}
 .sav-adm legend{font-weight:800;padding:0 6px}
 .sav-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;border-bottom:1px solid #eeeef1}
