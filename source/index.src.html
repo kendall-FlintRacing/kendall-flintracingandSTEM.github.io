@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Flint Racing and STEM: hands-on STEM, racing, leadership and community at Cronin Derby Downs in Flint, Michigan.">
 <script>/* "Site is being updated" screen: use the last known answer right away so closed pages never flash */
-(function(){try{var H=document.documentElement,g=localStorage.getItem("fr-gate"),a=localStorage.getItem("fr-gate-adm");if(g==="on"&&!a)H.classList.add("fr-gated");else if(g===null){H.classList.add("fr-gate-wait");setTimeout(function(){H.classList.remove("fr-gate-wait")},4000)}}catch(e){}})();</script>
+(function(){try{var H=document.documentElement,g=localStorage.getItem("fr-gate"),a=localStorage.getItem("fr-gate-adm");if(g==="on"&&!a)H.classList.add(localStorage.getItem("fr-gate-cou")?"fr-gate-co":"fr-gated");else if(g===null){H.classList.add("fr-gate-wait");setTimeout(function(){H.classList.remove("fr-gate-wait")},4000)}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
@@ -4645,6 +4645,33 @@ html.fr-gated #frGate{display:grid;place-items:center;min-height:100vh;min-heigh
 .gate-det summary{cursor:pointer;color:#b9bcc3;font-weight:600;font-size:.92rem;padding:8px 0}
 .gate-auth.adm{margin-top:8px;padding:18px;border-radius:12px}
 .gate-auth p{line-height:1.5}
+/* while closed: Student Leadership Council sign-in on the notice, and a council-only view for signed-in council members */
+.gate-co{--n:#3d8bff;display:grid;gap:12px;margin-top:6px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.gate-co-k{font:800 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7fb2ff}
+.gate-co-sub{color:#c9ccd3;line-height:1.5;font-size:.97rem}
+.gate-co .mem{width:100%}
+.gate-co .mem-dark{padding:18px}
+.gate-co-note{background:#16171c;border:1px solid #2c3442;border-radius:12px;padding:18px;display:grid;gap:10px;line-height:1.5;color:#e4e6ea}
+.gate-co-note h2{font-size:1.35rem;color:#fff}
+.gate-co-note .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gate-co-reg{color:#fff;background:#16171c;border:1px solid color-mix(in srgb,var(--n) 55%,#333);border-radius:12px;padding:18px;display:grid;gap:12px;box-shadow:0 0 30px color-mix(in srgb,var(--n) 18%,transparent)}
+.gate-co-reg h2{font-size:1.35rem;color:#fff}
+.gate-co-reg label.mem-f{display:grid;gap:6px;font-weight:600;font-size:.92rem;color:#d5d7dc}
+.gate-co-reg input[type=text],.gate-co-reg input[type=email],.gate-co-reg input[type=password],.gate-co-reg textarea{width:100%;font:400 1rem/1.4 var(--body);padding:10px 12px;border-radius:8px;border:1.5px solid #3a3f4b;background:#0d0e12;color:#fff}
+.gate-co-reg textarea{min-height:70px;resize:vertical}
+.gate-co-reg .gco-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.gate-co-reg .gco-2{grid-template-columns:1fr}}
+.gate-co-reg .gco-ok{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;color:#c9ccd3}
+.gate-co-reg .gco-ok input{margin-top:3px;flex:none;width:18px;height:18px}
+.gate-co-reg small{color:#9aa0ab;font-weight:400}
+.gco-back{background:none;border:0;padding:0;color:#7fb2ff;font:600 .92rem/1.4 var(--body);text-decoration:underline;cursor:pointer;justify-self:start}
+#frGateBar{display:none}
+html.fr-gate-co header.site-nav,html.fr-gate-co footer.site-foot,html.fr-gate-co .fr-pill,html.fr-gate-co .fr-mode,html.fr-gate-co main>.page:not([data-page="council"]),html.fr-gate-co .co-page .crumbs,html.fr-gate-co #coBox a[href="#my-dashboard"]{display:none!important}
+html.fr-gate-co #frGateBar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#07080b;color:#c9ccd3;border-bottom:1px solid #1f232c;padding:10px clamp(14px,4vw,32px);font:600 .88rem/1.35 var(--body)}
+#frGateBar b{color:#fff;font-weight:800;letter-spacing:.04em}
+#frGateBar span{flex:1 1 260px}
+#frGateBar button{background:none;border:1.5px solid #3a3f4b;color:#fff;border-radius:8px;padding:7px 14px;font:700 .88rem/1 var(--body);cursor:pointer}
+#frGateBar button:hover{border-color:#7fb2ff}
 .fr-pill .gate-flag{color:#ffd166;font:700 .78rem/1 var(--body);padding:0 10px 0 6px;white-space:nowrap}
 @media (max-width:520px){.fr-pill .gate-flag{display:none}}
 .em-lists{margin-bottom:14px}
@@ -4951,8 +4978,11 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   <p class="gate-k">Flint Racing &amp; STEM</p>
   <h1 id="gateH">We’re updating our site.</h1>
   <p class="gate-msg">We’re refreshing our pages and will be back soon. Questions in the meantime? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p>
-  <div id="gateAuth"></div>
+[[COUNCIL]]  <div id="gateCo" class="gate-co"></div>
+[[/COUNCIL]]  <div id="gateAuth"></div>
 </div></div>
+[[COUNCIL]]<div id="frGateBar" role="region" aria-label="Leadership Council while the site is being updated"><span><b>LEADERSHIP COUNCIL</b> · The rest of the site is closed while we update it. Your council portal is open.</span><button type="button" id="frGateOut">Sign out</button></div>
+[[/COUNCIL]]
 <header class="site-nav">
 <svg class="nv-sprite" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ni-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol><symbol id="ni-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="ni-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol><symbol id="ni-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="ni-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></symbol><symbol id="ni-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="ni-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="ni-tent" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></symbol><symbol id="ni-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></symbol><symbol id="ni-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol><symbol id="ni-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol><symbol id="ni-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="ni-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></symbol><symbol id="ni-car" viewBox="0 0 24 24"><path d="M3 15.5l2-5h11.5l3.5 3v2.5z"/><circle cx="7" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M8 10.5l2-3h4l2 3"/></symbol><symbol id="ni-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol><symbol id="ni-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/></symbol><symbol id="ni-rules" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 14l2 2-4 4h-2v-2z"/></symbol><symbol id="ni-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="ni-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="ni-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M6 20l3.5-5 3 2 1.5-5.5 3 3h3"/><path d="M8 10l3-3 3 1.5"/></symbol><symbol id="ni-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="ni-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol><symbol id="ni-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M3.5 20c.5-4 2.2-6.5 4.5-6.5s4 2.5 4.5 6.5M13 20c.4-3 1.6-5 3.5-5s3.1 2 3.5 5"/></symbol><symbol id="ni-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.8 3.1-6 6-6s5.2 2.2 6 6"/><path d="M15.5 5a3 3 0 0 1 0 6M17.5 14.2c2 .8 3.1 2.8 3.5 5.8"/></symbol><symbol id="ni-hand" viewBox="0 0 24 24"><path d="M3 13h3l3.5-1.5c1-.4 2 .4 1.8 1.4L11 14h4.5l3.4-2.4a1.5 1.5 0 0 1 1.8 2.3L16 19H6.5L3 20z"/><path d="M12 9.5S9 7.6 9 5.6a1.8 1.8 0 0 1 3-1.3 1.8 1.8 0 0 1 3 1.3c0 2-3 3.9-3 3.9z"/></symbol><symbol id="ni-helmet" viewBox="0 0 24 24"><path d="M3.5 15a8.5 8.5 0 0 1 17 0v2h-17z"/><path d="M12 6.5V12h8.3M3.5 17v2.5h7"/></symbol><symbol id="ni-badge" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M8 17.5c.6-2 2-3 4-3s3.4 1 4 3"/></symbol><symbol id="ni-trophy" viewBox="0 0 24 24"><path d="M8 3.5h8v6a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.5c0 3 1.5 4.8 3.7 5M16 5.5h3.5c0 3-1.5 4.8-3.7 5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol><symbol id="ni-build" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-7h8v7M3 21h18"/></symbol><symbol id="ni-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9.5C1.7 6.8 4.3 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c2.9 0 5.5 2.8 4.2 6.5-2 5-9 9.5-9 9.5z"/></symbol><symbol id="ni-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></symbol><symbol id="ni-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="ni-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.7 4.7a10.3 10.3 0 0 0 0 14.6M19.3 4.7a10.3 10.3 0 0 1 0 14.6"/></symbol><symbol id="ni-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="ni-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-3.5"/></symbol><symbol id="ni-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></symbol><symbol id="ni-home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></symbol><symbol id="ni-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol><symbol id="ni-caret" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol></defs></svg>
   <div class="nv-main"><div class="nv-in">
@@ -9285,12 +9315,47 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   /* ---------- Temporary "site is being updated" screen (switch on Admin → Overview). Visitors see only the notice and an admin sign-in;
      signed-in admins see the whole site. It is a curtain for visitors, not a lock: private data is protected by the database either way. ---------- */
   function gateOn(){try{return !!JSON.parse((CONTENT["data|gate"]||{}).value||"{}").on}catch(e){return false}}
-  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe",H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
-    try{localStorage.setItem("fr-gate",on?"on":"off");if(ADMIN_REAL)localStorage.setItem("fr-gate-adm","1");else localStorage.removeItem("fr-gate-adm")}catch(e){}
-    H.classList.remove("fr-gate-wait");H.classList.toggle("fr-gated",!open);
+  /* While closed, signed-in Student Leadership Council members (approved, with the council role) get the council portal only: no menu,
+     no footer, every other page sends them back to #council. Turning the site back on removes all of this; nothing here runs when it's open. */
+  function gateCouncil(){return !!($("#gateCo")&&!ADMIN_REAL&&ME&&(ME.roles||[]).indexOf("council")>=0)}
+  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe",co=!open&&gateCouncil(),H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
+    try{localStorage.setItem("fr-gate",on?"on":"off");if(ADMIN_REAL)localStorage.setItem("fr-gate-adm","1");else localStorage.removeItem("fr-gate-adm");if(gateCouncil())localStorage.setItem("fr-gate-cou","1");else localStorage.removeItem("fr-gate-cou")}catch(e){}
+    H.classList.remove("fr-gate-wait");H.classList.toggle("fr-gated",!open&&!co);H.classList.toggle("fr-gate-co",co);
     if(on&&!mt){mt=document.createElement("meta");mt.name="robots";mt.content="noindex";mt.setAttribute("data-gate","1");document.head.appendChild(mt)}else if(!on&&mt)mt.remove();
+    if(co){var ob=$("#frGateOut");if(ob)ob.onclick=signOut;if(hashBase()!=="council")location.replace(location.pathname+location.search+"#council");return}
     if(!open)drawGate()}
-  function drawGate(){var b=$("#gateAuth");if(!b)return;
+  /* Council box on the notice: sign in (same email + 4-digit code as the Crew Pass) or register for the council (an admin still approves it). */
+  var GCO={view:"in",done:null};
+  function drawGateCouncil(){var b=$("#gateCo");if(!b)return;
+    var st=ME?"me:"+ME.id:USER&&!USER.is_anonymous?"adm":GCO.done?"done":GCO.view;if(b.__st===st&&b.firstChild)return;b.__st=st;
+    var intro='<p class="gate-co-k">Student Leadership Council</p>';
+    if(st==="adm"){b.innerHTML="";b.hidden=true;return}b.hidden=false;
+    if(ME){b.innerHTML=intro+'<div class="gate-co-note"><p><b>Signed in as '+esc(ME.display_name)+'.</b> This profile isn’t on the Leadership Council yet, so it can’t open the council while the site is being updated. If you’re on the council, ask Kendall or Kevin to add it in Admin → Members, then sign in again.</p><div class="row"><button class="mini" type="button" id="gcoOut">Sign out</button></div></div>';$("#gcoOut").onclick=signOut;return}
+    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your council account is waiting for Kendall or Kevin to approve it. We’ll email <b>'+esc(d.email)+'</b> when it’s ready.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
+      $("#gcoBack").onclick=function(){GCO.done=null;GCO.view="in";drawGateCouncil()};return}
+    if(st==="reg"){b.innerHTML=intro+'<form class="gate-co-reg" id="gcoReg" novalidate><h2>Create your council account</h2><p class="gate-co-sub">For Student Leadership Council members. Kendall or Kevin approve every account before it opens the council.</p>'+
+        '<label class="mem-f" for="gco-name">Your full name<input type="text" id="gco-name" autocomplete="name" maxlength="80"></label>'+
+        '<label class="mem-f" for="gco-email">Email<input type="email" id="gco-email" autocomplete="email" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
+        '<div class="gco-2"><label class="mem-f" for="gco-c1">Pick a 4-digit code<input type="password" id="gco-c1" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label><label class="mem-f" for="gco-c2">Type it again<input type="password" id="gco-c2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label></div>'+
+        '<label class="mem-f" for="gco-about">School and grade <small>(optional)</small><textarea id="gco-about" maxlength="600"></textarea></label>'+
+        '<label class="gco-ok"><input type="checkbox" id="gco-ok"><span>I understand an admin reviews my account before it can open the council, and that Flint Racing logs sign-ins to keep everyone safe.</span></label>'+
+        '<button class="cs-go mem-go" type="submit" id="gcoGo">Create my account</button><p class="t-msg mem-msg" id="gcoMsg" role="status"></p>'+
+        '<button type="button" class="gco-back" id="gcoBack">Already have an account? Sign in</button></form>';
+      var f=$("#gcoReg");$("#gcoBack").onclick=function(){GCO.view="in";drawGateCouncil()};
+      $$('input[inputmode=numeric]',f).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
+      f.onsubmit=function(e){e.preventDefault();var m=$("#gcoMsg"),nm=$("#gco-name").value.trim(),em=$("#gco-email").value.trim(),c1=$("#gco-c1").value,c2=$("#gco-c2").value;
+        var err=nm.length<2?"Add your full name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?"Add your email address.":codeErr(c1,c2)||(!$("#gco-ok").checked?"Check the box to confirm you understand the review.":"");
+        if(err){m.textContent=err;return}
+        var go=$("#gcoGo");go.disabled=true;m.textContent="Saving your account…";
+        var prefs=PREFS.map(function(x){return x[0]}).filter(function(k){return k==="account"||/council/.test(k)});
+        db.rpc("member_register",{p_name:nm,p_kind:"crew",p_email:em,p_phone:"",p_kids:[],p_requested:["council"],p_about:$("#gco-about").value.trim(),p_code:c1,p_passcode:null,p_prefs:prefs}).then(function(x){go.disabled=false;
+          if(x.error){m.textContent=x.error.message;return}GCO.done={name:nm,email:em.toLowerCase()};drawGateCouncil()},function(){go.disabled=false;m.textContent="Couldn’t save. Check your connection and try again."})};
+      return}
+    b.innerHTML=intro+'<p class="gate-co-sub">Council members: your portal stays open while we update. Sign in with your email and 4-digit code.</p>'+memHTML("gco",{dark:true,kind:"crew",go:"Open the council"});
+    var nw=$(".mem-new",b);if(nw)nw.innerHTML='<span>On the council but no account yet?</span><button type="button" class="mem-lnk" id="gcoNew">Create your council account →</button>';
+    $("#gcoNew").onclick=function(){GCO.view="reg";drawGateCouncil();var n=$("#gco-name");if(n)n.focus()};
+    bindMem("gco",function(){if(hashBase()!=="council")location.hash="#council"})}
+  function drawGate(){var b=$("#gateAuth");drawGateCouncil();if(!b)return;
     if(USER&&!USER.is_anonymous){b.innerHTML='<div class="adm gate-auth"><p><b>Signed in as '+esc(USER.email||"")+'.</b> This account isn’t an admin yet. Kendall can turn it on in Admin → Admins. After that, reload this page.</p><div class="row"><button class="mini" type="button" id="gateOut">Sign out</button></div></div>';$("#gateOut").onclick=signOut;return}
     if($("#gateAuthBody"))return;
     b.innerHTML='<details class="gate-det"><summary>Admins: sign in or create an account</summary><div class="adm gate-auth">'+signInHTML("gate")+'</div></details>';bindSignIn("gate")}
