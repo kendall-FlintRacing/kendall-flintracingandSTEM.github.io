@@ -5075,6 +5075,22 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
     </div>
   </section>
 
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="grid">
+        <div class="story-photo"><img src="img/story.webp" alt="Black-and-white photo of a Soap Box Derby helmet in the foreground while workers prepare the original track"><div class="story-cap"><strong>A Flint tradition with room to grow.</strong>Cronin Derby Downs is becoming a year-round place to build, learn and gather.</div></div>
+        <div>
+          <div class="eyebrow">Why we build</div>
+          <h2>A family story. A community future.</h2>
+          <p class="lead">Flint Racing began with something simple: Kevin grew up building alongside his grandfather.</p>
+          <p>That experience—learning by doing, solving problems together and feeling proud of what you made—is what we want every Flint student to have.</p>
+          <p>Today, that family legacy is growing into a year-round home for STEM education, racing, leadership and community life.</p>
+          <a class="text-link" href="#about">Read our story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   </div>
 
 <!-- ======================= ABOUT / FAMILY STORY ======================= -->
@@ -6609,14 +6625,14 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   /* ---- Pages not yet rebuilt: name shown on the placeholder ---- */
   var NAMES={"garage":"Flint Racing Garage","student-leaders":"Meet Student Leaders","kiosk":"Workshop kiosk","calendar":"Calendar","cronin-derby-downs":"Cronin Derby Downs","plan-event":"Plan an Event","race-watch":"Live Race","race-control":"Race control","race-volunteer":"Volunteer on race day","volunteers":"Race-day volunteers","workshop-signin":"Workshop sign-in","photographer":"Photographer","teacher":"Teacher planning","council":"Leadership Council","team":"Staff Garage","printables":"Flyers & Forms","my-dashboard":"My dashboard","new-profile":"Register","resources":"Programs & Resources","rules":"Rules & Guidelines","parent-resources":"Parent Resources","forms":"Registration & Forms","stem-camps":"STEM Camps","fun-runs":"Summer Fun Runs","leadership-council":"Student Leadership Council","crew":"Crew pass","track-manager":"Track operations","access":"Sign in","donate":"Donate","program-signin":"Program Dashboard","building-workshops":"Building & Workshops","racing":"Track & Racing","derby-racing":"About Derby Racing","track-schedule":"Track Schedule","racing-get-involved":"How to Get Involved","race-registration":"Race Registration","workshop-registration":"Building Workshop Registration","steam-and-beyond":"STEM Programs","seasonal-workshops":"Seasonal Workshops","leadership":"Student Volunteers","serve":"Community Volunteers","support":"Sponsors & Partners","annual-sponsors":"Annual Sponsors","race-day-sponsors":"Race Day Sponsors","building-the-future":"Building the Future","track-development":"Track Development","program-facility-development":"Program & Facility Development","park-community-development":"Park & Community Development","join-our-team":"Join Our Team","about":"About","participate":"Get Involved","background-check":"Background Checks","news-page":"News & Stories","privacy":"Privacy","contact":"Contact","admin":"Admin"};
-  var HOME_ANCHORS={"home":1,"programs":1,"about-mission":1,"get-involved":1,"spirit":1};
+  var HOME_ANCHORS={"home":1,"story":1,"programs":1,"about-mission":1,"get-involved":1,"spirit":1};
 
   function megaOpen(item,on){var b=item.querySelector(".nv-top"),m=item.querySelector(".nv-mega");if(on&&m.hidden)item.__at=Date.now();b.setAttribute("aria-expanded",String(on));m.hidden=!on}
   function closeMegas(except){$$(".nv-item").forEach(function(it){if(it!==except)megaOpen(it,false)})}
   function closeMenus(){closeMegas();$("#links").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false")}
   function markNav(h){var cur="#"+h;$$(".nv-links a").forEach(function(a){if(a.getAttribute("href")===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
     $$(".nv-top").forEach(function(t){var it=t.closest(".nv-item");t.classList.toggle("is-cur",it?!!it.querySelector('a[href="'+cur+'"]'):t.getAttribute("href")===cur)})}
-  var PAGE_ANCHORS={"story":"about","impact":"about","photos":"about","news":"news-page","become-a-sponsor":"support","sponsor-avenues":"support","race-day-menu":"support","track-development-menu":"support","program-facility-development-menu":"support","park-community-development-menu":"support","annual-menu":"support","future-menu":"support","race-day-areas":"support","annual-sponsors":"support","race-day-sponsors":"support","building-the-future":"support","school-practice":"track-schedule","how-racing":"derby-racing","dr-raceday":"derby-racing","dr-terms":"derby-racing","race-board":"track-schedule","sanctioned-racers":"racing","workshop-registration":"race-registration"};
+  var PAGE_ANCHORS={"impact":"about","photos":"about","news":"news-page","become-a-sponsor":"support","sponsor-avenues":"support","race-day-menu":"support","track-development-menu":"support","program-facility-development-menu":"support","park-community-development-menu":"support","annual-menu":"support","future-menu":"support","race-day-areas":"support","annual-sponsors":"support","race-day-sponsors":"support","building-the-future":"support","school-practice":"track-schedule","how-racing":"derby-racing","dr-raceday":"derby-racing","dr-terms":"derby-racing","race-board":"track-schedule","sanctioned-racers":"racing","workshop-registration":"race-registration"};
   var ALIAS={"plan-event":"event","park-support":"park","park-inquiry":"park","register":"building"};
   var pendingInterest=null;
   var pendingNote=null;
