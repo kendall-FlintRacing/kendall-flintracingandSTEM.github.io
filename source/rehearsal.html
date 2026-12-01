@@ -7352,7 +7352,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
       cnt.textContent=on.length?(on.length+(on.length===1?" pick: ":" picks: ")+on.map(function(x){return x.split(" · ").slice(1).join(" · ")||x}).join(", ")):empty0;
       send.setAttribute("data-note",on.length?(box.getAttribute("data-prefix")||"Picks: ")+on.join("; "):(box.getAttribute("data-empty")||"Interested in: Sponsoring or partnering"));clr.hidden=!on.length}
     box.__sync=sync;
-    box.addEventListener("click",function(e){var b=e.target.closest(".sp-pick");if(!b||!box.contains(b))return;if(document.body.classList.contains("fr-editing"))return;
+    box.addEventListener("click",function(e){var b=e.target.closest(".sp-pick");if(!b||!box.contains(b))return;if(e.target.closest('[contenteditable="true"]'))return;
       if(b.classList.contains("sav-taken")){b.setAttribute("aria-pressed","false");return}
       b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));sync()});
     clr.addEventListener("click",function(){picks().forEach(function(b){b.setAttribute("aria-pressed","false")});sync()});sync()});
@@ -7361,7 +7361,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   (function(){var MAP={"annual-sponsors":"annual-menu","annual-menu":"annual-menu","program-facility-development-menu":"annual-menu","race-day-sponsors":"race-day-menu","race-day-menu":"race-day-menu","race-day-areas":"race-day-menu","building-the-future":"future-menu","future-menu":"future-menu","track-development-menu":"future-menu","park-community-development-menu":"future-menu"};
     function acc(b,on){b.setAttribute("aria-expanded",String(on));var g=document.getElementById(b.getAttribute("aria-controls"));if(g)g.hidden=!on}
     function closeCats(){[].forEach.call(document.querySelectorAll(".sh3-gh"),function(b){acc(b,false)})}
-    [].forEach.call(document.querySelectorAll(".sh3-gh"),function(b){b.addEventListener("click",function(){if(document.body.classList.contains("fr-editing"))return;
+    [].forEach.call(document.querySelectorAll(".sh3-gh"),function(b){b.addEventListener("click",function(e){if(e.target.closest('[contenteditable="true"]'))return;
       var on=b.getAttribute("aria-expanded")!=="true",pn=b.closest(".sh3-panel");
       [].forEach.call(pn?pn.querySelectorAll(".sh3-gh"):[],function(o){if(o!==b)acc(o,false)});acc(b,on);
       if(on){var sec=b.closest(".sh3-acc");if(sec&&sec.getBoundingClientRect().top<70)sec.scrollIntoView({block:"start"})}})});
@@ -7369,13 +7369,13 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
       [].forEach.call(document.querySelectorAll(".sh3-panel"),function(p){p.hidden=p.id!==id});
       [].forEach.call(document.querySelectorAll(".sh3-view"),function(b){b.setAttribute("aria-expanded",String(b.getAttribute("aria-controls")===id))});
       var p=id&&document.getElementById(id);if(p&&scroll)p.scrollIntoView({behavior:"smooth",block:"start"})}
-    [].forEach.call(document.querySelectorAll(".sh3-view"),function(b){b.addEventListener("click",function(){if(document.body.classList.contains("fr-editing"))return;
+    [].forEach.call(document.querySelectorAll(".sh3-view"),function(b){b.addEventListener("click",function(e){if(e.target.closest('[contenteditable="true"]'))return;
       var id=b.getAttribute("aria-controls");show(b.getAttribute("aria-expanded")==="true"?null:id,true)})});
     [].forEach.call(document.querySelectorAll("[data-sh3-close]"),function(b){b.addEventListener("click",function(){show(null);var a=document.getElementById("sponsor-avenues");if(a)a.scrollIntoView({block:"start"})})});
     function fromHash(){var h=(location.hash||"").slice(1);if(MAP[h])show(MAP[h],false);if(h==="race-day-areas"){var z=document.querySelector("#race-day-areas .sh3-gh");if(z)acc(z,true)}}
     addEventListener("hashchange",fromHash);fromHash()})();
   /* ---- Race Day menu: "Choose a school" opens the school list for car kits / race teams ---- */
-  [].forEach.call(document.querySelectorAll(".sav-opener"),function(b){b.addEventListener("click",function(){if(document.body.classList.contains("fr-editing"))return;
+  [].forEach.call(document.querySelectorAll(".sav-opener"),function(b){b.addEventListener("click",function(e){if(e.target.closest('[contenteditable="true"]'))return;
     var on=b.getAttribute("aria-expanded")!=="true";
     [].forEach.call(document.querySelectorAll(".sav-opener"),function(o){var q=document.getElementById(o.getAttribute("aria-controls"));var me=o===b&&on;o.setAttribute("aria-expanded",String(me));if(q)q.hidden=!me});
     var p=document.getElementById(b.getAttribute("aria-controls"));if(on&&p)p.scrollIntoView({block:"nearest",behavior:"smooth"})})});
@@ -10054,18 +10054,23 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   /* Leaving the page halfway through typing: ask first */
   window.addEventListener("beforeunload",function(e){var a=document.activeElement;if(EDITING&&a&&a.matches&&a.matches('[data-ck][contenteditable="true"]')&&a.innerHTML!==a.__before){e.preventDefault();e.returnValue=""}});
   /* In edit mode a click on a button or link opens a small menu instead of following it; a click on a photo shows its photo buttons */
-  document.addEventListener("click",function(e){if(!EDITING||!e.target.closest)return;
+  /* on window (not document) so it runs before every other click handler on the page, e.g. the inquiry pop-up links */
+  window.addEventListener("click",function(e){if(!EDITING||!e.target.closest)return;
     if(e.target.closest(".fr-bar,.fr-test,.fr-pill,.fr-imgbtn,.fr-lkm,.fr-srcl,.fr-mode,dialog"))return;
     if(PASS){PASS=false;return}
     if(LKM)closeLinkMenu();
     var ctl=e.target.closest("a[href],button,summary,label,[role=tab]"),ed=e.target.closest("[data-ck]");
-    if(ctl&&ed&&ctl.contains(ed)&&ed.getAttribute("contenteditable")==="true"){e.preventDefault();return} /* typing inside a button: just move the cursor */
+    if(ctl&&ed&&ctl.contains(ed)&&ed.getAttribute("contenteditable")==="true"){e.preventDefault();e.stopPropagation();return} /* typing inside a button: just move the cursor */
     if(!ctl){var im=e.target.closest("[data-ci]");if(!im&&!ed){var host=e.target.closest("[data-img-host]");if(host)im=host.querySelector("[data-ci]")}
       if(im){e.preventDefault();showImgBtn(im)}return}
     var words=ed&&ctl.contains(ed)?ed:(ctl.matches("[data-ck]")?ctl:ctl.querySelector("[data-ck]")),link=ctl.matches("[data-cl]")?ctl:null,pic=ctl.querySelector("[data-ci]");
     if(!words&&!link&&!pic)return; /* nothing editable on it (arrows, dates from Admin): it works as usual */
     e.preventDefault();e.stopPropagation();openLinkMenu(ctl,words,link,pic)},true);
   document.addEventListener("keydown",function(e){if(e.key!=="Escape"||!EDITING)return;if(LKM){closeLinkMenu();return}var hb=$("#frHelpBox");if(hb&&!hb.hidden){hb.hidden=true;$("#frHelp").setAttribute("aria-expanded","false")}});
+  /* "Press it" / "Go there": do exactly what a visitor's click does. Some controls ignore clicks while editing (sponsor pickers,
+     avenue openers, admin tabs, live race buttons), so edit mode is switched off for the instant of the press and straight back on. */
+  function pressIt(c){var bc=document.body.classList;PASS=true;EDITING=false;bc.remove("fr-editing");
+    try{c.click()}finally{EDITING=true;bc.add("fr-editing");setTimeout(function(){PASS=false},0)}}
   function closeLinkMenu(){if(LKM){LKM.remove();LKM=null}}
   function openLinkMenu(c,words,link,pic){closeLinkMenu();
     var isA=c.tagName==="A",h=link?link.getAttribute("href"):(c.getAttribute("href")||""),k=link&&link.getAttribute("data-cl"),changed=!!(k&&CONTENT[k]),ext=/^https?:/i.test(h);
@@ -10093,7 +10098,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     $(".fr-x",m).onclick=closeLinkMenu;
     $$("[data-do]",m).forEach(function(b){b.onclick=function(ev){ev.preventDefault();var d=b.getAttribute("data-do");
       if(d==="words"){closeLinkMenu();words.setAttribute("contenteditable","true");words.focus();var rg=document.createRange();rg.selectNodeContents(words);rg.collapse(false);var s=getSelection();s.removeAllRanges();s.addRange(rg);saving("Type the new words, then click anywhere else to save.")}
-      else if(d==="open"){closeLinkMenu();PASS=true;c.click();setTimeout(function(){PASS=false},0)}
+      else if(d==="open"){closeLinkMenu();pressIt(c)}
       else if(d==="pic"){closeLinkMenu();showImgBtn(pic)}
       else if(d==="href"){$(".fr-lkm-b",m).hidden=true;$("form",m).hidden=false;show();place();var f=$('[data-f="'+typ+'"]',m);if(f)f.focus()}
       else if(d==="orig"){saveHref(link,DEF[k])}
@@ -14302,7 +14307,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function donorCheck(){}
 
   /* ---------- Taps anywhere on the page ---------- */
-  page.addEventListener("click",function(e){var t=e.target.closest("[data-follow],[data-div],[data-view],[data-go],[data-so],[data-give]");if(!t||document.body.classList.contains("fr-editing")) return;
+  page.addEventListener("click",function(e){var t=e.target.closest("[data-follow],[data-div],[data-view],[data-go],[data-so],[data-give]");if(!t||e.target.closest('[contenteditable="true"]')) return;
     if(t.hasAttribute("data-give")){giveOpen(true);return}
     if(t.hasAttribute("data-follow")){var id=t.getAttribute("data-follow"),i=FOLLOW.indexOf(id);if(i>=0)FOLLOW.splice(i,1);else FOLLOW.push(id);saveF();draw();return}
     if(t.hasAttribute("data-div")){DIV=t.getAttribute("data-div");draw();return}
