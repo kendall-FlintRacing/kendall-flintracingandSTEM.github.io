@@ -434,7 +434,7 @@ a.s-card{text-decoration:none;transition:transform .15s}a.s-card:hover{transform
 @media (max-width:760px){.cal-filters{grid-template-columns:1fr}.cal-count{padding-bottom:0}}
 .month-group{margin-top:30px}
 .month-group h2{font-size:1.8rem;color:#fff;border-left:4px solid var(--red-deep);padding-left:14px;margin-bottom:10px}
-.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;border-radius:4px;padding:18px 20px;color:var(--ink)}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fff;border-radius:4px;padding:18px 20px;color:var(--ink)}
 .ev+.ev{margin-top:12px}
 .dblock{background:var(--red-deep);color:#fff;border-radius:3px;min-width:72px;padding:10px 8px;text-align:center;display:grid;gap:2px;font-variant-numeric:tabular-nums}
 .dblock .m,.dblock .w{font:700 .68rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
@@ -6830,7 +6830,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
       var html="",last="";
       evs.forEach(function(e){var mk=e.d.slice(0,7);
         if(mk!==last){if(last)html+='</div>';var p=mk.split("-");html+='<div class="month-group"><h2>'+MON[+p[1]-1]+' '+p[0]+'</h2>';last=mk}
-        html+='<article class="ev">'+dblock(e)+'<div><h3>'+e.t+'</h3><p class="meta"><span class="tag '+e.k+'">'+KIND[e.k]+'</span>'+(e.tbc?'<span class="tag tbc">To be confirmed</span>':'')+'<a class="ev-reg" href="#new-profile">Register with Flint Racing and STEM for details</a></p></div><a class="more" href="#participate" data-interest="'+interestOf(e)+'">Event details &amp; registration →</a></article>';
+        html+='<article class="ev">'+dblock(e)+'<div><h3>'+e.t+'</h3><p class="meta"><span class="tag '+e.k+'">'+KIND[e.k]+'</span>'+(e.tbc?'<span class="tag tbc">To be confirmed</span>':'')+'<a class="ev-reg" href="#new-profile">Register with Flint Racing and STEM for details</a></p></div></article>';
       });
       $("#listOut").innerHTML=html+'</div>';
     } else {
