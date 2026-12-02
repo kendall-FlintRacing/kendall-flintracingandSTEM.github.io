@@ -9849,7 +9849,13 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   var AUTH_HASH=location.hash, AUTH_Q=new URLSearchParams(location.search);
   tagAll(); FR.recaptureForm();
   if(!window.supabase||!window.supabase.createClient) return;
-  var db; try{db=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){return}
+  /* Sign-in storage that survives a browser refusing or losing localStorage writes (Safari with "Block All Cookies",
+     full storage, some private tabs). Each write is checked; if it didn't stick, this tab keeps the value in memory. */
+  var SB_MEM={}, SB_STORE={
+    getItem:function(k){if(Object.prototype.hasOwnProperty.call(SB_MEM,k))return SB_MEM[k];try{return window.localStorage.getItem(k)}catch(e){return null}},
+    setItem:function(k,v){var ok=false;try{window.localStorage.setItem(k,v);ok=window.localStorage.getItem(k)===v}catch(e){}if(ok)delete SB_MEM[k];else SB_MEM[k]=v},
+    removeItem:function(k){delete SB_MEM[k];try{window.localStorage.removeItem(k)}catch(e){}}};
+  var db; try{db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:SB_STORE}})}catch(e){return}
 
   /* ---------- Load live data (falls back silently to the built-in content) ---------- */
   function loadEvents(){return db.from("events").select("*").order("start_date").then(function(r){
@@ -12893,11 +12899,20 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function memOnHTML(px,dark){var r=(ME.roles||[]).map(function(k){return MROLES[k]?MROLES[k][0]:k});
     return '<div class="mem mem-on'+(dark?' mem-dark':'')+'"><p class="mem-k">Signed in</p><h2 class="mem-h">'+esc(ME.display_name)+'</h2><p>@'+esc(ME.username)+(r.length?' · '+esc(r.join(", ")):'')+'</p>'+
       '<a class="cs-go" href="'+landing()[0]+'">Open '+esc(landing()[1])+'</a>'+(landing()[0]!=="#my-dashboard"?'<a class="mem-alt" href="#my-dashboard">My dashboard and hours</a>':'')+'<button class="mem-out" type="button">Not you? Sign out</button></div>'}
-  function memSignIn(u,p,keep){var wasAnon=!!(USER&&USER.is_anonymous),hadUser=!!USER;
+  function memSignIn(u,p,keep){var wasAnon=!!(USER&&USER.is_anonymous),hadUser=!!USER,got=null;
     var pre=hadUser&&!wasAnon?db.auth.signOut():Promise.resolve();
-    return pre.then(function(){return wasAnon?{}:db.auth.signInAnonymously()}).then(function(r){
+    function fresh(){return db.auth.signInAnonymously().then(function(r){
       if(r&&r.error)throw new Error(/anonymous/i.test(r.error.message||"")?"Sign-in isn’t switched on yet. An admin needs to allow anonymous sign-ins in Supabase.":r.error.message);
-      return db.rpc("member_signin",{p_username:u,p_passcode:p,p_keep:!!keep})}).then(function(x){if(x.error)throw new Error(x.error.message);
+      got=r&&r.data?r.data.session:null;return r})}
+    function call(){return db.rpc("member_signin",{p_username:u,p_passcode:p,p_keep:!!keep})}
+    /* 401 / 42501 = the request went out without this visit's sign-in token (the browser dropped it) */
+    function noToken(x){return !!(x&&x.error&&(x.status===401||x.error.code==="42501"))}
+    function again(x){if(!noToken(x))return x;
+      var fix=got&&got.access_token?db.auth.setSession({access_token:got.access_token,refresh_token:got.refresh_token}).then(function(r){if(r&&r.error)return fresh()}):fresh();
+      return fix.then(call).then(function(y){return noToken(y)?fresh().then(call):y})}
+    return pre.then(function(){return wasAnon?null:fresh()}).then(call).then(again).then(function(x){
+      if(noToken(x))throw new Error("This browser isn’t keeping the sign-in. Close any Private tab and use a normal one, or turn off “Block All Cookies” in Settings → Apps → Safari, then try again. Another browser, like Chrome, works too.");
+      if(x.error)throw new Error(x.error.message);
       var d=x.data||{ok:false};if(!d.ok)return d;
       return db.auth.getSession().then(function(s){return setUser(s.data&&s.data.session?s.data.session.user:null)}).then(function(){return d})})}
   /* 4-digit codes: everyone picks one at registration. It checks families in at the kiosk and signs everyone in on the site. */
