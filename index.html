@@ -5032,6 +5032,51 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .co-nav a{flex:none;min-height:40px}
 #coBox .co-side-foot{flex-direction:row;flex-wrap:wrap}
 #coBox .co-evb{padding-left:12px}}
+/* Council v2 stage 2: project types, task drop-downs, proposals, project basics, chat, library */
+#coBox .co-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 16px}
+#coBox .co-kind{display:grid;gap:4px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0b1019;cursor:pointer}
+#coBox .co-kind input{position:absolute;opacity:0;pointer-events:none}
+#coBox .co-kind b{color:#fff}#coBox .co-kind small{color:#8fa0b8;line-height:1.35}
+#coBox .co-kind:has(input:checked){border-color:#ff3b3b;box-shadow:0 0 14px rgba(255,59,59,.4)}
+#coBox .co-kind:focus-within{outline:2px solid #fff;outline-offset:2px}
+#coBox .co-tds{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#coBox .co-td{border:1px solid rgba(255,255,255,.07);border-radius:10px;background:linear-gradient(180deg,#141c29,#0d131d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 10px rgba(0,0,0,.45)}
+#coBox .co-td summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px}
+#coBox .co-td summary::-webkit-details-marker{display:none}
+#coBox .co-tck{flex:none;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-radius:6px;background:#080c13}
+#coBox .co-tck.y{border-color:#2fd36b;background:#2fd36b;box-shadow:0 0 10px rgba(47,211,107,.6)}
+#coBox .co-tdt{flex:1;min-width:0;display:grid;gap:3px}#coBox .co-tdt b{color:#fff}#coBox .co-tdt small{color:#8fa0b8}
+#coBox .co-td.done .co-tdt b{text-decoration:line-through;color:#c9d3e2}
+#coBox .co-tdc{flex:none;color:#8fa0b8;font-size:.76rem}
+#coBox .co-tdb{display:grid;gap:8px;padding:2px 12px 14px 44px;border-top:1px solid rgba(255,255,255,.06)}
+#coBox .co-tdh{margin:8px 0 0;color:#ff8a8d;font:700 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase}
+#coBox .co-chips{display:flex;flex-wrap:wrap;gap:6px}
+#coBox .co-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:#0b1019;color:#fff;font:600 .8rem/1 var(--body);text-decoration:none;cursor:pointer}
+#coBox .co-chip-add{border-style:dashed;color:#c9d3e2}
+#coBox .co-tdn{margin:0;color:#c9d3e2;font-size:.88rem;line-height:1.45}#coBox .co-tdn b{color:#fff}#coBox .co-tdn small{color:#8fa0b8}
+#coBox .co-props{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#coBox .co-prop details{border:1px solid rgba(255,255,255,.07);border-radius:10px;background:linear-gradient(180deg,#141c29,#0d131d)}
+#coBox .co-prop summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px}
+#coBox .co-prop summary::-webkit-details-marker{display:none}
+#coBox .co-prop summary>span:first-child{flex:1;display:grid;gap:3px}#coBox .co-prop summary b{color:#fff}#coBox .co-prop summary small{color:#8fa0b8}
+#coBox .co-prop details>*:not(summary){margin:0 12px 12px}
+#coBox .co-pdl{display:grid;gap:8px}#coBox .co-pdl dt{color:#8fa0b8;font-size:.75rem}#coBox .co-pdl dd{margin:2px 0 0;color:#e9eef6;font-size:.9rem}
+#coBox .co-core h3{margin-bottom:14px}
+#coBox .co-core3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr);gap:20px}
+#coBox .co-core3 h4{margin:0 0 10px;color:#ff3b3b;font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+#coBox .co-obj{margin:0 0 10px;color:#fff;font-size:1.02rem;line-height:1.45}
+#coBox .co-dels{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#coBox .co-dels li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0f1520}
+#coBox .co-dels b{color:#fff;font-size:.9rem}#coBox .co-dels small{grid-column:1;color:#8fa0b8;font-size:.78rem}#coBox .co-dels .co-ss{grid-column:2;grid-row:1/3;align-self:center}
+#coBox .co-tools{display:grid;gap:7px;margin:0 0 10px;padding:0;list-style:none;color:#e9eef6;font-size:.9rem}
+#coBox .co-tools li{display:flex;gap:9px;align-items:center}#coBox .co-tools li span{flex:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-radius:5px}
+#coBox .co-tools li.y span{border-color:#2fd36b;background:#2fd36b}
+#coBox .co-msgs{display:grid;gap:8px;max-height:420px;overflow:auto;margin:0 0 12px;padding:0;list-style:none}
+#coBox .co-msgs li{max-width:80%;padding:9px 12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#141c29;color:#e9eef6;font-size:.9rem;line-height:1.45}
+#coBox .co-msgs li b{display:block;margin-bottom:3px;color:#ff8a8d;font-size:.74rem}
+#coBox .co-msgs li.me{justify-self:end;background:#2a1014}
+#coBox .co-libbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#coBox .co-libbar .f:first-child{flex:1 1 260px}#coBox .co-libbar .f:last-child{flex:0 0 180px}
+@media (max-width:860px){#coBox .co-core3{grid-template-columns:minmax(0,1fr)}#coBox .co-tdb{padding-left:12px}#coBox .co-tdc{display:none}#coBox .co-msgs li{max-width:92%}}
 </style>
 </head>
 <body>
@@ -11477,11 +11522,12 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   var CO={view:"home",id:null,D:null,week:null,folder:"all",proj:"tasks",busy:false,sig:""};
   var CO_POS=[["president","Co-President","Leads the council with the other Co-President and approves team roles"],["co_president","Co-President","Leads the council with the other Co-President and approves team roles"],["secretary","Secretary","Keeps records and posts weekly bulletins"],["treasurer","Treasurer","Tracks funding on every project"],
     ["note_keeper","Note keeper","Takes meeting notes and posts bulletins"],["media_manager","Media manager","Reviews social posts before they go to the admins"]];
-  var CO_KIND={event:"Event",video:"Video",instructional:"Instructional",fundraiser:"Fundraiser",outreach:"Outreach",other:"Project"};
+  var CO_KIND={event:"Event",build:"Build",presentation:"Presentation",film:"Film",collab:"Collaboration",video:"Video",instructional:"Instructional",fundraiser:"Fundraiser",outreach:"Outreach",other:"Project"};
+  var CO_NEWK=["event","build","presentation","film","collab"],CO_KABOUT={event:"Something we host: a night, a sale, a showcase.",build:"Making or fixing something: a car, a display.",presentation:"Slides or a talk for families, schools or sponsors.",film:"A video: how-to, recap or interview.",collab:"A small group working and chatting together."};
   var CO_STAT={planning:"Planning",active:"In progress",done:"Done",paused:"Paused"};
   var CO_SOC={idea:"Idea",ready:"Waiting for admin",approved:"Approved",returned:"Needs changes",posted:"Posted"};
   var CO_PLAT=["Instagram","Facebook","TikTok","YouTube","LinkedIn"];
-  var CO_FOLD=[["forms","Forms"],["photos","Photos"],["videos","Videos"],["links","Links"],["docs","Documents"]];
+  var CO_FOLD=[["videos","Videos"],["photos","Photos"],["docs","Docs"],["slides","Slides"],["links","Links"],["forms","Forms"]];
   var CO_TABS=[["home","Home"],["projects","Projects"],["events","Events"],["week","This week"],["hours","Hours"],["bulletins","Bulletins"],["files","Files & forms"],["social","Social media"],["board","Discussion"],["team","Team"]];
   function coRoute(){var p=(location.hash||"").replace(/^#council\/?/,"").split("/"),was=CO.id;CO.view=p[0]||"home";CO.id=p[1]||null;if(CO.view==="project"&&CO.id!==was)CO.proj="tasks";
     if(CO.view==="project"&&!CO.id)CO.view="projects";if(CO.view==="board"&&CO.id)CO.view="thread"}
@@ -11490,7 +11536,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coAddDays(iso,n){var x=new Date(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10));x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
   function coMoney(n){n=+n||0;return "$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
   function coAgo(t){if(!t)return "";var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hr ago";if(s<86400*7)return Math.floor(s/86400)+" day"+(s<172800?"":"s")+" ago";return fmtDate(String(t).slice(0,10))}
-  function coLoad(){var T=["council_task_hours","council_service_reports","council_reports","council_meetings","council_attendance","council_race","events","council_officers","council_roles","council_projects","council_tasks","council_materials","council_funding","council_bulletins","council_files","council_social","council_threads","council_replies","council_rsvps","council_notes","council_note_reads"];
+  function coLoad(){var T=["council_task_hours","council_service_reports","council_reports","council_meetings","council_attendance","council_race","events","council_officers","council_roles","council_projects","council_tasks","council_materials","council_funding","council_bulletins","council_files","council_social","council_threads","council_replies","council_rsvps","council_notes","council_note_reads","council_task_notes","council_messages","council_proposals"];
     return Promise.all(T.map(function(t){return db.from(t).select("*")}).concat([db.rpc("council_roster")])).then(function(rs){
       var bad=rs.filter(function(r,i){return r&&r.error&&T[i]!=="events"})[0];if(bad)throw bad.error;var D={};T.forEach(function(t,i){D[t.replace("council_","")]=(rs[i].error&&t==="events")?[]:rs[i].data||[]});
       var ro=rs[T.length].data||{};D.roster=ro.members||[];D.me=ro.me||(ME&&ME.id)||null;D.M={};D.roster.forEach(function(m){D.M[m.id]=m});
@@ -11631,13 +11677,13 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       (N.length?'<details class="rk-card co-next co-alert co-fold"'+(N.length<=3?' open':'')+'><summary><h3>Needs you · '+N.length+'</h3></summary><ol class="rk-list co-nl">'+N.map(function(x){return '<li><i class="co-nn">'+(x[0]||"!")+'</i><div><b>'+esc(x[1])+'</b>'+(x[2]?'<br><small>'+esc(x[2])+'</small>':'')+'</div><a class="mini solid" href="'+x[4]+'">'+esc(x[3])+'</a></li>'}).join("")+'</ol></details>':'')+
       '<div class="co-cols co-hcols"><div class="co-col">'+
       '<section class="rk-card"><div class="rk-ordhead"><h3>My tasks</h3><a class="mini" href="#council/week">This week</a></div>'+
-        (mine.length?coTaskList(mine.slice(0,6),true,true)+(mine.length>6?'<p class="rk-fine">And '+(mine.length-6)+' more in This week and your projects.</p>':''):'<p class="rk-fine">'+(me?"Nothing assigned to you right now. New tasks are posted after each meeting.":"Admins aren’t assigned tasks.")+'</p>')+
+        (mine.length?coTaskDrop(mine.slice(0,8),true)+(mine.length>8?'<p class="rk-fine">And '+(mine.length-8)+' more in This week and your projects.</p>':''):'<p class="rk-fine">'+(me?"Nothing assigned to you right now. New tasks are posted after each meeting.":"Admins aren’t assigned tasks.")+'</p>')+
         (weekly.length?'<p class="co-wk"><b>'+wd+' of '+weekly.length+'</b> team tasks done this week</p><div class="co-track"><i class="'+(wd===weekly.length?"done":"hi")+'" style="width:'+Math.round(wd/weekly.length*100)+'%"></i></div>':'')+'</section>'+
       '</div><div class="co-col">'+
       '<section class="rk-card"><div class="rk-ordhead"><h3>Coming up</h3><a class="mini" href="#council/events">Open the calendar</a></div>'+(up.length?'<ul class="co-evs">'+up.map(function(x){return coEvRow(x,true)}).join("")+'</ul>':'<p class="rk-fine">Nothing scheduled yet.</p>')+'</section>'+
       '</div></div>'+
       '<section class="rk-card"><div class="rk-ordhead"><h3>Current projects</h3><a class="mini" href="#council/projects">All projects</a></div>'+(act.length?'<div class="co-cards">'+act.slice(0,3).map(coCard).join("")+'</div>'+(act.length>3?'<p class="rk-fine">And '+(act.length-3)+' more.</p>':''):'<p class="rk-fine">No projects yet.</p>')+'</section>';
-    coBindTasks(M);coBindRsvp(M);coBindNotes(M)}
+    coBindTasks(M);coBindTaskDrop(M);coBindRsvp(M);coBindNotes(M)}
 
   /* ----- Tasks (shared) ----- */
   function coTaskList(list,compact,showProj){var D=CO.D;
@@ -11646,6 +11692,27 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       return '<li class="'+(t.done?"done":"")+'" data-task="'+t.id+'"><label><input type="checkbox"'+(t.done?" checked":"")+(can?"":" disabled")+' aria-label="Done: '+esc(t.title)+'"><span><b>'+esc(t.title)+'</b><small>'+
         [t.assignee_member?esc(coName(t.assignee_member)):"Anyone",t.due_date?'<span class="'+(late?"co-late":"")+'">Due '+fmtDate(t.due_date)+'</span>':"",showProj&&p?'<a href="#council/project/'+p.id+'">'+esc(p.title)+'</a>':"",t.done&&t.done_by?"✓ "+esc(t.done_by):""].filter(Boolean).join(" · ")+'</small></span></label>'+
         (!compact&&del?'<button class="co-x" type="button" data-tdel="'+t.id+'" aria-label="Delete task">×</button>':'')+'</li>'}).join("")+'</ul>'}
+  function coTaskDrop(list,showProj){var D=CO.D,t0=todayISO(),open=list.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),dn=list.filter(function(t){return t.done}).sort(function(a,b){return (a.done_at||"")<(b.done_at||"")?1:-1});
+    var row=function(t){var p=t.project_id&&D.projects.filter(function(x){return x.id===t.project_id})[0],can=!t.project_id||(p&&(coEditP(p)||(D.me&&t.assignee_member===D.me))),
+        fs=D.files.filter(function(f){return f.task_id===t.id}),ns=(D.task_notes||[]).filter(function(n){return n.task_id===t.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1}),late=!t.done&&t.due_date&&t.due_date<t0,
+        meta=[t.assignee_member?esc(coName(t.assignee_member)):"Anyone",t.due_date?'<span class="'+(late?"co-late":"")+'">Due '+fmtDate(t.due_date)+'</span>':"",showProj&&p?esc(p.title):"",t.done&&t.done_by?"✓ "+esc(t.done_by):""].filter(Boolean).join(" · ");
+      return '<li class="co-td'+(t.done?" done":"")+'" data-tdrop="'+t.id+'"><details'+(CO.tOpen===t.id?" open":"")+'><summary><span class="co-tck'+(t.done?" y":"")+'" aria-hidden="true"></span><span class="co-tdt"><b>'+esc(t.title)+'</b><small>'+meta+'</small></span><span class="co-tdc">'+fs.length+' file'+(fs.length===1?"":"s")+' · '+ns.length+' note'+(ns.length===1?"":"s")+'</span></summary>'+
+        '<div class="co-tdb"><p class="co-tdh">Attachments</p><div class="co-chips">'+fs.map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'<button class="co-chip co-chip-add" type="button" data-tup="'+t.id+'">+ Upload</button></div>'+
+        '<p class="co-tdh">Notes</p>'+ns.map(function(n){return '<p class="co-tdn"><b>'+esc(n.author_name||"")+':</b> '+coText(n.body)+' <small>'+coAgo(n.created_at)+'</small></p>'}).join("")+
+        '<form class="co-add" data-tnote="'+t.id+'" novalidate><input type="text" maxlength="1000" placeholder="Leave a note for the team" aria-label="Note"><button class="mini" type="submit">Post</button></form>'+
+        (can?'<div class="row"><button class="mini'+(t.done?'':' solid')+'" type="button" data-tdone="'+t.id+'">'+(t.done?"Mark not done":"Mark complete")+'</button>'+(t.project_id?'<small class="rk-fine">A Co-President confirms it at the next meeting.</small>':'')+'</div>':'')+'</div></details></li>'};
+    return '<ul class="co-tds">'+(open.length?open.map(row).join(""):'<li class="rk-fine">Nothing open.</li>')+'</ul>'+(dn.length?'<details class="co-fold co-donebox"><summary>Completed ('+dn.length+')</summary><ul class="co-tds">'+dn.map(row).join("")+'</ul></details>':'')}
+  function coBindTaskDrop(M){
+    $$("[data-tdrop]>details",M).forEach(function(d){d.ontoggle=function(){if(d.open)CO.tOpen=d.parentNode.getAttribute("data-tdrop");else if(CO.tOpen===d.parentNode.getAttribute("data-tdrop"))CO.tOpen=null}});
+    $$("[data-tdone]",M).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-tdone"),t=CO.D.tasks.filter(function(x){return x.id===id})[0],d=!(t&&t.done);b.disabled=true;
+      db.from("council_tasks").update({done:d,done_at:d?new Date().toISOString():null,done_by:d?crewName():null}).eq("id",id).then(function(x){if(d)CO.tOpen=null;coDone(x,d?"Marked complete":"Marked not done")})}});
+    $$("[data-tnote]",M).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var v=$("input",f).value.trim();if(!v){toast("Write the note first.");return}
+      db.from("council_task_notes").insert(Object.assign({task_id:f.getAttribute("data-tnote"),body:v},coStamp())).then(function(x){coDone(x,"Note posted")})}});
+    $$("[data-tup]",M).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-tup"),t=CO.D.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
+      coPick(null,true,function(files){toast("Uploading…");coUpload(files,"files/"+(t.project_id||"tasks")).then(function(done){if(!done.length)return;
+        db.from("council_files").insert(done.map(function(u){return Object.assign({folder:coFolderOf(u.mime,u.name),title:u.name,path:u.path,mime:u.mime,size:u.size,url:null,project_id:t.project_id||null,task_id:t.id},coStamp())})).then(function(x){coDone(x,done.length+" attached")})})})}});
+    coSignGrid(M,[])}
+  function coFolderOf(mime,name){mime=mime||"";return /^image\//.test(mime)?"photos":/^video\//.test(mime)?"videos":/presentation|powerpoint|keynote/i.test(mime)||/\.(pptx?|key|odp)$/i.test(name||"")?"slides":"docs"}
   function coBindTasks(M){$$("[data-task] input[type=checkbox]",M).forEach(function(c){c.onchange=function(){var id=c.closest("[data-task]").getAttribute("data-task");
       db.from("council_tasks").update({done:c.checked,done_at:c.checked?new Date().toISOString():null,done_by:c.checked?crewName():null}).eq("id",id).then(function(x){coDone(x,c.checked?"Checked off · +10 XP":"Unchecked")})}});
     $$("[data-tdel]",M).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;db.from("council_tasks").delete().eq("id",b.getAttribute("data-tdel")).then(function(x){coDone(x,"Task removed")})}})}
@@ -11655,26 +11722,64 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
 
   /* ----- Projects ----- */
   function coProjForm(kind){var ev=kind==="event";
-    return '<details class="rk-card co-new"'+(CO.D.projects.length?'':' open')+'><summary>'+(IS_ADMIN?(ev?"+ Create an event for the council":"+ Create a project for the council"):(ev?"+ Plan a new event":"+ Start a project"))+'</summary><form id="coPNew" novalidate><div class="rk-form">'+
-      '<label class="f">'+(ev?"Event name":"Project name")+'<input type="text" maxlength="100" data-k="title" placeholder="'+(ev?"Spring Kickoff Night":"How to align your axles (video)")+'"></label>'+
-      (ev?'<input type="hidden" data-k="kind" value="event">':'<label class="f">Kind<select data-k="kind">'+Object.keys(CO_KIND).filter(function(k){return k!=="event"}).map(function(k){return '<option value="'+k+'">'+CO_KIND[k]+'</option>'}).join("")+'</select></label>')+
-      '<label class="f">'+(IS_ADMIN?(ev?"Assign to (manages the event)":"Assign to (project lead)"):(ev?"Managed by":"Project lead"))+'<select data-k="lead_member">'+coWhoOpts(CO.D.me,"Choose…")+'</select></label>'+
-      (ev?'<label class="f">Event date<input type="date" data-k="event_date"></label><label class="f">Time<input type="text" maxlength="60" data-k="event_time" placeholder="6–8 pm"></label><label class="f">Location<input type="text" maxlength="200" data-k="location"></label>':
-        '<label class="f">Planning due<input type="date" data-k="due_date"></label>')+
-      '<label class="f">Funding goal ($)<input type="number" min="0" step="1" data-k="funding_goal" placeholder="0"></label></div>'+
-      '<label class="f">What is it?<textarea maxlength="3000" rows="3" data-k="description" placeholder="'+(ev?"Who it’s for, what happens, what we need.":"What we’re making, who it’s for and how it shows our skills.")+'"></textarea></label>'+
-      (ev?'<p class="rk-fine">Everyone on the council sees the event. Only the person managing it (plus the Co-Presidents and admins) can change its plan.</p>':'<label class="rk-radio"><input type="checkbox" data-k="lead_only"> Only the lead can edit (everyone can still see it)</label>')+
+    return '<details class="rk-card co-new co-fold"><summary><h3>'+(IS_ADMIN?(ev?"Create an event for the council":"Create a project for the council"):(ev?"Plan a new event":"Start a project"))+'</h3></summary><form id="coPNew" novalidate>'+
+      (ev?'<input type="hidden" data-k="kind" value="event">':'<p class="rk-fine">What kind of project is it?</p><div class="co-kinds" role="radiogroup" aria-label="Kind of project">'+CO_NEWK.map(function(k,i){return '<label class="co-kind"><input type="radio" name="coPK" data-k="kind" value="'+k+'"'+(i===0?" checked":"")+'><b>'+CO_KIND[k]+'</b><small>'+esc(CO_KABOUT[k])+'</small></label>'}).join("")+'</div>')+
+      '<div class="rk-form"><label class="f">'+(ev?"Event name":"Project name")+'<input type="text" maxlength="100" data-k="title" placeholder="'+(ev?"Spring Kickoff Night":"Short and clear")+'"></label>'+
+      '<label class="f">'+(IS_ADMIN?"Lead (assign to)":"Lead")+'<select data-k="lead_member">'+coWhoOpts(CO.D.me,"Choose…")+'</select></label>'+
+      '<label class="f">Objective <small>(what will be true when it’s done?)</small><input type="text" maxlength="500" data-k="objective"></label>'+
+      '<label class="f">Who it’s for<input type="text" maxlength="300" data-k="audience"></label>'+
+      '<label class="f">'+(ev?"Event date":"Due date")+'<input type="date" data-k="'+(ev?"event_date":"due_date")+'"></label>'+
+      (ev?'<label class="f">Time<input type="text" maxlength="60" data-k="event_time" placeholder="6–8 pm"></label><label class="f">Location<input type="text" maxlength="200" data-k="location"></label>':'')+'</div>'+
+      '<label class="f">Details <small>(optional)</small><textarea maxlength="3000" rows="3" data-k="description"></textarea></label>'+
+      '<p class="rk-fine">Everyone on the council can add files, notes and finished tasks to any project. Collaborations also get a group chat that every council member and Kendall can read.</p>'+
       '<button class="rk-go" type="submit">'+(ev?"Create event plan":"Create project")+'</button></form></details>'}
-  function coBindProjForm(M){var f=$("#coPNew",M);if(!f)return;f.onsubmit=function(e){e.preventDefault();var r={};$$("[data-k]",f).forEach(function(i){r[i.getAttribute("data-k")]=i.type==="checkbox"?i.checked:i.value.trim()||null});
-    if(!r.title||r.title.length<2){toast("Give it a name.");return}r.funding_goal=+r.funding_goal||0;r.lead_only=r.kind==="event"?true:!!r.lead_only;r.status="planning";r.id=FRB.uid();
+  function coBindProjForm(M){var f=$("#coPNew",M);if(!f)return;f.onsubmit=function(e){e.preventDefault();var r={};$$("[data-k]",f).forEach(function(i){if(i.type==="radio"&&!i.checked)return;r[i.getAttribute("data-k")]=i.type==="checkbox"?i.checked:i.value.trim()||null});
+    if(!r.title||r.title.length<2){toast("Give it a name.");return}r.funding_goal=0;r.lead_only=r.kind==="event";r.status="planning";r.id=FRB.uid();
     db.from("council_projects").insert(Object.assign(r,coStamp())).then(function(x){if(okToast(x,"Created")){location.hash="#council/project/"+r.id}})}}
   function coCard(p){var pr=coProgress(p);return '<a class="co-card" href="#council/project/'+p.id+'"><div class="co-ct"><span class="co-tag k-'+p.kind+'">'+esc(CO_KIND[p.kind])+'</span><span class="co-st s-'+p.status+'">'+esc(CO_STAT[p.status])+'</span></div><h4>'+esc(p.title)+'</h4>'+
     '<p class="co-meta">'+(p.lead_member?(p.kind==="event"?"Managed by ":"Lead: ")+esc(coName(p.lead_member)):"No lead yet")+(p.event_date?' · '+fmtDate(p.event_date):p.due_date?' · Due '+fmtDate(p.due_date):'')+'</p>'+coBar(pr)+'</a>'}
   function coOld(p){var t=todayISO(),d=p.closed_at||p.updated_at;return p.status==="done"&&d&&coDay(d)<t}
   function coDay(ts){var d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function coArc(label,items,fn,wrap){return items.length?'<details class="co-arc"><summary>'+label+' ('+items.length+')</summary>'+(wrap?'<div class="'+wrap+'">':'')+items.map(fn).join("")+(wrap?'</div>':'')+'</details>':''}
-  function coProjects(M){var D=CO.D,all=D.projects.filter(function(p){return p.kind!=="event"}).sort(function(a,b){return (a.status==="done")-(b.status==="done")||(a.updated_at<b.updated_at?1:-1)}),ps=all.filter(function(p){return !coOld(p)}),old=all.filter(coOld);
-    M.innerHTML=coProjForm("project")+'<div class="co-cards">'+(ps.length?ps.map(coCard).join(""):'<p class="rk-card rk-fine">'+(old.length?'No projects in motion. Start one above.':'No projects yet. Start one above: a video, an instructional, a fundraiser or anything else the council is building.')+'</p>')+'</div>'+coArc("Finished projects",old,coCard,"co-cards");coBindProjForm(M)}
+  var CO_PST={submitted:["Waiting for Kendall","x-ready"],group:["Approved: group project","x-approved"],personal:["Approved: personal project","x-approved"],returned:["Sent back","x-returned"]};
+  function coProjects(M){var D=CO.D,f=CO.pf||"all",all=D.projects.slice().sort(function(a,b){return (a.status==="done")-(b.status==="done")||(a.updated_at<b.updated_at?1:-1)}),
+      fit=function(p){return f==="all"||(f==="film"?(p.kind==="film"||p.kind==="video"||p.kind==="instructional"):f==="event"?(p.kind==="event"||p.kind==="fundraiser"):f==="other"?["build","presentation","outreach","other"].indexOf(p.kind)>=0:p.kind===f)},
+      ps=all.filter(function(p){return !coOld(p)&&fit(p)}),old=all.filter(function(p){return coOld(p)&&fit(p)}),
+      props=(D.proposals||[]).slice().sort(function(a,b){return a.updated_at<b.updated_at?1:-1}),mineP=props.filter(function(x){return x.member_id===D.me}),waitP=IS_ADMIN?props.filter(function(x){return x.status==="submitted"}):[],ed=CO.propEdit;
+    var F=[["all","All"],["event","Events"],["film","Films"],["collab","Collaborations"],["other","Builds & presentations"]];
+    var propForm=function(x){x=x||{};return '<form id="coPropF" novalidate'+(x.id?' data-pid="'+x.id+'"':'')+'><div class="rk-form">'+
+        '<label class="f">Kind<select data-k="kind">'+CO_NEWK.map(function(k){return '<option value="'+k+'"'+(x.kind===k?" selected":"")+'>'+CO_KIND[k]+'</option>'}).join("")+'</select></label>'+
+        '<label class="f">Project or event name<input type="text" maxlength="100" data-k="title" value="'+esc(x.title||"")+'"></label>'+
+        '<label class="f">Objective <small>(what will be true when it’s done?)</small><input type="text" maxlength="500" data-k="objective" value="'+esc(x.objective||"")+'"></label>'+
+        '<label class="f">Audience <small>(who is it for?)</small><input type="text" maxlength="300" data-k="audience" value="'+esc(x.audience||"")+'"></label></div>'+
+        '<label class="f">Activity <small>(what will people do or see?)</small><textarea maxlength="1000" rows="2" data-k="activity">'+esc(x.activity||"")+'</textarea></label>'+
+        '<div class="rk-form"><label class="f">Materials needed<textarea maxlength="1000" rows="2" data-k="materials">'+esc(x.materials||"")+'</textarea></label>'+
+        '<label class="f">Volunteers needed <small>(how many, doing what)</small><textarea maxlength="1000" rows="2" data-k="volunteers">'+esc(x.volunteers||"")+'</textarea></label></div>'+
+        '<label class="f">Links <small>(one per line: Library files, Google Docs, YouTube…)</small><textarea maxlength="1500" rows="2" data-k="links">'+esc(x.links||"")+'</textarea></label>'+
+        '<div class="row"><button class="rk-go" type="submit">'+(x.id?"Resend to Kendall":"Send to Kendall")+'</button>'+(x.id?'<button class="mini" type="button" id="coPropX">Cancel</button>':'')+'</div></form>'};
+    var propRow=function(x,admin){var st=CO_PST[x.status]||["",""];return '<li class="co-prop"><details><summary><span><b>'+esc(x.title)+'</b><small>'+esc(CO_KIND[x.kind]||"")+(admin?' · from '+esc(x.author_name||coName(x.member_id)):'')+' · sent '+coAgo(x.created_at)+'</small></span><span class="co-ss '+st[1]+'">'+esc(st[0])+'</span></summary><dl class="co-pdl">'+
+        [["Objective",x.objective],["Audience",x.audience],["Activity",x.activity],["Materials",x.materials],["Volunteers",x.volunteers],["Links",x.links]].filter(function(r){return r[1]}).map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+coText(r[1])+'</dd></div>'}).join("")+'</dl>'+
+        (x.admin_note?'<p class="auth-note">Kendall: '+esc(x.admin_note)+'</p>':'')+
+        (admin&&x.status==="submitted"?'<form class="co-pdec" data-dec="'+x.id+'" novalidate><label class="f">Notes for the student <small>(needed if you send it back)</small><textarea maxlength="1000" rows="2"></textarea></label><div class="row"><button class="mini solid" type="button" data-out2="group">Make it a group project</button><button class="mini" type="button" data-out2="personal">Keep as a personal project</button><button class="mini red" type="button" data-out2="returned">Send back with notes</button></div></form>':'')+
+        (!admin&&x.status==="returned"?'<div class="row"><button class="mini solid" type="button" data-pedit="'+x.id+'">Revise and resend</button></div>':'')+
+        (x.project_id?'<div class="row"><a class="mini" href="#council/project/'+x.project_id+'">Open the project</a></div>':'')+'</details></li>'};
+    M.innerHTML=(waitP.length?'<section class="rk-card co-alert"><div class="rk-ordhead"><h3>Proposals waiting for you · '+waitP.length+'</h3></div><ul class="co-props">'+waitP.map(function(x){return propRow(x,true)}).join("")+'</ul></section>':'')+
+      '<section class="rk-card"><div class="rk-ordhead"><h3>In progress</h3></div><div class="co-qa" role="group" aria-label="Show">'+F.map(function(x){return '<button type="button" class="mini'+(f===x[0]?' solid':'')+'" aria-pressed="'+(f===x[0])+'" data-pf="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'+
+        '<div class="co-cards">'+(ps.length?ps.map(coCard).join(""):'<p class="rk-fine">'+(f==="all"?"No projects in motion yet. Start one or propose one below.":"Nothing in this group right now.")+'</p>')+'</div>'+coArc("Finished projects",old,coCard,"co-cards")+'</section>'+
+      coProjForm("project")+
+      (D.me?'<details class="rk-card co-new co-fold"'+(ed?' open':'')+'><summary><h3>'+(ed?"Revise your proposal":"Propose a project")+'</h3></summary><p class="rk-fine">Share your idea with Kendall. She can make it a group project, keep it as your personal project, or send it back with notes.</p>'+propForm(ed?props.filter(function(x){return x.id===ed})[0]:null)+'</details>':'')+
+      (mineP.length?'<details class="rk-card co-fold"'+(mineP.some(function(x){return x.status==="returned"})?' open':'')+'><summary><h3>My proposals · '+mineP.length+'</h3></summary><ul class="co-props">'+mineP.map(function(x){return propRow(x,false)}).join("")+'</ul></details>':'');
+    coBindProjForm(M);
+    $$("[data-pf]",M).forEach(function(b){b.onclick=function(){CO.pf=b.getAttribute("data-pf");coDraw($("#coBox"))}});
+    $$("[data-pedit]",M).forEach(function(b){b.onclick=function(){CO.propEdit=b.getAttribute("data-pedit");coDraw($("#coBox"))}});
+    var px=$("#coPropX",M);if(px)px.onclick=function(){CO.propEdit=null;coDraw($("#coBox"))};
+    var pf=$("#coPropF",M);if(pf)pf.onsubmit=function(e){e.preventDefault();var r={};$$("[data-k]",pf).forEach(function(i){r[i.getAttribute("data-k")]=i.value.trim()||null});
+      if(!r.title||r.title.length<2){toast("Give it a name.");return}if(!r.objective){toast("Add the objective.");return}
+      r.status="submitted";r.updated_at=new Date().toISOString();var id=pf.getAttribute("data-pid");
+      (id?db.from("council_proposals").update(r).eq("id",id):db.from("council_proposals").insert(Object.assign(r,{member_id:D.me,author_name:crewName()}))).then(function(x){if(okToast(x,"Sent to Kendall")){CO.propEdit=null;renderCO(true)}})};
+    $$("[data-dec]",M).forEach(function(fm){$$("[data-out2]",fm).forEach(function(b){b.onclick=function(){var o=b.getAttribute("data-out2"),note=$("textarea",fm).value.trim();
+      if(o==="returned"&&!note){toast("Add a note so the student knows what to change.");return}b.disabled=true;
+      db.rpc("council_proposal_decide",{p_id:fm.getAttribute("data-dec"),p_outcome:o,p_note:note||null}).then(function(x){coDone(x,o==="returned"?"Sent back with your notes":o==="group"?"Now a group project":"Now a personal project")})}})})}
   /* upcoming Flint Racing calendar events (published), soonest first */
   /* ----- Leadership Council meetings (scheduled in Admin → Events) ----- */
   function hm12(v){var m=/^(\d{1,2}):(\d{2})$/.exec(v||"");if(!m)return "";var h=+m[1],ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m[2]+" "+ap}
@@ -11711,13 +11816,23 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       ups=D.threads.filter(function(t){return t.project_id===p.id}).sort(function(a,b){return a.created_at<b.created_at?1:-1}),files=D.files.filter(function(f){return f.project_id===p.id}),
       canDel=coPres()||coOwn(p)||(D.me&&p.lead_member===D.me);
     var head='<section class="rk-card co-phead"><div class="co-ct"><span class="co-tag k-'+p.kind+'">'+esc(CO_KIND[p.kind])+'</span><span class="co-st s-'+p.status+'">'+esc(CO_STAT[p.status])+'</span>'+(p.lead_only?'<span class="co-lock">'+(ev?"Managed":"Lead edits only")+'</span>':'')+'</div>'+
-      '<h2>'+esc(p.title)+'</h2><p class="co-meta">'+(p.lead_member?(ev?"Managed by ":"Lead: ")+'<b>'+esc(coName(p.lead_member))+'</b>':"No lead yet")+(p.event_date?' · '+fmtDate(p.event_date,{weekday:"long",month:"long",day:"numeric"}):'')+(p.event_time?' · '+esc(p.event_time):'')+(p.location?' · '+esc(p.location):'')+(p.due_date?' · Planning due '+fmtDate(p.due_date):'')+'</p>'+
-      coBar(pr,true)+coStages(pr.pct)+(p.description?'<div class="co-body">'+coText(p.description)+'</div>':'')+(ed?'':'<p class="rk-fine">'+(ev?"This event is managed by "+esc(coName(p.lead_member)||"its manager")+". You can follow the plan, post updates and check off tasks assigned to you.":"Only the lead can change this project.")+'</p>')+'</section>';
-    var tabs=[["tasks","Tasks",pr.tasks.length-pr.td],["materials","Materials",pr.mats.length-pr.mh],["funding","Funding",0],["updates","Updates",ups.length],["files","Files",files.length]].concat(ed?[["details","Edit details",0]]:[]);
+      '<p class="co-meta">'+(p.lead_member?(ev?"Managed by ":"Lead: ")+'<b>'+esc(coName(p.lead_member))+'</b>':"No lead yet")+(p.event_date?' · '+fmtDate(p.event_date,{weekday:"long",month:"long",day:"numeric"}):'')+(p.event_time?' · '+esc(p.event_time):'')+(p.location?' · '+esc(p.location):'')+(p.due_date?' · Planning due '+fmtDate(p.due_date):'')+'</p>'+
+      coBar(pr,true)+(ed?'':'<p class="rk-fine">'+(ev?"This event is managed by "+esc(coName(p.lead_member)||"its manager")+". You can follow the plan, post updates and check off tasks assigned to you.":"Only the lead can change this project.")+'</p>')+'</section>';
+    var dels={};pr.tasks.forEach(function(t){var k=t.assignee_member||"";(dels[k]=dels[k]||[]).push(t)});
+    var core='<section class="rk-card co-core"><h3>Project basics</h3><div class="co-core3">'+
+      '<div><h4>Objective</h4><p class="co-obj">'+(p.objective?coText(p.objective):'<span class="rk-fine">No objective yet.'+(ed?' Add one in Edit details.':'')+'</span>')+'</p>'+(p.audience?'<p class="rk-fine"><b>Who it’s for:</b> '+esc(p.audience)+'</p>':'')+(p.description?'<details class="co-fold"><summary>More about it</summary><div class="co-body">'+coText(p.description)+'</div></details>':'')+'</div>'+
+      '<div><h4>Delegations</h4>'+(Object.keys(dels).length?'<ul class="co-dels">'+Object.keys(dels).map(function(k){var ts=dels[k],left=ts.filter(function(t){return !t.done}).length;return '<li><b>'+esc(k?coName(k):"Anyone")+'</b><small>'+esc(ts.map(function(t){return t.title}).slice(0,3).join(" · "))+(ts.length>3?' · +'+(ts.length-3):'')+'</small><span class="co-ss '+(left?"x-ready":"x-approved")+'">'+(left?left+" open":"Done")+'</span></li>'}).join("")+'</ul>':'<p class="rk-fine">No one has a task yet.</p>')+'</div>'+
+      '<div><h4>Tools</h4>'+(pr.mats.length?'<ul class="co-tools">'+pr.mats.slice(0,6).map(function(m){return '<li class="'+(m.status==="have"?"y":"")+'"><span aria-hidden="true"></span>'+esc(m.item)+(m.qty?' <small>('+esc(m.qty)+')</small>':'')+'</li>'}).join("")+'</ul>'+(pr.mats.length>6?'<p class="rk-fine">And '+(pr.mats.length-6)+' more in Materials.</p>':''):'<p class="rk-fine">No materials listed yet.</p>')+
+        (files.length?'<div class="co-chips">'+files.slice(0,4).map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'</div>':'')+'</div></div></section>';
+    var taskBox='<section class="rk-card"><div class="rk-ordhead"><h3>Tasks · '+(pr.tasks.length-pr.td)+' open</h3></div>'+(ed?'<details class="co-fold"><summary>Add a task</summary>'+coTaskForm("coTF")+'</details>':'')+coTaskDrop(pr.tasks,false)+'</section>';
+    var msgs=(D.messages||[]).filter(function(m){return m.project_id===p.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1});
+    var chat=p.kind==="collab"?'<section class="rk-card co-chat"><div class="rk-ordhead"><h3>Group chat</h3></div><p class="auth-note">For everyone’s safety, this chat can be read by every council member and Kendall.</p>'+
+      '<ul class="co-msgs">'+(msgs.length?msgs.slice(-40).map(function(m){var mine=D.me&&m.created_by_member===D.me;return '<li class="'+(mine?"me":"")+'"><b>'+esc(m.author_name||"")+' · '+coAgo(m.created_at)+'</b>'+coText(m.body)+'</li>'}).join(""):'<li class="rk-fine">No messages yet. Say hi to your group.</li>')+'</ul>'+
+      '<form class="co-add" id="coMsgF" novalidate><input type="text" maxlength="2000" placeholder="Write to the group" aria-label="Message"><button class="mini solid" type="submit">Send</button></form></section>':'';
+    var tabs=[["updates","Updates",ups.length],["materials","Materials",pr.mats.length-pr.mh],["funding","Funding",0],["files","Files",files.length]].concat(ed?[["details","Edit details",0]]:[]);
+    if(!tabs.some(function(t){return t[0]===sec}))sec="updates";
     var body="";
-    if(sec==="tasks"){var open=pr.tasks.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),dn=pr.tasks.filter(function(t){return t.done});
-      body=(ed?coTaskForm("coTF"):'')+(open.length?coTaskList(open):'<p class="rk-fine">'+(pr.tasks.length?"Every task is done.":"No tasks yet.")+'</p>')+(dn.length?'<details class="co-donebox"><summary>Done ('+dn.length+')</summary>'+coTaskList(dn)+'</details>':'')}
-    else if(sec==="materials"){body=(ed?'<form class="co-add" id="coMF" novalidate><input type="text" maxlength="120" placeholder="Item" aria-label="Item"><input type="text" maxlength="40" placeholder="How many" aria-label="Quantity" class="co-sm"><input type="number" min="0" step="0.01" placeholder="Est. cost $" aria-label="Estimated cost" class="co-sm"><button class="mini solid" type="submit">Add</button></form>':'')+
+    if(sec==="materials"){body=(ed?'<form class="co-add" id="coMF" novalidate><input type="text" maxlength="120" placeholder="Item" aria-label="Item"><input type="text" maxlength="40" placeholder="How many" aria-label="Quantity" class="co-sm"><input type="number" min="0" step="0.01" placeholder="Est. cost $" aria-label="Estimated cost" class="co-sm"><button class="mini solid" type="submit">Add</button></form>':'')+
       (pr.mats.length?'<div class="adm-scroll"><table class="co-tbl"><thead><tr><th>Item</th><th>Qty</th><th>Est. cost</th><th>Status</th><th>Where from</th>'+(ed?'<th></th>':'')+'</tr></thead><tbody>'+pr.mats.map(function(m){return '<tr data-mat="'+m.id+'"><td>'+esc(m.item)+'</td><td>'+esc(m.qty||"")+'</td><td>'+(+m.est_cost?coMoney(m.est_cost):"")+'</td><td>'+
         (ed?'<select data-mk="status" aria-label="Status"><option value="needed"'+(m.status==="needed"?" selected":"")+'>Needed</option><option value="requested"'+(m.status==="requested"?" selected":"")+'>Requested</option><option value="have"'+(m.status==="have"?" selected":"")+'>Have it ✓</option></select>':'<span class="co-ms m-'+m.status+'">'+({needed:"Needed",requested:"Requested",have:"Have it ✓"})[m.status]+'</span>')+'</td><td>'+
         (ed?'<input type="text" maxlength="200" data-mk="source" value="'+esc(m.source||"")+'" placeholder="Donated, store, sponsor…" aria-label="Where from">':esc(m.source||""))+'</td>'+(ed?'<td><button class="co-x" type="button" data-mdel aria-label="Remove">×</button></td>':'')+'</tr>'}).join("")+
@@ -11731,7 +11846,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       (ups.length?ups.map(function(t){return coPostHTML(t)}).join(""):'<p class="rk-fine">No updates yet.</p>')}
     else if(sec==="files"){body=coFileAdd("pf",false)+'<div id="coPF">'+coFileGrid(files)+'</div>'}
     else if(sec==="details"&&ed){body='<form id="coPE" novalidate><div class="rk-form"><label class="f">Name<input type="text" maxlength="100" data-k="title" value="'+esc(p.title)+'"></label>'+
-      '<label class="f">Kind<select data-k="kind">'+Object.keys(CO_KIND).map(function(k){return '<option value="'+k+'"'+(p.kind===k?" selected":"")+'>'+CO_KIND[k]+'</option>'}).join("")+'</select></label>'+
+      '<label class="f">Kind<select data-k="kind">'+Object.keys(CO_KIND).filter(function(k){return CO_NEWK.indexOf(k)>=0||k===p.kind}).map(function(k){return '<option value="'+k+'"'+(p.kind===k?" selected":"")+'>'+CO_KIND[k]+'</option>'}).join("")+'</select></label>'+
+      '<label class="f">Objective<input type="text" maxlength="500" data-k="objective" value="'+esc(p.objective||"")+'"></label><label class="f">Who it’s for<input type="text" maxlength="300" data-k="audience" value="'+esc(p.audience||"")+'"></label>'+
       '<label class="f">Status<select data-k="status">'+Object.keys(CO_STAT).map(function(k){return '<option value="'+k+'"'+(p.status===k?" selected":"")+'>'+CO_STAT[k]+'</option>'}).join("")+'</select></label>'+
       '<label class="f">'+(ev?"Managed by":"Lead")+'<select data-k="lead_member"'+(coPres()||!p.lead_member||p.lead_member===D.me?"":" disabled")+'>'+coWhoOpts(p.lead_member,"No lead")+'</select></label>'+
       '<label class="f">Planning due<input type="date" data-k="due_date" value="'+esc(p.due_date||"")+'"></label><label class="f">Event date<input type="date" data-k="event_date" value="'+esc(p.event_date||"")+'"></label>'+
@@ -11739,10 +11855,11 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       '<label class="f">Description<textarea maxlength="3000" rows="4" data-k="description">'+esc(p.description||"")+'</textarea></label>'+
       (ev?'':'<label class="rk-radio"><input type="checkbox" data-k="lead_only"'+(p.lead_only?" checked":"")+'> Only the lead can edit</label>')+
       '<div class="row"><button class="mini solid" type="submit">Save changes</button>'+(canDel?'<button class="mini red" type="button" id="coPDel">Delete '+(ev?"event":"project")+'</button>':'')+'</div></form>'}
-    M.innerHTML=head+'<section class="rk-card"><div class="co-sub" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-ps="'+t[0]+'" aria-selected="'+(sec===t[0])+'">'+esc(t[1])+(t[2]?' <i>'+t[2]+'</i>':'')+'</button>'}).join("")+'</div><div class="co-subbody">'+body+'</div></section>'+
+    M.innerHTML=head+core+chat+taskBox+'<section class="rk-card"><div class="co-sub" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-ps="'+t[0]+'" aria-selected="'+(sec===t[0])+'">'+esc(t[1])+(t[2]?' <i>'+t[2]+'</i>':'')+'</button>'}).join("")+'</div><div class="co-subbody">'+body+'</div></section>'+
       '<p><a class="mini" href="#council/'+(ev?"events":"projects")+'">← All '+(ev?"events":"projects")+'</a></p>';
     $$("[data-ps]",M).forEach(function(b){b.onclick=function(){CO.proj=b.getAttribute("data-ps");coDraw($("#coBox"))}});
-    coBindTasks(M);coBindTaskForm($("#coTF",M),{project_id:p.id});
+    coBindTasks(M);coBindTaskDrop(M);coBindTaskForm($("#coTF",M),{project_id:p.id});
+    var mf2=$("#coMsgF",M);if(mf2)mf2.onsubmit=function(e){e.preventDefault();var v=$("input",mf2).value.trim();if(!v)return;db.from("council_messages").insert(Object.assign({project_id:p.id,body:v},coStamp())).then(function(x){coDone(x,"Sent")})};
     var mf=$("#coMF",M);if(mf)mf.onsubmit=function(e){e.preventDefault();var i=$$("input",mf);if(!i[0].value.trim()){toast("Name the item.");return}
       db.from("council_materials").insert(Object.assign({project_id:p.id,item:i[0].value.trim(),qty:i[1].value.trim()||null,est_cost:+i[2].value||0,status:"needed"},coStamp())).then(function(x){coDone(x,"Added")})};
     $$("[data-mat]",M).forEach(function(tr){var id=tr.getAttribute("data-mat");$$("[data-mk]",tr).forEach(function(i){i.onchange=function(){var r={};r[i.getAttribute("data-mk")]=i.value.trim()||null;if(r.status===null)r.status="needed";
@@ -11759,7 +11876,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if(sec==="files"){coBindFileAdd(M,"pf",{project_id:p.id});coSignGrid(M,files)}
     var pe=$("#coPE",M);if(pe)pe.onsubmit=function(e){e.preventDefault();var r={updated_at:new Date().toISOString()};$$("[data-k]",pe).forEach(function(i){if(i.disabled)return;r[i.getAttribute("data-k")]=i.type==="checkbox"?i.checked:i.value.trim()||null});
       if(!r.title||r.title.length<2){toast("Give it a name.");return}if(r.kind==="event")r.lead_only=true;
-      db.from("council_projects").update(r).eq("id",p.id).then(function(x){if(okToast(x,"Saved")){CO.proj="tasks";renderCO(true)}})};
+      db.from("council_projects").update(r).eq("id",p.id).then(function(x){if(okToast(x,"Saved")){CO.proj="updates";renderCO(true)}})};
     var pd=$("#coPDel",M);if(pd)pd.onclick=function(){if(!coConfirm(pd))return;db.from("council_projects").delete().eq("id",p.id).then(function(x){if(okToast(x,"Deleted")){CO.proj="tasks";location.hash="#council/"+(ev?"events":"projects")}})};
   }
 
@@ -11916,12 +12033,14 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coIsVid(f){return /^video\//.test(f.mime||"")}
   function coFileAdd(px,folders){var forms=coPres()||coPos("secretary");
     return '<div class="co-fadd">'+(folders?'<label class="co-inl">Folder<select id="'+px+'Fold">'+CO_FOLD.filter(function(f){return f[0]!=="forms"||forms}).map(function(f){return '<option value="'+f[0]+'"'+(CO.folder===f[0]?" selected":"")+'>'+f[1]+'</option>'}).join("")+'</select></label>':'')+
+      (folders?'<label class="co-inl">Attach to<select id="'+px+'Proj"><option value="">Just the library</option>'+CO.D.projects.filter(function(p){return p.status!=="done"}).map(function(p){return '<option value="'+p.id+'">'+esc(p.title)+'</option>'}).join("")+'</select></label>':'')+
       '<button class="mini solid" type="button" id="'+px+'Up">Upload photos, videos or files</button><form class="co-add" id="'+px+'Ln" novalidate><input type="text" maxlength="140" placeholder="Link title" aria-label="Link title"><input type="url" placeholder="https://…" aria-label="Link"><button class="mini" type="submit">Add link</button></form>'+
       '<p class="rk-fine">Up to 50 MB per file. For longer videos, upload to YouTube or Google Drive and add the link.</p></div>'}
-  function coBindFileAdd(M,px,base){var up=$("#"+px+"Up",M),ln=$("#"+px+"Ln",M),fold=function(){var s=$("#"+px+"Fold",M);return s?s.value:null};
+  function coBindFileAdd(M,px,base0){var up=$("#"+px+"Up",M),ln=$("#"+px+"Ln",M),fold=function(){var s=$("#"+px+"Fold",M);return s?s.value:null},pj=$("#"+px+"Proj",M),base=base0;
+    if(pj){base=Object.assign({},base0);Object.defineProperty(base,"project_id",{enumerable:true,get:function(){return pj.value||null}})}
     if(up)up.onclick=function(){coPick(null,true,function(files){toast("Uploading "+files.length+" file"+(files.length===1?"":"s")+"…");
       coUpload(files,"files/"+(base.project_id||fold()||"docs")).then(function(done){if(!done.length)return;
-        db.from("council_files").insert(done.map(function(u){var fo=fold()||(/^image\//.test(u.mime)?"photos":/^video\//.test(u.mime)?"videos":"docs");
+        db.from("council_files").insert(done.map(function(u){var fo=fold()||coFolderOf(u.mime,u.name);if(fo==="docs"&&coFolderOf(u.mime,u.name)==="slides")fo="slides";
           if(fo==="docs"&&/^image\//.test(u.mime))fo="photos";if(fo==="docs"&&/^video\//.test(u.mime))fo="videos";
           return Object.assign({folder:fo,title:u.name,path:u.path,mime:u.mime,size:u.size,url:null},base,coStamp())})).then(function(x){coDone(x,done.length+" uploaded")})})})};
     if(ln)ln.onsubmit=function(e){e.preventDefault();var i=$$("input",ln),u=i[1].value.trim();if(!/^https:\/\//i.test(u)){toast("Links need to start with https://");return}
@@ -11939,11 +12058,21 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       db.storage.from("council-files").createSignedUrl(f.path,600,{download:f.title}).then(function(r){var u=r&&r.data&&r.data.signedUrl;if(!u){toast("Couldn’t get that file.");return}var a=document.createElement("a");a.href=u;a.download=f.title;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()})}});
     $$("[data-fdl]",M).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;var f=CO.D.files.filter(function(x){return x.id===b.getAttribute("data-fdl")})[0];if(!f)return;
       db.from("council_files").delete().eq("id",f.id).then(function(x){if(okToast(x,"Deleted")){if(f.path)db.storage.from("council-files").remove([f.path]).then(function(){},function(){});renderCO(true)}})}})}
-  function coFiles(M){var D=CO.D,fo=CO.folder,list=D.files.filter(function(f){return fo==="all"||f.folder===fo});
-    M.innerHTML='<section class="rk-card"><div class="co-sub">'+[["all","Everything"]].concat(CO_FOLD).map(function(f){var n=f[0]==="all"?D.files.length:D.files.filter(function(x){return x.folder===f[0]}).length;return '<button type="button" data-fo="'+f[0]+'" aria-selected="'+(fo===f[0])+'">'+esc(f[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join("")+'</div>'+
+  function coNear(a,b){if(a.indexOf(b)===0||b.indexOf(a)===0)return true;if(Math.abs(a.length-b.length)>1||b.length<3)return false;var i=0,j=0,m=0;
+    while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{m++;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return m+(a.length-i)+(b.length-j)<=1}
+  function coFiles(M){var D=CO.D,fo=CO.folder,q=(CO.libQ||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean),so=CO.libS||"new",
+      pname=function(id){var p=id&&D.projects.filter(function(x){return x.id===id})[0];return p?p.title:""},
+      list=D.files.filter(function(f){if(!(fo==="all"||f.folder===fo))return false;if(!q.length)return true;var w=(f.title+" "+pname(f.project_id)+" "+(f.author_name||"")).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/);return q.every(function(t){return w.some(function(x){return coNear(x,t)})})});
+    list=list.slice().sort(function(a,b){return so==="az"?a.title.localeCompare(b.title):so==="old"?(a.created_at>b.created_at?1:-1):(a.created_at<b.created_at?1:-1)});
+    M.innerHTML='<section class="rk-card"><div class="co-libbar"><label class="f">Search<input type="search" id="coLibQ" value="'+esc(CO.libQ||"")+'" placeholder="Try “snak list” or “axel video”"></label>'+
+        '<label class="f">Sort<select id="coLibS"><option value="new"'+(so==="new"?" selected":"")+'>Newest first</option><option value="old"'+(so==="old"?" selected":"")+'>Oldest first</option><option value="az"'+(so==="az"?" selected":"")+'>A to Z</option></select></label></div>'+
+      '<div class="co-sub">'+[["all","Everything"]].concat(CO_FOLD).map(function(f){var n=f[0]==="all"?D.files.length:D.files.filter(function(x){return x.folder===f[0]}).length;return '<button type="button" data-fo="'+f[0]+'" aria-selected="'+(fo===f[0])+'">'+esc(f[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join("")+'</div>'+
       (fo==="forms"?'<p class="rk-fine">Forms the council needs: permission slips, sign-up sheets, release forms. Public flyers and registration forms are also on <a href="#printables">Flyers &amp; Forms</a>.</p>':'')+
-      coFileAdd("cf",true)+'<div>'+coFileGrid(list)+'</div></section>';
+      '<details class="co-fold"><summary>Add a file or link</summary>'+coFileAdd("cf",true)+'</details>'+
+      '<div id="coLibList">'+(list.length||!q.length?coFileGrid(list):'<p class="rk-fine">Nothing close to that. Try fewer letters.</p>')+'</div></section>';
     $$("[data-fo]",M).forEach(function(b){b.onclick=function(){CO.folder=b.getAttribute("data-fo");coDraw($("#coBox"))}});
+    var lq=$("#coLibQ",M),tm;lq.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){CO.libQ=lq.value;coDraw($("#coBox"));var n=$("#coLibQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
+    $("#coLibS",M).onchange=function(){CO.libS=this.value;coDraw($("#coBox"))};
     coBindFileAdd(M,"cf",{project_id:null});coSignGrid(M,list)}
 
   /* ----- Social media ----- */
