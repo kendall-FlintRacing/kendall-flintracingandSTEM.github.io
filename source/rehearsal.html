@@ -4978,6 +4978,41 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .sav-ck{display:inline-flex;align-items:center;gap:8px;min-width:min(100%,260px);font-weight:600}
 .sav-row input[type=text]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid #c4c6cc;border-radius:4px;font:inherit}
 .sav-row input[type=text]:disabled{background:#f4f4f6;color:#888}
+/* ===== Family portal ===== */
+.me-box.fp-on{max-width:none}
+.fp{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:40px}
+.fp-side{position:sticky;top:96px;display:grid;gap:14px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#0f141c}
+.fp-id{display:flex;gap:12px;align-items:center}.fp-id h2{margin:0;font:italic 800 1.25rem/1.1 var(--display);color:#fff;text-transform:uppercase}
+.fp-k{margin:0 0 4px;color:#ff6b6b;font:700 .7rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.fp-nav{display:grid;gap:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.fp-nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:#c9d3e2;text-decoration:none;font:600 .95rem/1 var(--body)}
+.fp-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fp-nav a:hover{background:rgba(255,255,255,.06);color:#fff}.fp-nav a[aria-current=page]{background:rgba(255,59,59,.14);color:#fff;box-shadow:inset 3px 0 0 #ff3b3b}
+.fp-acts{display:grid;gap:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.fp-act{min-height:40px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:transparent;color:#e6ecf4;font:600 .85rem/1 var(--body);cursor:pointer}.fp-act:hover{border-color:#ff3b3b}
+.fp-main{display:grid;gap:16px;min-width:0}.fp-main:focus{outline:none}
+.fp-head h1{margin:0;font:italic 800 clamp(1.8rem,4vw,2.6rem)/1 var(--display);color:#fff;text-transform:uppercase}.fp-sub{margin:8px 0 0;color:#b5bdca;max-width:62ch}
+.fp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0f141c}
+.fp-stats div{display:grid;gap:4px;padding:14px 16px}.fp-stats div+div{border-left:1px solid rgba(255,255,255,.1)}.fp-stats b{font:italic 800 1.7rem/1 var(--display);color:#fff}.fp-stats span{color:#9aa6b8;font-size:.82rem}
+.fp-card{padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#0f141c;color:#d5dce6}
+.fp-card h2{margin:0 0 12px;font:800 1.05rem/1.2 var(--body);color:#fff}.fp-ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.fp-ch h2{margin:0}
+.fp-fine{color:#9aa6b8;font-size:.86rem;margin:6px 0 0}.fp-fine a{color:#ff9a9c}
+.fp-kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fp-kid{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px}.fp-kid b{color:#fff}.fp-kid small{display:block;color:#9aa6b8;font-size:.8rem}.fp-on{color:#7ee2a8}
+.fp-ev{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}.fp-ev:first-of-type{border-top:0}
+.fp-date{display:grid;justify-items:center;padding:6px 0;border-radius:10px;background:#070b11;border:1px solid rgba(255,255,255,.1)}.fp-date span{font:700 .66rem/1.2 var(--body);text-transform:uppercase;color:#ff6b6b;letter-spacing:.08em}.fp-date b{font:italic 800 1.5rem/1.1 var(--display);color:#fff}
+.fp-evb h3{margin:0 0 4px;color:#fff;font-size:1rem}.fp-evb p{margin:0;color:#b5bdca;font-size:.88rem}.fp-note{margin-top:6px!important;color:#d5dce6!important}.fp-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px!important}.fp-files a{color:#ff9a9c}
+.fp-rs{display:grid;gap:6px;justify-items:end}.fp-going{color:#7ee2a8;font-weight:700;font-size:.85rem}
+.fp-bul{border-color:rgba(245,184,46,.45)}.fp-bn{padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.fp-bn:first-child{border-top:0}.fp-bn p{margin:0 0 8px;white-space:pre-line}.fp-bn small{display:block;color:#9aa6b8;margin-top:6px}
+.fp-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fp-q{display:grid;gap:4px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#070b11;color:#e6ecf4;text-align:left;text-decoration:none;font:inherit;cursor:pointer}.fp-q:hover{border-color:#ff3b3b}.fp-q b{color:#fff}.fp-q small{color:#9aa6b8}
+.fp-list{list-style:none;margin:0;padding:0}.fp-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}.fp-list li:first-child{border-top:0}
+.fp-list b{color:#fff}.fp-list small{display:block;color:#9aa6b8;font-size:.82rem}.fp-kind{min-width:54px;padding:4px 8px;border-radius:6px;background:#070b11;border:1px solid rgba(255,255,255,.12);text-align:center;font:700 .7rem/1.2 var(--body);text-transform:uppercase;color:#ff9a9c}
+.fp-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fp-ph a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#070b11}.fp-ph img{width:100%;height:100%;object-fit:cover;transition:transform .2s}.fp-ph a:hover img{transform:scale(1.04)}
+.fp-old summary{cursor:pointer;list-style:none}.fp-old summary h2{margin:0}
+.fp-ck .ck-in{margin:0}
+@media (max-width:900px){.fp{grid-template-columns:1fr}.fp-side{position:static}.fp-nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:4px}.fp-nav a{white-space:nowrap}.fp-acts{grid-template-columns:repeat(3,1fr)}
+  .fp-stats{grid-template-columns:1fr 1fr}.fp-stats div:nth-child(3){border-left:0}.fp-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.fp-ev{grid-template-columns:54px minmax(0,1fr)}.fp-rs{grid-column:2;justify-items:start}}
 /* ===== Council v2 (Dec 2026): side menu, page header, calendar RSVPs, advisor notes, collapsible sections ===== */
 #coBox .cx2{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
 #coBox .co-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border:1px solid rgba(255,59,59,.3);border-radius:14px;background:linear-gradient(180deg,#0d131d,#070a10);box-shadow:0 0 22px rgba(255,59,59,.12)}
@@ -5194,6 +5229,16 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .co-key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#coBox .co-key .co-cdot{display:inline-block}
 @media (max-width:860px){#coBox .co-calf .rk-form,#coBox .co-evform{grid-template-columns:1fr 1fr}#coBox .co-calf .rk-form label:nth-child(2){grid-column:1/-1}
   #coBox .co-cd{min-height:52px;padding:3px;align-items:center}#coBox .co-cd .co-cdot{width:7px;height:7px;padding:0;border:0;border-radius:50%;font-size:0}#coBox .co-cd .co-cdot.c-meet{background:#ff3b3b}#coBox .co-cd .co-cdot.c-team{background:#ffc531}#coBox .co-cd .co-cdot.c-wk{background:#4aa3ff}#coBox .co-cd .co-cdot.c-ce{background:#2fd36b}#coBox .co-cd small{font-size:.6rem}}
+/* parent permission */
+.reg-par{display:grid;gap:10px;margin:14px 0 4px;padding:14px;border:1px solid rgba(255,59,59,.35);border-radius:10px}.reg-par legend{padding:0 6px;font-weight:700}.reg-par legend small{font-weight:500;opacity:.8}
+.reg-par select{min-height:44px}
+.pa-form{display:grid;gap:12px}.pa-h{margin:0;font-size:1.2rem}
+.pa-text{max-height:42vh;overflow:auto;padding:12px 14px;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:rgba(0,0,0,.03);font-size:.92rem;line-height:1.5}.pa-text p{margin:0 0 10px}
+.pa-f{display:grid;gap:4px;font-weight:600}.pa-f input,.pa-f textarea{min-height:44px;padding:8px 10px;font:inherit;border:1px solid rgba(0,0,0,.3);border-radius:6px}
+.pa-dec summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pa-dec[open]{display:grid;gap:8px}
+.pa-was{margin:0;padding:8px 10px;border-radius:6px;font-weight:600}.pa-was.ok{background:#e3f6ea;color:#17673a}.pa-was.no{background:#ffe4e7;color:#a10f24}
+#coBox .co-pstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px;color:#c9d3e2}#coBox .co-pstats b{color:#fff;font:italic 800 1.3rem/1 var(--display);margin-right:4px}
+#coBox .co-ok{color:#7ee2a8}#coBox .co-permf{display:grid;gap:10px}#coBox .co-permf textarea{min-height:260px;line-height:1.5}#coBox .co-permsend{align-items:center;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -6850,7 +6895,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
     <div class="f-base"><span>© <span id="yr">2026</span> Flint Racing and STEM</span><span>Build Something Bigger.</span></div>
   </div>
 </footer>
-<dialog class="tb-dlg un-dlg" id="unsubDlg" aria-labelledby="unH"><div class="tb-top"><div><p class="tb-k">Emails from us</p><h2 id="unH">Unsubscribe</h2></div><button class="tb-x" type="button" data-unx aria-label="Close">×</button></div><div id="unsubBox"></div></dialog>
+<dialog class="tb-dlg un-dlg" id="unsubDlg" aria-labelledby="unH"><div class="tb-top"><div><p class="tb-k" id="unK">Emails from us</p><h2 id="unH">Unsubscribe</h2></div><button class="tb-x" type="button" data-unx aria-label="Close">×</button></div><div id="unsubBox"></div></dialog>
 
 <script>
 /* Square Point of Sale hands back here after a kiosk donation (?data=… on iPad/iPhone, ?com.squareup.pos.… on Android).
@@ -9637,8 +9682,20 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(fn==="council_parent_add"){var pm=curM();var mid=args.p_member||(pm&&pm.id);if(!mid)return R(null,"Council members only");if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,24}$/.test(args.p_email||""))return R(null,"Enter a full email address, like name@example.com.");
         T.council_parents=T.council_parents||[];var np={id:rid(),member_id:mid,name:args.p_name,email:String(args.p_email).toLowerCase(),relationship:args.p_rel||"parent",confirmed_at:null,stopped_at:null,invited_at:new Date().toISOString(),created_at:new Date().toISOString(),token:"22222222-2222-2222-2222-"+String(Date.now()).slice(-12)};T.council_parents.push(np);save();return R(np.id)}
       if(fn==="council_parent_resend"){return R(null)}
-      if(fn==="council_parent_link"){var pp=(T.council_parents||[]).filter(function(x){return x.token===args.p_token})[0];if(!pp)return R(null);if(args.p_go){if(args.p_action==="confirm"){pp.confirmed_at=pp.confirmed_at||new Date().toISOString();pp.stopped_at=null}else pp.stopped_at=new Date().toISOString();save()}
-        return R({email:pp.email,confirmed:!!pp.confirmed_at,stopped:!!pp.stopped_at})}
+      if(fn==="council_parent_link"||fn==="council_parent_answer"||fn==="admin_council_permission_get"||fn==="admin_council_permission_set"||fn==="admin_council_permission_send"||fn==="member_register_council"){
+        T.council_perm=T.council_perm||{on:false,version:1,title:"Student Leadership Council: parent or guardian permission",text:"I am the parent or legal guardian of {student}. I give permission for my student to take part in the Student Leadership Council.\n\nRelease. (Test wording.)\n\nElectronic signature. Typing my name below and choosing Approve has the same effect as signing by hand."};var PM=T.council_perm;
+        if(fn==="admin_council_permission_get")return R(PM);
+        if(fn==="admin_council_permission_set"){if(PM.text!==args.p_text||PM.title!==args.p_title)PM.version++;PM.title=args.p_title;PM.text=args.p_text;PM.on=!!args.p_on;PM.updated_at=new Date().toISOString();save();return R({version:PM.version,on:PM.on})}
+        if(fn==="admin_council_permission_send"){if(!PM.on)return R(null,"Turn on permission requests first.");return R((T.council_parents||[]).filter(function(x){return !x.permission&&!x.stopped_at}).length)}
+        if(fn==="member_register_council"){var nm7={id:rid(),username:String(args.p_email).toLowerCase(),display_name:args.p_name,kind:"crew",email:String(args.p_email).toLowerCase(),roles:[],requested:args.p_requested||["council"],status:"pending",created_at:new Date().toISOString(),code:args.p_code};
+          if(String(args.p_parent_email).toLowerCase()===nm7.email)return R(null,"Use your parent or guardian’s own email, not yours.");T.members.push(nm7);T.council_parents=T.council_parents||[];
+          T.council_parents.push({id:rid(),member_id:nm7.id,name:args.p_parent_name,email:String(args.p_parent_email).toLowerCase(),relationship:args.p_parent_rel||"parent",token:"33333333-3333-3333-3333-"+String(Date.now()).slice(-12),created_at:new Date().toISOString()});save();return R({ok:true,username:nm7.username})}
+        var pp=(T.council_parents||[]).filter(function(x){return x.token===args.p_token})[0];if(!pp)return R(null);var stu=(T.members||[]).filter(function(m){return m.id===pp.member_id})[0];
+        if(fn==="council_parent_answer"){if(!PM.on)return R(null,"Permission requests aren’t open right now.");if(args.p_answer==="approved"&&String(args.p_name||"").trim().length<2)return R(null,"Type your full name to sign.");
+          pp.permission=args.p_answer;pp.permission_at=new Date().toISOString();pp.permission_name=args.p_name||null;pp.permission_note=args.p_note||null;pp.permission_version=args.p_version;pp.confirmed_at=args.p_answer==="approved"?(pp.confirmed_at||new Date().toISOString()):null;save();return R({permission:args.p_answer})}
+        if(args.p_go&&!PM.on){if(args.p_action==="confirm"){pp.confirmed_at=pp.confirmed_at||new Date().toISOString();pp.stopped_at=null}else pp.stopped_at=new Date().toISOString();save()}
+        var st7=stu?stu.display_name:"your student";
+        return R({email:pp.email,parent:pp.name,confirmed:!!pp.confirmed_at,stopped:!!pp.stopped_at,ask:PM.on,student:PM.on?st7:null,title:PM.on?PM.title:null,text:PM.on?PM.text.replace(/\{student\}/g,st7):null,version:PM.on?PM.version:null,permission:pp.permission||null,permission_at:pp.permission_at||null,permission_name:pp.permission_name||null})}
       if(fn==="council_month_submit"||fn==="council_month_review"){var m0=String(args.p_month).slice(0,7),inM=function(d){return String(d||"").slice(0,7)===m0};T.council_hours_reports=T.council_hours_reports||[];
         var hr=T.council_hours_reports.filter(function(x){return x.month===m0+"-01"})[0];
         if(fn==="council_month_submit"){if(!hr){hr={month:m0+"-01"};T.council_hours_reports.push(hr)}hr.status="submitted";hr.submitted_by="Ava Johnson";hr.submitted_at=new Date().toISOString();hr.review_note=null;save();return R(null)}
@@ -10200,24 +10257,29 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     var intro='<p class="gate-co-k">Student Leadership Council</p>';
     if(st==="adm"){b.innerHTML="";b.hidden=true;return}b.hidden=false;
     if(ME){b.innerHTML=intro+'<div class="gate-co-note"><p><b>Signed in as '+esc(ME.display_name)+'.</b> This profile isn’t on the Leadership Council yet, so it can’t open the council while the site is being updated. If you’re on the council, ask Kendall or Kevin to add it in Admin → Members, then sign in again.</p><div class="row"><button class="mini" type="button" id="gcoOut">Sign out</button></div></div>';$("#gcoOut").onclick=signOut;return}
-    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your council account is waiting for Kendall or Kevin to approve it. We’ll email <b>'+esc(d.email)+'</b> when it’s ready.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
+    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your council account is waiting for Kendall or Kevin to approve it. We’ll email <b>'+esc(d.email)+'</b> when it’s ready, and send your parent or guardian the permission form.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
       $("#gcoBack").onclick=function(){GCO.done=null;GCO.view="in";drawGateCouncil()};return}
     if(st==="reg"){b.innerHTML=intro+'<form class="gate-co-reg" id="gcoReg" novalidate><h2>Create your council account</h2><p class="gate-co-sub">For Student Leadership Council members. Kendall or Kevin approve every account before it opens the council.</p>'+
         '<label class="mem-f" for="gco-name">Your full name<input type="text" id="gco-name" autocomplete="name" maxlength="80"></label>'+
         '<label class="mem-f" for="gco-email">Email<input type="email" id="gco-email" autocomplete="email" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
         '<div class="gco-2"><label class="mem-f" for="gco-c1">Pick a 4-digit code<input type="password" id="gco-c1" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label><label class="mem-f" for="gco-c2">Type it again<input type="password" id="gco-c2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label></div>'+
         '<label class="mem-f" for="gco-about">School and grade <small>(optional)</small><textarea id="gco-about" maxlength="600"></textarea></label>'+
+        '<fieldset class="reg-par"><legend>Parent or guardian <small>(required for the Leadership Council)</small></legend><p class="gate-co-sub">When your account is approved, we email them a permission form. They don’t need an account, and they’ll get a short monthly update about your projects.</p>'+
+        '<label class="mem-f" for="gco-pn">Their full name<input type="text" id="gco-pn" autocomplete="off" maxlength="80"></label>'+
+        '<label class="mem-f" for="gco-pe">Their email<input type="email" id="gco-pe" autocomplete="off" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
+        '<label class="mem-f" for="gco-pr">They are my<select id="gco-pr"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other adult responsible for me</option></select></label></fieldset>'+
         '<label class="gco-ok"><input type="checkbox" id="gco-ok"><span>I understand an admin reviews my account before it can open the council, and that Flint Racing logs sign-ins to keep everyone safe.</span></label>'+
         '<button class="cs-go mem-go" type="submit" id="gcoGo">Create my account</button><p class="t-msg mem-msg" id="gcoMsg" role="status"></p>'+
         '<button type="button" class="gco-back" id="gcoBack">Already have an account? Sign in</button></form>';
       var f=$("#gcoReg");$("#gcoBack").onclick=function(){GCO.view="in";drawGateCouncil()};
       $$('input[inputmode=numeric]',f).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
       f.onsubmit=function(e){e.preventDefault();var m=$("#gcoMsg"),nm=$("#gco-name").value.trim(),em=$("#gco-email").value.trim(),c1=$("#gco-c1").value,c2=$("#gco-c2").value;
-        var err=nm.length<2?"Add your full name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?"Add your email address.":codeErr(c1,c2)||(!$("#gco-ok").checked?"Check the box to confirm you understand the review.":"");
+        var pn=$("#gco-pn").value.trim(),pe=$("#gco-pe").value.trim();
+        var err=nm.length<2?"Add your full name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?"Add your email address.":codeErr(c1,c2)||(pn.length<2?"Add your parent or guardian’s name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)?"Add your parent or guardian’s email.":pe.toLowerCase()===em.toLowerCase()?"Use your parent or guardian’s own email, not yours.":!$("#gco-ok").checked?"Check the box to confirm you understand the review.":"");
         if(err){m.textContent=err;return}
         var go=$("#gcoGo");go.disabled=true;m.textContent="Saving your account…";
         var prefs=PREFS.map(function(x){return x[0]}).filter(function(k){return k==="account"||/council/.test(k)});
-        db.rpc("member_register",{p_name:nm,p_kind:"crew",p_email:em,p_phone:"",p_kids:[],p_requested:["council"],p_about:$("#gco-about").value.trim(),p_code:c1,p_passcode:null,p_prefs:prefs}).then(function(x){go.disabled=false;
+        db.rpc("member_register_council",{p_name:nm,p_email:em,p_phone:"",p_requested:["council"],p_about:$("#gco-about").value.trim(),p_code:c1,p_passcode:null,p_prefs:prefs,p_parent_name:pn,p_parent_email:pe,p_parent_rel:$("#gco-pr").value}).then(function(x){go.disabled=false;
           if(x.error){m.textContent=x.error.message;return}GCO.done={name:nm,email:em.toLowerCase()};drawGateCouncil()},function(){go.disabled=false;m.textContent="Couldn’t save. Check your connection and try again."})};
       return}
     b.innerHTML=intro+'<p class="gate-co-sub">Council members: your portal stays open while we update. Sign in with your email and 4-digit code.</p>'+memHTML("gco",{dark:true,kind:"crew",go:"Open the council"});
@@ -11724,6 +11786,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function lanesHTML(){return LANES.map(function(l){return '<div class="lane-col"><h3>'+esc(l[0])+'</h3>'+l[1].map(function(c){return '<a class="lane-card" href="'+c[1]+'"><b>'+esc(c[0])+'</b><span>'+esc(c[2])+'</span></a>'}).join("")+'</div>'}).join("")}
   var rl=$("#resLanes"); if(rl) rl.innerHTML=lanesHTML();
   function renderPD(){var box=$("#pdBox");if(!box)return;
+    if(ME&&ME.kind==="family"&&!IS_ADMIN){location.replace(location.pathname+location.search+"#my-dashboard/calendar");return}
     if(!PD.data){
       if((ME||IS_ADMIN)&&!PD.gal&&!PD.galLoading){PD.galLoading=true;pdGalLoad().then(function(){PD.galLoading=false;if(PD.data)renderPD()})}
       if(!ME&&!IS_ADMIN){if(!box.querySelector("#pdMem")){box.innerHTML='<div class="pd-gate">'+memHTML("pd",{kicker:"Families and crew",title:"Sign in to see dates, times and places",sub:"Use your email and the 4-digit code you picked when you registered.",kind:"family"})+'</div>';bindMem("pd",function(){})}return}
@@ -12296,7 +12359,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function coMoney(n){n=+n||0;return "$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
   function coAgo(t){if(!t)return "";var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hr ago";if(s<86400*7)return Math.floor(s/86400)+" day"+(s<172800?"":"s")+" ago";return fmtDate(String(t).slice(0,10))}
   function coLoad(){var T=["council_task_hours","council_service_reports","council_reports","council_meetings","council_attendance","council_race","events","council_officers","council_roles","council_projects","council_tasks","council_materials","council_funding","council_bulletins","council_files","council_social","council_threads","council_replies","council_rsvps","council_notes","council_note_reads","council_task_notes","council_messages","council_proposals","council_meeting_runs","council_profiles","council_hours_reports","council_links"];
-    return Promise.all(T.map(function(t){return db.from(t).select("*")}).concat([db.rpc("council_roster"),db.from("council_parents").select("id,member_id,name,email,relationship,confirmed_at,stopped_at,last_sent_at,invited_at,created_at")])).then(function(rs){
+    return Promise.all(T.map(function(t){return db.from(t).select("*")}).concat([db.rpc("council_roster"),db.from("council_parents").select("id,member_id,name,email,relationship,confirmed_at,stopped_at,last_sent_at,invited_at,created_at,permission,permission_at,permission_name,permission_note,permission_version")])).then(function(rs){
       var bad=rs.filter(function(r,i){return r&&r.error&&T[i]!=="events"})[0];if(bad)throw bad.error;var D={};T.forEach(function(t,i){D[t.replace("council_","")]=(rs[i].error&&t==="events")?[]:rs[i].data||[]});
       var ro=rs[T.length].data||{};D.parents=(rs[T.length+1]&&!rs[T.length+1].error&&rs[T.length+1].data)||[];D.roster=ro.members||[];D.me=D.me0=ro.me||(ME&&ME.id)||null;D.M={};D.roster.forEach(function(m){D.M[m.id]=m});
       D.O={};D.officers.forEach(function(o){D.O[o.position]=o.member_id});CO.D=D;return D})}
@@ -13185,11 +13248,11 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           return '<div class="co-ac'+(a.ok?' ok':'')+'"><span class="co-acx">'+esc(a.code)+'</span><span><b>'+esc(a.name)+'</b><small>'+esc(a.desc)+'</small>'+(a.ok?'<em>Earned</em>':'<i class="co-acb"><i style="width:'+pc+'%"></i></i><small class="co-acn">'+coH(a.have)+' / '+a.goal+'</small>')+'</span></div>'}).join("")+'</div></section>'}
     else if(tab==="log"){var ml=coMonthsLog(pid);
       body='<section class="rk-card"><h3>Service log</h3>'+(ml.length?ml.map(function(g,gi){return '<details class="co-mlog"'+(gi<2?' open':'')+'><summary><b>'+fmtDate(g.k+"-01",{month:"long",year:"numeric"})+'</b><span>'+coH(g.ok)+' h approved</span></summary><ul class="co-tasks">'+g.rows.map(function(l){var h=CO_HS[l.st]||["",""];return '<li><span><b>'+esc(l.title)+'</b><small>'+esc(l.sub)+'</small></span><span class="co-fa"><b class="co-hv">'+coH(l.credit)+' h</b><span class="co-ss '+h[1]+'">'+h[0]+'</span></span></li>'}).join("")+'</ul></details>'}).join(""):'<p class="rk-fine">Nothing logged yet. Mark meetings and events you were at on Service hours.</p>')+'</section>'}
-    else {var st=function(x){return x.stopped_at?['Stopped','x-returned']:x.confirmed_at?['Receiving','x-approved']:['Waiting for them to confirm','x-ready']},nx=new Date();nx=new Date(nx.getFullYear(),nx.getMonth()+1,1);
+    else {var st=function(x){return x.permission==="declined"?['Declined permission','x-returned']:x.permission==="approved"?['Permission approved · receiving updates','x-approved']:x.stopped_at?['Stopped updates','x-returned']:x.confirmed_at?['Receiving updates','x-approved']:['Waiting for them to answer','x-ready']},nx=new Date();nx=new Date(nx.getFullYear(),nx.getMonth()+1,1);
       body='<section class="rk-card"><h3>Parents &amp; guardians</h3>'+(par.length?'':'<p class="auth-note">Add at least one parent or guardian. They get a short email on the 1st of each month.</p>')+
-        (par.length?'<ul class="co-tasks">'+par.map(function(x){var s=st(x);return '<li data-par="'+x.id+'"><span><b>'+esc(x.name)+'</b><small>'+esc(CO_REL[x.relationship]||"")+' · '+esc(x.email)+'</small></span><span class="co-fa"><span class="co-ss '+s[1]+'">'+s[0]+'</span>'+(!x.confirmed_at?'<button class="mini" type="button" data-pa="resend">Resend email</button>':'')+'<button class="mini red" type="button" data-pa="del">Remove</button></span></li>'}).join("")+'</ul>':'')+
+        (par.length?'<ul class="co-tasks">'+par.map(function(x){var s=st(x);return '<li data-par="'+x.id+'"><span><b>'+esc(x.name)+'</b><small>'+esc(CO_REL[x.relationship]||"")+' · '+esc(x.email)+'</small></span><span class="co-fa"><span class="co-ss '+s[1]+'">'+s[0]+'</span>'+(!x.permission&&!x.confirmed_at?'<button class="mini" type="button" data-pa="resend">Resend email</button>':'')+'<button class="mini red" type="button" data-pa="del">Remove</button></span></li>'}).join("")+'</ul>':'')+
         (par.length<4?'<details class="co-fold"'+(par.length?'':' open')+'><summary><h3>Add a parent or guardian</h3></summary><form class="co-add" id="coPaF" novalidate><input type="text" maxlength="80" placeholder="Name" aria-label="Name"><input type="email" maxlength="254" placeholder="Email" aria-label="Email"><select aria-label="Relationship"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other</option></select><button class="mini solid" type="submit">Add and send confirm email</button></form></details>':'')+
-        '<p class="rk-fine">We email them a link to confirm. Once they confirm, they get an update on the 1st of each month. Next send: '+fmtDate(nx.toISOString().slice(0,10),{month:"short",day:"numeric"})+'.</p></section>'+
+        '<p class="rk-fine">We email them a link to approve your council permission. Once they do, they get an update on the 1st of each month. Next send: '+fmtDate(nx.toISOString().slice(0,10),{month:"short",day:"numeric"})+'.</p></section>'+
         '<section class="rk-card co-prev"><h3>Email preview · no names used</h3><p class="co-k">Your student’s month with the Leadership Council</p>'+coParentPreview(pid)+'</section>'}
     M.innerHTML=head+form+tabs+body;
     coSigned($$("[data-src]",M).map(function(e){return e.getAttribute("data-src")})).then(function(U){$$("[data-src]",M).forEach(function(e){var u=U[e.getAttribute("data-src")];if(u)e.src=u})});
@@ -13212,6 +13275,29 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-mtgnew]");if(a)CO.mtgNew=true});
   function coMtgTools(M){var mb=$("#coMtgBox",M);if(!mb)return;MTG_EDIT=CO.mtgNew?"new":null;CO.mtgNew=false;mb.__chg=function(){renderCO(true)};mtgPanel(mb);
     $("#coMtgNew",M).onclick=function(){MTG_EDIT="new";mtgPanel(mb);setTimeout(function(){var d=$("#mtD",mb);if(d)d.scrollIntoView({block:"center"})},400)}}
+  /* ----- Parent permission (tracking only: nobody is locked out) ----- */
+  function coPermOf(pr){return pr.some(function(p){return p.permission==="approved"})?"approved":pr.some(function(p){return p.permission==="declined"})?"declined":"waiting"}
+  function coPermCell(pr){var k=coPermOf(pr),a=pr.filter(function(p){return p.permission==="approved"})[0];return k==="approved"?'<span class="co-ok">Approved</span><small> · '+esc(a.permission_name||a.name)+'</small>':k==="declined"?'<span class="co-lo">Declined</span>':'Waiting'}
+  function coPermSection(){var D=CO.D,R=D.roster,by=function(id){return D.parents.filter(function(p){return p.member_id===id})},
+      n={approved:0,declined:0,waiting:0,none:0},dec=[];R.forEach(function(m){var pr=by(m.id);if(!pr.length){n.none++;return}var k=coPermOf(pr);n[k]++;if(k==="declined")pr.filter(function(p){return p.permission==="declined"}).forEach(function(p){dec.push([m,p])})});
+    return '<details class="rk-card co-fold" id="coPerm"><summary><h3>Parent permission · '+n.approved+' of '+R.length+' approved</h3></summary>'+
+      '<div class="co-pstats"><span><b>'+n.approved+'</b> approved</span><span><b>'+n.waiting+'</b> waiting</span><span class="'+(n.declined?'co-lo':'')+'"><b>'+n.declined+'</b> declined</span><span><b>'+n.none+'</b> no parent listed</span></div>'+
+      (dec.length?'<ul class="co-tasks">'+dec.map(function(x){return '<li><span><b>'+esc(x[0].name)+'</b><small>'+esc(x[1].name)+' ('+esc(x[1].email)+') declined'+(x[1].permission_note?': “'+esc(x[1].permission_note)+'”':'')+'</small></span><a class="mini" href="mailto:'+esc(x[1].email)+'">Email them</a></li>'}).join("")+'</ul>':'')+
+      '<p class="rk-fine">Tracking only: nobody is locked out. New council students must list a parent when they sign up; the request goes out when you approve their account.</p>'+
+      '<div id="coPermEd"><p class="rk-fine">Loading the wording…</p></div></details>'}
+  function coBindPerm(M){var box=$("#coPerm",M);if(!box)return;var ed=$("#coPermEd",box),loaded=false;
+    var load=function(){if(loaded)return;loaded=true;db.rpc("admin_council_permission_get").then(function(r){if(r.error){ed.innerHTML='<p class="co-lo">'+esc(r.error.message)+'</p>';return}var v=r.data||{},wait=CO.D.parents.filter(function(p){return !p.permission&&!p.stopped_at&&CO.D.roster.some(function(m){return m.id===p.member_id})}).length;
+      ed.innerHTML='<form class="co-permf" id="coPermF" novalidate><p class="auth-note">Have your insurer or attorney look over this wording before you turn it on. Use <b>{student}</b> where the student’s name goes.</p>'+
+        '<label class="f">Title<input type="text" id="cpT" maxlength="160" value="'+esc(v.title||"")+'"></label>'+
+        '<label class="f">Wording <small>(a blank line starts a new paragraph)</small><textarea id="cpX" rows="16" maxlength="12000">'+esc(v.text||"")+'</textarea></label>'+
+        '<label class="co-chk"><input type="checkbox" id="cpOn"'+(v.on?' checked':'')+'> Turn on permission requests <small>(parents get this form instead of the plain “confirm your email”)</small></label>'+
+        '<div class="row"><button class="mini solid" type="submit">Save wording</button><span class="rk-fine">Version '+(v.version||1)+(v.updated_at?' · saved '+coAgo(v.updated_at):' · draft, not reviewed yet')+'</span></div>'+
+        '<div class="row co-permsend"><button class="mini" type="button" id="cpSend"'+(v.on&&wait?'':' disabled')+'>Send the request to '+wait+' parent'+(wait===1?' who hasn’t':'s who haven’t')+' answered</button><span class="rk-fine">'+(v.on?'Each parent gets it at most once a day.':'Turn requests on and save first.')+'</span></div></form>';
+      $("#coPermF",ed).onsubmit=function(e){e.preventDefault();var b=$("button[type=submit]",this);b.disabled=true;
+        db.rpc("admin_council_permission_set",{p_title:$("#cpT").value.trim(),p_text:$("#cpX").value,p_on:$("#cpOn").checked}).then(function(x){b.disabled=false;if(x.error){toast(x.error.message);return}toast("Saved · version "+x.data.version+(x.data.on?" · requests are on":" · requests are off"));loaded=false;load()})};
+      $("#cpSend",ed).onclick=function(){var b=this;if(b.textContent.indexOf("Confirm")<0){b.textContent="Confirm: send "+wait+" email"+(wait===1?"":"s");return}b.disabled=true;
+        db.rpc("admin_council_permission_send").then(function(x){if(x.error){toast(x.error.message);b.disabled=false;return}toast("Sent to "+x.data+" parent"+(x.data===1?"":"s")+".");loaded=false;load()})}})};
+    box.addEventListener("toggle",function(){if(box.open)load()})}
   /* one-page Letter service record: printed from the page, saved as PDF from the print dialog */
   function coRecord(id){var D=CO.D,m=D.M[id]||{},pf=D.profiles.filter(function(x){return x.member_id===id})[0]||{},t=todayISO(),season=coSeason(t),from=(season-1)+"-08-01",
       L=coLines().filter(function(l){return l.member_id===id&&l.st==="verified"&&l.date>=from}).sort(function(a,b){return a.date>b.date?1:-1}),tot=L.reduce(function(s,l){return s+l.credit},0),
@@ -13249,11 +13335,13 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       '<details class="rk-card co-fold" open><summary><h3>Calendar, notes and seats</h3></summary><ul class="co-tasks"><li><span><b>Calendar</b><small>Add meetings, team meetings and council events; reschedule or remove them</small></span><a class="mini solid" href="#council/events">Open Calendar</a></li><li><span><b>Meeting controls</b><small>Your Admin → Events meeting page: reminders, cancel, past meetings</small></span><a class="mini" href="#council/meetings">Open</a></li><li><span><b>Notes to students</b><small>Post a note at the top of every member’s Home</small></span><a class="mini" href="#council/home">Open Home</a></li>'+
 
         '<li><span><b>Seats and roles</b><small>Record election results, approve roles</small></span><a class="mini" href="#council/team">Open Team</a></li></ul></details>'+
-      '<details class="rk-card co-fold" open><summary><h3>Members</h3></summary><div class="adm-scroll"><table class="co-tbl"><thead><tr><th>Member</th><th>Seat</th><th>Approved hours</th><th>Open tasks</th><th>Parents</th><th>Last seen</th></tr></thead><tbody>'+
+      '<details class="rk-card co-fold" open><summary><h3>Members</h3></summary><div class="adm-scroll"><table class="co-tbl"><thead><tr><th>Member</th><th>Seat</th><th>Approved hours</th><th>Open tasks</th><th>Parent permission</th><th>Last seen</th></tr></thead><tbody>'+
         D.roster.map(function(m){var h=coHrs(m.id),ot=D.tasks.filter(function(k){return k.assignee_member===m.id&&!k.done}).length,pr=D.parents.filter(function(p){return p.member_id===m.id}),pc=pr.filter(function(p){return p.confirmed_at&&!p.stopped_at}).length;
-          return '<tr><td><a href="#council/profile/'+m.id+'">'+esc(m.name)+'</a></td><td>'+esc(coSeat(m.id).join(", ")||"Member")+'</td><td>'+coH(h.v)+(h.p?' <small>(+'+coH(h.p)+')</small>':'')+'</td><td'+(ot<3?' class="co-lo"':'')+'>'+ot+' / 3</td><td>'+(pr.length?pc+' of '+pr.length+' confirmed':'<span class="co-lo">None yet</span>')+'</td><td>'+(m.last_seen_at?coAgo(m.last_seen_at):'—')+'</td></tr>'}).join("")+'</tbody></table></div></details>'+
+          return '<tr><td><a href="#council/profile/'+m.id+'">'+esc(m.name)+'</a></td><td>'+esc(coSeat(m.id).join(", ")||"Member")+'</td><td>'+coH(h.v)+(h.p?' <small>(+'+coH(h.p)+')</small>':'')+'</td><td'+(ot<3?' class="co-lo"':'')+'>'+ot+' / 3</td><td>'+(pr.length?coPermCell(pr):'<span class="co-lo">No parent listed</span>')+'</td><td>'+(m.last_seen_at?coAgo(m.last_seen_at):'—')+'</td></tr>'}).join("")+'</tbody></table></div></details>'+
+      coPermSection()+
       '<details class="rk-card co-fold"><summary><h3>Media links · on the Social media page</h3></summary><ul class="co-tasks">'+D.links.slice().sort(function(a,b){return a.sort-b.sort}).map(function(l){return '<li data-lk="'+l.id+'"><span><b>'+esc(l.label)+'</b><small><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.url)+'</a></small></span><span class="co-fa"><span class="co-ss '+(l.showing?'x-approved':'x-idea')+'">'+(l.showing?"Showing":"Hidden")+'</span><button class="mini" type="button" data-la="tog">'+(l.showing?"Hide":"Show")+'</button><button class="mini red" type="button" data-la="del">Delete</button></span></li>'}).join("")+'</ul>'+
         '<form class="co-add" id="coLkF" novalidate><input type="text" maxlength="40" placeholder="Label (YouTube, Instagram…)" aria-label="Label"><input type="url" maxlength="500" placeholder="https://…" aria-label="Link"><button class="mini solid" type="submit">Add link</button></form></details>';
+    coBindPerm(M);
     var lf=$("#coLkF",M);lf.onsubmit=function(e){e.preventDefault();var i=$$("input",lf);if(!i[0].value.trim()||!/^https:\/\/\S+\.\S+$/.test(i[1].value.trim())){toast("Add a label and a link starting with https://");return}
       db.from("council_links").insert({label:i[0].value.trim(),url:i[1].value.trim(),showing:true,sort:D.links.length}).then(function(x){coDone(x,"Link added")})};
     $$("[data-lk]",M).forEach(function(li){var id=li.getAttribute("data-lk"),l=D.links.filter(function(x){return x.id===id})[0];$$("[data-la]",li).forEach(function(b){b.onclick=function(){
@@ -13698,7 +13786,11 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         '<label class="f" for="rg-name"><span id="rgNameL">Parent or guardian’s full name</span><input type="text" id="rg-name" autocomplete="name" maxlength="80"></label>'+
         '<div class="reg-2"><label class="f" for="rg-email">Email<input type="email" id="rg-email" autocomplete="email" maxlength="160"></label><label class="f" for="rg-phone">Phone <small>(optional)</small><input type="tel" id="rg-phone" autocomplete="tel" maxlength="40"></label></div></div>'+
       '<div class="reg-sec" id="rgFam"><h3><i>2</i>Your racers</h3><p class="reg-hint">First name and last initial only. We keep kids’ full names off the website.</p><div id="rgKids" style="display:grid;gap:8px">'+kidRow()+'</div><button type="button" class="mini" id="rgAddKid" style="justify-self:start">+ Add another racer</button></div>'+
-      '<div class="reg-sec" id="rgCrew" hidden><h3><i>2</i>How you’d like to help</h3><div class="reg-checks">'+REG_HELP.map(function(h){return '<label><input type="checkbox" value="'+h[0]+'"><span>'+esc(h[1])+'<small>'+esc(h[2])+'</small></span></label>'}).join("")+'</div><p class="reg-hint">Pick any that fit. Kendall or Kevin confirm your roles when they approve you.</p></div>'+
+      '<div class="reg-sec" id="rgCrew" hidden><h3><i>2</i>How you’d like to help</h3><div class="reg-checks">'+REG_HELP.map(function(h){return '<label><input type="checkbox" value="'+h[0]+'"><span>'+esc(h[1])+'<small>'+esc(h[2])+'</small></span></label>'}).join("")+'</div><p class="reg-hint">Pick any that fit. Kendall or Kevin confirm your roles when they approve you.</p>'+
+        '<fieldset class="reg-par" id="rgPar" hidden><legend>Parent or guardian <small>(required for the Leadership Council)</small></legend><p class="reg-hint">When your account is approved, we email them a permission form. They don’t need an account, and they’ll get a short monthly update about your projects.</p>'+
+        '<label class="f" for="rg-pn">Their full name<input type="text" id="rg-pn" autocomplete="off" maxlength="80"></label>'+
+        '<label class="f" for="rg-pe">Their email<input type="email" id="rg-pe" autocomplete="off" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
+        '<label class="f" for="rg-pr">They are my<select id="rg-pr"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other adult responsible for me</option></select></label></fieldset>'+'</div>'+
       '<div class="reg-sec"><h3><i>3</i>Your 4-digit code</h3><p class="reg-hint">This is how you sign in here, with your email. Families also use it to check in and out at workshops. Pick 4 digits you’ll remember that aren’t easy to guess.</p>'+
         '<div class="reg-2"><label class="f" for="rg-code">Choose your code<input type="password" id="rg-code" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4" class="reg-pin"></label><label class="f" for="rg-code2">Type it again<input type="password" id="rg-code2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4" class="reg-pin"></label></div>'+
         '<details class="reg-pwd"><summary>Prefer a password too? <small>(optional)</small></summary><p class="reg-hint">You can sign in with either one. At least 6 characters.</p><div class="reg-2"><label class="f" for="rg-pass">Password<input type="password" id="rg-pass" autocomplete="new-password" maxlength="64"></label><label class="f" for="rg-pass2">Type it again<input type="password" id="rg-pass2" autocomplete="new-password" maxlength="64"></label></div></details></div>'+
@@ -13709,6 +13801,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     var f=$("#regForm");
     function setKind(){var fam=REG.kind!=="crew";$$('input[name=rgk]',f).forEach(function(r){r.checked=(r.value==="crew")!==fam});$("#rgFam").hidden=!fam;$("#rgCrew").hidden=fam;$("#rgNameL").textContent=fam?"Parent or guardian’s full name":"Your full name"}
     $$('input[name=rgk]',f).forEach(function(r){r.onchange=function(){REG.kind=r.value;setKind()}});setKind();
+    var coBox=$('#rgCrew input[value=council]',f),parSync=function(){var on=!!(coBox&&coBox.checked);$("#rgPar").hidden=!on};if(coBox){coBox.addEventListener("change",parSync);parSync()}
     function bindKids(){$$("#rgKids .reg-kid button").forEach(function(b){b.onclick=function(){if($$("#rgKids .reg-kid").length>1)b.parentNode.remove();else $$("input",b.parentNode).forEach(function(i){i.value=""})}})}
     bindKids();$("#rgAddKid").onclick=function(){if($$("#rgKids .reg-kid").length>=8){toast("That’s the most we can add here. Email us about more.");return}$("#rgKids").insertAdjacentHTML("beforeend",kidRow());bindKids();$$("#rgKids .reg-kid input").slice(-2)[0].focus()};
     $$(".reg-pin",f).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
@@ -13716,11 +13809,15 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       var kids=fam?$$("#rgKids .reg-kid").map(function(r){var i=$$("input",r);return{name:i[0].value.trim(),age:i[1].value.trim()}}).filter(function(k){return k.name}):[];
       var req=fam?["family"]:$$("#rgCrew input:checked").map(function(i){return i.value});
       var err=$("#rg-name").value.trim().length<2?"Add your full name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#rg-email").value.trim())?"Add an email address so we can reach you.":
-        fam&&!kids.length?"Add at least one racer.":!fam&&!req.length?"Pick at least one way you’d like to help.":codeErr(c1,c2)||
+        fam&&!kids.length?"Add at least one racer.":!fam&&!req.length?"Pick at least one way you’d like to help.":
+        !fam&&req.indexOf("council")>=0&&$("#rg-pn").value.trim().length<2?"Add your parent or guardian’s name (the Leadership Council needs it).":
+        !fam&&req.indexOf("council")>=0&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#rg-pe").value.trim())?"Add your parent or guardian’s email (the Leadership Council needs it).":
+        !fam&&req.indexOf("council")>=0&&$("#rg-pe").value.trim().toLowerCase()===$("#rg-email").value.trim().toLowerCase()?"Use your parent or guardian’s own email, not yours.":codeErr(c1,c2)||
         (p1&&p1.length<6?"Your password needs at least 6 characters, or leave it blank.":p1!==p2?"The two passwords don’t match.":!$("#rg-ok").checked?"Check the box to confirm you understand the review.":"");
       if(err){m.textContent=err;return}
       var b=$("#rgGo");b.disabled=true;m.textContent="Saving your profile…";
-      db.rpc("member_register",{p_name:$("#rg-name").value.trim(),p_kind:fam?"family":"crew",p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_kids:kids,p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1||null,p_prefs:prefsOf(f)}).then(function(x){b.disabled=false;
+      (!fam&&req.indexOf("council")>=0?db.rpc("member_register_council",{p_name:$("#rg-name").value.trim(),p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1||null,p_prefs:prefsOf(f),p_parent_name:$("#rg-pn").value.trim(),p_parent_email:$("#rg-pe").value.trim(),p_parent_rel:$("#rg-pr").value})
+        :db.rpc("member_register",{p_name:$("#rg-name").value.trim(),p_kind:fam?"family":"crew",p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_kids:kids,p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1||null,p_prefs:prefsOf(f)})).then(function(x){b.disabled=false;
         if(x.error){m.textContent=x.error.message;return}
         REG.done={name:$("#rg-name").value.trim(),email:$("#rg-email").value.trim().toLowerCase(),kind:fam?"family":"crew"};renderReg();scrollTo(0,0)})};
   }
@@ -13730,12 +13827,13 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function fmtTime(iso){return new Date(iso).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
   function renderMe(){var box=$("#meBox");if(!box||hashBase()!=="my-dashboard")return;
     if(!ME){box.__sig="";
-      if(USER&&!USER.is_anonymous&&IS_ADMIN){var kind=(location.hash.split("/")[1]||"family")==="crew"?"crew":"family";if(box.__pv===kind&&box.querySelector(".pv-banner"))return;box.__pv=kind;drawMe(box,sampleProfile(kind),kind);return}
+      if(USER&&!USER.is_anonymous&&IS_ADMIN){var kind=(location.hash.split("/")[1]||"family")==="crew"?"crew":"family";if(box.__pv===kind&&box.querySelector(".pv-banner")){if(box.__fpP&&$(".fp",box))fpView(box,box.__fpP,kind);return}box.__pv=kind;drawMe(box,sampleProfile(kind),kind);return}
       box.__pv=null;
       if(USER&&!USER.is_anonymous){box.innerHTML='<div class="me-gate"><p class="me-k">Admin account</p><h2 class="mem-h">You’re signed in as an admin</h2><p class="mem-sub" style="margin:8px 0 14px">Admins work from the Admin portal. Personal dashboards are for families and crew who sign in with a username.</p><a class="btn deep" href="#admin">Open Admin</a></div>';return}
       if(box.querySelector("#meMem"))return;
       box.innerHTML='<div class="me-gate">'+memHTML("me",{kicker:"My dashboard",title:"Sign in",sub:"Families and crew: use your email and your 4-digit code."})+'</div>';bindMem("me",function(){});return}
-    if(box.__busy)return;box.__busy=true;
+    if(box.__fpP&&$(".fp",box)&&box.__fpP.member&&ME&&box.__fpP.member.username===ME.username&&box.__fpMe===ME.id){fpView(box,box.__fpP,false);return}
+    if(box.__busy)return;box.__busy=true;box.__fpMe=ME.id;
     db.rpc("my_profile").then(function(r){box.__busy=false;if(r.error||!r.data){box.innerHTML='<div class="me-gate"><p>Couldn’t load your profile. Refresh to try again.</p></div>';return}drawMe(box,r.data);logView("my-dashboard")});
   }
   /* ---------- My dashboard: Toolbox pop-up (forms & flyers, waivers, permission slips, contact) ---------- */
@@ -13860,6 +13958,61 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       else if(/^[lr]$/i.test(e.key)){sw(/r/i.test(e.key)?1:-1)}};
     var ths=$(".gs-ths",g),sel=$(".gs-th[aria-selected=true]",g);if(ths&&sel)ths.scrollLeft=Math.max(0,sel.offsetLeft-ths.clientWidth/2+sel.clientWidth/2)}
 
+  /* ---------- Family portal: one place for families (dashboard + calendar, forms, gallery, monthly bulletin) ---------- */
+  var FP_NAV=[["dash","Dashboard","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],["calendar","Calendar","M4 5h16v15H4zM4 9h16M8 3v4M16 3v4"],["forms","Forms","M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"],
+    ["gallery","Gallery","M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"],["bulletin","Monthly bulletin","M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"]];
+  function fpPv(){return IS_ADMIN&&!ME}
+  function fpBase(){return fpPv()?"#my-dashboard/family/":"#my-dashboard/"}
+  function fpCur(){var p=(location.hash||"").split("/"),v=fpPv()?p[2]:p[1];return FP_NAV.some(function(x){return x[0]===v})?v:"dash"}
+  function fpShell(P,m){var init=esc((m.display_name||"?").trim().charAt(0).toUpperCase());
+    return '<div class="fp"><aside class="fp-side"><div class="fp-id"><span class="pf-av" aria-hidden="true">'+init+'</span><div><p class="fp-k">Family portal</p><h2>'+esc(m.display_name)+'</h2></div></div>'+
+      '<nav class="fp-nav" aria-label="Family portal">'+FP_NAV.map(function(x){return '<a href="'+fpBase()+(x[0]==="dash"?"":x[0])+'" data-fpv="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[2]+'"/></svg><span>'+x[1]+'</span></a>'}).join("")+'</nav>'+
+      '<div class="fp-acts"><button class="fp-act" type="button" id="meProf">Profile &amp; settings</button><button class="fp-act" type="button" id="meTools">Toolbox</button><button class="fp-act" type="button" id="meOut">Sign out</button></div></aside>'+
+      '<main class="fp-main" id="fpMain" tabindex="-1"></main></div>'}
+  function fpWhen(e){return [e.start_time?esc(e.start_time)+(e.end_time?"–"+esc(e.end_time):""):"",e.location?esc(e.location):""].filter(Boolean).join(" · ")}
+  function fpEv(e,full,preview){var going=qsCount(e.rsvp);
+    return '<article class="fp-ev"><div class="fp-date"><span>'+esc(fmtDate(e.start_date,{weekday:"short"}))+'</span><b>'+esc(fmtDate(e.start_date,{day:"numeric"}))+'</b><span>'+esc(fmtDate(e.start_date,{month:"short"}))+'</span></div>'+
+      '<div class="fp-evb"><h3>'+esc(e.title)+'</h3><p>'+(fpWhen(e)||"Time and place to be announced")+(e.end_date&&e.end_date!==e.start_date?' · through '+esc(fmtDate(e.end_date,{month:"short",day:"numeric"})):'')+'</p>'+
+        (full?(e.ages?'<p class="fp-fine">Ages: '+esc(e.ages)+'</p>':'')+(e.notes?'<p class="fp-note">'+esc(e.notes)+'</p>':'')+(e.files&&e.files.length?'<p class="fp-files">'+e.files.map(function(f){return fileOk(f)?'<a '+fileHref(f)+'>'+esc(f.name)+'</a>':''}).join("")+'</p>':''):'')+'</div>'+
+      '<div class="fp-rs">'+(going?'<span class="fp-going">You’re going · '+going+'</span><button class="mini" type="button" data-qs="'+esc(e.id)+'"'+(preview?' disabled':'')+'>Change</button>':'<button class="mini solid" type="button" data-rsvp="'+esc(e.id)+'"'+(preview?' disabled':'')+'>RSVP</button>')+'</div></article>'}
+  function fpBul(mk,full){var notes=(FR.NOTES&&FR.NOTES[mk])||[];
+    return notes.length?notes.map(function(n){return '<div class="fp-bn">'+(n.text?'<p>'+esc(full?n.text:String(n.text).slice(0,260)+(String(n.text).length>260?"…":""))+'</p>':'')+(n.file?'<a class="mini" href="'+esc(n.file)+'" target="_blank" rel="noopener">Download '+esc(n.fname||"the bulletin")+'</a>':'')+'<small>'+esc(n.from||"Flint Racing")+'</small></div>'}).join(""):'<p class="fp-fine">No bulletin posted yet this month.</p>'}
+  function fpView(box,P,preview){var M=$("#fpMain",box);if(!M)return;var v=fpCur(),m=P.member,t=todayISO(),now=new Date(),mk=t.slice(0,7),D=GS.d;
+    $$("[data-fpv]",box).forEach(function(a){if(a.getAttribute("data-fpv")===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    var wait='<p class="pd-loading">Loading…</p>';
+    if(!D&&v!=="dash"){M.innerHTML=wait;gsLoad().then(function(){fpView(box,P,preview)},function(){M.innerHTML='<p class="pd-loading">Couldn’t load this. Refresh to try again.</p>'});return}
+    var head=function(k,h,sub){return '<header class="fp-head"><p class="fp-k">'+k+'</p><h1>'+h+'</h1>'+(sub?'<p class="fp-sub">'+sub+'</p>':'')+'</header>'},h="";
+    if(v==="dash"){var kids=m.kids||[],act=(P.recent||[]).some(function(r){return new Date(r.started_at)>new Date(Date.now()-365*864e5)})||(+P.workshops||0)+(+P.race_days||0)+(+P.events||0)>0,
+        st=function(n,l){return '<div><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>'};
+      h=head("Family portal","Welcome, "+esc(firstName(m.display_name)),"Everything for your racers in one place: what’s coming up, forms, photos and the monthly bulletin.")+
+        '<div class="fp-stats">'+st(P.years||0,(P.years===1?"season":"seasons")+" with us")+st(P.workshops||0,"workshops")+st(P.race_days||0,"race days")+st(fmtHrs(P.hours||0),"hours at the shop")+'</div>'+
+        '<section class="fp-card"><h2>Your racers</h2>'+(kids.length?'<div class="fp-kids">'+kids.map(function(k){return '<div class="fp-kid"><span class="pf-av" aria-hidden="true">'+esc(String(k.name||"?").charAt(0).toUpperCase())+'</span><div><b>'+esc(k.name)+'</b><small>'+(k.age?'Age '+esc(k.age)+' · ':'')+(act?'<span class="fp-on">Active in the program</span>':'Not active this season yet')+'</small></div></div>'}).join("")+'</div>':'<p class="fp-fine">No racers listed yet.</p>')+
+          '<p class="fp-fine">Adding a racer or changing details? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></section>'+
+        '<section class="fp-card fp-ck">'+(P.open?'<h2>You’re checked in</h2><p>Since '+fmtTime(P.open.started_at)+'. Check out when you leave so your hours count.</p><button class="btn deep" type="button" id="meClock"'+(preview?' disabled':'')+'>Check out</button>':'<h2>Check in</h2><div id="ckIn" class="ck-in wait"></div>')+'</section>'+
+        '<section class="fp-card"><div class="fp-ch"><h2>Coming up</h2><a class="mini" href="'+fpBase()+'calendar">See the calendar →</a></div><div id="fpUp">'+(D?(D.events.length?D.events.slice(0,3).map(function(e){return fpEv(e,false,preview)}).join(""):'<p class="fp-fine">Nothing on the schedule right now. New dates land here first.</p>'):wait)+'</div></section>'+
+        '<section class="fp-card fp-bul"><div class="fp-ch"><h2>Monthly bulletin · '+esc(now.toLocaleDateString([],{month:"long"}))+'</h2><a class="mini" href="'+fpBase()+'bulletin">Read it →</a></div>'+fpBul(mk,false)+'</section>';
+      M.innerHTML=h;if(!P.open)ckFill(box,P,preview);
+      if(!D)gsLoad().then(function(){if(fpCur()==="dash"&&$("#fpUp",box))fpView(box,P,preview)})}
+    else if(v==="calendar"){var by={};D.events.forEach(function(e){var k=String(e.start_date).slice(0,7);(by[k]=by[k]||[]).push(e)});
+      h=head("Family portal","Calendar","Dates, times and places. Tap RSVP so we know you’re coming.")+(D.events.length?Object.keys(by).sort().map(function(k){return '<section class="fp-card"><h2>'+fmtDate(k+"-01",{month:"long",year:"numeric"})+'</h2>'+by[k].map(function(e){return fpEv(e,true,preview)}).join("")+'</section>'}).join(""):'<section class="fp-card"><p class="fp-fine">Nothing on the schedule right now.</p></section>')+
+        '<p class="fp-fine"><a href="#calendar">Open the full public calendar</a></p>';M.innerHTML=h}
+    else if(v==="forms"){var cats={};D.forms.forEach(function(f){(cats[f.cat]=cats[f.cat]||[]).push(f)});
+      h=head("Family portal","Forms","Registration forms, waivers and permission slips to print or download.")+
+        '<section class="fp-card fp-quick"><button class="fp-q" type="button" data-bw><b>Building Workshop</b><small>Car design, team name &amp; logo, waiver, registration, spirit wear</small></button><a class="fp-q" href="#printables/waivers"><b>Waivers</b><small>One for each racer before race day</small></a><a class="fp-q" href="#printables/permissions"><b>Permission slips</b><small>Field trips, photos and events</small></a></section>'+
+        (D.forms.length?Object.keys(cats).sort().map(function(c){return '<section class="fp-card"><h2>'+esc(c)+'</h2><ul class="fp-list">'+cats[c].map(function(f){return '<li><span class="fp-kind">'+esc(f.kind)+'</span><span><b>'+esc(f.title)+'</b>'+(f.desc?'<small>'+esc(f.desc)+'</small>':'')+'</span><span class="fp-la"><a class="mini" '+fileHref(f)+' download>Download</a></span></li>'}).join("")+'</ul></section>'}).join(""):'<section class="fp-card"><p class="fp-fine">No forms posted yet. Check back before the next event.</p></section>');M.innerHTML=h}
+    else if(v==="gallery"){h=head("Family portal","Gallery","Photos from workshops, events and race days.")+(D.photos.length?D.photos.map(function(a){return '<section class="fp-card"><div class="fp-ch"><h2>'+esc(a.title)+'</h2><small class="fp-fine">'+a.photos.length+' photo'+(a.photos.length===1?'':'s')+(a.date?' · '+esc(fmtDate(a.date,{month:"short",day:"numeric",year:"numeric"})):'')+'</small></div>'+(a.desc?'<p class="fp-fine">'+esc(a.desc)+'</p>':'')+
+        '<div class="fp-ph">'+a.photos.slice(0,24).map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.url)+'" alt="'+esc(p.caption||a.title)+'" loading="lazy"></a>'}).join("")+'</div></section>'}).join(""):'<section class="fp-card"><p class="fp-fine">No photos posted yet. Albums show up here once they’re published.</p></section>');M.innerHTML=h}
+    else{var prev=[1,2,3].map(function(i){var d=new Date(now.getFullYear(),now.getMonth()-i,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}).filter(function(k){return (FR.NOTES&&FR.NOTES[k]||[]).length}),
+        monthEv=D.events.filter(function(e){return String(e.start_date).slice(0,7)===mk});
+      h=head("Family portal","Monthly bulletin · "+esc(now.toLocaleDateString([],{month:"long",year:"numeric"})),"News and reminders from Flint Racing.")+
+        '<section class="fp-card fp-bul">'+fpBul(mk,true)+'</section>'+
+        '<section class="fp-card"><h2>This month</h2>'+(monthEv.length?'<ul class="fp-list">'+monthEv.map(function(e){return '<li><span class="fp-kind">'+esc(fmtDate(e.start_date,{month:"short",day:"numeric"}))+'</span><span><b>'+esc(e.title)+'</b>'+(fpWhen(e)?'<small>'+fpWhen(e)+'</small>':'')+'</span></li>'}).join("")+'</ul>':'<p class="fp-fine">Nothing else scheduled this month.</p>')+'</section>'+
+        prev.map(function(k){return '<details class="fp-card fp-old"><summary><h2>'+fmtDate(k+"-01",{month:"long",year:"numeric"})+'</h2></summary>'+fpBul(k,true)+'</details>'}).join("")+
+        '<p class="fp-fine">Questions? <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a></p>';M.innerHTML=h}
+    $$("[data-rsvp]",M).forEach(function(b){b.onclick=function(){rsvpQuick(b.getAttribute("data-rsvp"),b,function(){fpView(box,P,preview)})}});
+    $$("[data-qs]",M).forEach(function(b){b.onclick=function(){qsOpen(b.getAttribute("data-qs"))}});
+    $$("[data-bw]",M).forEach(function(b){b.onclick=function(){bwOpen()}});
+    var mc=$("#meClock",M);if(mc&&box.__clk)mc.onclick=function(){box.__clk(this,"other")}}
   function drawMe(box,P,preview){var m=P.member,fam=m.kind==="family",roles=m.roles||[];
     if(preview)PREVROLES=roles;var sp=MSPACES.filter(function(s){return s[3]()});PREVROLES=null;
     var tiles=[[P.years,(P.years===1?"Season":"Seasons")+" with Flint Racing"],[fmtHrs(P.hours),fam?"Hours at the shop":"Volunteer hours"],[P.workshops,"Workshops"],[P.race_days,"Race days"]];
@@ -13869,20 +14022,20 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     var recent=(P.recent||[]).map(function(h){var hrs=h.ended_at?(new Date(h.ended_at)-new Date(h.started_at))/36e5:null;
       return '<li><span>'+esc(MKIND[h.kind]||h.kind)+'<small>'+new Date(h.started_at).toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+' · '+fmtTime(h.started_at)+(h.ended_at?'–'+fmtTime(h.ended_at):' · still checked in')+'</small>'+(h.note?'<small>'+esc(h.note)+'</small>':'')+'</span><em>'+(hrs==null?'—':fmtHrs(Math.round(hrs*10)/10)+' h')+'</em></li>'}).join("");
     var kids=(m.kids||[]).map(function(k){return '<span>'+esc(k.name)+(k.age?' <small>age '+esc(k.age)+'</small>':'')+'</span>'}).join("");
-    box.innerHTML=ckHTML(P,m,fam,roles)+'<div class="me-row"><section class="gs" id="meGarage" aria-label="Garage: events, photos and forms"></section>'+
-      '<div class="me-card me-spaces"><p class="me-k">Your dashboard</p><h2>Choose your track</h2><div class="me-sp">'+sp.map(function(s,k){return '<a href="'+s[0]+'"'+(s[4]?' class="main"':'')+'><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></a>'}).join("")+'</div>'+
-          (roles.length<=1&&!fam?'<p class="me-fine">Need another space, like Race control or Photographer? Ask Kendall or Kevin to add it to your profile.</p>':'')+'</div></div>'+
-        '<div class="me-grid"><div class="me-col"><div class="me-card"><p class="me-k">Your history</p><h2>Recent check-ins</h2>'+(recent?'<ul class="me-list">'+recent+'</ul>':'<p class="me-empty">Nothing yet. Check in the next time you’re at the shop or the track.</p>')+'</div></div>'+
-        '<div class="me-col">'+
-          (fam?'<div class="me-card"><p class="me-k">Your household</p><h2>Racers</h2>'+(kids?'<div class="me-kids">'+kids+'</div>':'<p class="me-empty">No racers listed.</p>')+'<p class="me-fine">Adding a racer or changing details? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>':'')+'</div></div>'+
-        '<dialog class="tb-dlg pf-dlg" id="meProfDlg" aria-labelledby="pfH"><div class="tb-top"><span class="pf-av" aria-hidden="true">'+esc((m.display_name||"?").charAt(0).toUpperCase())+'</span><div><p class="tb-k">Your profile</p><h2 id="pfH">'+esc(m.display_name)+'</h2></div><button class="tb-x" type="button" data-pfx aria-label="Close">×</button></div>'+
+    var pfDlg='<dialog class="tb-dlg pf-dlg" id="meProfDlg" aria-labelledby="pfH"><div class="tb-top"><span class="pf-av" aria-hidden="true">'+esc((m.display_name||"?").charAt(0).toUpperCase())+'</span><div><p class="tb-k">Your profile</p><h2 id="pfH">'+esc(m.display_name)+'</h2></div><button class="tb-x" type="button" data-pfx aria-label="Close">×</button></div>'+
           (m.family_code?'<div class="me-card me-code"><p class="me-k">Sign-in'+(fam?' and workshop check-in':'')+'</p><h2>Your 4-digit code</h2><div class="me-digits" id="meDigits" data-c="'+esc(m.family_code)+'">'+[0,1,2,3].map(function(){return '<span aria-hidden="true">•</span>'}).join("")+'</div><button class="mini" type="button" id="meShow" aria-pressed="false">Show</button><p>'+(fam?'Sign in here with your email and this code, and type it on the check-in tablet on workshop day. Keep it in the family.':'Sign in here with your email and this code. Keep it to yourself.')+'</p></div>':'')+
           '<div class="me-card"><p class="me-k">Your profile</p><h2>Account</h2><ul class="me-list"><li><span>Email<small>'+esc(m.email||"—")+'</small></span></li><li><span>Phone<small>'+esc(m.phone||"—")+'</small></span></li></ul>'+
             '<details><summary>Change my 4-digit code</summary><form class="me-pw" id="meCode" novalidate><label class="f">Current code or password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New 4-digit code<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="f">Type the new code again<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn deep" type="submit" style="justify-self:start">Save new code</button><p class="t-msg" role="status"></p></form></details>'+
             '<details><summary>'+(P.member.has_password?'Change my password':'Add a password (optional)')+'</summary><form class="me-pw" id="mePw" novalidate><label class="f">Current code or password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New password <small>(6+ characters)</small><input type="password" autocomplete="new-password" maxlength="64"></label><label class="f">Type it again<input type="password" autocomplete="new-password" maxlength="64"></label><button class="btn deep" type="submit" style="justify-self:start">Save password</button><p class="t-msg" role="status"></p></form></details>'+
             '<p class="me-fine">To change your name, email or roles, email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>'+
           '<div class="me-card"><p class="me-k">Emails from us</p><h2>Email notifications</h2><label class="me-sw"><span><b>Emails from Flint Racing</b><small id="meEmailTxt">On. You’ll get the updates ticked below.</small></span><input type="checkbox" role="switch" id="meEmailOn" checked><i aria-hidden="true"></i></label><form id="mePrefs" class="me-prefs"><p class="me-fine">Choose what you’d like in your inbox. Changes save right away.</p>'+prefsHTML("me-pref",m.email_prefs||[])+'</form><p class="t-msg" id="mePrefMsg" role="status"></p></div></dialog>';
-    box.classList.add("ck-on");ckAnimate(box);if(!P.open)ckFill(box,P,preview);Promise.resolve().then(gsDraw);$("#meTools",box).onclick=tbOpen;
+    box.innerHTML=(fam?fpShell(P,m):ckHTML(P,m,fam,roles)+'<div class="me-row"><section class="gs" id="meGarage" aria-label="Garage: events, photos and forms"></section>'+
+      '<div class="me-card me-spaces"><p class="me-k">Your dashboard</p><h2>Choose your track</h2><div class="me-sp">'+sp.map(function(s,k){return '<a href="'+s[0]+'"'+(s[4]?' class="main"':'')+'><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></a>'}).join("")+'</div>'+
+          (roles.length<=1&&!fam?'<p class="me-fine">Need another space, like Race control or Photographer? Ask Kendall or Kevin to add it to your profile.</p>':'')+'</div></div>'+
+        '<div class="me-grid"><div class="me-col"><div class="me-card"><p class="me-k">Your history</p><h2>Recent check-ins</h2>'+(recent?'<ul class="me-list">'+recent+'</ul>':'<p class="me-empty">Nothing yet. Check in the next time you’re at the shop or the track.</p>')+'</div></div>'+
+        '<div class="me-col">'+
+          (fam?'<div class="me-card"><p class="me-k">Your household</p><h2>Racers</h2>'+(kids?'<div class="me-kids">'+kids+'</div>':'<p class="me-empty">No racers listed.</p>')+'<p class="me-fine">Adding a racer or changing details? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>':'')+'</div></div>')+pfDlg;
+    box.classList.toggle("ck-on",!fam);box.classList.toggle("fp-on",fam);box.__fpP=fam?P:null;if(fam)fpView(box,P,preview);ckAnimate(box);if(!P.open&&!fam)ckFill(box,P,preview);Promise.resolve().then(gsDraw);$("#meTools",box).onclick=tbOpen;
     var cb=$("#ckCodeBtn",box);if(cb)cb.onclick=function(){var on=cb.getAttribute("aria-pressed")!=="true",c=$("#ckCode",box);c.textContent=on?c.getAttribute("data-c"):"••••";cb.setAttribute("aria-pressed",String(on));cb.textContent=on?"Hide":"Show";cb.setAttribute("aria-label",on?"Hide my 4-digit code":"Show my 4-digit code")};
     var pd=$("#meProfDlg",box);$("#meProf",box).onclick=function(){if(pd&&!pd.open)pd.showModal()};if(pd)pd.addEventListener("click",function(e){if(e.target===pd||e.target.closest("[data-pfx]"))pd.close()});
     if(preview){box.insertAdjacentHTML("afterbegin",'<div class="pv-banner"><div><b>Admin preview · sample '+(fam?"family":"crew member")+'</b><span>This is what '+(fam?"a family":"a crew member with every role")+' sees. The names and numbers are made up; buttons here don’t save anything.</span></div><div class="pv-sw"><a href="#my-dashboard/family"'+(fam?' aria-current="true"':'')+'>Family</a><a href="#my-dashboard/crew"'+(!fam?' aria-current="true"':'')+'>Crew</a></div></div>');
@@ -14442,7 +14595,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
 
   /* ---------- Admin → Email: alerts to your inbox, pre-approved messages, updates to subscribers, sent mail, setup ---------- */
   var EMSUB="alerts",EMR={},EMUP={topics:[],s:"",b:""};
-  var EM_EV=[["inquiry","New inquiries","Someone fills out the Register / Inquire questionnaire or sends a donation pledge."],["profile","New profiles to approve","A family or crew member registers a profile on the website."],["registration","Signed registration forms","A race or building workshop registration form comes in."],["volunteer","Race-day volunteers","Someone signs up to volunteer on race day."],["kiosk","Kiosk registrations","A family creates a profile at the workshop check-in kiosk (already approved)."]];
+  var EM_EV=[["inquiry","New inquiries","Someone fills out the Register / Inquire questionnaire or sends a donation pledge."],["council_permission","Leadership Council permission declined","A parent or guardian declines a council student’s permission form."],["profile","New profiles to approve","A family or crew member registers a profile on the website."],["registration","Signed registration forms","A race or building workshop registration form comes in."],["volunteer","Race-day volunteers","Someone signs up to volunteer on race day."],["kiosk","Kiosk registrations","A family creates a profile at the workshop check-in kiosk (already approved)."]];
   var EM_AUD={inquiry:"Send from Inquiries",member:"Send from Members",registration:"Send from Registrations"};
   var EM_AUTO={inquiry_new:"as soon as someone sends an inquiry",member_new:"as soon as someone registers a profile",member_approved:"as soon as you approve a profile",registration_new:"as soon as a signed registration form comes in"};
   var EM_VARS={inquiry:["first_name","name","interests","calendar_link","register_link","race_link","workshop_link","sign_in_link"],member:["first_name","name","username","pass_name","sign_in_link","calendar_link"],registration:["first_name","name","participant","program","division","calendar_link"]};
@@ -14692,13 +14845,27 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         box.innerHTML='<div class="un-done"><p><b>'+esc(d.email)+'</b> won’t get '+esc(nm)+' emails anymore.</p><p class="un-fine">Changed your mind? Sign in and turn emails back on from your dashboard settings.</p><div class="un-go"><button class="btn deep" type="button" data-unx>Done</button></div></div>'})}},bad)}
   document.addEventListener("click",function(e){var o=e.target.closest("[data-unsub]");if(o){e.preventDefault();unsubForm();unsubOpen();return}
     if(e.target.closest("[data-unx]")||e.target.id==="unsubDlg")unsubClose()});
-  (function(){var d=$("#unsubDlg");if(d)d.addEventListener("close",function(){if(hashBase()==="unsubscribe"||hashBase()==="parent")history.replaceState(null,"","#home");var hh=$("#unH");if(hh)hh.textContent="Unsubscribe"})})();
+  (function(){var d=$("#unsubDlg");if(d)d.addEventListener("close",function(){if(hashBase()==="unsubscribe"||hashBase()==="parent")history.replaceState(null,"","#home");var hh=$("#unH");if(hh)hh.textContent="Unsubscribe";var kk=$("#unK");if(kk)kk.textContent="Emails from us"})})();
   /* Parent / guardian links from Leadership Council emails: #parent/confirm/<token> or #parent/stop/<token> */
-  function renderParentLink(){var box=$("#unsubBox");if(!box)return;var p=(location.hash||"").split("/"),act=p[1]==="stop"?"stop":"confirm",tok=p[2]||"",hh=$("#unH");if(hh)hh.textContent="Leadership Council updates";unsubOpen();
+  function renderParentLink(){var box=$("#unsubBox");if(!box)return;var p=(location.hash||"").split("/"),act=p[1]==="stop"?"stop":"confirm",tok=p[2]||"",hh=$("#unH"),kk=$("#unK");if(hh)hh.textContent="Leadership Council";if(kk)kk.textContent="Flint Racing & STEM";unsubOpen();
     var bad=function(){box.innerHTML='<div class="un-done"><p>That link didn’t work. It may be incomplete or out of date. Email info@flintsoapbox.org and we’ll sort it out.</p><div class="un-go"><button class="btn deep" type="button" data-unx>Close</button></div></div>'};
     if(!window.FR_DB||!/^[0-9a-f-]{36}$/i.test(tok)){bad();return}
     box.innerHTML='<p class="un-fine">Checking your link…</p>';
     db.rpc("council_parent_link",{p_token:tok,p_action:act,p_go:false}).then(function(r){if(r.error||!r.data){bad();return}var d=r.data;
+      /* permission form (once Kendall turns it on) */
+      if(act==="confirm"&&d.ask){if(hh)hh.textContent="Parent or guardian permission";
+        var on=function(x){return fmtDate(String(x).slice(0,10),{month:"long",day:"numeric",year:"numeric"})},
+          done=d.permission?'<p class="pa-was '+(d.permission==="approved"?'ok':'no')+'">'+(d.permission==="approved"?'You approved this on '+on(d.permission_at)+(d.permission_name?' as '+esc(d.permission_name):'')+'.':'You declined this on '+on(d.permission_at)+'.')+' You can change your answer below.</p>':'';
+        box.innerHTML='<div class="un-form pa-form"><h3 class="pa-h">'+esc(d.title||"Permission")+'</h3><p class="un-fine">For <b>'+esc(d.student||"your student")+'</b> · sent to '+esc(d.email)+'</p>'+done+
+          '<div class="pa-text" tabindex="0" role="document" aria-label="Permission wording">'+String(d.text||"").split(/\n\s*\n/).map(function(x){return '<p>'+esc(x.trim())+'</p>'}).join("")+'</div>'+
+          '<label class="pa-f" for="paName">Type your full name to sign<input type="text" id="paName" maxlength="120" autocomplete="name" value="'+esc(d.permission_name||d.parent||"")+'"></label>'+
+          '<div class="un-go"><button class="btn deep" type="button" id="paYes">Approve and sign</button><button class="un-keep" type="button" data-unx>Not now</button></div>'+
+          '<details class="pa-dec"><summary>Decline instead</summary><label class="pa-f" for="paWhy">Anything we should know? <small>(optional)</small><textarea id="paWhy" rows="2" maxlength="600"></textarea></label><button class="un-keep" type="button" id="paNo">Decline</button></details>'+
+          '<p class="t-msg" id="unMsg" role="status"></p></div>';
+        var send=function(ans,btn){var nm=$("#paName").value.trim();if(ans==="approved"&&nm.length<2){$("#unMsg").textContent="Type your full name to sign.";$("#paName").focus();return}btn.disabled=true;
+          db.rpc("council_parent_answer",{p_token:tok,p_answer:ans,p_name:nm,p_note:ans==="declined"?$("#paWhy").value.trim():null,p_ua:navigator.userAgent.slice(0,400),p_version:d.version}).then(function(x){if(x.error){btn.disabled=false;$("#unMsg").textContent=x.error.message;return}
+            box.innerHTML='<div class="un-done"><p>'+(ans==="approved"?'Thank you. Your approval is saved, and you’ll get a short update about your student on the 1st of each month.':'Your answer is saved, and Kendall will follow up with you. Nothing else is needed from you right now.')+'</p><div class="un-go"><button class="btn deep" type="button" data-unx>Done</button></div></div>'},function(){btn.disabled=false;$("#unMsg").textContent="Couldn’t save. Check your connection and try again."})};
+        $("#paYes").onclick=function(){send("approved",this)};$("#paNo").onclick=function(){send("declined",this)};return}
       box.innerHTML='<div class="un-form"><p>'+(act==="confirm"?'Confirm <b>'+esc(d.email)+'</b> to get a short update about your student on the 1st of each month: their current tasks, the team’s projects and service hours. Updates never name other students.':'<b>'+esc(d.email)+'</b> will stop getting monthly Leadership Council updates about your student.')+'</p>'+
         '<div class="un-go"><button class="btn deep" type="button" id="paGo">'+(act==="confirm"?"Confirm my email":"Stop the updates")+'</button><button class="un-keep" type="button" data-unx>'+(act==="confirm"?"Not now":"Keep getting them")+'</button></div><p class="t-msg" id="unMsg" role="status"></p></div>';
       $("#paGo").onclick=function(){var b=this;b.disabled=true;db.rpc("council_parent_link",{p_token:tok,p_action:act,p_go:true}).then(function(x){if(x.error||!x.data){b.disabled=false;$("#unMsg").textContent=x.error?x.error.message:"That didn’t work. Try again.";return}
