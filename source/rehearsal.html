@@ -5013,6 +5013,40 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .fp-ck .ck-in{margin:0}
 @media (max-width:900px){.fp{grid-template-columns:1fr}.fp-side{position:static}.fp-nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:4px}.fp-nav a{white-space:nowrap}.fp-acts{grid-template-columns:repeat(3,1fr)}
   .fp-stats{grid-template-columns:1fr 1fr}.fp-stats div:nth-child(3){border-left:0}.fp-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.fp-ev{grid-template-columns:54px minmax(0,1fr)}.fp-rs{grid-column:2;justify-items:start}}
+/* ===== Family portal v2: one page ===== */
+.me-box.fp-on{max-width:1120px;margin:0 auto}
+.fp1{display:grid;gap:20px;padding-bottom:48px}
+.fp-hero{padding:26px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,#141a24,#0d1118);display:grid;gap:16px}
+.fp-hero h1{margin:0;font:italic 800 clamp(2rem,5vw,3.2rem)/1 var(--display);color:#fff;text-transform:uppercase}
+.fp-hero .fp-kids{display:flex;flex-wrap:wrap;gap:10px}
+.fp-hero .fp-kid{display:inline-flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:#0a0e14}
+.fp-hero .fp-kid b{color:#fff;display:block}.fp-hero .fp-kid small{color:#9aa6b8;font-size:.78rem}.fp-on{font-style:normal;color:#7ee2a8;font-weight:700}
+.fp-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fp-b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:#ff3b3b;border-color:#ff3b3b;color:#fff;font:700 .9rem/1 var(--body);text-decoration:none;cursor:pointer}
+.fp-b:nth-child(n+2){background:transparent;border-color:rgba(255,255,255,.3)}.fp-b:hover{border-color:#ff3b3b}.fp-b.ghost{margin-left:auto;border-color:transparent;color:#b5bdca}
+.fp-hero .ck-in.wait{display:none}.fp-hero .ck-in{margin:0}
+.fp-sec{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#0f141c;color:#d5dce6}
+.fp-sec h2{margin:0;font:italic 800 1.5rem/1.1 var(--display);color:#fff;text-transform:uppercase}
+.fp-pager{display:flex;align-items:center;gap:8px;color:#9aa6b8;font-size:.85rem}
+.fp-arw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}.fp-arw:disabled{opacity:.3;cursor:default}
+.fp-evs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin-top:14px}
+.fp-evc{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#0a0e14}
+.fp-evc.on{border-color:rgba(47,211,107,.5)}.fp-evc .fp-date{width:64px}.fp-evc h3{margin:6px 0 0;color:#fff;font-size:1.02rem}.fp-evc p{margin:0;color:#b5bdca;font-size:.88rem}
+.fp-reg{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fp-reg .btn{width:100%;justify-content:center}
+.fp-lnk{background:none;border:0;padding:4px 0;color:#ff9a9c;font:600 .88rem/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fp-bul{border-color:rgba(245,184,46,.5);background:linear-gradient(180deg,#1a160a,#0f141c 200px)}.fp-bul .fp-k{color:#f5b82e}.fp-bul h2{margin-bottom:10px}
+.fp-h3{margin:16px 0 8px;font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#f5b82e}.fp-h3 small{text-transform:none;letter-spacing:0;color:#9aa6b8}
+.fp-mlist{list-style:none;margin:0;padding:0}.fp-mlist li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}.fp-mlist b{color:#fff}.fp-mlist small{display:block;color:#9aa6b8}
+.fp-old{margin-top:10px}.fp-old summary{cursor:pointer;color:#e6ecf4;font-weight:700}
+.fp-dlg{width:min(640px,calc(100vw - 24px));max-height:min(80vh,760px);padding:0;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:#0f141c;color:#d5dce6;overflow:hidden}
+.fp-dlg[open]{display:flex;flex-direction:column}
+.fp-dlg::backdrop{background:rgba(5,8,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fp-dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}.fp-dtop h2{margin:0;font:italic 800 1.5rem/1 var(--display);color:#fff;text-transform:uppercase}
+.fp-dbody{padding:4px 20px 20px;overflow:auto}
+.fp-files-list{list-style:none;margin:0;padding:0}.fp-files-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.fp-files-list b{color:#fff}.fp-files-list small{display:block;color:#9aa6b8;font-size:.8rem}
+.fp-send{display:grid;gap:6px;margin-top:18px;padding:14px;border-radius:10px;background:#0a0e14;border:1px dashed rgba(255,255,255,.2)}.fp-send b{color:#fff}.fp-send span{color:#b5bdca;font-size:.88rem}.fp-send .btn{justify-self:start}
+@media (max-width:700px){.fp-hero{padding:18px}.fp-b.ghost{margin-left:0}.fp-sec{padding:16px}}
 /* ===== Council v2 (Dec 2026): side menu, page header, calendar RSVPs, advisor notes, collapsible sections ===== */
 #coBox .cx2{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
 #coBox .co-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border:1px solid rgba(255,59,59,.3);border-radius:14px;background:linear-gradient(180deg,#0d131d,#070a10);box-shadow:0 0 22px rgba(255,59,59,.12)}
@@ -10223,11 +10257,11 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     renderAdmin();
   }
   function setUser(u){USER=u;
-    if(!u){IS_ADMIN=false;ADMIN_REAL=false;modeChip();IS_CTRL=false;IS_TRACK=false;IS_VOLS=false;CODE_ROLES={};STAFF={};ME=null;PD.data=null;setEditing(false);updatePill();renderAdmin();renderRK(true);renderTM(true);renderAccess();renderMemCards();renderPortals();return Promise.resolve()}
+    if(!u){IS_ADMIN=false;ADMIN_REAL=false;modeChip();IS_CTRL=false;IS_TRACK=false;IS_VOLS=false;CODE_ROLES={};STAFF={};ME=null;PD.data=null;GS.d=null;setEditing(false);updatePill();renderAdmin();renderRK(true);renderTM(true);renderAccess();renderMemCards();renderPortals();return Promise.resolve()}
     return Promise.all([db.from("admins").select("user_id").eq("user_id",u.id).maybeSingle(),db.from("race_roles").select("role").eq("user_id",u.id),db.from("staff").select("role").eq("user_id",u.id),db.rpc("my_member")]).then(function(rr){
       if(!USER||USER.id!==u.id)return;
       var r=rr[0],ro=(rr[1].data||[]).map(function(x){return x.role}),was=ME&&ME.id;ADMIN_REAL=!!(r.data);if(PENDING_MODE&&ADMIN_REAL){setMode(PENDING_MODE)}PENDING_MODE=null;applyMode();STAFF={};(rr[2].data||[]).forEach(function(x){STAFF[x.role]=1});
-      ME=(rr[3]&&!rr[3].error&&rr[3].data)||null;if((ME&&ME.id)!==was)PD.data=null;var mr=ME?ME.roles||[]:[];
+      ME=(rr[3]&&!rr[3].error&&rr[3].data)||null;if((ME&&ME.id)!==was){PD.data=null;GS.d=null;GS.loading=null}var mr=ME?ME.roles||[]:[];
       ["workshop","teacher","photographer","council"].forEach(function(k){if(mr.indexOf(k)>=0)STAFF[k]=1});
       IS_CTRL=ro.indexOf("controller")>=0||mr.indexOf("controller")>=0;IS_TRACK=ro.indexOf("track")>=0||mr.indexOf("track")>=0;IS_VOLS=mr.indexOf("volunteers")>=0;
       modeChip();
@@ -10887,7 +10921,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     if(/same password|different from the old/i.test(t)) return "Choose a password you haven’t used here before.";
     return "Something went wrong: "+t}
   function authMainPx(){var h=location.hash;return h==="#admin"?"adm":h==="#race-control"?"rks":h==="#track-manager"?"tms":h==="#workshop-signin"?"wss":h==="#kiosk"?"kis":h==="#volunteers"?"vos":h==="#photographer"?"phs":h==="#teacher"?"tes":h.indexOf("#council")===0?"cos":"acc"}
-  function signOut(){setEditing(false);var was=ME;ME=null;PD.data=null;LOGGED={};
+  function signOut(){setEditing(false);var was=ME;ME=null;PD.data=null;GS.d=null;LOGGED={};
     (was?db.rpc("member_signout").then(function(){},function(){}):USER&&!USER.is_anonymous&&USER.email?db.rpc("admin_signout_log").then(function(){},function(){}):Promise.resolve()).then(function(){return db.auth.signOut()}).then(function(){toast("Signed out")})}
 
   /* ---------- Sign in page (#access): your account and your spaces ---------- */
@@ -10993,7 +11027,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           (e.end_date&&e.end_date!==e.start_date?'<p class="evc-l">Through '+fmtDate(e.end_date,{weekday:"short",month:"short",day:"numeric"})+'</p>':'')+
           '<p class="evc-l">'+(when||d.location?esc([when,d.location].filter(Boolean).join(" · ")):'<span class="evc-miss">No time or place yet</span>')+'</p>'+
           '<div class="evc-chips">'+(filesOf(e.id).length?'<span class="evchip">📎 '+filesOf(e.id).length+' file'+(filesOf(e.id).length===1?'':'s')+'</span>':'')+(e.to_be_confirmed?'<span class="evchip warn">Date not final</span>':'')+(e.published===false?'<span class="evchip off">Hidden from calendar</span>':'<span class="evchip ok">On the calendar</span>')+'</div>'+
-          '<button class="mini" type="button" data-evedit="'+e.id+'">Edit</button></div></article>'}
+          '<div class="row"><button class="mini" type="button" data-evedit="'+e.id+'">Edit</button><button class="mini" type="button" data-evrs="'+e.id+'">Who’s signed up</button></div></div></article>'}
       evCarousel($("#evCar",P),prog,up,card,"Nothing coming up. Add an event with + New event.");
       EVUI.flash=null;
       function form(e){e=e||{};var d=D[e.id]||{},ty=evTypeOf(prog,e.etype)?e.etype:T[0][0],box=$("#evForm",P);
@@ -11042,7 +11076,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(EVUI.goto){var per=evPer($("#evCar",P)),ix=up.map(function(o){return o.id}).indexOf(EVUI.goto);if(ix>=0){EVUI.page[prog]=Math.floor(ix/per);EVUI.flash=EVUI.goto;evCarousel($("#evCar",P),prog,up,card,"")}EVUI.goto=null}
       $("#evNew",P).onclick=function(){form(null)};if(EVUI.autoNew){EVUI.autoNew=false;form(null)}
       if(EVUI.reopen){var ro=all.filter(function(o){return o.id===EVUI.reopen})[0];EVUI.reopen=null;if(ro)form(ro)}
-      P.onclick=function(ev){var b=ev.target.closest&&ev.target.closest("[data-evedit]");if(!b)return;form(all.filter(function(o){return o.id===b.getAttribute("data-evedit")})[0])};
+      P.onclick=function(ev){var rs=ev.target.closest&&ev.target.closest("[data-evrs]");if(rs){var ee=all.filter(function(o){return o.id===rs.getAttribute("data-evrs")})[0];if(ee)qsAdmin(ee.id,ee);return}var b=ev.target.closest&&ev.target.closest("[data-evedit]");if(!b)return;form(all.filter(function(o){return o.id===b.getAttribute("data-evedit")})[0])};
     })}
   function tabEvents(){tabEvPage("programs")}
   function tabRacingEv(){tabEvPage("racing")}
@@ -11786,7 +11820,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function lanesHTML(){return LANES.map(function(l){return '<div class="lane-col"><h3>'+esc(l[0])+'</h3>'+l[1].map(function(c){return '<a class="lane-card" href="'+c[1]+'"><b>'+esc(c[0])+'</b><span>'+esc(c[2])+'</span></a>'}).join("")+'</div>'}).join("")}
   var rl=$("#resLanes"); if(rl) rl.innerHTML=lanesHTML();
   function renderPD(){var box=$("#pdBox");if(!box)return;
-    if(ME&&ME.kind==="family"&&!IS_ADMIN){location.replace(location.pathname+location.search+"#my-dashboard/calendar");return}
+    if((ME&&ME.kind==="family"&&!IS_ADMIN)||(IS_ADMIN&&!ME)){location.replace(location.pathname+location.search+(IS_ADMIN&&!ME?"#my-dashboard/family":"#my-dashboard"));return}
     if(!PD.data){
       if((ME||IS_ADMIN)&&!PD.gal&&!PD.galLoading){PD.galLoading=true;pdGalLoad().then(function(){PD.galLoading=false;if(PD.data)renderPD()})}
       if(!ME&&!IS_ADMIN){if(!box.querySelector("#pdMem")){box.innerHTML='<div class="pd-gate">'+memHTML("pd",{kicker:"Families and crew",title:"Sign in to see dates, times and places",sub:"Use your email and the 4-digit code you picked when you registered.",kind:"family"})+'</div>';bindMem("pd",function(){})}return}
@@ -11816,7 +11850,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
 
   /* ---------- Quick sign up: signed-in families mark who's coming ---------- */
   function qsCount(r){return r?(r.kids||[]).length+(r.adults||0):0}
-  function rsvpQuick(id,btn,done){var e=((PD.data||{}).events||[]).filter(function(x){return x.id===id})[0];if(!e)return;if(btn)btn.disabled=true;
+  function rsvpQuick(id,btn,done){var e=((PD.data||{}).events||[]).concat((GS.d||{}).events||[]).filter(function(x){return x.id===id})[0];if(!e){toast("Couldn’t find that event. Refresh and try again.");return}if(btn)btn.disabled=true;
     db.rpc("rsvp_event",{p_event:e.id,p_kids:(PD.data.kids||[]).slice(),p_adults:1}).then(function(res){if(btn)btn.disabled=false;
       if(res.error){toast(res.error.message||"Couldn’t save your RSVP. Please try again.");return}var v=res.data||{};e.rsvp=v.cancelled?null:{kids:v.kids||[],adults:v.adults||1};
       toast("RSVP confirmed. See you there!");if(done)done()},function(){if(btn)btn.disabled=false;toast("Couldn’t save your RSVP. Please try again.")})}
@@ -11850,7 +11884,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(!k.length&&!ad){err.textContent="Tick at least one kid or add an adult.";err.hidden=false;return}send(k,ad)};
     var c=$("#qsCancel",d);if(c)c.onclick=function(){send([],0)};
     if(!d.open)d.showModal()}
-  function qsAdmin(id){var e=(PD.data.events||[]).filter(function(x){return x.id===id})[0];if(!e)return;var d=qsDlg();
+  function qsAdmin(id,ev){var e=ev||((PD.data||{}).events||[]).filter(function(x){return x.id===id})[0];if(!e)return;var d=qsDlg();
     d.innerHTML=qsTop(e,"Family quick sign ups")+'<div class="q-card"><p class="pd-loading">Loading…</p></div>';if(!d.open)d.showModal();
     db.rpc("admin_event_rsvps",{p_event:id}).then(function(r){var L=r.data||[],box=$(".q-card",d);
       if(r.error){box.innerHTML='<p class="q-err">'+esc(r.error.message)+'</p>';return}
@@ -13827,12 +13861,12 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function fmtTime(iso){return new Date(iso).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
   function renderMe(){var box=$("#meBox");if(!box||hashBase()!=="my-dashboard")return;
     if(!ME){box.__sig="";
-      if(USER&&!USER.is_anonymous&&IS_ADMIN){var kind=(location.hash.split("/")[1]||"family")==="crew"?"crew":"family";if(box.__pv===kind&&box.querySelector(".pv-banner")){if(box.__fpP&&$(".fp",box))fpView(box,box.__fpP,kind);return}box.__pv=kind;drawMe(box,sampleProfile(kind),kind);return}
+      if(USER&&!USER.is_anonymous&&IS_ADMIN){var kind=(location.hash.split("/")[1]||"family")==="crew"?"crew":"family";if(box.__pv===kind&&(box.querySelector(".pv-banner")||box.querySelector(".fp1"))){if(box.__fpP&&$(".fp1",box))fpView(box,box.__fpP,kind);return}box.__pv=kind;drawMe(box,sampleProfile(kind),kind);return}
       box.__pv=null;
       if(USER&&!USER.is_anonymous){box.innerHTML='<div class="me-gate"><p class="me-k">Admin account</p><h2 class="mem-h">You’re signed in as an admin</h2><p class="mem-sub" style="margin:8px 0 14px">Admins work from the Admin portal. Personal dashboards are for families and crew who sign in with a username.</p><a class="btn deep" href="#admin">Open Admin</a></div>';return}
       if(box.querySelector("#meMem"))return;
       box.innerHTML='<div class="me-gate">'+memHTML("me",{kicker:"My dashboard",title:"Sign in",sub:"Families and crew: use your email and your 4-digit code."})+'</div>';bindMem("me",function(){});return}
-    if(box.__fpP&&$(".fp",box)&&box.__fpP.member&&ME&&box.__fpP.member.username===ME.username&&box.__fpMe===ME.id){fpView(box,box.__fpP,false);return}
+    if(box.__fpP&&$(".fp1",box)&&box.__fpP.member&&ME&&box.__fpP.member.username===ME.username&&box.__fpMe===ME.id){fpView(box,box.__fpP,false);return}
     if(box.__busy)return;box.__busy=true;box.__fpMe=ME.id;
     db.rpc("my_profile").then(function(r){box.__busy=false;if(r.error||!r.data){box.innerHTML='<div class="me-gate"><p>Couldn’t load your profile. Refresh to try again.</p></div>';return}drawMe(box,r.data);logView("my-dashboard")});
   }
@@ -13958,61 +13992,62 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       else if(/^[lr]$/i.test(e.key)){sw(/r/i.test(e.key)?1:-1)}};
     var ths=$(".gs-ths",g),sel=$(".gs-th[aria-selected=true]",g);if(ths&&sel)ths.scrollLeft=Math.max(0,sel.offsetLeft-ths.clientWidth/2+sel.clientWidth/2)}
 
-  /* ---------- Family portal: one place for families (dashboard + calendar, forms, gallery, monthly bulletin) ---------- */
-  var FP_NAV=[["dash","Dashboard","M3 11l9-8 9 8v10h-6v-6H9v6H3z"],["calendar","Calendar","M4 5h16v15H4zM4 9h16M8 3v4M16 3v4"],["forms","Forms","M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"],
-    ["gallery","Gallery","M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"],["bulletin","Monthly bulletin","M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"]];
+  /* ---------- Family portal: exactly what a family sees (one page: family, upcoming events, monthly bulletin) ---------- */
+  var FP={pg:0};
   function fpPv(){return IS_ADMIN&&!ME}
-  function fpBase(){return fpPv()?"#my-dashboard/family/":"#my-dashboard/"}
-  function fpCur(){var p=(location.hash||"").split("/"),v=fpPv()?p[2]:p[1];return FP_NAV.some(function(x){return x[0]===v})?v:"dash"}
-  function fpShell(P,m){var init=esc((m.display_name||"?").trim().charAt(0).toUpperCase());
-    return '<div class="fp"><aside class="fp-side"><div class="fp-id"><span class="pf-av" aria-hidden="true">'+init+'</span><div><p class="fp-k">Family portal</p><h2>'+esc(m.display_name)+'</h2></div></div>'+
-      '<nav class="fp-nav" aria-label="Family portal">'+FP_NAV.map(function(x){return '<a href="'+fpBase()+(x[0]==="dash"?"":x[0])+'" data-fpv="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[2]+'"/></svg><span>'+x[1]+'</span></a>'}).join("")+'</nav>'+
-      '<div class="fp-acts"><button class="fp-act" type="button" id="meProf">Profile &amp; settings</button><button class="fp-act" type="button" id="meTools">Toolbox</button><button class="fp-act" type="button" id="meOut">Sign out</button></div></aside>'+
-      '<main class="fp-main" id="fpMain" tabindex="-1"></main></div>'}
+  function fpLast(n){var w=String(n||"").trim().split(/\s+/);return w.length>1?w[w.length-1]:(w[0]||"Your")}
+  function fpActive(P){return (P.recent||[]).some(function(r){return new Date(r.started_at)>new Date(Date.now()-365*864e5)})||(+P.workshops||0)+(+P.race_days||0)+(+P.events||0)>0}
+  function fpShell(P,m){var kids=m.kids||[],act=fpActive(P),fam=fpLast(m.display_name);
+    return '<div class="fp1"><section class="fp-hero"><p class="fp-k">Family portal</p><h1>The '+esc(fam)+' Family</h1>'+
+        '<div class="fp-kids" aria-label="Your racers">'+(kids.length?kids.map(function(k){return '<span class="fp-kid"><span class="pf-av" aria-hidden="true">'+esc(String(k.name||"?").charAt(0).toUpperCase())+'</span><span><b>'+esc(k.name)+'</b><small>'+(k.age?'Age '+esc(k.age)+' · ':'')+(act?'<em class="fp-on">Active</em>':'Not active yet this season')+'</small></span></span>'}).join(""):'<p class="fp-fine">No racers on your profile yet. Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a> and we’ll add them.</p>')+'</div>'+
+        '<div class="fp-btns"><button class="fp-b" type="button" id="meProf" aria-haspopup="dialog">Update my account</button><button class="fp-b" type="button" id="meTools" aria-haspopup="dialog">Library</button>'+
+          '<a class="fp-b" href="mailto:info@flintsoapbox.org?subject='+encodeURIComponent("Forms from the "+fam+" family")+'">Email us a form</a><button class="fp-b" type="button" id="fpPhotos" aria-haspopup="dialog">Photos</button><button class="fp-b ghost" type="button" id="meOut">Sign out</button></div>'+
+        '<div id="ckIn" class="ck-in wait"></div></section>'+
+      '<section class="fp-sec" aria-labelledby="fpEvH"><div class="fp-ch"><h2 id="fpEvH">Upcoming events</h2><div class="fp-pager" id="fpPager"></div></div><div id="fpEv"><p class="pd-loading">Loading…</p></div></section>'+
+      '<section class="fp-sec fp-bul" aria-labelledby="fpBulH"><div id="fpBul"></div></section></div>'}
   function fpWhen(e){return [e.start_time?esc(e.start_time)+(e.end_time?"–"+esc(e.end_time):""):"",e.location?esc(e.location):""].filter(Boolean).join(" · ")}
-  function fpEv(e,full,preview){var going=qsCount(e.rsvp);
-    return '<article class="fp-ev"><div class="fp-date"><span>'+esc(fmtDate(e.start_date,{weekday:"short"}))+'</span><b>'+esc(fmtDate(e.start_date,{day:"numeric"}))+'</b><span>'+esc(fmtDate(e.start_date,{month:"short"}))+'</span></div>'+
-      '<div class="fp-evb"><h3>'+esc(e.title)+'</h3><p>'+(fpWhen(e)||"Time and place to be announced")+(e.end_date&&e.end_date!==e.start_date?' · through '+esc(fmtDate(e.end_date,{month:"short",day:"numeric"})):'')+'</p>'+
-        (full?(e.ages?'<p class="fp-fine">Ages: '+esc(e.ages)+'</p>':'')+(e.notes?'<p class="fp-note">'+esc(e.notes)+'</p>':'')+(e.files&&e.files.length?'<p class="fp-files">'+e.files.map(function(f){return fileOk(f)?'<a '+fileHref(f)+'>'+esc(f.name)+'</a>':''}).join("")+'</p>':''):'')+'</div>'+
-      '<div class="fp-rs">'+(going?'<span class="fp-going">You’re going · '+going+'</span><button class="mini" type="button" data-qs="'+esc(e.id)+'"'+(preview?' disabled':'')+'>Change</button>':'<button class="mini solid" type="button" data-rsvp="'+esc(e.id)+'"'+(preview?' disabled':'')+'>RSVP</button>')+'</div></article>'}
-  function fpBul(mk,full){var notes=(FR.NOTES&&FR.NOTES[mk])||[];
-    return notes.length?notes.map(function(n){return '<div class="fp-bn">'+(n.text?'<p>'+esc(full?n.text:String(n.text).slice(0,260)+(String(n.text).length>260?"…":""))+'</p>':'')+(n.file?'<a class="mini" href="'+esc(n.file)+'" target="_blank" rel="noopener">Download '+esc(n.fname||"the bulletin")+'</a>':'')+'<small>'+esc(n.from||"Flint Racing")+'</small></div>'}).join(""):'<p class="fp-fine">No bulletin posted yet this month.</p>'}
-  function fpView(box,P,preview){var M=$("#fpMain",box);if(!M)return;var v=fpCur(),m=P.member,t=todayISO(),now=new Date(),mk=t.slice(0,7),D=GS.d;
-    $$("[data-fpv]",box).forEach(function(a){if(a.getAttribute("data-fpv")===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-    var wait='<p class="pd-loading">Loading…</p>';
-    if(!D&&v!=="dash"){M.innerHTML=wait;gsLoad().then(function(){fpView(box,P,preview)},function(){M.innerHTML='<p class="pd-loading">Couldn’t load this. Refresh to try again.</p>'});return}
-    var head=function(k,h,sub){return '<header class="fp-head"><p class="fp-k">'+k+'</p><h1>'+h+'</h1>'+(sub?'<p class="fp-sub">'+sub+'</p>':'')+'</header>'},h="";
-    if(v==="dash"){var kids=m.kids||[],act=(P.recent||[]).some(function(r){return new Date(r.started_at)>new Date(Date.now()-365*864e5)})||(+P.workshops||0)+(+P.race_days||0)+(+P.events||0)>0,
-        st=function(n,l){return '<div><b>'+esc(n)+'</b><span>'+esc(l)+'</span></div>'};
-      h=head("Family portal","Welcome, "+esc(firstName(m.display_name)),"Everything for your racers in one place: what’s coming up, forms, photos and the monthly bulletin.")+
-        '<div class="fp-stats">'+st(P.years||0,(P.years===1?"season":"seasons")+" with us")+st(P.workshops||0,"workshops")+st(P.race_days||0,"race days")+st(fmtHrs(P.hours||0),"hours at the shop")+'</div>'+
-        '<section class="fp-card"><h2>Your racers</h2>'+(kids.length?'<div class="fp-kids">'+kids.map(function(k){return '<div class="fp-kid"><span class="pf-av" aria-hidden="true">'+esc(String(k.name||"?").charAt(0).toUpperCase())+'</span><div><b>'+esc(k.name)+'</b><small>'+(k.age?'Age '+esc(k.age)+' · ':'')+(act?'<span class="fp-on">Active in the program</span>':'Not active this season yet')+'</small></div></div>'}).join("")+'</div>':'<p class="fp-fine">No racers listed yet.</p>')+
-          '<p class="fp-fine">Adding a racer or changing details? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></section>'+
-        '<section class="fp-card fp-ck">'+(P.open?'<h2>You’re checked in</h2><p>Since '+fmtTime(P.open.started_at)+'. Check out when you leave so your hours count.</p><button class="btn deep" type="button" id="meClock"'+(preview?' disabled':'')+'>Check out</button>':'<h2>Check in</h2><div id="ckIn" class="ck-in wait"></div>')+'</section>'+
-        '<section class="fp-card"><div class="fp-ch"><h2>Coming up</h2><a class="mini" href="'+fpBase()+'calendar">See the calendar →</a></div><div id="fpUp">'+(D?(D.events.length?D.events.slice(0,3).map(function(e){return fpEv(e,false,preview)}).join(""):'<p class="fp-fine">Nothing on the schedule right now. New dates land here first.</p>'):wait)+'</div></section>'+
-        '<section class="fp-card fp-bul"><div class="fp-ch"><h2>Monthly bulletin · '+esc(now.toLocaleDateString([],{month:"long"}))+'</h2><a class="mini" href="'+fpBase()+'bulletin">Read it →</a></div>'+fpBul(mk,false)+'</section>';
-      M.innerHTML=h;if(!P.open)ckFill(box,P,preview);
-      if(!D)gsLoad().then(function(){if(fpCur()==="dash"&&$("#fpUp",box))fpView(box,P,preview)})}
-    else if(v==="calendar"){var by={};D.events.forEach(function(e){var k=String(e.start_date).slice(0,7);(by[k]=by[k]||[]).push(e)});
-      h=head("Family portal","Calendar","Dates, times and places. Tap RSVP so we know you’re coming.")+(D.events.length?Object.keys(by).sort().map(function(k){return '<section class="fp-card"><h2>'+fmtDate(k+"-01",{month:"long",year:"numeric"})+'</h2>'+by[k].map(function(e){return fpEv(e,true,preview)}).join("")+'</section>'}).join(""):'<section class="fp-card"><p class="fp-fine">Nothing on the schedule right now.</p></section>')+
-        '<p class="fp-fine"><a href="#calendar">Open the full public calendar</a></p>';M.innerHTML=h}
-    else if(v==="forms"){var cats={};D.forms.forEach(function(f){(cats[f.cat]=cats[f.cat]||[]).push(f)});
-      h=head("Family portal","Forms","Registration forms, waivers and permission slips to print or download.")+
-        '<section class="fp-card fp-quick"><button class="fp-q" type="button" data-bw><b>Building Workshop</b><small>Car design, team name &amp; logo, waiver, registration, spirit wear</small></button><a class="fp-q" href="#printables/waivers"><b>Waivers</b><small>One for each racer before race day</small></a><a class="fp-q" href="#printables/permissions"><b>Permission slips</b><small>Field trips, photos and events</small></a></section>'+
-        (D.forms.length?Object.keys(cats).sort().map(function(c){return '<section class="fp-card"><h2>'+esc(c)+'</h2><ul class="fp-list">'+cats[c].map(function(f){return '<li><span class="fp-kind">'+esc(f.kind)+'</span><span><b>'+esc(f.title)+'</b>'+(f.desc?'<small>'+esc(f.desc)+'</small>':'')+'</span><span class="fp-la"><a class="mini" '+fileHref(f)+' download>Download</a></span></li>'}).join("")+'</ul></section>'}).join(""):'<section class="fp-card"><p class="fp-fine">No forms posted yet. Check back before the next event.</p></section>');M.innerHTML=h}
-    else if(v==="gallery"){h=head("Family portal","Gallery","Photos from workshops, events and race days.")+(D.photos.length?D.photos.map(function(a){return '<section class="fp-card"><div class="fp-ch"><h2>'+esc(a.title)+'</h2><small class="fp-fine">'+a.photos.length+' photo'+(a.photos.length===1?'':'s')+(a.date?' · '+esc(fmtDate(a.date,{month:"short",day:"numeric",year:"numeric"})):'')+'</small></div>'+(a.desc?'<p class="fp-fine">'+esc(a.desc)+'</p>':'')+
-        '<div class="fp-ph">'+a.photos.slice(0,24).map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.url)+'" alt="'+esc(p.caption||a.title)+'" loading="lazy"></a>'}).join("")+'</div></section>'}).join(""):'<section class="fp-card"><p class="fp-fine">No photos posted yet. Albums show up here once they’re published.</p></section>');M.innerHTML=h}
-    else{var prev=[1,2,3].map(function(i){var d=new Date(now.getFullYear(),now.getMonth()-i,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}).filter(function(k){return (FR.NOTES&&FR.NOTES[k]||[]).length}),
-        monthEv=D.events.filter(function(e){return String(e.start_date).slice(0,7)===mk});
-      h=head("Family portal","Monthly bulletin · "+esc(now.toLocaleDateString([],{month:"long",year:"numeric"})),"News and reminders from Flint Racing.")+
-        '<section class="fp-card fp-bul">'+fpBul(mk,true)+'</section>'+
-        '<section class="fp-card"><h2>This month</h2>'+(monthEv.length?'<ul class="fp-list">'+monthEv.map(function(e){return '<li><span class="fp-kind">'+esc(fmtDate(e.start_date,{month:"short",day:"numeric"}))+'</span><span><b>'+esc(e.title)+'</b>'+(fpWhen(e)?'<small>'+fpWhen(e)+'</small>':'')+'</span></li>'}).join("")+'</ul>':'<p class="fp-fine">Nothing else scheduled this month.</p>')+'</section>'+
-        prev.map(function(k){return '<details class="fp-card fp-old"><summary><h2>'+fmtDate(k+"-01",{month:"long",year:"numeric"})+'</h2></summary>'+fpBul(k,true)+'</details>'}).join("")+
-        '<p class="fp-fine">Questions? <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a></p>';M.innerHTML=h}
-    $$("[data-rsvp]",M).forEach(function(b){b.onclick=function(){rsvpQuick(b.getAttribute("data-rsvp"),b,function(){fpView(box,P,preview)})}});
-    $$("[data-qs]",M).forEach(function(b){b.onclick=function(){qsOpen(b.getAttribute("data-qs"))}});
-    $$("[data-bw]",M).forEach(function(b){b.onclick=function(){bwOpen()}});
-    var mc=$("#meClock",M);if(mc&&box.__clk)mc.onclick=function(){box.__clk(this,"other")}}
+  function fpCard(e){var going=qsCount(e.rsvp);
+    return '<article class="fp-evc'+(going?' on':'')+'"><div class="fp-date"><span>'+esc(fmtDate(e.start_date,{weekday:"short"}))+'</span><b>'+esc(fmtDate(e.start_date,{day:"numeric"}))+'</b><span>'+esc(fmtDate(e.start_date,{month:"short"}))+'</span></div>'+
+      '<h3>'+esc(e.title)+'</h3><p>'+(fpWhen(e)||"Time and place to be announced")+'</p>'+(e.end_date&&e.end_date!==e.start_date?'<p class="fp-fine">Through '+esc(fmtDate(e.end_date,{month:"short",day:"numeric"}))+'</p>':'')+
+      (e.notes?'<p class="fp-fine">'+esc(String(e.notes).slice(0,140))+(String(e.notes).length>140?'…':'')+'</p>':'')+
+      (e.files&&e.files.length?'<p class="fp-files">'+e.files.map(function(f){return fileOk(f)?'<a '+fileHref(f)+'>'+esc(f.name)+'</a>':''}).join("")+'</p>':'')+
+      '<div class="fp-reg">'+(going?'<span class="fp-going">✓ Registered · you’re expected</span><button class="fp-lnk" type="button" data-qs="'+esc(e.id)+'">Change</button>':'<button class="btn deep" type="button" data-rsvp="'+esc(e.id)+'">Register</button>')+'</div></article>'}
+  function fpBulHTML(){var now=new Date(),mk=todayISO().slice(0,7),notes=(FR.NOTES&&FR.NOTES[mk])||[],D=GS.d,
+      monthEv=D?D.events.filter(function(e){return String(e.start_date).slice(0,7)===mk}):[],
+      prev=[1,2,3].map(function(i){var d=new Date(now.getFullYear(),now.getMonth()-i,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}).filter(function(k){return (FR.NOTES&&FR.NOTES[k]||[]).length}),
+      note=function(n){return '<div class="fp-bn">'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(n.file?'<a class="btn deep" href="'+esc(n.file)+'" target="_blank" rel="noopener">Download '+esc(n.fname||"the bulletin")+'</a>':'')+'<small>'+esc(n.from||"Flint Racing")+'</small></div>'};
+    return '<p class="fp-k">Monthly bulletin</p><h2 id="fpBulH">'+esc(now.toLocaleDateString([],{month:"long",year:"numeric"}))+'</h2>'+
+      (notes.length?notes.map(note).join(""):'<p class="fp-fine">This month’s bulletin is on its way.</p>')+
+      '<h3 class="fp-h3">This month</h3>'+(monthEv.length?'<ul class="fp-mlist">'+monthEv.map(function(e){return '<li><b>'+esc(fmtDate(e.start_date,{month:"short",day:"numeric"}))+'</b><span>'+esc(e.title)+(fpWhen(e)?'<small>'+fpWhen(e)+'</small>':'')+'</span></li>'}).join("")+'</ul>':'<p class="fp-fine">Nothing else on the schedule this month.</p>')+
+      prev.map(function(k){return '<details class="fp-old"><summary>'+fmtDate(k+"-01",{month:"long",year:"numeric"})+' bulletin</summary>'+(FR.NOTES[k]||[]).map(note).join("")+'</details>'}).join("")+
+      '<p class="fp-fine">Questions? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p>'}
+  function fpView(box,P,preview){var M=$(".fp1",box);if(!M)return;var D=GS.d;
+    var bul=$("#fpBul",box);if(bul)bul.innerHTML=fpBulHTML();
+    if(!D){gsLoad().then(function(){if($(".fp1",box))fpView(box,P,preview)},function(){var e=$("#fpEv",box);if(e)e.innerHTML='<p class="fp-fine">Couldn’t load events. Refresh to try again.</p>'});if(!P.open)ckFill(box,P,preview);return}
+    var per=innerWidth<700?1:innerWidth<1000?2:4,ev=D.events,pages=Math.max(1,Math.ceil(ev.length/per));FP.pg=Math.min(FP.pg,pages-1);
+    var list=ev.slice(FP.pg*per,FP.pg*per+per),E=$("#fpEv",box),pg=$("#fpPager",box);
+    E.innerHTML=ev.length?'<div class="fp-evs" style="--n:'+per+'">'+list.map(fpCard).join("")+'</div>':'<p class="fp-fine">Nothing on the schedule right now. New dates show up here first.</p>';
+    pg.innerHTML=pages>1?'<button class="fp-arw" type="button" data-fpg="-1" aria-label="Earlier events"'+(FP.pg?'':' disabled')+'>‹</button><span>'+(FP.pg*per+1)+'–'+Math.min(ev.length,FP.pg*per+per)+' of '+ev.length+'</span><button class="fp-arw" type="button" data-fpg="1" aria-label="Later events"'+(FP.pg<pages-1?'':' disabled')+'>›</button>':'';
+    $$("[data-fpg]",pg).forEach(function(b){b.onclick=function(){FP.pg+=+b.getAttribute("data-fpg");fpView(box,P,preview)}});
+    $$("[data-rsvp]",E).forEach(function(b){b.onclick=function(){if(preview){toast("Preview: families tap Register to sign up. Nothing is saved here.");return}rsvpQuick(b.getAttribute("data-rsvp"),b,function(){fpView(box,P,preview)})}});
+    $$("[data-qs]",E).forEach(function(b){b.onclick=function(){if(preview){toast("Preview: nothing is saved here.");return}qsOpen(b.getAttribute("data-qs"))}});
+    if(!P.open)ckFill(box,P,preview);
+    if(!box.__fpRs){box.__fpRs=1;var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){if($(".fp1",box))fpView(box,box.__fpP||P,preview)},200)})}}
+  /* small pop-up boxes over a blurred page: Library (downloads) and Photos */
+  function fpDlg(id,title,kicker,body){var d=$("#"+id);if(!d){d=document.createElement("dialog");d.id=id;d.className="fp-dlg";d.setAttribute("aria-labelledby",id+"H");document.body.appendChild(d);
+      d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-fpx]"))d.close()})}
+    d.innerHTML='<div class="fp-dtop"><div><p class="fp-k">'+kicker+'</p><h2 id="'+id+'H">'+title+'</h2></div><button class="tb-x" type="button" data-fpx aria-label="Close">×</button></div><div class="fp-dbody">'+body+'</div>';
+    if(!d.open)d.showModal();return d}
+  function fpLib(){var fill=function(){var D=GS.d,cats={};(D?D.forms:[]).forEach(function(f){(cats[f.cat]=cats[f.cat]||[]).push(f)});
+      var d=fpDlg("fpLibDlg","Library","Forms and files",
+        (!D?'<p class="pd-loading">Loading…</p>':Object.keys(cats).length?Object.keys(cats).sort().map(function(c){return '<h3 class="fp-h3">'+esc(c)+'</h3><ul class="fp-files-list">'+cats[c].map(function(f){return '<li><span class="fp-kind">'+esc(f.kind)+'</span><span><b>'+esc(f.title)+'</b>'+(f.desc?'<small>'+esc(f.desc)+'</small>':'')+'</span><a class="mini solid" '+fileHref(f)+' download>Download</a></li>'}).join("")+'</ul>'}).join(""):'<p class="fp-fine">No forms posted right now. Check back before the next event.</p>')+
+        '<div class="fp-send"><b>Sending a form back?</b><span>Take a photo or scan it and email it to us. We keep it private and file it for your family.</span><a class="btn deep" href="mailto:info@flintsoapbox.org?subject='+encodeURIComponent("Forms from the "+fpLast((ME||{}).display_name||"")+" family")+'">Email info@flintsoapbox.org</a></div>'+
+        '<p class="fp-fine"><button class="fp-lnk" type="button" data-bw>Building Workshop: send your car design, team name or logo</button></p>');
+      var bw=$("[data-bw]",d);if(bw)bw.onclick=function(){d.close();bwOpen()}};
+    fill();if(!GS.d)gsLoad().then(function(){var d=$("#fpLibDlg");if(d&&d.open)fill()})}
+  function fpPhotos(){var fill=function(){var D=GS.d;fpDlg("fpPhDlg","Photos","Gallery",
+      !D?'<p class="pd-loading">Loading…</p>':D.photos.length?D.photos.map(function(a){return '<h3 class="fp-h3">'+esc(a.title)+(a.date?' <small>'+esc(fmtDate(a.date,{month:"short",day:"numeric",year:"numeric"}))+'</small>':'')+'</h3><div class="fp-ph">'+a.photos.slice(0,24).map(function(p){return '<a href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.url)+'" alt="'+esc(p.caption||a.title)+'" loading="lazy"></a>'}).join("")+'</div>'}).join(""):'<p class="fp-fine">No photos posted yet. Albums show up here once they’re published.</p>')};
+    fill();if(!GS.d)gsLoad().then(function(){var d=$("#fpPhDlg");if(d&&d.open)fill()})}
   function drawMe(box,P,preview){var m=P.member,fam=m.kind==="family",roles=m.roles||[];
     if(preview)PREVROLES=roles;var sp=MSPACES.filter(function(s){return s[3]()});PREVROLES=null;
     var tiles=[[P.years,(P.years===1?"Season":"Seasons")+" with Flint Racing"],[fmtHrs(P.hours),fam?"Hours at the shop":"Volunteer hours"],[P.workshops,"Workshops"],[P.race_days,"Race days"]];
@@ -14035,9 +14070,12 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         '<div class="me-grid"><div class="me-col"><div class="me-card"><p class="me-k">Your history</p><h2>Recent check-ins</h2>'+(recent?'<ul class="me-list">'+recent+'</ul>':'<p class="me-empty">Nothing yet. Check in the next time you’re at the shop or the track.</p>')+'</div></div>'+
         '<div class="me-col">'+
           (fam?'<div class="me-card"><p class="me-k">Your household</p><h2>Racers</h2>'+(kids?'<div class="me-kids">'+kids+'</div>':'<p class="me-empty">No racers listed.</p>')+'<p class="me-fine">Adding a racer or changing details? Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>':'')+'</div></div>')+pfDlg;
-    box.classList.toggle("ck-on",!fam);box.classList.toggle("fp-on",fam);box.__fpP=fam?P:null;if(fam)fpView(box,P,preview);ckAnimate(box);if(!P.open&&!fam)ckFill(box,P,preview);Promise.resolve().then(gsDraw);$("#meTools",box).onclick=tbOpen;
+    box.classList.toggle("ck-on",!fam);box.classList.toggle("fp-on",fam);box.__fpP=fam?P:null;if(fam)fpView(box,P,preview);ckAnimate(box);if(!P.open&&!fam)ckFill(box,P,preview);Promise.resolve().then(gsDraw);$("#meTools",box).onclick=fam?fpLib:tbOpen;var fph=$("#fpPhotos",box);if(fph)fph.onclick=fpPhotos;
     var cb=$("#ckCodeBtn",box);if(cb)cb.onclick=function(){var on=cb.getAttribute("aria-pressed")!=="true",c=$("#ckCode",box);c.textContent=on?c.getAttribute("data-c"):"••••";cb.setAttribute("aria-pressed",String(on));cb.textContent=on?"Hide":"Show";cb.setAttribute("aria-label",on?"Hide my 4-digit code":"Show my 4-digit code")};
     var pd=$("#meProfDlg",box);$("#meProf",box).onclick=function(){if(pd&&!pd.open)pd.showModal()};if(pd)pd.addEventListener("click",function(e){if(e.target===pd||e.target.closest("[data-pfx]"))pd.close()});
+    if(preview&&fam){$("#meOut").onclick=function(){toast("Preview: this is the family’s Sign out button.")};
+      var pd0=$("#meProfDlg",box);if(pd0)pd0.addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();toast("Preview: nothing is saved here.")},true);
+      var sw0=$("#meEmailOn",box);if(sw0)sw0.disabled=true;var pf0=$("#mePrefs",box);if(pf0)$$("input",pf0).forEach(function(x){x.disabled=true});return}
     if(preview){box.insertAdjacentHTML("afterbegin",'<div class="pv-banner"><div><b>Admin preview · sample '+(fam?"family":"crew member")+'</b><span>This is what '+(fam?"a family":"a crew member with every role")+' sees. The names and numbers are made up; buttons here don’t save anything.</span></div><div class="pv-sw"><a href="#my-dashboard/family"'+(fam?' aria-current="true"':'')+'>Family</a><a href="#my-dashboard/crew"'+(!fam?' aria-current="true"':'')+'>Crew</a></div></div>');
       $$("button,input",box).forEach(function(el){if(!el.closest(".pv-banner")&&!el.closest("#meGarage")&&el.id!=="meTools"&&el.id!=="meProf"&&el.id!=="ckCodeBtn"&&!el.hasAttribute("data-pfx")){el.disabled=true}});$("#meOut").onclick=null;return}
     $("#meOut").onclick=signOut;
@@ -14906,7 +14944,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       if(fl){$$("button",fl).forEach(function(b){b.remove()});fl.insertAdjacentHTML("beforeend",['<button type="button" aria-pressed="true" data-f="">All items</button>'].concat(cats.map(function(c){return '<button type="button" aria-pressed="false" data-f="'+esc(c)+'">'+esc(c)+'</button>'})).join(""));
         $$("button",fl).forEach(function(b){b.onclick=function(){var f=b.getAttribute("data-f");$$("button",fl).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});$$("#spGrid .sp-item").forEach(function(it){it.hidden=!!f&&it.getAttribute("data-cat")!==f})}})}})}
   var EDSUB="previews", PVPATH=0, PVSEL=null, PVW=390;
-  var PVPAGES=[["Families","users","Register, sign in, and the family dashboards",[["#new-profile","Register","The one-time sign-up form"],["#access","Sign in","The car select page"],["#my-dashboard/family","My dashboard","Profile, stats and check-in (sample family)"],["#program-signin","Program Dashboard","Dates, times, places and the bulletin"],["#printables","Flyers & forms","Printables to download"]]],
+  var PVPAGES=[["Families","users","Register, sign in, and the family dashboards",[["#new-profile","Register","The one-time sign-up form"],["#access","Sign in","The car select page"],["#my-dashboard/family","Family portal","Exactly what a family sees (sample family)"],["#printables","Flyers & forms","Printables to download"]]],
     ["Crew & staff","check","Volunteers, workshop crew, teachers and photographers",[["#my-dashboard/crew","My dashboard","Profile with hours (sample crew member)"],["#workshop-signin","Workshop sign-in","Sign families in and count meals"],["#kiosk","Check-in kiosk","Families type their 4-digit code"],["#teacher","Teacher planning","Suggest events and list materials"],["#photographer","Photographer","Upload albums for review"],["#council","Leadership Council","Student council projects, events and posts"],["#crew/sample","Volunteer crew pass","A race-day volunteer’s link (sample)"],["#volunteers","Volunteer lists","Race-day crew and check-in"]]],
     ["Race day","flag","Everything that runs the track on race day",[["#race-control","Race control","Brackets, lights and run times"],["#track-manager","Track operations","Shout-outs, intermissions and ads"],["#race-watch","Live race","What spectators see"]]],
     ["Public site","layout","Pages anyone can visit",[["#home","Homepage","The front door"],["#calendar","Calendar","Dates for the year"],["#donate","Donate","Online giving"],["#printables","Flyers & forms","Printables to download"]]]];
