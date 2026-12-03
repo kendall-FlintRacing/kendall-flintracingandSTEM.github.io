@@ -13,7 +13,7 @@
        inquiries:[{id:"inq-sample",created_at:new Date().toISOString(),first_name:"Sample",last_name:"Family",role:"Parent or guardian",organization:null,
          interests:"Building Workshops",youth_count:2,youth_ages:"9 and 12",message:"This is a sample inquiry so you can see how they look.",email:"sample@example.com",
          phone:null,contact_by:"Email",best_time:"Evening",email_updates:true,status:"new"}]};
-    race(); members(); council(); hoursSeed(); T.council_reports=[]; T.gallery_photos=[]; T.council_task_hours=[]; T.council_service_reports=[]; save();
+    race(); members(); council(); hoursSeed(); T.council_reports=[]; T.gallery_photos=[]; T.council_task_hours=[]; T.council_service_reports=[]; stage4(); save();
   }
   /* Demo race day so the live race page and its controls can be tried.
      Two brackets alternate: Super Stock (double elimination, 6 cars + 2 byes) and Masters (single elimination, 5 cars + 3 byes). */
@@ -110,6 +110,11 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   if(T&&!T.council_reports){T.council_reports=[];save();}
   if(T&&!T.gallery_photos){T.gallery_photos=[];save();}
   if(T&&!T.council_task_hours){T.council_task_hours=[];T.council_service_reports=[];save();}
+  function stage4(){T.council_links=[{id:"lk1",label:"YouTube",url:"https://www.youtube.com/@flintracing",showing:true,sort:0,created_at:new Date().toISOString()}];
+    T.council_profiles=[{member_id:"m5",school:"Southwestern Academy",grade:"10th",racing_number:"07",bio:"I like planning events and filming.",photo_path:null,updated_at:new Date().toISOString()}];
+    T.council_parents=[{id:"pa1",member_id:"m5",name:"Dana Johnson",email:"dana@example.com",relationship:"parent",confirmed_at:new Date().toISOString(),stopped_at:null,created_at:new Date().toISOString(),token:"11111111-1111-1111-1111-111111111111"}];
+    T.council_hours_reports=[];}
+  if(T&&!T.council_links){stage4();save();}
   addEventListener("storage",function(e){if(e.key===KEY)load()});
 
   /* ---- Email (preview): nothing is really sent. Messages land in a pretend "Sent mail" list. ---- */
@@ -272,6 +277,17 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         if(args.p_outcome==="returned"){if(!args.p_note)return R(null,"Add a note so the student knows what to change.");pp.status="returned";pp.admin_note=args.p_note;save();return R(null)}
         var npid=rid();T.council_projects.push({id:npid,title:pp.title,kind:pp.kind,description:pp.activity||null,objective:pp.objective,audience:pp.audience,lead_member:pp.member_id,lead_only:args.p_outcome==="personal",status:"planning",proposal_id:pp.id,funding_goal:0,author_name:pp.author_name,created_at:new Date().toISOString(),updated_at:new Date().toISOString()});
         pp.status=args.p_outcome;pp.project_id=npid;pp.admin_note=args.p_note||null;save();return R(npid)}
+      if(fn==="council_parent_add"){var pm=curM();var mid=args.p_member||(pm&&pm.id);if(!mid)return R(null,"Council members only");if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,24}$/.test(args.p_email||""))return R(null,"Enter a full email address, like name@example.com.");
+        T.council_parents=T.council_parents||[];var np={id:rid(),member_id:mid,name:args.p_name,email:String(args.p_email).toLowerCase(),relationship:args.p_rel||"parent",confirmed_at:null,stopped_at:null,invited_at:new Date().toISOString(),created_at:new Date().toISOString(),token:"22222222-2222-2222-2222-"+String(Date.now()).slice(-12)};T.council_parents.push(np);save();return R(np.id)}
+      if(fn==="council_parent_resend"){return R(null)}
+      if(fn==="council_parent_link"){var pp=(T.council_parents||[]).filter(function(x){return x.token===args.p_token})[0];if(!pp)return R(null);if(args.p_go){if(args.p_action==="confirm"){pp.confirmed_at=pp.confirmed_at||new Date().toISOString();pp.stopped_at=null}else pp.stopped_at=new Date().toISOString();save()}
+        return R({email:pp.email,confirmed:!!pp.confirmed_at,stopped:!!pp.stopped_at})}
+      if(fn==="council_month_submit"||fn==="council_month_review"){var m0=String(args.p_month).slice(0,7),inM=function(d){return String(d||"").slice(0,7)===m0};T.council_hours_reports=T.council_hours_reports||[];
+        var hr=T.council_hours_reports.filter(function(x){return x.month===m0+"-01"})[0];
+        if(fn==="council_month_submit"){if(!hr){hr={month:m0+"-01"};T.council_hours_reports.push(hr)}hr.status="submitted";hr.submitted_by="Ava Johnson";hr.submitted_at=new Date().toISOString();hr.review_note=null;save();return R(null)}
+        if(!hr)return R(null,"That report hasn’t been submitted.");
+        if(args.p_ok){(T.council_attendance||[]).forEach(function(a){if(a.status==="pending"&&a.confirmed_by&&inM(a.session_date)){a.status="verified";a.verified_by="Test admin"}});(T.council_task_hours||[]).forEach(function(x){if(x.status==="confirmed"&&inM(x.week_of))x.status="verified"});hr.status="approved"}
+        else{if(!args.p_note)return R(null,"Add a note saying what to fix.");hr.status="returned";hr.review_note=args.p_note}save();return R(null)}
       if(fn==="council_meeting_checkin"){var mm2=(T.council_meetings||[]).filter(function(x){return x.id===args.p_meeting})[0];if(!mm2)return R(null,"Meeting not found");T.council_attendance=T.council_attendance||[];
         var ea=T.council_attendance.filter(function(a){return a.member_id===args.p_member&&a.source==="meeting"&&a.ref_id===args.p_meeting})[0];
         var row={member_id:args.p_member,source:"meeting",ref_id:args.p_meeting,kind:"meeting",session_date:mm2.meeting_date,title:mm2.title,hours:args.p_there?(+mm2.hours||1):0,status:args.p_there?"pending":"absent",confirmed_by:args.p_there?"Note keeper":null};
