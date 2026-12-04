@@ -5062,6 +5062,15 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .ap-set textarea{min-height:96px}
 .mb-app{padding:10px 12px;border-left:3px solid #d61f26;background:rgba(214,31,38,.05);border-radius:6px}.mb-appm{margin:4px 0 8px;font-size:.85rem;opacity:.8}.mb-appq{margin:0 0 8px;white-space:pre-line}.mb-appq i{display:block;font-style:normal;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
 @media (max-width:640px){.ap-2,.ap-3{grid-template-columns:1fr}}
+/* dashboard programs & resources; calendar RSVP / admin headcount */
+.fp-pr{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.fp-links{list-style:none;margin:0;padding:0;display:grid;gap:6px}.fp-links a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0a0e14;color:#e6ecf4;text-decoration:none;font-weight:600}
+.fp-links a:hover{border-color:#ff3b3b;color:#fff}.fp-links a span{color:#ff6b6b}
+@media (max-width:700px){.fp-pr{grid-template-columns:1fr}}
+.ev-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0}
+.ev-rsb{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:#d61f26;color:#fff;font:700 .88rem/1 var(--body);cursor:pointer}.ev-rsb.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.ev-ok{font-weight:700;color:#1f9d55}.cal-page .ev-ok{color:#7ee2a8}
+.ev-adm{padding:8px 10px;border:1px dashed rgba(245,184,46,.6);border-radius:8px}.ev-adm small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ev-hc b{font-size:1.1em}
 /* ===== Council v2 (Dec 2026): side menu, page header, calendar RSVPs, advisor notes, collapsible sections ===== */
 #coBox .cx2{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
 #coBox .co-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border:1px solid rgba(255,59,59,.3);border-radius:14px;background:linear-gradient(180deg,#0d131d,#070a10);box-shadow:0 0 22px rgba(255,59,59,.12)}
@@ -7139,6 +7148,17 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   function dblock(e){var a=pd(e.d);
     if(!e.e) return '<div class="dblock"><span class="m">'+MON[a.getMonth()].slice(0,3)+'</span><span class="d">'+a.getDate()+'</span><span class="w">'+DOW[a.getDay()]+'</span></div>';
     var b=pd(e.e); return '<div class="dblock range"><span class="m">'+MON[a.getMonth()].slice(0,3)+'</span><span class="d">'+a.getDate()+'–'+b.getDate()+'</span><span class="w">'+DOW[a.getDay()]+'–'+DOW[b.getDay()]+'</span></div>'}
+  /* Signed-in participants RSVP; only admins see the projected headcount; the public sees the sign-up link (helpers come from the main script through FR_CAL) */
+  function calAct(e){var C=window.FR_CAL,D=C&&C.data(),x=D&&e.id?(D.events||[]).filter(function(v){return v.id===e.id})[0]:null,H=function(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+    if(C&&C.admin()){var g=x&&x.going,n=g?(+g.kids||0)+(+g.adults||0):0;return '<p class="ev-act ev-adm"><span class="ev-hc" title="Only admins see this">'+(x?'Headcount <b>'+n+'</b>'+(g?' · '+g.families+' famil'+(g.families===1?'y':'ies')+', '+g.kids+' kid'+(g.kids===1?'':'s')+', '+g.adults+' adult'+(g.adults===1?'':'s'):''):(D?'Not open for RSVP':'Loading headcount…'))+'</span>'+(x?'<button class="ev-rsb" type="button" data-hc="'+H(e.id)+'">Who’s signed up</button>':'')+'<small>Admins only</small></p>'}
+    if(C&&C.me()){if(!x)return D?'':'<p class="ev-act"><span class="ev-hc">Loading…</span></p>';var mine=C.count(x.rsvp);
+      return '<p class="ev-act">'+(mine?'<span class="ev-ok">✓ You’re on the list</span><button class="ev-rsb ghost" type="button" data-rq="'+H(e.id)+'">Change</button>':'<button class="ev-rsb" type="button" data-rsvp="'+H(e.id)+'">RSVP</button>')+'</p>'}
+    return '<p class="ev-act"><a class="ev-reg" href="#new-profile">Register with Flint Racing and STEM for details</a></p>'}
+  function calBind(){var L=document.getElementById("listOut"),C=window.FR_CAL;if(!L||!C)return;var q=function(sel){return [].slice.call(L.querySelectorAll(sel))};
+    q("[data-rsvp]").forEach(function(b){b.onclick=function(){C.rsvp(b.getAttribute("data-rsvp"),b,function(){renderCal()})}});
+    q("[data-rq]").forEach(function(b){b.onclick=function(){C.change(b.getAttribute("data-rq"))}});
+    q("[data-hc]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-hc"),D=C.data(),x=D&&(D.events||[]).filter(function(v){return v.id===id})[0];C.who(id,x)}});
+    if((C.admin()||C.me())&&!C.data()&&!calBind.busy){calBind.busy=1;C.load().then(function(){calBind.busy=0;if((location.hash||"").indexOf("#calendar")===0)renderCal()},function(){calBind.busy=0})}}
   function renderCal(){
     $("#fq").value=cs.q; $("#fm").value=cs.m; $("#ft").value=cs.k;
     var list=cs.view==="list";
@@ -7151,9 +7171,9 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
       var html="",last="";
       evs.forEach(function(e){var mk=e.d.slice(0,7);
         if(mk!==last){if(last)html+='</div>';var p=mk.split("-");html+='<div class="month-group"><h2>'+MON[+p[1]-1]+' '+p[0]+'</h2>';last=mk}
-        html+='<article class="ev">'+dblock(e)+'<div><h3>'+e.t+'</h3><p class="meta"><span class="tag '+e.k+'">'+KIND[e.k]+'</span>'+(e.tbc?'<span class="tag tbc">To be confirmed</span>':'')+'<a class="ev-reg" href="#new-profile">Register with Flint Racing and STEM for details</a></p></div></article>';
+        html+='<article class="ev">'+dblock(e)+'<div><h3>'+e.t+'</h3><p class="meta"><span class="tag '+e.k+'">'+KIND[e.k]+'</span>'+(e.tbc?'<span class="tag tbc">To be confirmed</span>':'')+'</p>'+calAct(e)+'</div></article>';
       });
-      $("#listOut").innerHTML=html+'</div>';
+      $("#listOut").innerHTML=html+'</div>';calBind();
     } else {
       if(cs.m){var p=cs.m.split("-");cur=new Date(+p[0],+p[1]-1,1)}
       var y=cur.getFullYear(),m=cur.getMonth(); $("#mTitle").textContent=MON[m]+" "+y;
@@ -13408,6 +13428,8 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   /* ---------- Family portal: exactly what a family sees (one page: family, upcoming events, monthly bulletin) ---------- */
   var FP={pg:0};
   function fpPv(){return IS_ADMIN&&!ME}
+  window.FR_CAL={data:function(){return GS.d},load:function(){return gsLoad()},me:function(){return !!ME},admin:function(){return !!IS_ADMIN},count:function(r){return qsCount(r)},
+    rsvp:function(id,b,cb){rsvpQuick(id,b,cb)},change:function(id){qsOpen(id)},who:function(id,x){qsAdmin(id,x)}};
   function fpLast(n){var w=String(n||"").trim().split(/\s+/);return w.length>1?w[w.length-1]:(w[0]||"Your")}
   function fpActive(P){return (P.recent||[]).some(function(r){return new Date(r.started_at)>new Date(Date.now()-365*864e5)})||(+P.workshops||0)+(+P.race_days||0)+(+P.events||0)>0}
   function fpIsCouncil(P,preview){return preview?preview==="council":hasRole("council")}
@@ -13417,12 +13439,15 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       '<section class="fp-hero"><p class="fp-k">'+(isFam?'Family portal':co?'Student Leadership Council · My dashboard':'My dashboard')+'</p><h1>'+(isFam?'The '+esc(fam)+' Family':esc(m.display_name))+'</h1>'+
         '<div class="fp-kids" aria-label="'+(isFam?'Your racers':'You')+'">'+(!isFam?'<span class="fp-kid"><span class="pf-av" aria-hidden="true">'+esc(String(m.display_name||"?").charAt(0).toUpperCase())+'</span><span><b>'+esc(m.display_name)+'</b><small>'+(co?'<em class="fp-on">Leadership Council</em>':act?'<em class="fp-on">Active</em>':'Participant')+'</small></span></span>':kids.length?kids.map(function(k){return '<span class="fp-kid"><span class="pf-av" aria-hidden="true">'+esc(String(k.name||"?").charAt(0).toUpperCase())+'</span><span><b>'+esc(k.name)+'</b><small>'+(k.age?'Age '+esc(k.age)+' · ':'')+(act?'<em class="fp-on">Active</em>':'Not active yet this season')+'</small></span></span>'}).join(""):'<p class="fp-fine">No racers on your profile yet. Email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a> and we’ll add them.</p>')+'</div>'+
         '<div class="fp-btns"><button class="fp-b" type="button" id="meProf" aria-haspopup="dialog">Update my account</button><button class="fp-b" type="button" id="meTools" aria-haspopup="dialog">Library</button>'+
-          '<a class="fp-b" href="mailto:info@flintsoapbox.org?subject='+encodeURIComponent("Forms from the "+fam+" family")+'">Email us a form</a><button class="fp-b" type="button" id="fpPhotos" aria-haspopup="dialog">Photos</button><button class="fp-b ghost" type="button" id="meOut">Sign out</button></div>'+
+          '<a class="fp-b" href="mailto:info@flintsoapbox.org?subject='+encodeURIComponent("Forms from the "+fam+" family")+'">Email us a form</a><a class="fp-b" href="#calendar">Calendar</a><button class="fp-b" type="button" id="fpPhotos" aria-haspopup="dialog">Photos</button><button class="fp-b ghost" type="button" id="meOut">Sign out</button></div>'+
         (isFam?'<div class="fp-lead"><a class="fp-b lead" href="#new-profile/council">Sign up for the Student Leadership Program</a><small>Leadership is for students 13 and up. Your student signs up with their own email, and we email you the parent permission form.</small></div>':'')+
         (tools.length?'<div class="fp-tools"><span>Your tools</span>'+tools.map(function(x){return '<a href="'+x[0]+'" title="'+esc(x[2])+'">'+esc(x[1])+'</a>'}).join("")+'</div>':'')+
         '<div id="ckIn" class="ck-in wait"></div></section>'+
       (co?'<section class="fp-sec fp-co" id="fpCo" aria-label="Leadership Council this week"><p class="pd-loading">Loading your council week…</p></section>':'')+
-      '<section class="fp-sec" aria-labelledby="fpEvH"><div class="fp-ch"><h2 id="fpEvH">Upcoming events</h2><div class="fp-pager" id="fpPager"></div></div><div id="fpEv"><p class="pd-loading">Loading…</p></div></section>'+
+      '<section class="fp-sec" aria-labelledby="fpPrH"><div class="fp-ch"><h2 id="fpPrH">Programs &amp; resources</h2><a class="btn deep" href="#calendar">Open the calendar</a></div>'+
+        '<div class="fp-pr"><div><h3 class="fp-h3">Programs</h3><ul class="fp-links">'+[["#building-workshops","Building Workshops"],["#seasonal-workshops","Seasonal Workshops"],["#stem-camps","STEM Camps"],["#leadership-council","Leadership Council"],["#fun-runs","Fun Runs"],["#sanctioned-racers","Sanctioned Racing"],["#racing","Annual Soap Box Derby"],["#rally","Rally Racing"]].map(function(x){return '<li><a href="'+x[0]+'">'+esc(x[1])+'<span aria-hidden="true">→</span></a></li>'}).join("")+'</ul></div>'+
+        '<div><h3 class="fp-h3">Resources</h3><ul class="fp-links">'+[["#parent-resources","Parent Resources"],["#forms","Registration Forms"],["#printables","Forms & Flyers"],["#resources","Program Resources"],["#rules","Rules & Guidelines"],["#race-board","Practice Times"]].map(function(x){return '<li><a href="'+x[0]+'">'+esc(x[1])+'<span aria-hidden="true">→</span></a></li>'}).join("")+'</ul></div></div>'+
+        '<p class="fp-fine">Dates, times and RSVPs are on the calendar.</p></section>'+
       '<section class="fp-sec fp-bul" aria-labelledby="fpBulH"><div id="fpBul"></div></section></div>'}
   function fpWhen(e){return [e.start_time?esc(e.start_time)+(e.end_time?"–"+esc(e.end_time):""):"",e.location?esc(e.location):""].filter(Boolean).join(" · ")}
   function fpCard(e){var going=qsCount(e.rsvp);
@@ -13456,13 +13481,6 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function fpView(box,P,preview){var M=$(".fp1",box);if(!M)return;var D=GS.d;fpCouncil(box,preview);
     var bul=$("#fpBul",box);if(bul)bul.innerHTML=fpBulHTML();
     if(!D){gsLoad().then(function(){if($(".fp1",box))fpView(box,P,preview)},function(){var e=$("#fpEv",box);if(e)e.innerHTML='<p class="fp-fine">Couldn’t load events. Refresh to try again.</p>'});if(!P.open)ckFill(box,P,preview);return}
-    var per=innerWidth<700?1:innerWidth<1000?2:4,ev=D.events,pages=Math.max(1,Math.ceil(ev.length/per));FP.pg=Math.min(FP.pg,pages-1);
-    var list=ev.slice(FP.pg*per,FP.pg*per+per),E=$("#fpEv",box),pg=$("#fpPager",box);
-    E.innerHTML=ev.length?'<div class="fp-evs" style="--n:'+per+'">'+list.map(fpCard).join("")+'</div>':'<p class="fp-fine">Nothing on the schedule right now. New dates show up here first.</p>';
-    pg.innerHTML=pages>1?'<button class="fp-arw" type="button" data-fpg="-1" aria-label="Earlier events"'+(FP.pg?'':' disabled')+'>‹</button><span>'+(FP.pg*per+1)+'–'+Math.min(ev.length,FP.pg*per+per)+' of '+ev.length+'</span><button class="fp-arw" type="button" data-fpg="1" aria-label="Later events"'+(FP.pg<pages-1?'':' disabled')+'>›</button>':'';
-    $$("[data-fpg]",pg).forEach(function(b){b.onclick=function(){FP.pg+=+b.getAttribute("data-fpg");fpView(box,P,preview)}});
-    $$("[data-rsvp]",E).forEach(function(b){b.onclick=function(){if(preview){toast("Preview: families tap Register to sign up. Nothing is saved here.");return}rsvpQuick(b.getAttribute("data-rsvp"),b,function(){fpView(box,P,preview)})}});
-    $$("[data-qs]",E).forEach(function(b){b.onclick=function(){if(preview){toast("Preview: nothing is saved here.");return}qsOpen(b.getAttribute("data-qs"))}});
     if(!P.open)ckFill(box,P,preview);
     if(!box.__fpRs){box.__fpRs=1;var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){if($(".fp1",box))fpView(box,box.__fpP||P,preview)},200)})}}
   /* small pop-up boxes over a blurred page: Library (downloads) and Photos */
