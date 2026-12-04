@@ -5273,6 +5273,16 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .pa-was{margin:0;padding:8px 10px;border-radius:6px;font-weight:600}.pa-was.ok{background:#e3f6ea;color:#17673a}.pa-was.no{background:#ffe4e7;color:#a10f24}
 #coBox .co-pstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px;color:#c9d3e2}#coBox .co-pstats b{color:#fff;font:italic 800 1.3rem/1 var(--display);margin-right:4px}
 #coBox .co-ok{color:#7ee2a8}#coBox .co-permf{display:grid;gap:10px}#coBox .co-permf textarea{min-height:260px;line-height:1.5}#coBox .co-permsend{align-items:center;flex-wrap:wrap;gap:10px}
+/* file review tray + removable picks */
+#coBox .co-stage{display:grid;gap:8px;margin:10px 0;padding:12px;border:1px dashed rgba(255,197,49,.55);border-radius:10px;background:#0b1017}
+#coBox .co-stgh{margin:0;color:#ffc531;font:700 .72rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase}
+#coBox .co-stage ul,#coBox .co-picked{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#coBox .co-stage li,#coBox .co-picked li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:#070b11}
+#coBox .co-stage li>span:nth-child(2),#coBox .co-picked li>span{flex:1;min-width:0}#coBox .co-stage b{display:block;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#coBox .co-stage small,#coBox .co-picked small{color:#8fa0b8}
+#coBox .co-stage li.bad{outline:1px solid #ff3b3b}#coBox .co-stage li.bad small{color:#ff9a9c}
+#coBox .co-stgk{min-width:46px;padding:3px 6px;border-radius:5px;border:1px solid rgba(143,160,184,.3);text-align:center;font:700 .62rem/1.2 var(--body);color:#c9d3e2}
+#coBox .co-chipw{display:inline-flex;align-items:center;gap:2px}
+.bw-pickacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -12656,7 +12666,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         fs=D.files.filter(function(f){return f.task_id===t.id}),ns=(D.task_notes||[]).filter(function(n){return n.task_id===t.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1}),late=!t.done&&t.due_date&&t.due_date<t0,
         meta=[t.assignee_member?esc(coName(t.assignee_member)):"Anyone",t.due_date?'<span class="'+(late?"co-late":"")+'">Due '+fmtDate(t.due_date)+'</span>':"",showProj&&p?esc(p.title):"",t.done&&t.done_by?"✓ "+esc(t.done_by):""].filter(Boolean).join(" · ");
       return '<li class="co-td'+(t.done?" done":"")+'" data-tdrop="'+t.id+'"><details'+(CO.tOpen===t.id?" open":"")+'><summary><span class="co-tck'+(t.done?" y":"")+'" aria-hidden="true"></span><span class="co-tdt"><b>'+esc(t.title)+'</b><small>'+meta+'</small></span><span class="co-tdc">'+fs.length+' file'+(fs.length===1?"":"s")+' · '+ns.length+' note'+(ns.length===1?"":"s")+'</span></summary>'+
-        '<div class="co-tdb"><p class="co-tdh">Attachments</p><div class="co-chips">'+fs.map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'<button class="co-chip co-chip-add" type="button" data-tup="'+t.id+'">+ Upload</button></div>'+
+        '<div class="co-tdb"><p class="co-tdh">Attachments</p><div class="co-chips">'+fs.map(function(f){return '<span class="co-chipw">'+(f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>')+(coCanDelFile(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete '+esc(f.title)+'">×</button>':'')+'</span>'}).join("")+'<button class="co-chip co-chip-add" type="button" data-tup="'+t.id+'">+ Upload</button></div>'+
         '<p class="co-tdh">Notes</p>'+ns.map(function(n){return '<p class="co-tdn"><b>'+esc(n.author_name||"")+':</b> '+coText(n.body)+' <small>'+coAgo(n.created_at)+'</small></p>'}).join("")+
         '<form class="co-add" data-tnote="'+t.id+'" novalidate><input type="text" maxlength="1000" placeholder="Leave a note for the team" aria-label="Note"><button class="mini" type="submit">Post</button></form>'+
         (can?'<div class="row"><button class="mini'+(t.done?'':' solid')+'" type="button" data-tdone="'+t.id+'">'+(t.done?"Mark not done":"Mark complete")+'</button>'+(t.project_id?'<small class="rk-fine">A Co-President confirms it at the next meeting.</small>':'')+'</div>':'')+'</div></details></li>'};
@@ -12668,9 +12678,21 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     $$("[data-tnote]",M).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var v=$("input",f).value.trim();if(!v){toast("Write the note first.");return}
       db.from("council_task_notes").insert(Object.assign({task_id:f.getAttribute("data-tnote"),body:v},coStamp())).then(function(x){coDone(x,"Note posted")})}});
     $$("[data-tup]",M).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-tup"),t=CO.D.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
-      coPick(null,true,function(files){toast("Uploading…");coUpload(files,"files/"+(t.project_id||"tasks")).then(function(done){if(!done.length)return;
+      coStage(b,null,true,"Upload",function(files){toast("Uploading…");coUpload(files,"files/"+(t.project_id||"tasks")).then(function(done){if(!done.length)return;
         db.from("council_files").insert(done.map(function(u){return Object.assign({folder:coFolderOf(u.mime,u.name),title:u.name,path:u.path,mime:u.mime,size:u.size,url:null,project_id:t.project_id||null,task_id:t.id},coStamp())})).then(function(x){coDone(x,done.length+" attached")})})})}});
     coSignGrid(M,[])}
+  /* Pick files, then review them before they upload: remove any, choose different ones, then Upload */
+  function coStage(anchor,accept,multi,sendLabel,onSend){coPick(accept,multi,function(files){
+    var tray=anchor.__tray;if(!tray||!tray.isConnected){tray=document.createElement("div");tray.className="co-stage";tray.setAttribute("role","group");tray.setAttribute("aria-label","Files ready to upload");anchor.insertAdjacentElement("afterend",tray);anchor.__tray=tray;tray.__f=[]}
+    tray.__f=multi?tray.__f.concat(files).slice(0,20):files.slice(0,1);
+    var draw=function(){var F=tray.__f;if(!F.length){tray.remove();anchor.__tray=null;anchor.focus();return}
+      tray.innerHTML='<p class="co-stgh">Ready to upload · check them first</p><ul>'+F.map(function(f,i){var big=f.size>50*1048576;return '<li'+(big?' class="bad"':'')+'><span class="co-stgk">'+esc(coFolderOf(f.type,f.name).slice(0,5).toUpperCase())+'</span><span><b>'+esc(f.name)+'</b><small>'+(f.size/1048576).toFixed(1)+' MB'+(big?' · too big (50 MB max)':'')+'</small></span><button class="co-x" type="button" data-stx="'+i+'" aria-label="Remove '+esc(f.name)+'">×</button></li>'}).join("")+'</ul>'+
+        '<div class="row"><button class="mini solid" type="button" data-stgo>'+esc(sendLabel||"Upload")+(F.length>1?' '+F.length+' files':'')+'</button><button class="mini" type="button" data-stmore>'+(multi?"Add more":"Choose a different file")+'</button><button class="mini" type="button" data-stno>Cancel</button></div>';
+      $$("[data-stx]",tray).forEach(function(b){b.onclick=function(){tray.__f.splice(+b.getAttribute("data-stx"),1);draw()}});
+      $("[data-stno]",tray).onclick=function(){tray.__f=[];draw()};
+      $("[data-stmore]",tray).onclick=function(){coStage(anchor,accept,multi,sendLabel,onSend)};
+      $("[data-stgo]",tray).onclick=function(){var ok=tray.__f.filter(function(f){return f.size<=50*1048576});if(!ok.length){toast("Those files are over 50 MB. Remove them or choose smaller ones.");return}this.disabled=true;tray.remove();anchor.__tray=null;onSend(ok)}};
+    draw()})}
   function coFolderOf(mime,name){mime=mime||"";return /^image\//.test(mime)?"photos":/^video\//.test(mime)?"videos":/presentation|powerpoint|keynote/i.test(mime)||/\.(pptx?|key|odp)$/i.test(name||"")?"slides":"docs"}
   function coBindTasks(M){$$("[data-task] input[type=checkbox]",M).forEach(function(c){c.onchange=function(){var id=c.closest("[data-task]").getAttribute("data-task");
       db.from("council_tasks").update({done:c.checked,done_at:c.checked?new Date().toISOString():null,done_by:c.checked?crewName():null}).eq("id",id).then(function(x){coDone(x,c.checked?"Checked off · +10 XP":"Unchecked")})}});
@@ -13108,7 +13130,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       '<p class="rk-fine">Up to 50 MB per file. For longer videos, upload to YouTube or Google Drive and add the link.</p></div>'}
   function coBindFileAdd(M,px,base0){var up=$("#"+px+"Up",M),ln=$("#"+px+"Ln",M),fold=function(){var s=$("#"+px+"Fold",M);return s?s.value:null},pj=$("#"+px+"Proj",M),base=base0;
     if(pj){base=Object.assign({},base0);Object.defineProperty(base,"project_id",{enumerable:true,get:function(){return pj.value||null}})}
-    if(up)up.onclick=function(){coPick(null,true,function(files){toast("Uploading "+files.length+" file"+(files.length===1?"":"s")+"…");
+    if(up)up.onclick=function(){coStage(up,null,true,"Upload",function(files){toast("Uploading "+files.length+" file"+(files.length===1?"":"s")+"…");
       coUpload(files,"files/"+(base.project_id||fold()||"docs")).then(function(done){if(!done.length)return;
         db.from("council_files").insert(done.map(function(u){var fo=fold()||coFolderOf(u.mime,u.name);if(fo==="docs"&&coFolderOf(u.mime,u.name)==="slides")fo="slides";
           if(fo==="docs"&&/^image\//.test(u.mime))fo="photos";if(fo==="docs"&&/^video\//.test(u.mime))fo="videos";
@@ -13118,16 +13140,17 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function coFileGrid(list){var D=CO.D;if(!list.length)return '<p class="rk-fine">Nothing here yet.</p>';
     list=list.slice().sort(function(a,b){return a.created_at<b.created_at?1:-1});
     var media=list.filter(function(f){return f.path&&(coIsImg(f)||coIsVid(f))}),other=list.filter(function(f){return media.indexOf(f)<0});
-    function canDel(f){var p=f.project_id&&D.projects.filter(function(x){return x.id===f.project_id})[0];return coPres()||coOwn(f)||(p&&coEditP(p))}
+    var canDel=coCanDelFile;
     return (media.length?'<div class="co-media">'+media.map(function(f){return '<figure data-file="'+f.id+'">'+(coIsImg(f)?'<img data-src="'+esc(f.path)+'" alt="'+esc(f.title)+'" loading="lazy">':'<video data-src="'+esc(f.path)+'" controls preload="metadata"></video>')+
         '<figcaption><span>'+esc(f.title)+'</span><span class="co-fa"><button class="mini" type="button" data-fget="'+f.id+'">Download</button>'+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></figcaption></figure>'}).join("")+'</div>':'')+
       (other.length?'<ul class="co-tasks co-files">'+other.map(function(f){var fo=(CO_FOLD.filter(function(x){return x[0]===f.folder})[0]||[0,""])[1];
         return '<li data-file="'+f.id+'"><span><b>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':esc(f.title))+'</b><small>'+esc(fo)+(f.size?' · '+(f.size/1048576).toFixed(1)+' MB':'')+' · '+esc(f.author_name||"")+' · '+coAgo(f.created_at)+'</small></span><span class="co-fa">'+(f.path?'<button class="mini" type="button" data-fget="'+f.id+'">Download</button>':'')+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></li>'}).join("")+'</ul>':'')}
+  function coCanDelFile(f){var D=CO.D,p=f.project_id&&D.projects.filter(function(x){return x.id===f.project_id})[0];return IS_ADMIN||coPres()||coOwn(f)||!!(p&&coEditP(p))}
   function coSignGrid(M,list){coSigned($$("[data-src]",M).map(function(e){return e.getAttribute("data-src")})).then(function(U){$$("[data-src]",M).forEach(function(e){var u=U[e.getAttribute("data-src")];if(u)e.src=u})});
     $$("[data-fget]",M).forEach(function(b){b.onclick=function(){var f=CO.D.files.filter(function(x){return x.id===b.getAttribute("data-fget")})[0];if(!f)return;
       db.storage.from("council-files").createSignedUrl(f.path,600,{download:f.title}).then(function(r){var u=r&&r.data&&r.data.signedUrl;if(!u){toast("Couldn’t get that file.");return}var a=document.createElement("a");a.href=u;a.download=f.title;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()})}});
     $$("[data-fdl]",M).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;var f=CO.D.files.filter(function(x){return x.id===b.getAttribute("data-fdl")})[0];if(!f)return;
-      db.from("council_files").delete().eq("id",f.id).then(function(x){if(okToast(x,"Deleted")){if(f.path)db.storage.from("council-files").remove([f.path]).then(function(){},function(){});renderCO(true)}})}})}
+      db.from("council_files").delete().eq("id",f.id).then(function(x){if(okToast(x,"File removed")){if(f.path)db.storage.from("council-files").remove([f.path]).then(function(){},function(){});renderCO(true)}})}})}
   function coNear(a,b){if(a.indexOf(b)===0||b.indexOf(a)===0)return true;if(Math.abs(a.length-b.length)>1||b.length<3)return false;var i=0,j=0,m=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{m++;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return m+(a.length-i)+(b.length-j)<=1}
   function coFiles(M){var D=CO.D,fo=CO.folder,q=(CO.libQ||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean),so=CO.libS||"new",
@@ -13153,7 +13176,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       '<fieldset class="co-plat"><legend>Where?</legend>'+CO_PLAT.map(function(p){return '<label class="rk-radio"><input type="checkbox" value="'+p+'"'+(p==="Instagram"||p==="Facebook"?" checked":"")+'> '+p+'</label>'}).join("")+'</fieldset>'+
       '<div class="rk-form"><label class="f">Post on (suggested)<input type="date" data-k="post_on"></label><label class="f">About a project <small>(optional)</small><select data-k="project_id"><option value="">None</option>'+D.projects.map(function(p){return '<option value="'+p.id+'">'+esc(p.title)+'</option>'}).join("")+'</select></label>'+
       '<label class="f">Link <small>(optional)</small><input type="url" data-k="link" placeholder="https://…"></label></div>'+
-      '<div class="row"><button class="mini" type="button" id="coSMedia">Add photos or video</button><span class="rk-fine" id="coSMn"></span></div>'+
+      '<div class="row"><button class="mini" type="button" id="coSMedia">Add photos or video</button></div><ul class="co-picked" id="coSMn" aria-live="polite"></ul>'+
       '<label class="rk-radio co-rel"><input type="checkbox" id="coSRel"> Everyone recognizable in these photos or videos has a photo release on file.</label>'+
       '<div class="row"><button class="mini" type="submit" data-to="idea">Save as idea</button><button class="mini solid" type="submit" data-to="ready">Send to admins for approval</button></div>'+
       '<p class="rk-fine">How it works: anyone can suggest a post. The Media manager polishes ideas and sends them on. Kendall approves, then the Media manager posts it and marks it posted with the live link.</p></form></details>';
@@ -13173,7 +13196,9 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         (s.link?'<p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">'+esc(s.link)+'</a></p>':'')+(p?'<p class="co-meta">Project: <a href="#council/project/'+p.id+'">'+esc(p.title)+'</a></p>':'')+
         (s.review_note?'<p class="auth-note">Note: '+esc(s.review_note)+'</p>':'')+(s.posted_url?'<p class="co-meta">Live: <a href="'+esc(s.posted_url)+'" target="_blank" rel="noopener">'+esc(s.posted_url)+'</a></p>':'')+
         '<p class="rk-fine">Suggested by '+esc(s.author_name||"")+' · '+coAgo(s.created_at)+'</p>'+noteIn+'<div class="row">'+acts.join("")+'</div></article>'}),list.length?list.map(SOC).join(""):'<p class="rk-card rk-fine">'+(oldS.length?"Nothing in the works. Suggest the next post!":"No post ideas yet. Suggest the first one!")+'</p>')+'</div>'+coArc("Posted earlier",oldS,SOC,"co-soc")+'';
-    var picked=[];var mb=$("#coSMedia",M);if(mb)mb.onclick=function(){coPick("image/*,video/*",true,function(a){picked=picked.concat(a).slice(0,10);$("#coSMn",M).textContent=picked.length+" file"+(picked.length===1?"":"s")+" ready: "+picked.map(function(f){return f.name}).join(", ")})};
+    var picked=[],showP=function(){var u=$("#coSMn",M);if(!u)return;u.innerHTML=picked.map(function(f,i){return '<li><span>'+esc(f.name)+' <small>'+(f.size/1048576).toFixed(1)+' MB</small></span><button class="co-x" type="button" data-spx="'+i+'" aria-label="Remove '+esc(f.name)+'">×</button></li>'}).join("");
+        $$("[data-spx]",u).forEach(function(b){b.onclick=function(){picked.splice(+b.getAttribute("data-spx"),1);showP()}});var mb2=$("#coSMedia",M);if(mb2)mb2.textContent=picked.length?"Add more photos or video":"Add photos or video"};
+    var mb=$("#coSMedia",M);if(mb)mb.onclick=function(){coPick("image/*,video/*",true,function(a){picked=picked.concat(a).slice(0,10);showP()})};
     var f=$("#coSF",M);if(f){var to="idea";$$("button[data-to]",f).forEach(function(b){b.onclick=function(){to=b.getAttribute("data-to")}});
       f.onsubmit=function(e){e.preventDefault();var r={};$$("[data-k]",f).forEach(function(i){r[i.getAttribute("data-k")]=i.value.trim()||null});r.platforms=$$(".co-plat input:checked",f).map(function(i){return i.value});
         if(!r.caption||r.caption.length<2){toast("Write a caption first.");return}if(r.link&&!/^https:\/\//i.test(r.link)){toast("Links need to start with https://");return}
@@ -13195,7 +13220,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function coPostHTML(t,full){var D=CO.D,can=coPres()||coOwn(t),n=D.replies.filter(function(r){return r.thread_id===t.id}).length;
     return '<article class="co-postc'+(t.pinned?' pin':'')+'" data-th="'+t.id+'"><div class="co-av" aria-hidden="true">'+esc((t.author_name||"?").trim().charAt(0).toUpperCase())+'</div><div><p class="co-by"><b>'+esc(t.author_name||"")+'</b> · '+coAgo(t.created_at)+(t.pinned?' · <span class="co-pin">📌 Pinned</span>':'')+'</p>'+
       (t.title?'<h4 class="co-h">'+(full?esc(t.title):'<a href="#council/board/'+t.id+'">'+esc(t.title)+'</a>')+'</h4>':'')+'<div class="co-body'+(full?'':' co-clip')+'">'+coText(t.body)+'</div>'+
-      '<div class="row co-pa">'+(t.kind==="discussion"&&!full?'<a class="mini" href="#council/board/'+t.id+'">'+(n?n+" repl"+(n===1?"y":"ies"):"Reply")+'</a>':'')+(coPres()&&t.kind==="discussion"?'<button class="mini" type="button" data-pin>'+(t.pinned?"Unpin":"Pin")+'</button>':'')+(can?'<button class="mini red" type="button" data-tdl>Delete</button>':'')+'</div></div></article>'}
+      '<div class="row co-pa">'+(t.kind==="discussion"&&!full?'<a class="mini" href="#council/board/'+t.id+'">'+(n?n+" repl"+(n===1?"y":"ies"):"Reply")+'</a>':'')+(coPres()&&t.kind==="discussion"?'<button class="mini" type="button" data-pin>'+(t.pinned?"Unpin":"Pin")+'</button>':'')+(IS_ADMIN?'<button class="mini red" type="button" data-tdl>Remove (admin)</button>':'')+'</div></div></article>'}
   function coBindPosts(M){$$("[data-th]",M).forEach(function(a){var id=a.getAttribute("data-th"),t=CO.D.threads.filter(function(x){return x.id===id})[0];
     var pn=$("[data-pin]",a);if(pn)pn.onclick=function(){db.from("council_threads").update({pinned:!t.pinned}).eq("id",id).then(function(x){coDone(x,t.pinned?"Unpinned":"Pinned")})};
     var dl=$("[data-tdl]",a);if(dl)dl.onclick=function(){if(!coConfirm(dl))return;db.from("council_threads").delete().eq("id",id).then(function(x){if(okToast(x,"Deleted")){if(CO.view==="thread")location.hash="#council/board";else renderCO(true)}})}})}
@@ -13210,7 +13235,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function coThread(M){var D=CO.D,t=D.threads.filter(function(x){return x.id===CO.id})[0];if(!t){M.innerHTML='<div class="rk-card"><p>That conversation was deleted.</p><a class="mini" href="#council/board">Back to the board</a></div>';return}
     var rs=D.replies.filter(function(r){return r.thread_id===t.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1}),p=t.project_id&&D.projects.filter(function(x){return x.id===t.project_id})[0];
     M.innerHTML='<section class="rk-card">'+(p?'<p class="co-meta">About <a href="#council/project/'+p.id+'">'+esc(p.title)+'</a></p>':'')+coPostHTML(t,true)+'<div class="co-replies">'+rs.map(function(r){var can=coPres()||coOwn(r);
-        return '<div class="co-reply"><div class="co-av sm" aria-hidden="true">'+esc((r.author_name||"?").trim().charAt(0).toUpperCase())+'</div><div><p class="co-by"><b>'+esc(r.author_name||"")+'</b> · '+coAgo(r.created_at)+(can?' · <button class="co-lnk" type="button" data-rdl="'+r.id+'">Delete</button>':'')+'</p><div class="co-body">'+coText(r.body)+'</div></div></div>'}).join("")+'</div>'+
+        return '<div class="co-reply"><div class="co-av sm" aria-hidden="true">'+esc((r.author_name||"?").trim().charAt(0).toUpperCase())+'</div><div><p class="co-by"><b>'+esc(r.author_name||"")+'</b> · '+coAgo(r.created_at)+(IS_ADMIN?' · <button class="co-lnk" type="button" data-rdl="'+r.id+'">Delete</button>':'')+'</p><div class="co-body">'+coText(r.body)+'</div></div></div>'}).join("")+'</div>'+
       '<form class="co-post" id="coRF" novalidate><textarea maxlength="2000" rows="2" placeholder="Write a reply" aria-label="Reply"></textarea><button class="mini solid" type="submit">Reply</button></form></section><p><a class="mini" href="#council/board">← All conversations</a></p>';
     coBindPosts(M);$("#coRF",M).onsubmit=function(e){e.preventDefault();var v=$("textarea",this).value.trim();if(!v)return;
       db.from("council_replies").insert(Object.assign({thread_id:t.id,body:v},coStamp())).then(function(x){if(!x.error&&window.FR_TEST)db.from("council_threads").update({last_reply_at:new Date().toISOString()}).eq("id",t.id);coDone(x,"Replied")})};
@@ -13295,7 +13320,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     $("#coPfEx",M).onclick=function(){coRecord(pid)};
     var f=$("#coPfF",M);if(f){var photo=pf.photo_path||null,picked=null;
       $("#coPfC",M).onclick=function(){CO.pedit=false;coDraw($("#coBox"))};
-      $("#coPfPh",M).onclick=function(){coPick("image/*",false,function(a){picked=a[0];$("#coPfPn",M).textContent=picked.name+" ready"})};
+      var pn=$("#coPfPn",M),showPf=function(){pn.innerHTML=picked?esc(picked.name)+' ready <button class="co-lnk" type="button" id="coPfPu">Remove</button>':"";var u=$("#coPfPu",M);if(u)u.onclick=function(){picked=null;showPf()}};
+      $("#coPfPh",M).onclick=function(){coPick("image/*",false,function(a){picked=a[0];showPf()})};
       var px=$("#coPfPx",M);if(px)px.onclick=function(){photo=null;picked=null;$("#coPfPn",M).textContent="Photo will be removed"};
       f.onsubmit=function(e){e.preventDefault();var r={member_id:pid,updated_at:new Date().toISOString()};$$("[data-k]",f).forEach(function(i){r[i.getAttribute("data-k")]=i.value.trim()||null});
         (picked?coUpload([picked],"profiles"):Promise.resolve(null)).then(function(up){r.photo_path=up&&up[0]?up[0].path:photo;
@@ -14520,15 +14546,18 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     b.innerHTML='<p class="bw-k">What are you sending?</p><div class="bw-kinds" role="radiogroup" aria-label="What are you sending?">'+BW_KINDS.map(function(a){return '<button type="button" role="radio" aria-checked="'+(k===a[0])+'" data-mk="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[2]+'</small></button>'}).join("")+'</div>'+
       (k?'<form class="bw-mf" id="bwMf" novalidate>'+
         '<div class="bw-pick" tabindex="0" role="button" id="bwPick">'+(BWM.file?'<b>'+esc(BWM.file.name)+'</b><small>'+fmtSize(BWM.file.size)+' · tap to change</small>':'<b>'+(k==="team"?"Add your logo":"Add a photo or file")+'</b><small>'+(k==="request"||k==="spiritwear"||k==="team"?"Optional · ":"")+'Take a photo, or choose a PDF, Word or image file</small>')+'</div>'+
+        (BWM.file?'<div class="row bw-pickacts"><button class="mini" type="button" id="bwChg">Choose a different file</button><button class="mini red" type="button" id="bwRm">Remove this file</button></div>':'')+
         (teams.length?'<label class="f">Team<select id="bwMt">'+(teams.length>1?'<option value="">Choose your team</option>':'')+teams.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("")+'</select></label>':'')+
         (needTeam?'<label class="f">'+(teams.length?(k==="team"?"New team name":"Team name (if it changed)"):"Team name")+' <small>'+(k==="team"&&!teams.length?"":"Optional")+'</small><input type="text" id="bwMn" maxlength="80" autocomplete="off"></label>':'')+
         '<label class="f">'+(k==="request"?"What do you need?":k==="spiritwear"?"Sizes and names":"Note")+' <small>'+(k==="request"||k==="spiritwear"?"":"Optional")+'</small><textarea id="bwMx" maxlength="2000" rows="3"></textarea></label>'+
-        '<button class="ck-go" type="submit" id="bwGo">Send '+esc(bwKind(k).toLowerCase())+'</button><p class="bw-fine">Only Flint Racing staff can see what you send.</p></form>':'')+
+        '<button class="ck-go" type="submit" id="bwGo">Send '+esc(bwKind(k).toLowerCase())+'</button><p class="bw-fine">Check it before you send: once it’s sent it’s final and goes straight to Flint Racing staff. Only staff can see what you send.</p></form>':'')+
       (subs.length?'<p class="bw-k" style="margin-top:20px">What you’ve sent</p><ul class="bw-mine">'+subs.map(function(s){return '<li><span><b>'+esc(bwKind(s.kind))+'</b><small>'+esc([s.team_name,s.file_name,new Date(s.created_at).toLocaleDateString([],{month:"short",day:"numeric"})].filter(Boolean).join(" · "))+'</small>'+(s.status==="changes"&&s.admin_note?'<small class="bw-fix">'+esc(s.admin_note)+'</small>':'')+'</span><em class="st-'+s.status+'">'+esc(s.status==="new"?"Received":BW_ST[s.status])+'</em></li>'}).join("")+'</ul>':'');
     $$("[data-mk]",b).forEach(function(x){x.onclick=function(){BWM.kind=x.getAttribute("data-mk");bwDraw(d,my);var p=$("#bwPick",b);if(p)p.focus()}});
     var f=$("#bwMf",b);if(!f)return;
     var pk=$("#bwPick",b),pick=function(){var i=document.createElement("input");i.type="file";i.accept=k==="team"?"image/*":"image/*,.pdf,.doc,.docx,.xls,.xlsx";i.onchange=function(){if(i.files[0]){BWM.file=i.files[0];var keep={t:$("#bwMt",b)&&$("#bwMt",b).value,n:$("#bwMn",b)&&$("#bwMn",b).value,x:$("#bwMx",b).value};bwDraw(d,my);if(keep.t&&$("#bwMt",b))$("#bwMt",b).value=keep.t;if($("#bwMn",b))$("#bwMn",b).value=keep.n||"";$("#bwMx",b).value=keep.x||""}};i.click()};
     pk.onclick=pick;pk.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+    var chg=$("#bwChg",b);if(chg)chg.onclick=pick;
+    var rm=$("#bwRm",b);if(rm)rm.onclick=function(){var keep={t:$("#bwMt",b)&&$("#bwMt",b).value,n:$("#bwMn",b)&&$("#bwMn",b).value,x:$("#bwMx",b).value};BWM.file=null;bwDraw(d,my);if(keep.t&&$("#bwMt",b))$("#bwMt",b).value=keep.t;if($("#bwMn",b))$("#bwMn",b).value=keep.n||"";$("#bwMx",b).value=keep.x||"";var p2=$("#bwPick",b);if(p2)p2.focus();toast("File removed. Choose another, or send without one.")};
     f.onsubmit=function(e){e.preventDefault();var t=$("#bwMt",b),tid=t?t.value||null:null,tn=$("#bwMn",b)?$("#bwMn",b).value.trim():"",note=$("#bwMx",b).value.trim(),go=$("#bwGo",b);
       if((k==="design"||k==="waiver"||k==="registration")&&!BWM.file){toast("Add a photo or file of your "+bwKind(k).toLowerCase()+".");pk.focus();return}
       if(k==="team"&&!teams.length&&!tn){toast("Type your team name.");$("#bwMn",b).focus();return}
