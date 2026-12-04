@@ -5062,6 +5062,12 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .fp-lead{display:grid;gap:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);justify-items:start}.fp-lead small{color:#9aa6b8;font-size:.84rem;max-width:62ch}
 .fp-b.lead{background:transparent!important;border-color:#f5b82e!important;color:#f5b82e}.fp-b.lead:hover{background:#f5b82e!important;color:#111}
 .lead-cta{margin:18px 0 6px}.lead-note{margin:0;font-size:.9rem;opacity:.85;max-width:56ch}
+/* leadership application */
+.ap-form{display:grid;gap:14px}.ap-set{display:grid;gap:10px;margin:0;padding:14px;border:1px solid rgba(127,127,127,.35);border-radius:10px}.ap-set legend{padding:0 6px;font-weight:800}
+.ap-sub{margin:0;font-size:.88rem;opacity:.85}.ap-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ap-3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+.ap-set textarea{min-height:96px}
+.mb-app{padding:10px 12px;border-left:3px solid #d61f26;background:rgba(214,31,38,.05);border-radius:6px}.mb-appm{margin:4px 0 8px;font-size:.85rem;opacity:.8}.mb-appq{margin:0 0 8px;white-space:pre-line}.mb-appq i{display:block;font-style:normal;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+@media (max-width:640px){.ap-2,.ap-3{grid-template-columns:1fr}}
 /* ===== Council v2 (Dec 2026): side menu, page header, calendar RSVPs, advisor notes, collapsible sections ===== */
 #coBox .cx2{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
 #coBox .co-side{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border:1px solid rgba(255,59,59,.3);border-radius:14px;background:linear-gradient(180deg,#0d131d,#070a10);box-shadow:0 0 22px rgba(255,59,59,.12)}
@@ -9657,38 +9663,56 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if(!open)drawGate()}
   /* Council box on the notice: sign in (same email + 4-digit code as the Crew Pass) or register for the council (an admin still approves it). */
   var GCO={view:"in",done:null};
+  /* ---------- Student Leadership Program application (one form: closed-site notice and #new-profile/council) ---------- */
+  function coAppHTML(px,cls){var f=cls||"mem-f",o=function(id,lab,inner){return '<label class="'+f+'" for="'+px+'-'+id+'">'+lab+inner+'</label>'};
+    return '<fieldset class="ap-set"><legend>1 · About you</legend>'+
+        o("name","Your full name",'<input type="text" id="'+px+'-name" autocomplete="name" maxlength="80">')+
+        o("email","Your email <small>(you’ll sign in with this)</small>",'<input type="email" id="'+px+'-email" autocomplete="email" maxlength="160" autocapitalize="none" spellcheck="false">')+
+        o("phone","Your phone <small>(optional)</small>",'<input type="tel" id="'+px+'-phone" autocomplete="tel" maxlength="30">')+
+        '<div class="ap-3">'+o("age","Age",'<select id="'+px+'-age"><option value="">Choose…</option>'+[12,13,14,15,16,17,18,19].map(function(a){return '<option value="'+a+'">'+(a===12?"12 or younger":a===19?"19 or older":a)+'</option>'}).join("")+'</select>')+
+          o("grade","Grade",'<select id="'+px+'-grade"><option value="">Choose…</option>'+["7th","8th","9th","10th","11th","12th"].map(function(g){return '<option>'+g+'</option>'}).join("")+'<option value="other">Other / not in school</option></select>')+
+          o("school","School",'<input type="text" id="'+px+'-school" maxlength="120" autocomplete="off">')+'</div>'+
+        '<div class="ap-2">'+o("c1","Pick a 4-digit code",'<input type="password" id="'+px+'-c1" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4">')+o("c2","Type it again",'<input type="password" id="'+px+'-c2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4">')+'</div></fieldset>'+
+      '<fieldset class="ap-set"><legend>2 · Your application</legend><p class="ap-sub">Write a few sentences for each. There are no wrong answers. We just want to get to know you.</p>'+
+        o("why","Why are you interested in the Student Leadership Council?",'<textarea id="'+px+'-why" rows="4" maxlength="1500"></textarea>')+
+        o("goals","What do you want to get out of it?",'<textarea id="'+px+'-goals" rows="4" maxlength="1500"></textarea>')+
+        o("future","What are your plans for the future, school and career? <small>(optional, if you have any yet)</small>",'<textarea id="'+px+'-future" rows="3" maxlength="1500"></textarea>')+'</fieldset>'+
+      '<fieldset class="ap-set reg-par"><legend>3 · Parent or guardian</legend><p class="ap-sub">When your account is approved, we email them a permission form. They don’t need an account, and they’ll get a short monthly update about your projects.</p>'+
+        o("pn","Their full name",'<input type="text" id="'+px+'-pn" autocomplete="off" maxlength="80">')+
+        o("pe","Their email",'<input type="email" id="'+px+'-pe" autocomplete="off" maxlength="160" autocapitalize="none" spellcheck="false">')+
+        o("pr","They are my",'<select id="'+px+'-pr"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other adult responsible for me</option></select>')+'</fieldset>'+
+      '<label class="gco-ok"><input type="checkbox" id="'+px+'-ok"><span>I understand Kendall or Kevin read my application and approve my account before it opens the council, and that Flint Racing logs sign-ins to keep everyone safe.</span></label>'}
+  function coAppBind(form,px,go,msg,done){var g=function(id){var e=$("#"+px+"-"+id,form);return e?e.value.trim():""},em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    $$('input[inputmode=numeric]',form).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
+    form.onsubmit=function(e){e.preventDefault();var age=+g("age"),err=
+        g("name").length<2?["name","Add your full name."]:!em.test(g("email"))?["email","Add your email address."]:
+        !age?["age","Choose your age."]:age<13?["age","The Student Leadership Council is for students 13 and up. We’d love to see you at our workshops until then!"]:
+        !g("grade")?["grade","Choose your grade."]:g("school").length<2?["school","Add your school."]:
+        codeErr($("#"+px+"-c1",form).value,$("#"+px+"-c2",form).value)?["c1",codeErr($("#"+px+"-c1",form).value,$("#"+px+"-c2",form).value)]:
+        g("why").length<40?["why","Tell us a little more about why you’re interested (a few sentences)."]:g("goals").length<40?["goals","Tell us a little more about what you want to get out of it (a few sentences)."]:
+        g("pn").length<2?["pn","Add your parent or guardian’s name."]:!em.test(g("pe"))?["pe","Add your parent or guardian’s email."]:g("pe").toLowerCase()===g("email").toLowerCase()?["pe","Use your parent or guardian’s own email, not yours."]:
+        !$("#"+px+"-ok",form).checked?["ok","Check the box at the bottom to confirm."]:null;
+      if(err){msg.textContent=err[1];var fe=$("#"+px+"-"+err[0],form);if(fe)fe.focus();return}
+      go.disabled=true;msg.textContent="Sending your application…";
+      var prefs=PREFS.map(function(x){return x[0]}).filter(function(k){return k==="account"||/council/.test(k)});
+      db.rpc("council_apply",{p_name:g("name"),p_email:g("email"),p_phone:g("phone"),p_code:$("#"+px+"-c1",form).value,p_age:age,p_school:g("school"),p_grade:g("grade"),p_why:g("why"),p_goals:g("goals"),p_future:g("future"),
+          p_parent_name:g("pn"),p_parent_email:g("pe"),p_parent_rel:g("pr"),p_prefs:prefs}).then(function(x){go.disabled=false;if(x.error){msg.textContent=x.error.message;return}done({name:g("name"),email:g("email").toLowerCase()})},
+        function(){go.disabled=false;msg.textContent="Couldn’t send. Check your connection and try again."})}}
   function drawGateCouncil(){var b=$("#gateCo");if(!b)return;
     var st=ME?"me:"+ME.id:USER&&!USER.is_anonymous?"adm":GCO.done?"done":GCO.view;if(b.__st===st&&b.firstChild)return;b.__st=st;
     var intro='<p class="gate-co-k">Student Leadership Council</p>';
     if(st==="adm"){b.innerHTML="";b.hidden=true;return}b.hidden=false;
     if(ME){b.innerHTML=intro+'<div class="gate-co-note"><p><b>Signed in as '+esc(ME.display_name)+'.</b> This profile isn’t on the Leadership Council yet, so it can’t open the council while the site is being updated. If you’re on the council, ask Kendall or Kevin to add it in Admin → Members, then sign in again.</p><div class="row"><button class="mini" type="button" id="gcoOut">Sign out</button></div></div>';$("#gcoOut").onclick=signOut;return}
-    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your council account is waiting for Kendall or Kevin to approve it. We’ll email <b>'+esc(d.email)+'</b> when it’s ready, and send your parent or guardian the permission form.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
+    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your application is in. Kendall or Kevin will read it and approve your account. We’ll email <b>'+esc(d.email)+'</b> when it’s ready, and send your parent or guardian the permission form.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
       $("#gcoBack").onclick=function(){GCO.done=null;GCO.view="in";drawGateCouncil()};return}
-    if(st==="reg"){b.innerHTML=intro+'<form class="gate-co-reg" id="gcoReg" novalidate><h2>Create your council account</h2><p class="gate-co-sub">For Student Leadership Council members. Kendall or Kevin approve every account before it opens the council.</p>'+
-        '<label class="mem-f" for="gco-name">Your full name<input type="text" id="gco-name" autocomplete="name" maxlength="80"></label>'+
-        '<label class="mem-f" for="gco-email">Email<input type="email" id="gco-email" autocomplete="email" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
-        '<div class="gco-2"><label class="mem-f" for="gco-c1">Pick a 4-digit code<input type="password" id="gco-c1" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label><label class="mem-f" for="gco-c2">Type it again<input type="password" id="gco-c2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4"></label></div>'+
-        '<label class="mem-f" for="gco-about">School and grade <small>(optional)</small><textarea id="gco-about" maxlength="600"></textarea></label>'+
-        '<fieldset class="reg-par"><legend>Parent or guardian <small>(required for the Leadership Council)</small></legend><p class="gate-co-sub">When your account is approved, we email them a permission form. They don’t need an account, and they’ll get a short monthly update about your projects.</p>'+
-        '<label class="mem-f" for="gco-pn">Their full name<input type="text" id="gco-pn" autocomplete="off" maxlength="80"></label>'+
-        '<label class="mem-f" for="gco-pe">Their email<input type="email" id="gco-pe" autocomplete="off" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
-        '<label class="mem-f" for="gco-pr">They are my<select id="gco-pr"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other adult responsible for me</option></select></label></fieldset>'+
-        '<label class="gco-ok"><input type="checkbox" id="gco-ok"><span>I understand an admin reviews my account before it can open the council, and that Flint Racing logs sign-ins to keep everyone safe.</span></label>'+
-        '<button class="cs-go mem-go" type="submit" id="gcoGo">Create my account</button><p class="t-msg mem-msg" id="gcoMsg" role="status"></p>'+
+    if(st==="reg"){b.innerHTML=intro+'<form class="gate-co-reg ap-form" id="gcoReg" novalidate><h2>Apply for the Student Leadership Council</h2><p class="gate-co-sub">For students 13 and up. This creates your account too. Kendall or Kevin read every application and approve the account before it opens the council.</p>'+
+        coAppHTML("gco")+'<button class="cs-go mem-go" type="submit" id="gcoGo">Send my application</button><p class="t-msg mem-msg" id="gcoMsg" role="status"></p>'+
         '<button type="button" class="gco-back" id="gcoBack">Already have an account? Sign in</button></form>';
       var f=$("#gcoReg");$("#gcoBack").onclick=function(){GCO.view="in";drawGateCouncil()};
-      $$('input[inputmode=numeric]',f).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
-      f.onsubmit=function(e){e.preventDefault();var m=$("#gcoMsg"),nm=$("#gco-name").value.trim(),em=$("#gco-email").value.trim(),c1=$("#gco-c1").value,c2=$("#gco-c2").value;
-        var pn=$("#gco-pn").value.trim(),pe=$("#gco-pe").value.trim();
-        var err=nm.length<2?"Add your full name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?"Add your email address.":codeErr(c1,c2)||(pn.length<2?"Add your parent or guardian’s name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)?"Add your parent or guardian’s email.":pe.toLowerCase()===em.toLowerCase()?"Use your parent or guardian’s own email, not yours.":!$("#gco-ok").checked?"Check the box to confirm you understand the review.":"");
-        if(err){m.textContent=err;return}
-        var go=$("#gcoGo");go.disabled=true;m.textContent="Saving your account…";
-        var prefs=PREFS.map(function(x){return x[0]}).filter(function(k){return k==="account"||/council/.test(k)});
-        db.rpc("member_register_council",{p_name:nm,p_email:em,p_phone:"",p_requested:["council"],p_about:$("#gco-about").value.trim(),p_code:c1,p_passcode:null,p_prefs:prefs,p_parent_name:pn,p_parent_email:pe,p_parent_rel:$("#gco-pr").value}).then(function(x){go.disabled=false;
-          if(x.error){m.textContent=x.error.message;return}GCO.done={name:nm,email:em.toLowerCase()};drawGateCouncil()},function(){go.disabled=false;m.textContent="Couldn’t save. Check your connection and try again."})};
+      coAppBind(f,"gco",$("#gcoGo"),$("#gcoMsg"),function(d){GCO.done=d;drawGateCouncil()});
       return}
     b.innerHTML=intro+'<p class="gate-co-sub">Council members: your portal stays open while we update. Sign in with your email and 4-digit code.</p>'+memHTML("gco",{dark:true,kind:"crew",go:"Open the council"});
-    var nw=$(".mem-new",b);if(nw)nw.innerHTML='<span>On the council but no account yet?</span><button type="button" class="mem-lnk" id="gcoNew">Create your council account →</button>';
+    var nw=$(".mem-new",b);if(nw)nw.innerHTML='<span>On the council but no account yet?</span><button type="button" class="mem-lnk" id="gcoNew">Apply for the council →</button>';
     $("#gcoNew").onclick=function(){GCO.view="reg";drawGateCouncil();var n=$("#gco-name");if(n)n.focus()};
     bindMem("gco",function(){if(hashBase()!=="council")location.hash="#council"})}
   function drawGate(){var b=$("#gateAuth");drawGateCouncil();if(!b)return;
@@ -13195,9 +13219,13 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function renderReg(){var box=$("#regBox");if(!box||hashBase()!=="new-profile")return;
     if(REG.done){var d=REG.done;box.innerHTML='<div class="reg-card"><p class="me-k">You’re on the roster</p><h2>Thanks, '+esc(firstName(d.name))+'!</h2>'+
         '<p>You’ll sign in with your email</p><p><span class="reg-uname">'+esc(d.email)+'</span></p><p class="reg-hint">and the 4-digit code you just picked. '+(d.kind==="family"?'The same code checks your family in and out at workshops.':'Keep it to yourself.')+'</p>'+
-        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>Kendall or Kevin review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':' for your crew role')+'. We’ll email you when it’s ready.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Pass':'Crew Pass')+' with your email and 4-digit code.</span></li></ol>'+
+        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>Kendall or Kevin review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':d.council?' for the Leadership Council':' for your crew role')+'. We’ll email you when it’s ready'+(d.council?', and send your parent or guardian the permission form':'')+'.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Pass':'Crew Pass')+' with your email and 4-digit code.</span></li></ol>'+
         '<div class="reg-go"><a class="btn deep" href="#access">Go to Sign in</a><a href="#home">Back to the homepage</a></div></div>';return}
     var forCo=(location.hash.split("/")[1]||"")==="council";if(forCo&&!ME)REG.kind="crew";
+    if(forCo&&!ME&&!REG.done){box.innerHTML='<div class="reg-card ap-card"><p class="me-k">Student Leadership Program</p><h2>Apply for the Student Leadership Council</h2><p class="reg-hint">For students 13 and up. This creates your account too: fill it in yourself, with your own email. Kendall or Kevin read every application and approve the account before it opens the council.</p>'+
+        '<form class="ap-form" id="apF" novalidate>'+coAppHTML("ap","f")+'<button class="btn deep" type="submit" id="apGo">Send my application</button><p class="t-msg" id="apMsg" role="status"></p></form>'+
+        '<p class="reg-hint">Not applying for the council? <a href="#new-profile">Use the regular sign-up</a>.</p></div>';
+      coAppBind($("#apF"),"ap",$("#apGo"),$("#apMsg"),function(d){REG.done={name:d.name,email:d.email,kind:"crew",council:true};renderReg();scrollTo(0,0)});return}
     if(ME&&forCo){box.innerHTML='<div class="reg-card"><p class="me-k">Student Leadership Program</p><h2>Your student signs up with their own email</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Leadership is for students 13 and up. Sign out here (or use your student’s own phone or computer), then fill in the form with your student’s name, email and 4-digit code, and your email as their parent or guardian. We email you the permission form once Kendall approves the account.</p><div class="reg-go"><button class="btn deep" type="button" id="regOutCo">Sign out and open the form</button><a href="#my-dashboard">Back to my dashboard</a></div></div>';
       $("#regOutCo").onclick=function(){signOut();setTimeout(function(){location.hash="#new-profile/council";renderReg()},400)};return}
     if(ME){box.innerHTML='<div class="reg-card"><h2>You’re already registered</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Registering another person? Sign out first.</p><div class="reg-go"><a class="btn deep" href="#my-dashboard">My dashboard</a><button class="mini" type="button" id="regOut">Sign out</button></div></div>';$("#regOut").onclick=signOut;return}
@@ -13225,7 +13253,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     var f=$("#regForm");
     function setKind(){var fam=REG.kind!=="crew";$$('input[name=rgk]',f).forEach(function(r){r.checked=(r.value==="crew")!==fam});$("#rgFam").hidden=!fam;$("#rgCrew").hidden=fam;$("#rgNameL").textContent=fam?"Parent or guardian’s full name":"Your full name"}
     $$('input[name=rgk]',f).forEach(function(r){r.onchange=function(){REG.kind=r.value;setKind()}});setKind();
-    var coBox=$('#rgCrew input[value=council]',f),parSync=function(){var on=!!(coBox&&coBox.checked);$("#rgPar").hidden=!on};if(coBox){coBox.addEventListener("change",parSync);if(forCo&&!coBox.checked)coBox.checked=true;parSync()}
+    var coBox=$('#rgCrew input[value=council]',f),parSync=function(){var on=!!(coBox&&coBox.checked);$("#rgPar").hidden=!on};if(coBox){coBox.addEventListener("change",function(){if(coBox.checked){var nm=$("#rg-name").value,em=$("#rg-email").value;toast("The Leadership Council has its own application. Opening it now.");location.hash="#new-profile/council";setTimeout(function(){var n=$("#ap-name"),e=$("#ap-email");if(n&&nm)n.value=nm;if(e&&em)e.value=em},300)}});parSync()}
     function bindKids(){$$("#rgKids .reg-kid button").forEach(function(b){b.onclick=function(){if($$("#rgKids .reg-kid").length>1)b.parentNode.remove();else $$("input",b.parentNode).forEach(function(i){i.value=""})}})}
     bindKids();$("#rgAddKid").onclick=function(){if($$("#rgKids .reg-kid").length>=8){toast("That’s the most we can add here. Email us about more.");return}$("#rgKids").insertAdjacentHTML("beforeend",kidRow());bindKids();$$("#rgKids .reg-kid input").slice(-2)[0].focus()};
     $$(".reg-pin",f).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
@@ -13514,8 +13542,9 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     passcode_changed:"Changed their passcode",admin_update:"Admin updated profile",admin_reset_passcode:"Admin reset passcode","view:dates":"Viewed program dates, times and places","view:my-dashboard":"Opened their dashboard",admin_sign_in:"Admin signed in",admin_sign_out:"Admin signed out"};
   function logLabel(a){if(LOGACT[a])return LOGACT[a];if(a.indexOf("view:")===0)return "Opened "+a.slice(5).replace(/-/g," ");return a}
   function logMonth(){var d=new Date(),cur=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return MFIND.lm||cur}
+  var MAPPS={};
   function tabMembers(){var P=$("#admPanel"),lm=logMonth(),ms=new Date(+lm.slice(0,4),+lm.slice(5,7)-1,1),me=new Date(ms.getFullYear(),ms.getMonth()+1,1);
-    Promise.all([db.from("members").select("*").order("created_at",{ascending:false}),db.from("member_hours").select("*").order("started_at",{ascending:false}),
+    Promise.all([db.from("members").select("*").order("created_at",{ascending:false}).then(function(r0){return db.from("council_applications").select("*").then(function(a){MAPPS={};((a&&a.data)||[]).forEach(function(x){MAPPS[x.member_id]=x});return r0},function(){return r0})}),db.from("member_hours").select("*").order("started_at",{ascending:false}),
       MSUB==="log"?db.from("access_log").select("*").gte("at",ms.toISOString()).lt("at",me.toISOString()).order("at",{ascending:false}).limit(3000):Promise.resolve({data:[]}),emLoad("members")]).then(function(r){
       if(r[0].error){P.textContent="Couldn’t load profiles: "+r[0].error.message;return}
       var M=r[0].data||[],H=r[1].data||[],L=r[2].data||[],HM={};
@@ -13528,7 +13557,8 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       function chips(m,pre){var on=pre||m.roles||[],req=m.requested||[];return '<div class="mb-roles" aria-label="Roles">'+Object.keys(MROLES).map(function(k){return '<label class="'+(req.indexOf(k)>=0?"req":"")+'" title="'+esc(MROLES[k][1])+'"><input type="checkbox" value="'+k+'"'+(on.indexOf(k)>=0?' checked':'')+'>'+esc(MROLES[k][0])+'</label>'}).join("")+'</div>'}
       function info(m){return '<div class="mb-info"><span><b>Email</b>'+(m.email?'<a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a>':'—')+'</span><span><b>Phone</b>'+esc(m.phone||"—")+'</span>'+
         (m.kind==="family"?'<span><b>Racers</b>'+esc((m.kids||[]).map(function(k){return k.name+(k.age?" ("+k.age+")":"")}).join(", ")||"—")+'</span><span class="mb-code"><b>4-digit code</b>'+(m.family_code?'<b data-code>'+esc(m.family_code)+'</b><button class="mini" type="button" data-ma="code">New code</button>':'<small>Given automatically when they’re approved as a family.</small>')+'</span>':'<span><b>Asked for</b>'+esc((m.requested||[]).map(function(k){return MROLES[k]?MROLES[k][0]:k}).join(", ")||"—")+'</span>')+
-        (m.about?'<span style="grid-column:1/-1"><b>Note from them</b>'+esc(m.about)+'</span>':'')+'</div>'}
+        (MAPPS[m.id]?(function(a){return '<div class="mb-app" style="grid-column:1/-1"><b>Leadership application</b><p class="mb-appm">Age '+esc(a.age>=19?"19+":a.age)+' · '+esc(a.grade==="other"?"Not in school":a.grade+" grade")+' · '+esc(a.school||"")+' · sent '+esc(new Date(a.created_at).toLocaleDateString([],{month:"short",day:"numeric"}))+'</p>'+
+          [["Why they’re interested",a.why],["What they want to get out of it",a.goals],["Plans for the future",a.future]].filter(function(q){return q[1]}).map(function(q){return '<p class="mb-appq"><i>'+q[0]+'</i>'+esc(q[1])+'</p>'}).join("")+'</div>'})(MAPPS[m.id]):(m.about?'<span style="grid-column:1/-1"><b>Note from them</b>'+esc(m.about)+'</span>':''))+'</div>'}
       function locDay(ts){if(!ts)return "";var d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
       var TODAY=todayISO(),WEEK=Date.now()-7*864e5;
       function rolesTxt(m){return (m.roles||[]).map(function(k){return MROLES[k]?MROLES[k][0]:k}).join(", ")||"no roles"}
