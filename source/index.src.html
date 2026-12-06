@@ -4840,6 +4840,13 @@ a.mini{text-decoration:none;display:inline-block}
 @media (max-width:1000px){.lc-path{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.lc-path{grid-template-columns:1fr}}
 .lc-panels{margin-top:0;margin-bottom:var(--gap-sec)}
+.lc-why{margin-bottom:var(--gap-sec)}
+.lc-why>p{max-width:78ch}
+.lc-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.lc-fields>div{border-top:3px solid var(--red-deep);background:#f5f6f8;border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.lc-fields h3{margin:0;font:800 1.25rem/1.1 var(--display);text-transform:uppercase;color:var(--ink)}
+.lc-fields p{margin:0;font-size:.95rem;line-height:1.6}
+@media (max-width:760px){.lc-fields{grid-template-columns:1fr}}
 .panel ul.lc-ticks{list-style:none;padding:0;gap:10px}
 .lc-ticks li{position:relative;padding-left:30px}
 .lc-ticks li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--red-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -6816,39 +6823,48 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 <div class="page dark prog-page" data-page="leadership-council" hidden>
   <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#resources">Programs &amp; Resources</a><span aria-hidden="true">/</span><span aria-current="page">Student Leadership Council</span></div></nav>
   <header class="prog-hero"><div class="wrap">
-    <div class="txt"><p class="eyebrow">Lead & serve</p><h1>Student Leadership Council</h1><p class="lede">Students who help shape our programs, mentor younger racers and represent Flint Racing in the community.</p><p class="lead-cta"><a class="btn deep" href="#new-profile/council">Sign up for the Student Leadership Program</a></p><p class="lead-note">Leadership is for students 14 and up. Applications open in January and close March 3. Students sign up with their own email and a parent or guardian’s email for the permission form.</p></div>
+    <div class="txt"><p class="eyebrow">Lead &amp; serve</p><h1>Student Leadership Council</h1><p class="lede">Experienced students mentor younger builders, lead projects and represent Flint Racing in the community, turning years of hands-on STEM learning into real leadership.</p><p class="lead-cta"><a class="btn deep" href="#new-profile/council">Apply to the Student Leadership Program</a></p><p class="lead-note">Open to students ages 14 and up. Applications are accepted from January through March 3. Students apply with their own email address and a parent or guardian’s email for the permission form.</p></div>
     <div class="pic"><img src="{{IMG:img/web/2026-racers-group.webp}}" alt=""></div>
   </div></header>
   <div class="tape" aria-hidden="true"></div>
   <div class="wrap"><div>
     <section class="lc-sec" aria-labelledby="lcPathH">
-      <h2 class="sl-h" id="lcPathH">Growing up with Flint Racing</h2>
-      <p class="lc-intro">Our student leaders are students who grew up in our programs. Here’s the path from a first workshop to the Leadership Council.</p>
+      <h2 class="sl-h" id="lcPathH">A pathway from first build to leadership</h2>
+      <p class="lc-intro">Flint Racing is a continuous pathway of hands-on learning. Students begin with guided, play-based exploration and progress to designing, building and racing their own vehicles. By the time they join the Leadership Program, they bring years of practical experience to share.</p>
       <ol class="lc-path">
-        <li class="lc-step"><p class="lc-age">Age 4 and up</p><h3>Seasonal Workshops</h3><p>Students can start with us as young as 4. Seasonal Workshops meet on the second Saturday of every month, all year long.</p><a class="lc-link" href="#seasonal-workshops">Seasonal Workshops →</a></li>
-        <li class="lc-step"><p class="lc-age">Age 8 and up</p><h3>Racing program</h3><p>At 8, students join our racing program. They build their cars in our Building Workshops and race in the Flint Soap Box Derby, where they can qualify for nationals in Akron, Ohio.</p><a class="lc-link" href="#building-workshops">Building Workshops →</a></li>
-        <li class="lc-step"><p class="lc-age">After a win</p><h3>Masters program</h3><p>Once students win a race or outgrow the Super Stock division, they move up to Masters. By then they know how to build a car well, and quickly.</p><a class="lc-link" href="#sanctioned-racers">Sanctioned Racing →</a></li>
-        <li class="lc-step lc-now"><p class="lc-age">Age 14 and up</p><h3>Student Leadership Program</h3><p>Now it’s their turn to give back to the program they grew up in, and to grow as leaders along the way.</p><a class="lc-link" href="#new-profile/council">Apply to the program →</a></li>
+        <li class="lc-step"><p class="lc-age">Ages 4 and up</p><h3>Seasonal Workshops</h3><p>Our youngest learners explore science, engineering and making through guided, hands-on projects. Workshops meet on the second Saturday of every month, year-round.</p><a class="lc-link" href="#seasonal-workshops">Seasonal Workshops →</a></li>
+        <li class="lc-step"><p class="lc-age">Ages 8 and up</p><h3>Racing Program</h3><p>Students build their own gravity-powered race cars in our Building Workshops, working with real tools and precise measurements, then compete in the Flint Soap Box Derby for a chance to qualify for the national championship in Akron, Ohio.</p><a class="lc-link" href="#building-workshops">Building Workshops →</a></li>
+        <li class="lc-step"><p class="lc-age">Advanced builders</p><h3>Masters Program</h3><p>After winning a race or advancing beyond the Super Stock division, students move up to Masters, where they build with greater independence, precision and speed.</p><a class="lc-link" href="#sanctioned-racers">Sanctioned Racing →</a></li>
+        <li class="lc-step lc-now"><p class="lc-age">Ages 14 and up</p><h3>Student Leadership Program</h3><p>Experienced students return as mentors and leaders, investing their skills in the program and the community that helped shape them.</p><a class="lc-link" href="#new-profile/council">Apply to the program →</a></li>
       </ol>
     </section>
+    <section class="panel lc-why" aria-labelledby="lcWhyH"><h2 id="lcWhyH">Why hands-on STEM matters</h2>
+      <p>Building a race car teaches what a textbook alone cannot: how to read a plan, measure precisely, use tools safely, test an idea and improve it when it falls short. These are the foundations of careers in engineering and science, and of the skilled trades that Flint was built on. We value every one of those paths equally.</p>
+      <div class="lc-fields">
+        <div><h3>Engineering &amp; design</h3><p>Planning, aerodynamics, weight and alignment, and the problem-solving that turns an idea into a working vehicle.</p></div>
+        <div><h3>Science &amp; technology</h3><p>The physics of gravity and friction, data from timed runs, and the habit of testing, measuring and refining.</p></div>
+        <div><h3>Skilled trades</h3><p>Safe tool use, fabrication, assembly and craftsmanship: practical skills that lead to apprenticeships and careers in the trades.</p></div>
+      </div></section>
     <div class="panels lc-panels">
-      <section class="panel"><h2>What student leaders do</h2>
+      <section class="panel"><h2>Leadership in practice</h2>
+        <p>Council members take on real responsibility and build skills that carry into college, apprenticeships and careers.</p>
         <ul class="lc-ticks">
-          <li>Help younger students build their cars</li>
-          <li>Organize events for Flint Racing</li>
-          <li>Speak in public and build their leadership skills</li>
-          <li>Develop their own projects</li>
-          <li>Reach new opportunities through our program and our sponsors</li>
+          <li>Mentor younger students through the design and build process</li>
+          <li>Plan and run Flint Racing events from start to finish</li>
+          <li>Build confidence in public speaking with families, schools and partners</li>
+          <li>Lead projects of their own design, from proposal to completion</li>
+          <li>Build professional connections through our program and our sponsors</li>
         </ul></section>
-      <section class="panel"><h2>How to join</h2>
+      <section class="panel"><h2>How to apply</h2>
         <ol class="lc-how">
-          <li><b>January</b><span>Applications open for students 14 and up.</span></li>
-          <li><b>By March&nbsp;3</b><span>Fill out the profile inquiry and a short essay. Type the essay right in the form, or upload a document.</span></li>
-          <li><b>Approval</b><span>Our team reviews each application and lets the student and their family know.</span></li>
-          <li><b>October</b><span>Approved students can run for a seat on the Student Leadership Council.</span></li>
+          <li><b>January</b><span>Applications open to students ages 14 and up.</span></li>
+          <li><b>By March&nbsp;3</b><span>Submit a student profile and a short essay. Essays may be typed directly into the application or uploaded as a document.</span></li>
+          <li><b>Review</b><span>Flint Racing staff review each application and notify the student and their family.</span></li>
+          <li><b>October</b><span>Approved students may run for an elected position on the Student Leadership Council.</span></li>
         </ol>
         <div class="row"><a class="btn deep" href="#new-profile/council">Apply to the Student Leadership Program</a></div></section>
       <section class="panel wide"><h2>2027 council positions</h2>
+        <p>Council officers are elected each October and serve as the student voice of Flint Racing.</p>
         <ul class="lc-seats">
           <li>Co-President</li>
           <li>Secretary</li>
@@ -6857,7 +6873,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
           <li>Social Media Specialist</li>
         </ul></section>
     </div>
-    <section class="lc-sec lc-current" id="lcCurrent" aria-labelledby="lcCurH" hidden><h2 class="sl-h" id="lcCurH">Our current council</h2><div class="lc-grid" id="clGrid"></div>
+    <section class="lc-sec lc-current" id="lcCurrent" aria-labelledby="lcCurH" hidden><h2 class="sl-h" id="lcCurH">Meet the current council</h2><div class="lc-grid" id="clGrid"></div>
       <p class="lc-more"><a class="btn outline-red" href="#student-leaders">Meet all our student leaders</a></p></section>
     <section class="camp-files lc-files" aria-labelledby="lcFilesH" hidden><h2 class="sl-h" id="lcFilesH">Council forms &amp; links</h2><div class="res-list" data-res="council"></div></section>
     <p class="res-back"><a class="btn outline-red" href="#resources">← All programs &amp; resources</a></p>
@@ -10271,7 +10287,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var yrs=function(v){var o='<option value="">Class of…</option>';for(var y=y0;y<=y0+7;y++)o+='<option'+(String(v)===String(y)?' selected':'')+'>'+y+'</option>';if(v&&(+v<y0||+v>y0+7))o+='<option selected>'+esc(v)+'</option>';return o};
     var draw=function(){
       P.innerHTML='<div class="dn-status on">'+ico("users")+'<div><b>Meet Student Leaders</b><span>Each student shows on the <a href="#student-leaders">Meet Student Leaders</a> page with their head shot, graduation year and plans after high school. Only add a student once their family has said yes.</span></div></div>'+
-        '<div class="sl-switch"><div class="sl-sw-txt"><b>“Our current council” on the <a href="#leadership-council">Leadership Council overview</a>: '+(slShowCouncil()?'showing':'hidden')+'</b><span>Shows the photo, name and council position of each saved student who has a council position. Turning it off hides that part of the page; nothing is deleted.</span></div><button class="mini'+(slShowCouncil()?'':' solid')+'" type="button" id="slShow">'+(slShowCouncil()?'Hide it':'Show it')+'</button></div>'+
+        '<div class="sl-switch"><div class="sl-sw-txt"><b>“Meet the current council” on the <a href="#leadership-council">Leadership Council overview</a>: '+(slShowCouncil()?'showing':'hidden')+'</b><span>Shows the photo, name and council position of each saved student who has a council position. Turning it off hides that part of the page; nothing is deleted.</span></div><button class="mini'+(slShowCouncil()?'':' solid')+'" type="button" id="slShow">'+(slShowCouncil()?'Hide it':'Show it')+'</button></div>'+
         '<form class="sl-adm" id="slForm" novalidate>'+(L.length?L.map(function(x,i){return '<fieldset class="sl-row" data-i="'+i+'"><legend>Student '+(i+1)+'</legend>'+
           '<div class="sl-ph">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="">':'<span>No photo</span>')+'<label class="mini">'+(x.photo?'Change photo':'Add head shot')+'<input type="file" accept="image/*" data-ph hidden></label></div>'+
           '<div class="sl-fs"><label class="f">Name as it should appear<input type="text" data-k="name" maxlength="60" value="'+esc(x.name||"")+'" placeholder="e.g. Maya T."></label>'+
@@ -10284,7 +10300,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
           '<datalist id="slPosList">'+SL_POS.map(function(v){return '<option value="'+esc(v)+'">'}).join("")+'</datalist>';
       $("#slShow").onclick=function(){var b=this,on=!slShowCouncil(),val=on?"on":"off";b.disabled=true;
         db.from("site_content").upsert({key:"data|councilshow",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){b.disabled=false;
-          if(okToast(x,on?(slList().some(function(s){return (s.pos||"").trim()})?"“Our current council” is showing on the overview.":"Turned on. It will show once a saved student has a council position."):"“Our current council” is hidden.")){CONTENT["data|councilshow"]={key:"data|councilshow",kind:"text",value:val};applyLeaders();draw()}})};
+          if(okToast(x,on?(slList().some(function(s){return (s.pos||"").trim()})?"“Meet the current council” is showing on the overview.":"Turned on. It will show once a saved student has a council position."):"“Meet the current council” is hidden.")){CONTENT["data|councilshow"]={key:"data|councilshow",kind:"text",value:val};applyLeaders();draw()}})};
       $$("#slForm .sl-row").forEach(function(fs){var i=+fs.getAttribute("data-i");
         $$("[data-k]",fs).forEach(function(el){el.oninput=el.onchange=function(){var k=el.getAttribute("data-k");L[i][k]=k==="ok"?el.checked:el.value}});
         $("[data-ph]",fs).onchange=function(){var f=this.files&&this.files[0];if(!f)return;toast("Uploading the photo…");
