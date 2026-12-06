@@ -4823,6 +4823,43 @@ a.mini{text-decoration:none;display:inline-block}
 .sl-ph label{cursor:pointer}
 .sl-fs{display:grid;grid-template-columns:1fr 160px;gap:10px 14px;align-content:start}
 .sl-fs .sl-wide,.sl-fs .sl-ok,.sl-fs .row{grid-column:1/-1}
+/* Leadership Council overview: path, how to join, positions, current council (Dec 6) */
+.lc-sec{margin-bottom:var(--gap-sec)}
+.lc-intro{color:#d3d6db;max-width:62ch;line-height:1.65;margin:-6px 0 20px}
+.lc-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:lc}
+.lc-step{counter-increment:lc;position:relative;background:#fff;color:var(--ink);border-radius:var(--r);box-shadow:var(--shadow);border-top:4px solid #c9ccd1;padding:20px 18px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.lc-step::before{content:counter(lc,decimal-leading-zero);position:absolute;top:14px;right:16px;font:italic 900 1.9rem/1 var(--display);color:#e3e5e8}
+.lc-step.lc-now{border-top-color:var(--red)}
+.lc-step.lc-now::before{color:var(--red)}
+.lc-age{margin:0;justify-self:start;background:var(--ink);color:#fff;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:var(--r-sm)}
+.lc-now .lc-age{background:var(--red-deep)}
+.lc-step h3{font:800 1.45rem/1.05 var(--display);text-transform:uppercase;margin:4px 0 0;padding-right:40px}
+.lc-step p:not(.lc-age){margin:0;color:#4a4d55;line-height:1.6}
+.lc-link{align-self:end;margin-top:4px;font-weight:700;color:var(--red-deep);text-decoration:none}
+.lc-link:hover,.lc-link:focus-visible{text-decoration:underline}
+@media (max-width:1000px){.lc-path{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.lc-path{grid-template-columns:1fr}}
+.lc-panels{margin-top:0;margin-bottom:var(--gap-sec)}
+.panel ul.lc-ticks{list-style:none;padding:0;gap:10px}
+.lc-ticks li{position:relative;padding-left:30px}
+.lc-ticks li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--red-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.lc-how{list-style:none;margin:0;padding:0;display:grid}
+.lc-how li{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed #d4d6da;align-items:baseline}
+.lc-how li:last-child{border-bottom:0}
+.lc-how b{font:800 1.1rem/1.1 var(--display);text-transform:uppercase;color:var(--red-deep)}
+.lc-how span{color:#3b3e45;line-height:1.55}
+@media (max-width:420px){.lc-how li{grid-template-columns:1fr;gap:4px}}
+.panel ul.lc-seats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.lc-seats li{background:var(--ink);color:#fff;font:800 1.05rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:11px 16px;border-radius:var(--r-sm);border-left:4px solid var(--red)}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.lc-grid .sl-body{gap:8px}
+.lc-pos{justify-self:start;margin:0;background:var(--red-deep);color:#fff;font:700 .74rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:var(--r-sm)}
+.lc-more{margin:20px 0 0}
+.lc-files{margin-top:0;margin-bottom:var(--gap-sec)}
+.sl-pos{margin:0;font:700 .95rem/1.3 var(--body);color:var(--ink)}
+.sl-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #e1e3e6;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;background:#fafbfc}
+.sl-switch b{display:block}.sl-switch span{color:#5b5f68;font-size:.9rem}
+.sl-switch .sl-sw-txt{flex:1;min-width:220px}
 .sl-ok{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:600}
 .sl-ok input{width:18px;height:18px;accent-color:var(--red)}
 @media (max-width:640px){.sl-row{grid-template-columns:1fr}.sl-fs{grid-template-columns:1fr}}
@@ -5058,6 +5095,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 .fp-lead{display:grid;gap:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);justify-items:start}.fp-lead small{color:#9aa6b8;font-size:.84rem;max-width:62ch}
 .fp-b.lead{background:transparent!important;border-color:#f5b82e!important;color:#f5b82e}.fp-b.lead:hover{background:#f5b82e!important;color:#111}
 .lead-cta{margin:18px 0 6px}.lead-note{margin:0;font-size:.9rem;opacity:.85;max-width:56ch}
+.prog-hero .lead-note{color:#3b3e45;opacity:1}
 /* leadership application */
 .ap-form{display:grid;gap:14px}.ap-set{display:grid;gap:10px;margin:0;padding:14px;border:1px solid rgba(127,127,127,.35);border-radius:10px}.ap-set legend{padding:0 6px;font-weight:800}
 .ap-sub{margin:0;font-size:.88rem;opacity:.85}.ap-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ap-3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
@@ -6778,12 +6816,50 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 <div class="page dark prog-page" data-page="leadership-council" hidden>
   <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#resources">Programs &amp; Resources</a><span aria-hidden="true">/</span><span aria-current="page">Student Leadership Council</span></div></nav>
   <header class="prog-hero"><div class="wrap">
-    <div class="txt"><p class="eyebrow">Lead & serve</p><h1>Student Leadership Council</h1><p class="lede">Students who help shape our programs, mentor younger racers and represent Flint Racing in the community.</p><p class="lead-cta"><a class="btn deep" href="#new-profile/council">Sign up for the Student Leadership Program</a></p><p class="lead-note">Leadership is for students 13 and up. Students sign up with their own email and a parent or guardian’s email for the permission form.</p></div>
+    <div class="txt"><p class="eyebrow">Lead & serve</p><h1>Student Leadership Council</h1><p class="lede">Students who help shape our programs, mentor younger racers and represent Flint Racing in the community.</p><p class="lead-cta"><a class="btn deep" href="#new-profile/council">Sign up for the Student Leadership Program</a></p><p class="lead-note">Leadership is for students 14 and up. Applications open in January and close March 3. Students sign up with their own email and a parent or guardian’s email for the permission form.</p></div>
     <div class="pic"><img src="{{IMG:img/web/2026-racers-group.webp}}" alt=""></div>
   </div></header>
   <div class="tape" aria-hidden="true"></div>
   <div class="wrap"><div>
-    <div class="res-list" data-res="council"></div>
+    <section class="lc-sec" aria-labelledby="lcPathH">
+      <h2 class="sl-h" id="lcPathH">Growing up with Flint Racing</h2>
+      <p class="lc-intro">Our student leaders are students who grew up in our programs. Here’s the path from a first workshop to the Leadership Council.</p>
+      <ol class="lc-path">
+        <li class="lc-step"><p class="lc-age">Age 4 and up</p><h3>Seasonal Workshops</h3><p>Students can start with us as young as 4. Seasonal Workshops meet on the second Saturday of every month, all year long.</p><a class="lc-link" href="#seasonal-workshops">Seasonal Workshops →</a></li>
+        <li class="lc-step"><p class="lc-age">Age 8 and up</p><h3>Racing program</h3><p>At 8, students join our racing program. They build their cars in our Building Workshops and race in the Flint Soap Box Derby, where they can qualify for nationals in Akron, Ohio.</p><a class="lc-link" href="#building-workshops">Building Workshops →</a></li>
+        <li class="lc-step"><p class="lc-age">After a win</p><h3>Masters program</h3><p>Once students win a race or outgrow the Super Stock division, they move up to Masters. By then they know how to build a car well, and quickly.</p><a class="lc-link" href="#sanctioned-racers">Sanctioned Racing →</a></li>
+        <li class="lc-step lc-now"><p class="lc-age">Age 14 and up</p><h3>Student Leadership Program</h3><p>Now it’s their turn to give back to the program they grew up in, and to grow as leaders along the way.</p><a class="lc-link" href="#new-profile/council">Apply to the program →</a></li>
+      </ol>
+    </section>
+    <div class="panels lc-panels">
+      <section class="panel"><h2>What student leaders do</h2>
+        <ul class="lc-ticks">
+          <li>Help younger students build their cars</li>
+          <li>Organize events for Flint Racing</li>
+          <li>Speak in public and build their leadership skills</li>
+          <li>Develop their own projects</li>
+          <li>Reach new opportunities through our program and our sponsors</li>
+        </ul></section>
+      <section class="panel"><h2>How to join</h2>
+        <ol class="lc-how">
+          <li><b>January</b><span>Applications open for students 14 and up.</span></li>
+          <li><b>By March&nbsp;3</b><span>Fill out the profile inquiry and a short essay. Type the essay right in the form, or upload a document.</span></li>
+          <li><b>Approval</b><span>Our team reviews each application and lets the student and their family know.</span></li>
+          <li><b>October</b><span>Approved students can run for a seat on the Student Leadership Council.</span></li>
+        </ol>
+        <div class="row"><a class="btn deep" href="#new-profile/council">Apply to the Student Leadership Program</a></div></section>
+      <section class="panel wide"><h2>2027 council positions</h2>
+        <ul class="lc-seats">
+          <li>Co-President</li>
+          <li>Secretary</li>
+          <li>Treasurer</li>
+          <li>Video Director</li>
+          <li>Social Media Specialist</li>
+        </ul></section>
+    </div>
+    <section class="lc-sec lc-current" id="lcCurrent" aria-labelledby="lcCurH" hidden><h2 class="sl-h" id="lcCurH">Our current council</h2><div class="lc-grid" id="clGrid"></div>
+      <p class="lc-more"><a class="btn outline-red" href="#student-leaders">Meet all our student leaders</a></p></section>
+    <section class="camp-files lc-files" aria-labelledby="lcFilesH" hidden><h2 class="sl-h" id="lcFilesH">Council forms &amp; links</h2><div class="res-list" data-res="council"></div></section>
     <p class="res-back"><a class="btn outline-red" href="#resources">← All programs &amp; resources</a></p>
   </div></div>
 </div>
@@ -9506,7 +9582,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     ".chips2 span",".feature-list li",".pace b",".pace small",".sp-art b",".sp-body .k",".topic b",".topic span",".brand strong",".brand small",
     ".site-foot h4",".site-foot a",".links>a",".more-menu a",".loc",".bulletin h3",".board-head b",".datelist time",".datelist span",".tag2",
     ".now-label",".now-col small",".now-col>a",".year-head h2",".bul-top h2",".contact-card dt",".hub b",".hub span",".hub em"].join(",");
-  var DYN=[".sav-dyn","#slGrid","dialog.dr-dlg","#rgForm","#qDlg","#sbdDate","#sbdDlgDate","#sbdDlg","#qsDlg","#accAuth","#prtBox",".mem-in","#meBox","#regBox",".cs-dots",".gx-spec",".gx-fallback","#pdBox","#resLanes",".res-list","#crewBox","#wsBox","#kioskBox","#volBox","#phBox","#teBox","#newsList","#famMsg","#volMsg","#volDone","#rkBox","#tmBox","#rwSpot","#rwExtras","#rwAds","#rwHype","#rwOn","#rwCount","#rwWhen","#rwRun","#rwDivs","#rwView","#rwThanks","#gvChips","#gvSend","#gvFine","#gvMsg","#rwPanelBtn","#rwMine","#rwBanner","#rwProg","#rwLive","#rwTv","#soMsg","#nowDates","#sTrack","#dots","#listOut","#calOut","#fcount","#raceBoard","#bulList","#bulNotes","#bulMonth","#bulListTitle",
+  var DYN=[".sav-dyn","#slGrid","#clGrid","dialog.dr-dlg","#rgForm","#qDlg","#sbdDate","#sbdDlgDate","#sbdDlg","#qsDlg","#accAuth","#prtBox",".mem-in","#meBox","#regBox",".cs-dots",".gx-spec",".gx-fallback","#pdBox","#resLanes",".res-list","#crewBox","#wsBox","#kioskBox","#volBox","#phBox","#teBox","#newsList","#famMsg","#volMsg","#volDone","#rkBox","#tmBox","#rwSpot","#rwExtras","#rwAds","#rwHype","#rwOn","#rwCount","#rwWhen","#rwRun","#rwDivs","#rwView","#rwThanks","#gvChips","#gvSend","#gvFine","#gvMsg","#rwPanelBtn","#rwMine","#rwBanner","#rwProg","#rwLive","#rwTv","#soMsg","#nowDates","#sTrack","#dots","#listOut","#calOut","#fcount","#raceBoard","#bulList","#bulNotes","#bulMonth","#bulListTitle",
     "#yearGrid","#yearRange","#partnerWall",".spk-count",".spx-price","#rdCount","#rdCountLbl","#qCard","#flowCount","#cCount","#sCount","#stubTitle","#admBox","#mGrid","#mTitle",
     "#slides","#rxNext","#campCards","#stemPollRes",
     "form","svg","script","style",".fr-bar",".crumbs"].join(",");
@@ -9916,7 +9992,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     ["#bulNotes","notes","Monthly notes come from Admin → Bulletin"],
     ["#sTrack,#partnerWall","partners","Logos come from Admin → Partners"],
     ["#slides","home","Slideshow photos and captions come from Admin → Homepage"],
-    ["#slGrid","leaders","Student leaders come from Admin → Student leaders"],
+    ["#slGrid,#clGrid","leaders","Student leaders come from Admin → Student leaders"],
     ["#newsList","news","Stories come from Admin → News & Stories"],
     ["#resLanes,.res-list","resources","Resource links come from Admin → Resources"],
     ["#prtBox","printables","Flyers and forms come from Admin → Flyers & forms"],
@@ -10180,22 +10256,35 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function spCfg(){try{return JSON.parse((CONTENT["data|sponsorprices"]||{}).value||"null")||{}}catch(e){return {}}}
   /* ---------- Student leaders (Meet Student Leaders page): head shot, name, class year, plans after high school ---------- */
   function slList(){try{var v=JSON.parse((CONTENT["data|studentleaders"]||{}).value||"null");return v&&Array.isArray(v.list)?v.list:[]}catch(e){return []}}
-  function applyLeaders(){var g=$("#slGrid");if(!g)return;var L=slList();
+  var SL_POS=["Co-President","Secretary","Treasurer","Video Director","Social Media Specialist"];
+  function slShowCouncil(){return ((CONTENT["data|councilshow"]||{}).value||"")==="on"}
+  function slPic(x){return '<div class="sl-pic">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name||"Student leader")+'" loading="lazy">':'<span aria-hidden="true">'+esc((x.name||"?").charAt(0).toUpperCase())+'</span>')+'</div>'}
+  function applyCouncilLeaders(){var sec=$("#lcCurrent"),g=$("#clGrid");if(!sec||!g)return;
+    var L=slList().filter(function(x){return x.ok&&(x.pos||"").trim()});
+    sec.hidden=!(slShowCouncil()&&L.length);
+    g.innerHTML=sec.hidden?"":L.map(function(x){return '<article class="sl-card">'+slPic(x)+'<div class="sl-body"><h3>'+esc(x.name||"")+'</h3><p class="lc-pos">'+esc(x.pos)+'</p></div></article>'}).join("")}
+  function applyLeaders(){applyCouncilLeaders();var g=$("#slGrid");if(!g)return;var L=slList();
     if(!L.length){g.innerHTML='<p class="sl-empty">Our student leaders will be introduced here soon, with their families’ permission.</p>';return}
-    g.innerHTML=L.map(function(x){return '<article class="sl-card"><div class="sl-pic">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name||"Student leader")+'" loading="lazy">':'<span aria-hidden="true">'+esc((x.name||"?").charAt(0).toUpperCase())+'</span>')+'</div>'+
-      '<div class="sl-body"><h3>'+esc(x.name||"")+'</h3>'+(x.year?'<p class="sl-yr">Class of '+esc(x.year)+'</p>':'')+(x.plans?'<p class="sl-k">After high school</p><p class="sl-plans">'+esc(x.plans)+'</p>':'')+'</div></article>'}).join("")}
+    g.innerHTML=L.map(function(x){return '<article class="sl-card">'+slPic(x)+
+      '<div class="sl-body"><h3>'+esc(x.name||"")+'</h3>'+((x.pos||"").trim()?'<p class="sl-pos">'+esc(x.pos)+'</p>':'')+(x.year?'<p class="sl-yr">Class of '+esc(x.year)+'</p>':'')+(x.plans?'<p class="sl-k">After high school</p><p class="sl-plans">'+esc(x.plans)+'</p>':'')+'</div></article>'}).join("")}
   function tabLeaders(){var P=$("#admPanel"),L=slList().map(function(x){return Object.assign({},x)}),y0=new Date().getFullYear(),armed=-1;
     var yrs=function(v){var o='<option value="">Class of…</option>';for(var y=y0;y<=y0+7;y++)o+='<option'+(String(v)===String(y)?' selected':'')+'>'+y+'</option>';if(v&&(+v<y0||+v>y0+7))o+='<option selected>'+esc(v)+'</option>';return o};
     var draw=function(){
       P.innerHTML='<div class="dn-status on">'+ico("users")+'<div><b>Meet Student Leaders</b><span>Each student shows on the <a href="#student-leaders">Meet Student Leaders</a> page with their head shot, graduation year and plans after high school. Only add a student once their family has said yes.</span></div></div>'+
+        '<div class="sl-switch"><div class="sl-sw-txt"><b>“Our current council” on the <a href="#leadership-council">Leadership Council overview</a>: '+(slShowCouncil()?'showing':'hidden')+'</b><span>Shows the photo, name and council position of each saved student who has a council position. Turning it off hides that part of the page; nothing is deleted.</span></div><button class="mini'+(slShowCouncil()?'':' solid')+'" type="button" id="slShow">'+(slShowCouncil()?'Hide it':'Show it')+'</button></div>'+
         '<form class="sl-adm" id="slForm" novalidate>'+(L.length?L.map(function(x,i){return '<fieldset class="sl-row" data-i="'+i+'"><legend>Student '+(i+1)+'</legend>'+
           '<div class="sl-ph">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="">':'<span>No photo</span>')+'<label class="mini">'+(x.photo?'Change photo':'Add head shot')+'<input type="file" accept="image/*" data-ph hidden></label></div>'+
           '<div class="sl-fs"><label class="f">Name as it should appear<input type="text" data-k="name" maxlength="60" value="'+esc(x.name||"")+'" placeholder="e.g. Maya T."></label>'+
           '<label class="f">Graduates<select data-k="year">'+yrs(x.year)+'</select></label>'+
+          '<label class="f sl-wide">Council position <span class="opt">(optional; shows on the Leadership Council overview)</span><input type="text" data-k="pos" maxlength="50" list="slPosList" value="'+esc(x.pos||"")+'" placeholder="e.g. Co-President"></label>'+
           '<label class="f sl-wide">Plans after high school<textarea data-k="plans" maxlength="240" rows="2" placeholder="e.g. Studying mechanical engineering at Kettering University">'+esc(x.plans||"")+'</textarea></label>'+
           '<label class="sl-ok"><input type="checkbox" data-k="ok"'+(x.ok?' checked':'')+'> Their family said yes to showing this on the website</label>'+
           '<div class="row"><button class="mini" type="button" data-up'+(i?'':' disabled')+'>Move up</button><button class="mini" type="button" data-down'+(i<L.length-1?'':' disabled')+'>Move down</button><button class="mini red" type="button" data-rm>'+(armed===i?'Click again to remove':'Remove')+'</button></div></div></fieldset>'}).join(""):'<p class="me-fine">No student leaders yet.</p>')+
-          '<div class="row"><button class="mini" type="button" id="slAdd">+ Add a student</button><button class="mini solid" type="submit">Save</button></div><p class="me-fine">We suggest first name and last initial. Head shots look best square, facing the camera.</p></form>';
+          '<div class="row"><button class="mini" type="button" id="slAdd">+ Add a student</button><button class="mini solid" type="submit">Save</button></div><p class="me-fine">We suggest first name and last initial. Head shots look best square, facing the camera.</p></form>'+
+          '<datalist id="slPosList">'+SL_POS.map(function(v){return '<option value="'+esc(v)+'">'}).join("")+'</datalist>';
+      $("#slShow").onclick=function(){var b=this,on=!slShowCouncil(),val=on?"on":"off";b.disabled=true;
+        db.from("site_content").upsert({key:"data|councilshow",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){b.disabled=false;
+          if(okToast(x,on?(slList().some(function(s){return (s.pos||"").trim()})?"“Our current council” is showing on the overview.":"Turned on. It will show once a saved student has a council position."):"“Our current council” is hidden.")){CONTENT["data|councilshow"]={key:"data|councilshow",kind:"text",value:val};applyLeaders();draw()}})};
       $$("#slForm .sl-row").forEach(function(fs){var i=+fs.getAttribute("data-i");
         $$("[data-k]",fs).forEach(function(el){el.oninput=el.onchange=function(){var k=el.getAttribute("data-k");L[i][k]=k==="ok"?el.checked:el.value}});
         $("[data-ph]",fs).onchange=function(){var f=this.files&&this.files[0];if(!f)return;toast("Uploading the photo…");
@@ -10203,12 +10292,12 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         $("[data-up]",fs).onclick=function(){if(i>0){var t=L[i-1];L[i-1]=L[i];L[i]=t;armed=-1;draw()}};
         $("[data-down]",fs).onclick=function(){if(i<L.length-1){var t=L[i+1];L[i+1]=L[i];L[i]=t;armed=-1;draw()}};
         $("[data-rm]",fs).onclick=function(){if(armed!==i){armed=i;draw();return}L.splice(i,1);armed=-1;draw();toast("Removed. Click Save to update the page.")}});
-      $("#slAdd").onclick=function(){L.push({name:"",year:"",plans:"",photo:"",ok:false});armed=-1;draw();var r=$$("#slForm .sl-row");if(r.length){r[r.length-1].scrollIntoView({block:"center"});$("input[data-k=name]",r[r.length-1]).focus()}};
+      $("#slAdd").onclick=function(){L.push({name:"",year:"",pos:"",plans:"",photo:"",ok:false});armed=-1;draw();var r=$$("#slForm .sl-row");if(r.length){r[r.length-1].scrollIntoView({block:"center"});$("input[data-k=name]",r[r.length-1]).focus()}};
       $("#slForm").onsubmit=function(e){e.preventDefault();
         var bad=L.filter(function(x){return !(x.name||"").trim()}).length,nok=L.filter(function(x){return !x.ok}).length;
         if(bad){toast("Give every student a name, or remove the empty rows.");return}
         if(nok){toast("Tick “Their family said yes” for every student before saving.");return}
-        var val=JSON.stringify({list:L.map(function(x){return {name:x.name.trim(),year:x.year||"",plans:(x.plans||"").trim(),photo:x.photo||"",ok:true}})});
+        var val=JSON.stringify({list:L.map(function(x){return {name:x.name.trim(),year:x.year||"",pos:(x.pos||"").trim(),plans:(x.plans||"").trim(),photo:x.photo||"",ok:true}})});
         db.from("site_content").upsert({key:"data|studentleaders",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){
           if(okToast(x,L.length?"Saved. Meet Student Leaders is updated.":"Saved. The page shows the “introduced soon” note.")){CONTENT["data|studentleaders"]={key:"data|studentleaders",kind:"text",value:val};applyLeaders()}})}};
     draw()}
