@@ -5603,6 +5603,32 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .co-stage li.bad{outline:1px solid #ff3b3b}#coBox .co-stage li.bad small{color:#ff9a9c}
 #coBox .co-stgk{min-width:46px;padding:3px 6px;border-radius:5px;border:1px solid rgba(143,160,184,.3);text-align:center;font:700 .62rem/1.2 var(--body);color:#c9d3e2}
 #coBox .co-chipw{display:inline-flex;align-items:center;gap:2px}
+/* Service hours, Dec 7: admin monthly list (one row per student, opens to their lines; edit with − / +) */
+#coBox .hr-bar{gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}#coBox .hr-bar .rk-fine{margin:0}
+#coBox .hr-wn{color:#f7cf6f}
+#coBox .hr-list{display:grid;gap:8px}
+#coBox .hr-p{border:1px solid rgba(143,160,184,.18);border-radius:10px;background:rgba(255,255,255,.025)}
+#coBox .hr-p[open]{border-color:rgba(143,160,184,.32)}
+#coBox .hr-p>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+#coBox .hr-p>summary::-webkit-details-marker{display:none}
+#coBox .hr-p>summary::before{content:"";grid-column:1;grid-row:1;width:8px;height:8px;border-right:2px solid #8fa0b8;border-bottom:2px solid #8fa0b8;transform:rotate(-45deg);margin-left:2px;transition:transform .15s;justify-self:start;align-self:center}
+#coBox .hr-p[open]>summary::before{transform:rotate(45deg)}
+#coBox .hr-n{grid-column:1;grid-row:1;display:grid;padding-left:22px;min-width:0}#coBox .hr-n b{color:#fff}#coBox .hr-n small{color:#8fa0b8;font-size:.76rem}
+#coBox .hr-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#coBox .hr-none{color:#6f7a8a;font-size:.8rem}
+#coBox .hr-t{min-width:64px;text-align:right;color:#8fa0b8;font-size:.85rem}#coBox .hr-t b{font:italic 800 1.6rem/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+#coBox .hr-b{padding:0 14px 12px}
+#coBox .hr-sec{margin:8px 0 4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8fa0b8}
+#coBox .hr-pl{margin:8px 0 0;font-size:.82rem}#coBox .hr-pl a{color:#ff6b6b}
+#coBox .hr-step{display:inline-flex;align-items:center;gap:4px}#coBox .hr-step input{width:64px;text-align:center}
+#coBox .hr-step .mini{min-width:32px;padding-inline:0;font-weight:800}
+#coBox #coHA li.hr-ch{outline:1px solid rgba(245,184,46,.7);outline-offset:-1px}#coBox #coHA li.hr-ch input{border-color:#f5b82e;color:#f7cf6f}
+#coBox .hr-back{margin-top:12px}
+@media (max-width:620px){#coBox .hr-p>summary{grid-template-columns:minmax(0,1fr) auto}#coBox .hr-s{grid-column:1/-1;grid-row:2;justify-content:flex-start;padding-left:22px}}
+/* My profile (student), Dec 7: speedometer, achievements, add at-home hours */
+#coBox .co-pme{text-align:center}#coBox .co-pme h2{margin:0 0 8px;font:italic 800 1.5rem/1.1 "Barlow Condensed",Impact,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em}
+#coBox .co-pme .hg{width:230px}#coBox .co-pme .hg-dig b{font-size:3rem}#coBox .co-pme .hg-sub{font-size:.86rem}
+#coBox .co-pmx{text-align:center;color:#6f7a8a;font-size:.85rem}#coBox .co-pmx .auth-note{display:block;margin-bottom:8px}
 .bw-pickacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 </style>
 </head>
@@ -12258,7 +12284,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     return '<div class="cx-stages" aria-label="Stage: '+st[cur][0]+'">'+st.map(function(x,i){return '<div class="'+(i<cur?"was":i===cur?"now"+(cur===3?" fin":""):"")+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'}
   var CO_NAV=[["home","Home"],["events","Calendar"],["projects","Projects"],["social","Social media"],["team","Team"],["profile","My profile"]];
   var CO_NAVX=[["meeting","Meeting mode"],["bulletins","Team board"],["files","Library"],["week","My tasks"],["hours","Service hours"]]; /* not in the side menu: tools on Home; My tasks on Home; Service hours in My profile */
-  var CO_HEAD={home:["Your work before the next meeting","My dashboard"],projects:["Everything the council is working on","Projects"],events:["Meetings, workshops and council events","Calendar"],week:["Everything you’re doing before the next meeting","My tasks"],board:["Team board","Discussions"],thread:["Team board","Discussion"],bulletins:["Meeting notes, announcements and discussions","Team board"],meeting:["One step at a time","Meeting mode"],social:["Ideas for our social media","Social media"],files:["Files, photos, videos and links","Library"],hours:["Meetings, workshops and project work","Service hours"],team:["Who's on the council","Team"],calendar:["Every meeting, workshop and event","Full calendar"],meetings:["Schedule, reschedule and email the council","Meeting controls"],profile:["Achievements, service log and parent updates","Profile"]};
+  var CO_HEAD={home:["Your work before the next meeting","My dashboard"],projects:["Everything the council is working on","Projects"],events:["Meetings, workshops and council events","Calendar"],week:["Everything you’re doing before the next meeting","My tasks"],board:["Team board","Discussions"],thread:["Team board","Discussion"],bulletins:["Meeting notes, announcements and discussions","Team board"],meeting:["One step at a time","Meeting mode"],social:["Ideas for our social media","Social media"],files:["Files, photos, videos and links","Library"],hours:["Approve and adjust each student’s hours","Service hours"],team:["Who's on the council","Team"],calendar:["Every meeting, workshop and event","Full calendar"],meetings:["Schedule, reschedule and email the council","Meeting controls"],profile:["Service hours and achievements","Profile"]};
   function coCrumbs(){var D=CO.D,v=CO.view,L=[],nav=function(k){var t=CO_NAV.concat(CO_NAVX).filter(function(x){return x[0]===k})[0];return t?t[1]:k},
       tb=["Team board","#council/bulletins"],sec=function(k){return [nav(k),"#council/"+k]};
     if(IS_ADMIN&&!D.me)L.push(["Admin","#admin"]);L.push(["Leadership Council","#council"]);
@@ -12500,6 +12526,16 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coBoardSeen(){var D=CO.D,me=D.me,now=new Date().toISOString();if(!me)return;D.profiles=D.profiles||[];var pf=D.profiles.filter(function(x){return x.member_id===me})[0];
     if(pf)pf.board_seen_at=now;else D.profiles.push({member_id:me,board_seen_at:now});
     db.from("council_profiles").upsert({member_id:me,board_seen_at:now},{onConflict:"member_id"}).then(function(){})} /* speedometer: red below 10 h, yellow below 25 h, green from 25 h; the dial tops out at 40 h */
+  /* service hours speedometer (Home and My profile): red under 10, yellow under 25, green from 25; the dial tops out at 40 h. href "" = not a link */
+  function coGauge(hv,hp,mine,href){var G=CO_HGOAL,band=hv>=G[1]?"g":hv>=G[0]?"y":"r",nextG=hv<G[0]?G[0]:hv<G[1]?G[1]:hv<G[2]?G[2]:null,frac=Math.min(1,hv/G[2]),R=84,C=2*Math.PI*R,ARC=C*0.75;
+    var ticks="";for(var k=0;k<=8;k++){var ang=(135+k*270/8)*Math.PI/180,r1=k%2?92:89,r2=100;ticks+='<line x1="'+(110+r1*Math.cos(ang)).toFixed(1)+'" y1="'+(110+r1*Math.sin(ang)).toFixed(1)+'" x2="'+(110+r2*Math.cos(ang)).toFixed(1)+'" y2="'+(110+r2*Math.sin(ang)).toFixed(1)+'"/>'}
+    var tag=href?'a':'div';
+    return '<'+tag+' class="hg-a"'+(href?' href="'+href+'"'+(mine?' data-hrs="1"':'')+' title="Open your service hours"':'')+'><div class="hg hg-'+band+'" role="img" aria-label="'+coH(hv)+' service hours'+(mine?'':' (council average)')+'"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="hg-ticks">'+ticks+'</g>'+
+      '<circle class="hg-track" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+ARC.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
+      '<circle class="hg-fill" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+(ARC*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
+      '<text x="24" y="190" class="hg-sc">0</text><text x="196" y="190" class="hg-sc" text-anchor="end">'+G[2]+'+</text></svg>'+
+      '<div class="hg-dig"><b>'+coH(hv)+'</b><span>'+(mine?'service hours':'avg. hours per member')+'</span></div></div>'+
+      '<p class="hg-sub">'+(mine?(nextG?'Next goal: <b>'+nextG+' h</b>':'Top of the gauge. Amazing work!')+(hp?' · '+coH(hp)+' h waiting':''):'Council average')+'</p></'+tag+'>'}
   function coHome(M){var D=CO.D,wk=coMonday(),me=D.me,today=todayISO(),act=D.projects.filter(coLive),pl=function(n,w){return n+" "+w+(n===1?"":"s")};
     var weekly=D.tasks.filter(function(t){return !t.project_id&&t.week_of===wk}),wd=weekly.filter(function(t){return t.done}).length,
       myWk=weekly.filter(function(t){return !t.done&&me&&(!t.assignee_member||t.assignee_member===me)}),
@@ -12541,14 +12577,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var lineHTML=function(x){return '<li class="hl'+(x[1]==="red"?' hl-red':'')+'"><details data-hl="'+x[0]+'"'+(CO.hlo[x[0]]?' open':'')+'><summary><span class="hl-dot" aria-hidden="true"></span><span class="hl-t">'+esc(x[2])+'</span>'+(x[3]?'<span class="hl-tag">'+esc(x[3])+'</span>':'')+'</summary><div class="hl-note">'+x[4]+'</div></details></li>'};
     /* service hours speedometer: red under 10, yellow under 25, green from 25 (scale 0–40) */
     var hv=me?coHrs(me).v:(D.roster.length?D.roster.reduce(function(s,m){return s+coHrs(m.id).v},0)/D.roster.length:0),hp=me?coHrs(me).p:0,
-      G=CO_HGOAL,band=hv>=G[1]?"g":hv>=G[0]?"y":"r",nextG=hv<G[0]?G[0]:hv<G[1]?G[1]:hv<G[2]?G[2]:null,frac=Math.min(1,hv/G[2]),R=84,C=2*Math.PI*R,ARC=C*0.75;
-    var ticks="";for(var k=0;k<=8;k++){var ang=(135+k*270/8)*Math.PI/180,r1=k%2?92:89,r2=100;ticks+='<line x1="'+(110+r1*Math.cos(ang)).toFixed(1)+'" y1="'+(110+r1*Math.sin(ang)).toFixed(1)+'" x2="'+(110+r2*Math.cos(ang)).toFixed(1)+'" y2="'+(110+r2*Math.sin(ang)).toFixed(1)+'"/>'}
-    var gauge='<a class="hg-a" href="'+(me?'#council/profile':'#council/hours')+'"'+(me?' data-hrs="1"':'')+' title="Open your service hours"><div class="hg hg-'+band+'" role="img" aria-label="'+coH(hv)+' service hours'+(me?'':' (council average)')+'"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="hg-ticks">'+ticks+'</g>'+
-      '<circle class="hg-track" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+ARC.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
-      '<circle class="hg-fill" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+(ARC*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
-      '<text x="24" y="190" class="hg-sc">0</text><text x="196" y="190" class="hg-sc" text-anchor="end">'+G[2]+'+</text></svg>'+
-      '<div class="hg-dig"><b>'+coH(hv)+'</b><span>'+(me?'service hours':'avg. hours per member')+'</span></div></div>'+
-      '<p class="hg-sub">'+(me?(nextG?'Next goal: <b>'+nextG+' h</b>':'Top of the gauge. Amazing work!')+(hp?' · '+coH(hp)+' h waiting':''):'Council average')+'</p></a>';
+      gauge=coGauge(hv,hp,!!me,me?'#council/profile':'#council/hours');
     var tools='<div class="htools">'+CO_NAVX.slice(0,3).map(function(t){var n=t[0]==="meeting"&&IS_ADMIN?(D.meeting_runs||[]).filter(function(r){return r.status==="submitted"}).length:0;return '<a class="htool" href="#council/'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CO_ICON[t[0]]+'"/></svg><span>'+esc(t[1])+'</span>'+(n?'<i>'+n+'</i>':'')+'</a>'}).join("")+'</div>';
     var rs=function(x,a,l){var m=me?coRsvpMine(x.src,x.ref):"";return '<button type="button" class="co-rs'+(m===a?' on-'+a:'')+'" aria-pressed="'+(m===a)+'" data-rsvp="'+x.src+'|'+x.ref+'|'+a+'">'+l+'</button>'};
     var coming='<section class="hup" aria-labelledby="hupH"><div class="hup-h"><h2 id="hupH">Coming up</h2><a href="#council/events">Full calendar →</a></div>'+(up.length?'<ul class="hup-l">'+up.map(function(x){var ds=x.d.split("-"),dt=new Date(+ds[0],+ds[1]-1,+ds[2]),n=coRsvpGoing(x.src,x.ref);
@@ -13035,52 +13064,98 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if(was!=null&&was!==open){set(was);requestAnimationFrame(function(){requestAnimationFrame(function(){set(open)})})}else set(open);
     function tog(){var o=sec.classList.contains("is-shut");CO.fold[k]={e:em,o:o};set(o)}
     h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}})}
-  function coHours(M){var D=CO.D,me=D.me,todo=coTodo(),t=todayISO(),season=coSeason(t),thisWk=coMonday(),lastWk=coAddDays(thisWk,-7),thisMo=t.slice(0,7)+"-01",mo=CO.hmonth||thisMo,ym=function(d){return String(d||"").slice(0,7)},lines=coLines(),
-      mine=lines.filter(function(l){return l.member_id===me}).sort(function(a,b){return a.date<b.date?1:-1}),tot=me?coHrs(me):{v:0,p:0},lead=coPres(),canMeet=lead||coPos("secretary")||coPos("note_keeper"),chk=canMeet&&!lead,myTasks=D.tasks.filter(function(k){return !k.assignee_member||k.assignee_member===me}).sort(function(a,b){return (a.done?1:0)-(b.done?1:0)}),
-      byKind=function(k){return mine.filter(function(l){return l.st==="verified"&&l.kind===k}).reduce(function(s,l){return s+l.credit},0)},
+  /* "Add at-home hours" form (student's own profile). Same approval path: a Co-President confirms, Kendall approves. */
+  function coReqHTML(){var t=todayISO();
+    return '<section class="rk-card co-hreqc"><h3>Add at-home hours</h3><p class="rk-fine">Worked on something at home or outside our meetings? Add it here.</p><form class="co-hreq" id="coPH" novalidate>'+
+      '<label class="f">What did you work on?<input type="text" maxlength="140" data-k="what" placeholder="e.g. Edited our race day video"></label>'+
+      '<div class="co-hreq-row"><label class="f">Date<input type="date" data-k="d" value="'+t+'" max="'+t+'"></label><label class="f">Hours<input type="number" min="0.25" max="12" step="0.25" placeholder="2" data-k="h"></label></div>'+
+      '<label class="f">Details <small>(optional)</small><input type="text" maxlength="240" data-k="n" placeholder="Anything Kendall should know"></label>'+
+      '<button class="mini solid" type="submit">Add hours</button></form>'+
+      '<p class="rk-fine">A Co-President checks it, then Kendall approves it and it’s added to your total.</p></section>'}
+  function coBindReq(M){var ph=$("#coPH",M);if(!ph)return;ph.onsubmit=function(e){e.preventDefault();var g=function(k){var el=$('[data-k="'+k+'"]',ph);return el?el.value.trim():""},h=+g("h");
+    if(g("what").length<3){toast("Say what you worked on.");return}if(!g("d")){toast("Pick the date.");return}if(!(h>0)){toast("Enter the hours.");return}
+    db.rpc("council_hours_request",{p_what:g("what"),p_date:g("d"),p_hours:h,p_note:g("n")||null,p_task:null}).then(function(x){coDone(x,"Hours added · waiting for approval")})}}
+
+  /* Admin hours editing: CO.hed = {"att|id": hours} while "Edit hours" is on. Unsaved changes ask before leaving. */
+  function coLineH(key){var p=key.split("|"),l=coLines().filter(function(x){return x.t===p[0]&&x.id===p[1]})[0];return l?l.hours:null}
+  function coHedDirty(){var e=CO.hed;if(!e)return 0;return Object.keys(e).filter(function(k){var o=coLineH(k);return o!=null&&Math.abs((+e[k]||0)-o)>1e-9}).length}
+  (function(){var ask=function(){return confirm("You changed service hours but didn’t save them. Leave without saving?")};
+    document.addEventListener("click",function(e){if(!coHedDirty())return;var t=e.target&&e.target.closest&&e.target.closest("a[href],button");if(!t)return;var box=document.getElementById("coHA"),bx=document.getElementById("coBox");
+      var nav=t.matches("a[href]")?!(box&&box.contains(t)&&!/^#/.test(t.getAttribute("href")||"x")):t.matches("[data-hw],[data-hwk]")||(bx&&bx.contains(t)&&!(box&&box.contains(t)));
+      if(!nav)return;if(ask()){CO.hed=null}else{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
+    window.addEventListener("hashchange",function(e){if(!CO.hed)return;if(/^#council\/hours\b/.test(location.hash))return;
+      if(coHedDirty()&&!ask()){e.stopImmediatePropagation();history.pushState(null,"",e.oldURL);return}CO.hed=null},true);
+    window.addEventListener("beforeunload",function(e){if(coHedDirty()){e.preventDefault();e.returnValue=""}})})();
+  function coHrsAdmin(mo,thisMo,moName){var D=CO.D,ym=mo.slice(0,7),ed=CO.hed,isW=function(l){return l.st==="pending"||l.st==="confirmed"},key=function(l){return l.t+"|"+l.id},
+      val=function(l){return ed&&ed[key(l)]!=null?+ed[key(l)]:l.hours},
+      lines=coLines().filter(function(l){return String(l.date).slice(0,7)===ym&&(l.st==="verified"||isW(l))}),rep=D.hours_reports.filter(function(r){return r.month===mo})[0],
+      allW=lines.filter(isW),okSum=lines.filter(function(l){return l.st==="verified"}).reduce(function(s,l){return s+val(l)},0),nd=coHedDirty();
+    CO.hopen=CO.hopen||{};
+    function row(l){var w=isW(l),k=key(l),v=val(l),ch=ed&&Math.abs(v-l.hours)>1e-9;
+      return '<li data-hk="'+k+'"'+(ch?' class="hr-ch"':'')+'><span><b>'+esc(l.title)+'</b><small>'+esc(l.sub)+'</small></span><span class="co-fa">'+
+        (w?'<span class="co-ss x-ready">'+(l.st==="confirmed"?"Checked by an officer":l.t==="proj"?"Hours request":"Says they were there")+'</span>':'')+
+        (ed?'<span class="hr-step"><button class="mini" type="button" data-hs="-0.5" aria-label="Less">−</button><input type="number" min="0" max="'+(l.t==="proj"?40:24)+'" step="0.25" value="'+v+'" class="co-sm co-hin" aria-label="Hours for '+esc(l.title)+'"><button class="mini" type="button" data-hs="0.5" aria-label="More">+</button></span>':
+          '<b class="co-hv">'+coH(v)+' h</b>'+(w?'<button class="co-lnk" type="button" data-hx="'+k+'">Decline</button>':''))+'</span></li>'}
+    var people=D.roster.map(function(m){var ml=lines.filter(function(l){return l.member_id===m.id}).sort(function(a,b){return a.date<b.date?1:-1}),ok=ml.filter(function(l){return l.st==="verified"}),w=ml.filter(isW),
+        tot=ok.reduce(function(s,l){return s+val(l)},0),ws=w.reduce(function(s,l){return s+val(l)},0),open=ed?true:!!CO.hopen[m.id];
+      return '<details class="hr-p" data-hm="'+m.id+'"'+(open?' open':'')+'><summary><span class="hr-n"><b>'+esc(m.name)+'</b><small>'+coH(coHrs(m.id).v)+' h this school year</small></span>'+
+        '<span class="hr-s">'+(w.length?'<span class="co-ss x-ready">'+w.length+' to approve · +'+coH(ws)+' h</span>'+(ed?'':'<button class="mini solid" type="button" data-hap="'+m.id+'">Approve</button>'):ml.length?'<span class="co-ss x-approved">All approved</span>':'<span class="hr-none">No hours yet</span>')+'</span>'+
+        '<span class="hr-t"><b data-ht>'+coH(tot)+'</b> h</span></summary><div class="hr-b">'+
+        (w.length?'<p class="hr-sec">Waiting for your approval</p><ul class="co-tasks">'+w.map(row).join("")+'</ul>':'')+
+        '<p class="hr-sec">Approved in '+moName(mo)+'</p>'+(ok.length?'<ul class="co-tasks hr-ok">'+ok.map(row).join("")+'</ul>':'<p class="rk-fine">Nothing approved yet this month.</p>')+
+        '<p class="hr-pl"><a href="#council/profile/'+m.id+'">Open '+esc(String(m.name||"").split(" ")[0])+'’s profile</a></p></div></details>'}).join("");
+    return '<section class="rk-card co-hadm" id="coHA"><div class="co-weekbar"><button class="mini" type="button" data-hw="-1" aria-label="Previous month">◀</button><h3>Monthly hours report · '+moName(mo,true)+'</h3><button class="mini" type="button" data-hw="1" aria-label="Next month"'+(mo>=thisMo?" disabled":"")+'>▶</button></div>'+
+      '<p class="co-meta">'+coH(okSum)+' h approved · '+(allW.length?'<b class="hr-wn">'+allW.length+' waiting for you</b>':'nothing waiting')+(rep&&rep.status==="submitted"?' · Co-Presidents sent this report ('+esc(rep.submitted_by||"")+')':'')+'</p>'+
+      '<div class="row hr-bar">'+(ed?'<button class="mini solid" type="button" id="coHSave"'+(nd?'':' disabled')+'>Save changes'+(nd?' ('+nd+')':'')+'</button><button class="mini" type="button" id="coHCancel">Cancel</button><span class="rk-fine">Use − and + or type a number, then save. 0 removes an hours request.</span>':
+        '<button class="mini" type="button" id="coHEdit"'+(lines.length?'':' disabled')+'>Edit hours</button>'+(allW.length?'<button class="mini solid" type="button" id="coHAll">Approve everything waiting ('+allW.length+')</button>':''))+'</div>'+
+      (lines.length||D.roster.length?'<div class="hr-list">'+people+'</div>':'<p class="rk-fine">No council members yet.</p>')+
+      (rep&&rep.status==="submitted"&&!ed?'<details class="co-fold hr-back"><summary>Send the report back to the Co-Presidents</summary><div class="co-add"><input type="text" maxlength="600" id="coSRnote" placeholder="What should they fix?" aria-label="Note"><button class="mini red" type="button" data-sr="0">Send back</button></div></details>':'')+
+      '</section>'}
+  function coHrsAdminBind(M,mo){var A=$("#coHA",M);if(!A)return;var ed=CO.hed;
+    var send=function(items,ok,msg){if(!items.length){toast("Nothing to save.");return}db.rpc("council_hours_admin",{p_items:items,p_approve:ok}).then(function(x){if(!x.error&&!ok)CO.hed=null;if(!x.error&&ok&&CO.hed)items.forEach(function(i){delete CO.hed[i.k+"|"+i.id]});coDone(x,msg)})};
+    var item=function(k,extra){var p=k.split("|"),o={k:p[0],id:p[1]};if(CO.hed&&CO.hed[k]!=null)o.h=+CO.hed[k];return Object.assign(o,extra||{})};
+    $$("details.hr-p",A).forEach(function(d){d.addEventListener("toggle",function(){if(!CO.hed)CO.hopen[d.getAttribute("data-hm")]=d.open})});
+    $$("[data-hap]",A).forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();b.disabled=true;var d=b.closest("details");
+      send($$('li[data-hk]',d).filter(function(li){return li.closest("ul.hr-ok")===null}).map(function(li){return item(li.getAttribute("data-hk"))}),true,"Approved · added to their hours")}});
+    var all=$("#coHAll",A);if(all)all.onclick=function(){all.disabled=true;send($$("li[data-hk]",A).filter(function(li){return !li.closest("ul.hr-ok")}).map(function(li){return item(li.getAttribute("data-hk"))}),true,"Approved · added to everyone’s hours")};
+    $$("[data-hx]",A).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;send([item(b.getAttribute("data-hx"),{x:true})],false,"Declined")}});
+    var eb=$("#coHEdit",A);if(eb)eb.onclick=function(){CO.hed={};coDraw($("#coBox"))};
+    var cb=$("#coHCancel",A);if(cb)cb.onclick=function(){if(coHedDirty()&&!confirm("Throw away your changes?"))return;CO.hed=null;coDraw($("#coBox"))};
+    var sv=$("#coHSave",A);if(sv)sv.onclick=function(){var ks=Object.keys(CO.hed||{}).filter(function(k){var o=coLineH(k);return o!=null&&Math.abs((+CO.hed[k]||0)-o)>1e-9});sv.disabled=true;send(ks.map(function(k){return item(k)}),false,"Hours saved")};
+    var refresh=function(){var n=coHedDirty();if(sv){sv.disabled=!n;sv.textContent="Save changes"+(n?" ("+n+")":"")}
+      $$("details.hr-p",A).forEach(function(d){var s=0;$$("ul.hr-ok input",d).forEach(function(i){s+=+i.value||0});var b=$("[data-ht]",d);if(b)b.textContent=coH(s)});
+      $$("li[data-hk]",A).forEach(function(li){var k=li.getAttribute("data-hk"),o=coLineH(k);li.classList.toggle("hr-ch",CO.hed&&CO.hed[k]!=null&&Math.abs(+CO.hed[k]-o)>1e-9)})};
+    if(ed)$$("li[data-hk]",A).forEach(function(li){var k=li.getAttribute("data-hk"),inp=$("input",li),mx=+inp.max;
+      inp.oninput=function(){var v=+inp.value;if(inp.value===""||isNaN(v))return;CO.hed[k]=Math.max(0,Math.min(mx,v));refresh()};
+      $$("[data-hs]",li).forEach(function(b){b.onclick=function(){var v=Math.max(0,Math.min(mx,Math.round(((+inp.value||0)+(+b.getAttribute("data-hs")))*4)/4));inp.value=v;CO.hed[k]=v;refresh()}})});
+    $$("[data-sr]",A).forEach(function(b){b.onclick=function(){var note=$("#coSRnote",A).value.trim();if(!note){toast("Type a note saying what to fix, then tap Send back.");$("#coSRnote",A).focus();return}
+      db.rpc("council_month_review",{p_month:mo,p_ok:false,p_note:note}).then(function(x){coDone(x,"Sent back to the Co-Presidents")})}})}
+
+  /* Service hours page. Admins: monthly report with per-student totals (edit, approve). Officers: attendance check / monthly report (shown inside their profile). */
+  function coHours(M){var D=CO.D,me=D.me,t=todayISO(),thisMo=t.slice(0,7)+"-01",mo=CO.hmonth||thisMo,ym=function(d){return String(d||"").slice(0,7)},lines=coLines(),
+      lead=coPres(),canMeet=lead||coPos("secretary")||coPos("note_keeper"),chk=canMeet&&!lead,
       rep=D.hours_reports.filter(function(r){return r.month===mo})[0],vis=lines.filter(function(l){return lead||l.t==="att"}),wl=vis.filter(function(l){return ym(l.date)===ym(mo)&&l.st!=="absent"}),nConf=wl.filter(function(l){return l.st==="confirmed"}).length,nPend=wl.filter(function(l){return l.st==="pending"}).length,
-      waiting=D.hours_reports.filter(function(r){return r.status==="submitted"}).sort(function(a,b){return a.month>b.month?1:-1}),oldWk=D.service_reports.filter(function(r){return r.status==="submitted"}).sort(function(a,b){return a.week_of>b.week_of?1:-1}),moName=function(m,y){return fmtDate(m,y?{month:"long",year:"numeric"}:{month:"long"})},
+      oldWk=D.service_reports.filter(function(r){return r.status==="submitted"}).sort(function(a,b){return a.week_of>b.week_of?1:-1}),moName=function(m,y){return fmtDate(m,y?{month:"long",year:"numeric"}:{month:"long"})},
       RS={submitted:["Waiting for Kendall","x-ready"],approved:["Approved · hours applied","x-approved"],returned:["Sent back","x-returned"]};
     function line(l,ctl){var h=CO_HS[l.st];return '<li data-hl="'+l.t+'|'+l.id+'"><span><b>'+esc(l.title)+'</b><small>'+esc(l.sub)+(l.by?' · '+l.by:'')+'</small></span><span class="co-fa">'+
       (ctl&&(lead||(l.t==="att"&&l.member_id!==me))&&(l.st==="pending"||l.st==="confirmed")?'<label class="co-inl"><span class="sr">Hours</span><input type="number" min="0" max="40" step="0.25" value="'+l.hours+'" class="co-sm co-hin"> h</label>'+(l.st==="pending"?'<button class="mini solid" type="button" data-hc="1">Confirm</button>':'')+'<button class="mini red" type="button" data-hc="0">Decline</button>':'<b class="co-hv">'+coH(l.credit)+' h</b>')+
       '<span class="co-ss '+h[1]+'">'+h[0]+'</span></span></li>'}
-    M.innerHTML=(me?'<section class="rk-card co-hsum"><div class="co-hbig"><b>'+coH(tot.v)+'</b><span>service hours earned</span></div><div class="co-money">'+
-        [["meeting","Meetings"],["seasonal","Seasonal workshops"],["event","Events"],["building","Building workshops"],["project","Outside work"]].map(function(k){return '<div><b>'+coH(byKind(k[0]))+'</b><span>'+k[1]+'</span></div>'}).join("")+'<div><b>'+coH(tot.p)+'</b><span>Waiting for approval</span></div></div>'+
-        '<p class="rk-fine">You earn 2 service hours for every meeting you attend: mark the meetings you were at. For work outside meetings, request hours below. Co-Presidents confirm them and send a monthly hours report to Kendall; hours are added to your total once she approves it.</p></section>'+
-      '<div class="co-cols"><div class="co-col"><section class="rk-card" data-fold="ev"'+(todo.length?'':' data-empty="1"')+'><h3>Events you were at'+(todo.length?' · '+todo.length+' to confirm':' · all caught up')+'</h3>'+(todo.length?coConfirmHTML(todo):'<p class="rk-fine">You’re all caught up. Meetings and events show here once they’ve happened.</p>')+'</section>'+
-      '<section class="rk-card" data-fold="th"><h3>Request hours</h3><p class="rk-fine">Worked on something outside our meetings? Tell us what you did, when and for how long.</p><form class="co-hreq" id="coPH" novalidate>'+
-        '<label class="f">What did you work on?<input type="text" maxlength="140" data-k="what" placeholder="e.g. Edited our race day video"></label>'+
-        '<div class="co-hreq-row"><label class="f">Date<input type="date" data-k="d" value="'+t+'" max="'+t+'"></label><label class="f">Hours<input type="number" min="0.25" max="12" step="0.25" placeholder="2" data-k="h"></label>'+
-        (myTasks.length?'<label class="f">Related task <small>(optional)</small><select data-k="t"><option value="">None</option>'+myTasks.map(function(k){var p=D.projects.filter(function(q){return q.id===k.project_id})[0];return '<option value="'+k.id+'">'+esc(k.title)+' · '+esc(p?p.title:"Weekly task")+'</option>'}).join("")+'</select></label>':'')+'</div>'+
-        '<label class="f">Details <small>(optional)</small><input type="text" maxlength="240" data-k="n" placeholder="Anything Kendall should know"></label>'+
-        '<button class="mini solid" type="submit">Request hours</button></form>'+
-        '<p class="rk-fine">A Co-President confirms each request, and Kendall approves them with the monthly hours report.</p></section>'+
-      '</div><div class="co-col"><section class="rk-card" data-fold="lg"'+(mine.length?'':' data-empty="1"')+'><h3>Your hours log'+(mine.length?'':' · nothing yet')+'</h3>'+(mine.length?'<ul class="co-tasks co-logl">'+mine.map(function(l){return line(l,false)}).join("")+'</ul>':'<p class="rk-fine">Nothing logged yet.</p>')+'</section></div></div>':
-      '<section class="rk-card"><h3>Service hours</h3><p class="rk-fine">You’re in Admin tools. Approve the Co-Presidents’ weekly service reports below. Switch to Participant view to see your own hours.</p></section>')+
+    M.innerHTML=IS_ADMIN?coHrsAdmin(mo,thisMo,moName)+
+      (oldWk.length?'<section class="rk-card" id="coOW"><h3>Older weekly reports · '+oldWk.length+' waiting</h3><p class="rk-fine">Sent before the switch to monthly reports. Approving one applies that week’s confirmed hours.</p><ul class="co-tasks">'+oldWk.map(function(r){return '<li><span><b>Week of '+fmtDate(r.week_of,{month:"short",day:"numeric",year:"numeric"})+'</b><small>Submitted by '+esc(r.submitted_by||"")+'</small></span><span class="co-fa"><button class="mini solid" type="button" data-owk="'+r.week_of+'">Approve and apply hours</button></span></li>'}).join("")+'</ul></section>':''):
       (lead||chk?'<section class="rk-card" id="coSR"><div class="co-weekbar"><button class="mini" type="button" data-hw="-1" aria-label="Previous month">◀</button><h3>'+(lead?"Monthly hours report":"Attendance check")+' · '+moName(mo,true)+'</h3><button class="mini" type="button" data-hw="1" aria-label="Next month"'+(mo>=thisMo?" disabled":"")+'>▶</button></div>'+
-        (IS_ADMIN&&waiting.length?'<p class="co-wait">Waiting for your approval: '+waiting.map(function(r){return '<button class="mini'+(r.month===mo?" solid":"")+'" type="button" data-hwk="'+r.month+'">'+moName(r.month,true)+'</button>'}).join(" ")+'</p>':'')+
         (function(){var ow=[];vis.forEach(function(l){var lm=ym(l.date)+"-01";if(l.st==="pending"&&lm!==mo&&(lead||l.member_id!==me)&&ow.indexOf(lm)<0)ow.push(lm)});ow.sort();return ow.length?'<p class="co-wait">Other months with hours waiting to be confirmed: '+ow.map(function(w){return '<button class="mini" type="button" data-hwk="'+w+'">'+moName(w,true)+'</button>'}).join(" ")+'</p>':''})()+
         '<p class="co-meta">'+(rep?'<span class="co-ss '+RS[rep.status][1]+'">'+RS[rep.status][0]+'</span> '+(rep.status==="submitted"?'Submitted by '+esc(rep.submitted_by||""):rep.status==="approved"?'Approved by '+esc(rep.reviewed_by||""):''):'Not submitted yet')+' · '+nConf+' confirmed · '+nPend+' waiting to be confirmed</p>'+
         (rep&&rep.status==="returned"&&rep.review_note?'<p class="auth-note">Kendall’s note: '+esc(rep.review_note)+'</p>':'')+
         (wl.length?D.roster.filter(function(m){return wl.some(function(l){return l.member_id===m.id})}).map(function(m){var ml=wl.filter(function(l){return l.member_id===m.id}),sum=ml.filter(function(l){return l.st==="confirmed"||l.st==="verified"}).reduce(function(s,l){return s+l.credit},0);
           return '<h4 class="co-h co-srm">'+esc(m.name)+' <small>'+coH(sum)+' h confirmed</small></h4><ul class="co-tasks">'+ml.map(function(l){return line(l,true)}).join("")+'</ul>'}).join(""):'<p class="rk-fine">No hours for '+moName(mo)+' yet.</p>')+
-        '<div class="row co-srx">'+(nConf&&(!rep||rep.status!=="submitted")?'<button class="mini solid" type="button" id="coSRsub">'+(rep?"Resubmit":"Submit")+' the '+moName(mo)+' hours report to Kendall</button>':'')+
-          (IS_ADMIN&&rep&&rep.status==="submitted"?'<input type="text" maxlength="600" id="coSRnote" placeholder="Note for the Co-Presidents if sending back" aria-label="Note"><button class="mini solid" type="button" data-sr="1">Approve report and apply hours</button><button class="mini red" type="button" data-sr="0">Send back</button>':'')+'</div>'+
-        (chk?'<p class="rk-fine">Confirm who was at each meeting and event (you can correct the hours). You can’t confirm your own; another officer does that. A Co-President confirms task hours and sends the monthly report to Kendall.</p>':!IS_ADMIN?'<p class="rk-fine">Confirm each line (you can correct the hours), then submit once a month. Kendall approves the report before hours are added.</p>':'')+'</section>':'')+
-      (IS_ADMIN&&oldWk.length?'<section class="rk-card" id="coOW"><h3>Older weekly reports · '+oldWk.length+' waiting</h3><p class="rk-fine">Sent before the switch to monthly reports. Approving one applies that week’s confirmed hours.</p><ul class="co-tasks">'+oldWk.map(function(r){return '<li><span><b>Week of '+fmtDate(r.week_of,{month:"short",day:"numeric",year:"numeric"})+'</b><small>Submitted by '+esc(r.submitted_by||"")+'</small></span><span class="co-fa"><button class="mini solid" type="button" data-owk="'+r.week_of+'">Approve and apply hours</button></span></li>'}).join("")+'</ul></section>':'')+
-      (IS_ADMIN?'<section class="rk-card"><h3>Members: hours · '+(season-1)+'–'+String(season).slice(2)+'</h3><div class="adm-scroll"><table class="co-tbl"><thead><tr><th>Member</th><th>Approved hours</th><th>Waiting</th></tr></thead><tbody>'+D.roster.map(function(m){var h=coHrs(m.id);
-        return '<tr><td><a href="#council/profile/'+m.id+'">'+esc(m.name)+'</a></td><td><b>'+coH(h.v)+'</b></td><td>'+coH(h.p)+'</td></tr>'}).join("")+'</tbody></table></div></section>':'');
-    coBindConfirm(M);coFold(M);
-    var ph=$("#coPH",M);if(ph)ph.onsubmit=function(e){e.preventDefault();var g=function(k){var el=$('[data-k="'+k+'"]',ph);return el?el.value.trim():""},h=+g("h");
-      if(g("what").length<3){toast("Say what you worked on.");return}if(!g("d")){toast("Pick the date.");return}if(!(h>0)){toast("Enter the hours.");return}
-      db.rpc("council_hours_request",{p_what:g("what"),p_date:g("d"),p_hours:h,p_note:g("n")||null,p_task:g("t")||null}).then(function(x){coDone(x,"Hours requested · waiting for a Co-President to confirm")})};
-    $$("[data-hw]",M).forEach(function(b){b.onclick=function(){var y=+mo.slice(0,4),m=+mo.slice(5,7)-1+(+b.getAttribute("data-hw")),d=new Date(y,m,1),n=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";CO.hmonth=n>=thisMo?null:n;coDraw($("#coBox"))}});
-    $$("[data-hwk]",M).forEach(function(b){b.onclick=function(){CO.hmonth=b.getAttribute("data-hwk");coDraw($("#coBox"))}});
+        '<div class="row co-srx">'+(lead&&nConf&&(!rep||rep.status!=="submitted")?'<button class="mini solid" type="button" id="coSRsub">'+(rep?"Resubmit":"Submit")+' the '+moName(mo)+' hours report to Kendall</button>':'')+'</div>'+
+        (chk?'<p class="rk-fine">Confirm who was at each meeting and event (you can correct the hours). You can’t confirm your own; another officer does that. A Co-President confirms task hours and sends the monthly report to Kendall.</p>':'<p class="rk-fine">Confirm each line (you can correct the hours), then submit once a month. Kendall approves the report before hours are added.</p>')+'</section>':'');
+    $$("[data-hw]",M).forEach(function(b){b.onclick=function(){var y=+mo.slice(0,4),m=+mo.slice(5,7)-1+(+b.getAttribute("data-hw")),d=new Date(y,m,1),n=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";CO.hed=null;CO.hmonth=n>=thisMo?null:n;coDraw($("#coBox"))}});
+    $$("[data-hwk]",M).forEach(function(b){b.onclick=function(){CO.hed=null;CO.hmonth=b.getAttribute("data-hwk");coDraw($("#coBox"))}});
+    if(IS_ADMIN){coHrsAdminBind(M,mo)}
     $$("#coSR [data-hl]",M).forEach(function(li){var p=li.getAttribute("data-hl").split("|");$$("[data-hc]",li).forEach(function(b){b.onclick=function(){var ok=b.getAttribute("data-hc")==="1",inp=$("input",li);
       db.rpc("council_hours_confirm",{p_kind:p[0],p_id:p[1],p_ok:ok,p_hours:inp?+inp.value||0:null}).then(function(x){coDone(x,ok?"Confirmed":"Declined")})}})});
     var sub=$("#coSRsub",M);if(sub)sub.onclick=function(){db.rpc("council_month_submit",{p_month:mo}).then(function(x){coDone(x,"Monthly hours report sent to Kendall")})};
-    $$("[data-sr]",M).forEach(function(b){b.onclick=function(){var ok=b.getAttribute("data-sr")==="1",note=$("#coSRnote",M).value.trim();if(!ok&&!note){toast("Type a note saying what to fix, then tap Send back.");$("#coSRnote",M).focus();return}
-      db.rpc("council_month_review",{p_month:mo,p_ok:ok,p_note:note||null}).then(function(x){coDone(x,ok?"Approved · hours applied":"Sent back to the Co-Presidents")})}});
     $$("[data-owk]",M).forEach(function(b){b.onclick=function(){b.disabled=true;db.rpc("council_service_review",{p_week:b.getAttribute("data-owk"),p_ok:true,p_note:null}).then(function(x){coDone(x,"Approved · hours applied")})}})}
 
   /* ----- Weekly reports: meeting notes (Note keeper), delegated roles (President), each member's tasks. Admins approve. ----- */
@@ -13332,12 +13407,23 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         (par.length<4?'<details class="co-fold"'+(par.length?'':' open')+'><summary><h3>Add a parent or guardian</h3></summary><form class="co-add" id="coPaF" novalidate><input type="text" maxlength="80" placeholder="Name" aria-label="Name"><input type="email" maxlength="254" placeholder="Email" aria-label="Email"><select aria-label="Relationship"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other</option></select><button class="mini solid" type="submit">Add and send confirm email</button></form></details>':'')+
         '<p class="rk-fine">We email them a link to approve your council permission. Once they do, they get an update on the 1st of each month. Next send: '+fmtDate(nx.toISOString().slice(0,10),{month:"short",day:"numeric"})+'.</p></section>'+
         '<section class="rk-card co-prev"><h3>Email preview · no names used</h3><p class="co-k">Your student’s month with the Leadership Council</p>'+coParentPreview(pid)+'</section>'}
-    M.innerHTML=head+form+tabs+body;
+    if(me){/* My profile, simplified Dec 7: speedometer, achievements, add at-home hours */
+      var todo=coTodo(),off=coPres()||coPos("secretary"),
+        achCard='<section class="rk-card"><h3>Achievements · '+got.length+' of '+ach.length+'</h3><div class="co-ach">'+ach.slice().sort(function(a,b){return (b.ok-a.ok)||(b.have/b.goal-a.have/a.goal)}).map(function(a){var pc=Math.round(a.have/a.goal*100);
+          return '<div class="co-ac'+(a.ok?' ok':'')+'"><span class="co-acx">'+esc(a.code)+'</span><span><b>'+esc(a.name)+'</b><small>'+esc(a.desc)+'</small>'+(a.ok?'<em>Earned</em>':'<i class="co-acb"><i style="width:'+pc+'%"></i></i><small class="co-acn">'+coH(a.have)+' / '+a.goal+'</small>')+'</span></div>'}).join("")+'</div></section>';
+      M.innerHTML=tab==="par"?'<p><button class="mini" type="button" data-pt="hours">← Back to my hours</button></p>'+body:
+        '<section class="rk-card co-pme"><h2>My service hours</h2>'+coGauge(tot.v,tot.p,true,"")+'</section>'+
+        (todo.length?'<section class="rk-card co-alert"><h3>Did you go? · '+todo.length+'</h3><p class="rk-fine">Mark the sessions you were at so your service hours count.</p>'+coConfirmHTML(todo)+'</section>':'')+
+        achCard+coReqHTML()+(off?'<div id="coPfHrs"></div>':'')+form+
+        '<p class="co-pmx">'+(par.length?'':'<span class="auth-note">Add a parent or guardian so they can approve your council permission.</span> ')+
+          '<button class="co-lnk" type="button" id="coPfEd">'+(edit?"Close edit":"Edit profile")+'</button> · <button class="co-lnk" type="button" data-pt="par">Parent updates</button> · <button class="co-lnk" type="button" id="coPfEx">Export record</button></p>';
+      coBindConfirm(M);coBindReq(M)}
+    else M.innerHTML=head+form+tabs+body;
     coSigned($$("[data-src]",M).map(function(e){return e.getAttribute("data-src")})).then(function(U){$$("[data-src]",M).forEach(function(e){var u=U[e.getAttribute("data-src")];if(u)e.src=u})});
     $$("[data-pt]",M).forEach(function(b){b.onclick=function(){CO.ptab=b.getAttribute("data-pt");coDraw($("#coBox"))}});
     var ph2=$("#coPfHrs",M);if(ph2)coHours(ph2);
     var ed=$("#coPfEd",M);if(ed)ed.onclick=function(){CO.pedit=!CO.pedit;coDraw($("#coBox"))};
-    $("#coPfEx",M).onclick=function(){coRecord(pid)};
+    var ex=$("#coPfEx",M);if(ex)ex.onclick=function(){coRecord(pid)};
     var f=$("#coPfF",M);if(f){var photo=pf.photo_path||null,picked=null;
       $("#coPfC",M).onclick=function(){CO.pedit=false;coDraw($("#coBox"))};
       var pn=$("#coPfPn",M),showPf=function(){pn.innerHTML=picked?esc(picked.name)+' ready <button class="co-lnk" type="button" id="coPfPu">Remove</button>':"";var u=$("#coPfPu",M);if(u)u.onclick=function(){picked=null;showPf()}};
