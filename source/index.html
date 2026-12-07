@@ -120,6 +120,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nv-list a:hover,.nv-list a:focus-visible{background:#f3f4f6;color:var(--red-deep)}
 .nv-list a[aria-current="page"]{color:var(--red-deep);font-weight:800}
 .nv-sprite{position:absolute;width:0;height:0;overflow:hidden}
+/* Site search (Dec 7): icon on the bar opens a white panel under it */
+button.nv-ic{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.nv-ic[aria-expanded="true"]{background:rgba(255,255,255,.07);color:#ff2d36}
+.nv-search{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:4px solid var(--red);box-shadow:0 22px 40px rgba(0,0,0,.35);max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+.ns-in{max-width:900px;margin:0 auto;padding:22px max(24px,env(safe-area-inset-left,0px)) 26px}
+.ns-box{display:flex;align-items:center;gap:12px;border:2px solid #26282d;border-radius:6px;padding:0 8px 0 14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.ns-box:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(210,20,28,.15)}
+.ns-box>.ni{width:22px;height:22px;color:var(--red);stroke-width:2.3}
+.ns-box input{flex:1;min-width:0;border:0;outline:0;font:600 1.15rem/1.2 var(--body);padding:15px 0;color:#16171b;background:transparent}
+.ns-box input::-webkit-search-cancel-button{cursor:pointer}
+.ns-x{flex:none;border:1px solid #c9ccd1;background:#f3f4f6;border-radius:4px;font:700 .78rem/1 var(--body);letter-spacing:.04em;padding:8px 10px;cursor:pointer;color:#4a4d55}
+.ns-x:hover,.ns-x:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.ns-meta{margin:14px 2px 8px;font:600 .86rem/1.35 var(--body);color:#6b6e75}
+.ns-meta:empty{display:none}
+.ns-res{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ns-res a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:3px 14px;align-items:start;padding:12px;border-radius:6px;color:#26282d;text-decoration:none;scroll-margin:8px}
+.ns-res a>.ni{grid-row:1 / span 3;width:20px;height:20px;color:var(--red);margin-top:1px}
+.ns-c{grid-column:2;font:800 .7rem/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red-deep)}
+.ns-t{grid-column:2;font:700 1.02rem/1.3 var(--body);color:#16171b}
+.ns-s{grid-column:2;font-size:.88rem;line-height:1.45;color:#5a5d64}
+.ns-k{grid-column:3;grid-row:1 / span 2;align-self:center;font:700 .68rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6b6e75;border:1px solid #d6d8dc;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.ns-res a:hover,.ns-res a[aria-selected="true"]{background:#f3f4f6}
+.ns-res a[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--red)}
+.ns-res a:hover .ns-t,.ns-res a[aria-selected="true"] .ns-t{color:var(--red-deep)}
+.ns-res mark{background:#ffe0e2;color:inherit;border-radius:2px;padding:0 1px}
+.ns-more{margin-top:8px;border:1.5px solid #26282d;background:#fff;border-radius:4px;font:700 .9rem/1 var(--body);padding:11px 16px;cursor:pointer;color:#26282d}
+.ns-more:hover,.ns-more:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.ns-h{margin:16px 2px 8px;font:800 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red-deep)}
+.ns-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ns-chips a{display:inline-flex;align-items:center;gap:8px;border:1px solid #d6d8dc;border-radius:999px;padding:9px 14px;color:#26282d;text-decoration:none;font:600 .9rem/1 var(--body)}
+.ns-chips a .ni{width:16px;height:16px;color:var(--red)}
+.ns-chips a:hover,.ns-chips a:focus-visible{border-color:var(--red);color:var(--red-deep)}
+.ns-flash{animation:nsFlash 2.6s ease-out}
+@keyframes nsFlash{0%,35%{box-shadow:0 0 0 4px rgba(210,20,28,.6);background-color:rgba(255,224,226,.55)}100%{box-shadow:0 0 0 4px rgba(210,20,28,0);background-color:transparent}}
+@media (max-width:1180px){.nv-search{max-height:calc(100dvh - 62px)}}
+@media (max-width:600px){.ns-in{padding:14px 12px 18px}.ns-box input{font-size:1.05rem;padding:13px 0}.ns-res a{grid-template-columns:18px minmax(0,1fr);gap:3px 10px;padding:11px 8px}.ns-k{display:none}.nv-search{max-height:calc(100dvh - 58px)}}
 /* menu button (tablet and phone) */
 .menu-btn{display:none;align-items:center;gap:9px;min-height:40px;padding:0 12px;border:1.5px solid rgba(255,255,255,.6);border-radius:4px;background:transparent;color:#fff;font:700 .85rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;flex:none}
 .menu-btn .bars,.menu-btn .bars::before,.menu-btn .bars::after{display:block;width:16px;height:2px;background:currentColor;position:relative}
@@ -127,7 +163,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-btn .bars::before{top:-5px}.menu-btn .bars::after{top:5px}
 .menu-btn[aria-expanded="true"] .bars{display:none}
 .menu-btn[aria-expanded="true"]::before{content:"\2715";font-size:.95rem;line-height:1}
-@media (max-width:1440px){.brand span{display:none}}
+@media (max-width:1599px){.brand span{display:none}}
+@media (min-width:1441px){.nv-main .nv-in{max-width:1440px}}
 @media (max-width:1320px){.nv-top{padding:0 9px;font-size:1rem}.nv-top::after{left:9px;right:9px}.nv-main .nv-in{gap:10px}.nv-icons{padding-left:8px}}
 /* Tablet and phone: the menu folds into a drawer with each section's lists */
 @media (max-width:1180px){
@@ -1527,6 +1564,51 @@ a.ycell:hover{background:#fbe2e5}
   .adm-mlist button:hover,.adm-mlist a:hover,.adm-mlist [aria-current="page"]{background:#24262c}
   .adm-mlist button:hover b,.adm-mlist a:hover b,.adm-mlist [aria-current="page"] b{color:#fff}
 }
+/* Admin menu as a left sidebar on computers (Dec 7) so it isn't mixed up with the site's top menu.
+   Phones and narrow tablets (900px and under) keep the bar with the Menu button. */
+.adm-me{display:contents}
+.adm-mn{display:none}
+@media (min-width:901px){
+  .adm.adm2{display:grid;grid-template-columns:256px minmax(0,1fr);align-items:stretch}
+  .adm-nv{background:linear-gradient(180deg,#141519,#0b0b0d);border-radius:12px 0 0 12px;border-right:3px solid var(--red);min-width:0}
+  .adm-bar{position:sticky;top:84px;flex-direction:column;align-items:stretch;gap:0;min-height:0;max-height:calc(100dvh - 96px);padding:16px 0 14px;background:none;border-radius:0;border-bottom:0;box-shadow:none}
+  .adm-me{display:flex;align-items:center;gap:11px;padding:0 16px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .adm-bar .adm-av{display:grid;width:38px;height:38px}
+  .adm-mn{display:grid;gap:3px;min-width:0}
+  .adm-mn b{font:700 .95rem/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-mn small{font:700 .66rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#ff6b72}
+  .adm-menu{display:none}
+  .adm-tools{display:contents}
+  .adm-bar .adm-find{order:1;width:auto;margin:14px 14px 10px}
+  .adm-bar .adm-q,.adm-bar .adm-q:focus-within{position:static;width:auto;background:rgba(255,255,255,.08)}
+  .adm-bar .adm-q input,.adm-bar .adm-q:focus-within input{width:auto;flex:1;min-width:0;padding:10px 0}
+  .adm-bar .adm-q kbd{display:inline-block}
+  .adm-bar .adm-res{left:0;right:auto;width:min(440px,calc(100vw - 48px))}
+  .adm-links{order:2;flex-direction:column;align-self:stretch;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;border-top:1px solid rgba(255,255,255,.1);scrollbar-width:thin;scrollbar-color:#3a3c44 transparent}
+  .adm-item{display:block}
+  .adm-top,.adm-top:focus-visible{width:100%;justify-content:flex-start;gap:8px;padding:13px 16px 13px 14px;font-size:1rem;border-left:4px solid transparent;min-height:46px}
+  .adm-top::after{display:none}
+  .adm-top .adm-caret{margin-left:auto}
+  .adm-top:hover{background:rgba(255,255,255,.05)}
+  .adm-top.is-cur{color:#fff;border-left-color:var(--red);background:rgba(255,255,255,.06)}
+  .adm-top.is-cur:hover{color:#ff2d36}
+  .adm-top[aria-expanded="true"]{background:rgba(255,255,255,.04)}
+  .adm-mega{position:static;box-shadow:none;border:0;background:#18191e}
+  .adm-mcat{display:none}
+  .adm-mlist{grid-template-columns:minmax(0,1fr);gap:1px;padding:4px 6px 10px}
+  .adm-mlist button,.adm-mlist a{color:#e9ebef;padding:9px 10px;gap:10px}
+  .adm-mlist b{font-size:.9rem}
+  .adm-mlist small{color:#9a9da4;font-size:.76rem}
+  .adm-mlist svg{color:#ff5a62;width:18px;height:18px}
+  .adm-mlist button:hover,.adm-mlist a:hover,.adm-mlist button:focus-visible,.adm-mlist a:focus-visible,.adm-mlist [aria-current="page"]{background:#24262c}
+  .adm-mlist button:hover b,.adm-mlist a:hover b,.adm-mlist [aria-current="page"] b{color:#fff}
+  .adm-mlist [aria-current="page"]{box-shadow:inset 3px 0 0 var(--red)}
+  .adm-tl,.adm-tl.adm-editbtn{order:3;margin:10px 14px 0;padding:0 12px;justify-content:flex-start;min-height:42px}
+  #admOut{order:4;margin-top:8px}
+  .adm-tl span,.adm-tl.adm-editbtn span{display:inline}
+  .adm-main{border-radius:0 12px 12px 0}
+}
+@media (min-width:901px) and (max-width:1100px){.adm.adm2{grid-template-columns:224px minmax(0,1fr)}.adm-mlist small{display:none}}
 /* overview */
 .ov-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:16px}
 @media (max-width:760px){.ov-cols{grid-template-columns:1fr}}
@@ -5537,12 +5619,17 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 <div id="frGateBar" role="region" aria-label="Leadership Council while the site is being updated"><span><b>LEADERSHIP COUNCIL</b> · The rest of the site is closed while we update it. Your council portal is open.</span><button type="button" id="frGateOut">Sign out</button></div>
 
 <header class="site-nav">
-<svg class="nv-sprite" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ni-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol><symbol id="ni-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="ni-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol><symbol id="ni-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="ni-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></symbol><symbol id="ni-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="ni-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="ni-tent" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></symbol><symbol id="ni-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></symbol><symbol id="ni-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol><symbol id="ni-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol><symbol id="ni-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="ni-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></symbol><symbol id="ni-car" viewBox="0 0 24 24"><path d="M3 15.5l2-5h11.5l3.5 3v2.5z"/><circle cx="7" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M8 10.5l2-3h4l2 3"/></symbol><symbol id="ni-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol><symbol id="ni-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/></symbol><symbol id="ni-rules" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 14l2 2-4 4h-2v-2z"/></symbol><symbol id="ni-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="ni-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="ni-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M6 20l3.5-5 3 2 1.5-5.5 3 3h3"/><path d="M8 10l3-3 3 1.5"/></symbol><symbol id="ni-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="ni-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol><symbol id="ni-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M3.5 20c.5-4 2.2-6.5 4.5-6.5s4 2.5 4.5 6.5M13 20c.4-3 1.6-5 3.5-5s3.1 2 3.5 5"/></symbol><symbol id="ni-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.8 3.1-6 6-6s5.2 2.2 6 6"/><path d="M15.5 5a3 3 0 0 1 0 6M17.5 14.2c2 .8 3.1 2.8 3.5 5.8"/></symbol><symbol id="ni-hand" viewBox="0 0 24 24"><path d="M3 13h3l3.5-1.5c1-.4 2 .4 1.8 1.4L11 14h4.5l3.4-2.4a1.5 1.5 0 0 1 1.8 2.3L16 19H6.5L3 20z"/><path d="M12 9.5S9 7.6 9 5.6a1.8 1.8 0 0 1 3-1.3 1.8 1.8 0 0 1 3 1.3c0 2-3 3.9-3 3.9z"/></symbol><symbol id="ni-helmet" viewBox="0 0 24 24"><path d="M3.5 15a8.5 8.5 0 0 1 17 0v2h-17z"/><path d="M12 6.5V12h8.3M3.5 17v2.5h7"/></symbol><symbol id="ni-badge" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M8 17.5c.6-2 2-3 4-3s3.4 1 4 3"/></symbol><symbol id="ni-trophy" viewBox="0 0 24 24"><path d="M8 3.5h8v6a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.5c0 3 1.5 4.8 3.7 5M16 5.5h3.5c0 3-1.5 4.8-3.7 5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol><symbol id="ni-build" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-7h8v7M3 21h18"/></symbol><symbol id="ni-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9.5C1.7 6.8 4.3 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c2.9 0 5.5 2.8 4.2 6.5-2 5-9 9.5-9 9.5z"/></symbol><symbol id="ni-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></symbol><symbol id="ni-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="ni-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.7 4.7a10.3 10.3 0 0 0 0 14.6M19.3 4.7a10.3 10.3 0 0 1 0 14.6"/></symbol><symbol id="ni-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="ni-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-3.5"/></symbol><symbol id="ni-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></symbol><symbol id="ni-home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></symbol><symbol id="ni-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol><symbol id="ni-caret" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol></defs></svg>
+<svg class="nv-sprite" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ni-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol><symbol id="ni-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="ni-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol><symbol id="ni-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="ni-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></symbol><symbol id="ni-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="ni-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="ni-tent" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></symbol><symbol id="ni-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></symbol><symbol id="ni-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></symbol><symbol id="ni-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4"/></symbol><symbol id="ni-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="ni-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/></symbol><symbol id="ni-car" viewBox="0 0 24 24"><path d="M3 15.5l2-5h11.5l3.5 3v2.5z"/><circle cx="7" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M8 10.5l2-3h4l2 3"/></symbol><symbol id="ni-road" viewBox="0 0 24 24"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></symbol><symbol id="ni-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.2v.1"/></symbol><symbol id="ni-rules" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 14l2 2-4 4h-2v-2z"/></symbol><symbol id="ni-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="ni-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="ni-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M6 20l3.5-5 3 2 1.5-5.5 3 3h3"/><path d="M8 10l3-3 3 1.5"/></symbol><symbol id="ni-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="ni-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol><symbol id="ni-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="8.5" r="2"/><path d="M3.5 20c.5-4 2.2-6.5 4.5-6.5s4 2.5 4.5 6.5M13 20c.4-3 1.6-5 3.5-5s3.1 2 3.5 5"/></symbol><symbol id="ni-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.8 3.1-6 6-6s5.2 2.2 6 6"/><path d="M15.5 5a3 3 0 0 1 0 6M17.5 14.2c2 .8 3.1 2.8 3.5 5.8"/></symbol><symbol id="ni-hand" viewBox="0 0 24 24"><path d="M3 13h3l3.5-1.5c1-.4 2 .4 1.8 1.4L11 14h4.5l3.4-2.4a1.5 1.5 0 0 1 1.8 2.3L16 19H6.5L3 20z"/><path d="M12 9.5S9 7.6 9 5.6a1.8 1.8 0 0 1 3-1.3 1.8 1.8 0 0 1 3 1.3c0 2-3 3.9-3 3.9z"/></symbol><symbol id="ni-helmet" viewBox="0 0 24 24"><path d="M3.5 15a8.5 8.5 0 0 1 17 0v2h-17z"/><path d="M12 6.5V12h8.3M3.5 17v2.5h7"/></symbol><symbol id="ni-badge" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M8 17.5c.6-2 2-3 4-3s3.4 1 4 3"/></symbol><symbol id="ni-trophy" viewBox="0 0 24 24"><path d="M8 3.5h8v6a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.5c0 3 1.5 4.8 3.7 5M16 5.5h3.5c0 3-1.5 4.8-3.7 5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol><symbol id="ni-build" viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-7h8v7M3 21h18"/></symbol><symbol id="ni-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9.5C1.7 6.8 4.3 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c2.9 0 5.5 2.8 4.2 6.5-2 5-9 9.5-9 9.5z"/></symbol><symbol id="ni-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></symbol><symbol id="ni-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol><symbol id="ni-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.7 4.7a10.3 10.3 0 0 0 0 14.6M19.3 4.7a10.3 10.3 0 0 1 0 14.6"/></symbol><symbol id="ni-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="ni-gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-3.5"/></symbol><symbol id="ni-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></symbol><symbol id="ni-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol><symbol id="ni-home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></symbol><symbol id="ni-out" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol><symbol id="ni-caret" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol></defs></svg>
   <div class="nv-main"><div class="nv-in">
     <a class="brand" href="#home"><img src="img/logo-white.webp" alt="Flint Racing official logo"><span><strong>FLINT RACING</strong><small>AND STEM</small></span></a>
     <nav class="nv-links" id="links" aria-label="Main"><div class="nv-item" data-mega="about"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-about">About<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-about" hidden><div class="nv-panels"><div class="nv-in nv-multi"><div class="nv-panel" data-cat="0"><p class="nv-ph">Who we are</p><ul class="nv-list"><li><a href="#about"><svg class="ni" aria-hidden="true"><use href="#ni-book"/></svg><span>Our Story</span></a></li><li><a href="#about-mission"><svg class="ni" aria-hidden="true"><use href="#ni-target"/></svg><span>Mission</span></a></li><li><a href="#calendar"><svg class="ni" aria-hidden="true"><use href="#ni-cal"/></svg><span>Calendar</span></a></li><li><a href="#news-page"><svg class="ni" aria-hidden="true"><use href="#ni-news"/></svg><span>News &amp; Stories</span></a></li><li><a href="#join-our-team"><svg class="ni" aria-hidden="true"><use href="#ni-badge"/></svg><span>Join Our Team</span></a></li><li><a href="#contact"><svg class="ni" aria-hidden="true"><use href="#ni-mail"/></svg><span>Contact Flint Racing</span></a></li></ul></div><div class="nv-panel" data-cat="1"><p class="nv-ph">Our locations &amp; gear</p><ul class="nv-list"><li><a href="#cronin-derby-downs"><svg class="ni" aria-hidden="true"><use href="#ni-pin"/></svg><span>Cronin Derby Downs</span></a></li><li><a href="#garage"><svg class="ni" aria-hidden="true"><use href="#ni-wrench"/></svg><span>Flint Racing Garage</span></a></li><li><a href="#spirit"><svg class="ni" aria-hidden="true"><use href="#ni-shirt"/></svg><span>Spirit Shop</span></a></li><li><a href="#plan-event"><svg class="ni" aria-hidden="true"><use href="#ni-tent"/></svg><span>Plan an Event</span></a></li></ul></div><div class="nv-panel" data-cat="2"><p class="nv-ph">Policies</p><ul class="nv-list"><li><a href="#background-check"><svg class="ni" aria-hidden="true"><use href="#ni-shield"/></svg><span>Background Checks</span></a></li><li><a href="#privacy"><svg class="ni" aria-hidden="true"><use href="#ni-lock"/></svg><span>Privacy</span></a></li><li><a href="#rules"><svg class="ni" aria-hidden="true"><use href="#ni-rules"/></svg><span>Rules &amp; Guidelines</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="programs"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-programs">Programs<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-programs" hidden><div class="nv-panels"><div class="nv-in nv-multi"><div class="nv-panel" data-cat="0"><p class="nv-ph">Workshops</p><ul class="nv-list"><li><a href="#building-workshops"><svg class="ni" aria-hidden="true"><use href="#ni-wrench"/></svg><span>Building Workshops</span></a></li><li><a href="#seasonal-workshops"><svg class="ni" aria-hidden="true"><use href="#ni-leaf"/></svg><span>Seasonal Workshops</span></a></li><li><a href="#stem-camps"><svg class="ni" aria-hidden="true"><use href="#ni-sun"/></svg><span>STEM Camps</span></a></li><li><a href="#leadership-council"><svg class="ni" aria-hidden="true"><use href="#ni-star"/></svg><span>Leadership Council</span></a></li></ul></div><div class="nv-panel" data-cat="1"><p class="nv-ph">Racing</p><ul class="nv-list"><li><a href="#fun-runs"><svg class="ni" aria-hidden="true"><use href="#ni-run"/></svg><span>Fun Runs</span></a></li><li><a href="#sanctioned-racers"><svg class="ni" aria-hidden="true"><use href="#ni-trophy"/></svg><span>Sanctioned Racing</span></a></li><li><a href="#racing"><svg class="ni" aria-hidden="true"><use href="#ni-flag"/></svg><span>Annual Soap Box Derby</span></a></li><li><a href="#race-board"><svg class="ni" aria-hidden="true"><use href="#ni-road"/></svg><span>Practice Times</span></a></li></ul></div><div class="nv-panel" data-cat="2"><p class="nv-ph">Files &amp; resources</p><ul class="nv-list"><li><a href="#forms"><svg class="ni" aria-hidden="true"><use href="#ni-clip"/></svg><span>Registration Forms</span></a></li><li><a href="#parent-resources"><svg class="ni" aria-hidden="true"><use href="#ni-family"/></svg><span>Parent Resources</span></a></li><li><a href="#printables"><svg class="ni" aria-hidden="true"><use href="#ni-doc"/></svg><span>Forms &amp; Flyers</span></a></li><li><a href="#resources"><svg class="ni" aria-hidden="true"><use href="#ni-folder"/></svg><span>Program Resources</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="racing"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-racing">Racing<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-racing" hidden><div class="nv-panels"><div class="nv-in nv-multi"><div class="nv-panel" data-cat="0"><p class="nv-ph">Race with us</p><ul class="nv-list"><li><a href="#sanctioned-racers"><svg class="ni" aria-hidden="true"><use href="#ni-trophy"/></svg><span>Sanctioned Racing</span></a></li><li><a href="#rally"><svg class="ni" aria-hidden="true"><use href="#ni-flag"/></svg><span>Rally Racing</span></a></li><li><a href="#race-board"><svg class="ni" aria-hidden="true"><use href="#ni-road"/></svg><span>Practice Times</span></a></li><li><a href="#race-registration"><svg class="ni" aria-hidden="true"><use href="#ni-clip"/></svg><span>Race Registration</span></a></li></ul></div><div class="nv-panel" data-cat="1"><p class="nv-ph">Race day</p><ul class="nv-list"><li><a href="#race-watch"><svg class="ni" aria-hidden="true"><use href="#ni-live"/></svg><span>Live Race Day</span></a></li><li><a href="#race-day-sponsors"><svg class="ni" aria-hidden="true"><use href="#ni-flag"/></svg><span>Race Day Sponsors</span></a></li><li><a href="#plan-event"><svg class="ni" aria-hidden="true"><use href="#ni-tent"/></svg><span>Plan an Event</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="council"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-council">Council<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-council" hidden><div class="nv-panels"><div class="nv-in"><div class="nv-panel" data-cat="0"><p class="nv-ph">Student leadership</p><ul class="nv-list nv-col"><li><a href="#leadership-council"><svg class="ni" aria-hidden="true"><use href="#ni-book"/></svg><span>Leadership Program Overview</span></a></li><li class="nv-sub"><a href="#lc-program"><span>Leadership Program</span></a></li><li class="nv-sub"><a href="#lc-council"><span>Student Leadership Council</span></a></li><li><a href="#council"><svg class="ni" aria-hidden="true"><use href="#ni-lock"/></svg><span>Council Sign In</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="volunteer"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-volunteer">Volunteer<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-volunteer" hidden><div class="nv-panels"><div class="nv-in"><div class="nv-panel" data-cat="0"><p class="nv-ph">Volunteer</p><ul class="nv-list"><li><a href="#leadership"><svg class="ni" aria-hidden="true"><use href="#ni-star"/></svg><span>Student Volunteers</span></a></li><li><a href="#serve"><svg class="ni" aria-hidden="true"><use href="#ni-hand"/></svg><span>Community Volunteers</span></a></li><li><a href="#race-volunteer"><svg class="ni" aria-hidden="true"><use href="#ni-helmet"/></svg><span>Race-Day Volunteers</span></a></li><li><a href="#join-our-team"><svg class="ni" aria-hidden="true"><use href="#ni-badge"/></svg><span>Join Our Team</span></a></li><li><a href="#background-check"><svg class="ni" aria-hidden="true"><use href="#ni-shield"/></svg><span>Background Checks</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="sponsor"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-sponsor">Sponsor<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-sponsor" hidden><div class="nv-panels"><div class="nv-in"><div class="nv-panel" data-cat="0"><p class="nv-ph">Sponsor &amp; give</p><ul class="nv-list"><li><a href="#support"><svg class="ni" aria-hidden="true"><use href="#ni-trophy"/></svg><span>Become a Sponsor</span></a></li><li><a href="#annual-sponsors"><svg class="ni" aria-hidden="true"><use href="#ni-star"/></svg><span>Annual Sponsors</span></a></li><li><a href="#race-day-sponsors"><svg class="ni" aria-hidden="true"><use href="#ni-flag"/></svg><span>Race Day Sponsors</span></a></li><li><a href="#building-the-future"><svg class="ni" aria-hidden="true"><use href="#ni-build"/></svg><span>Building the Future</span></a></li><li><a href="#track-development"><svg class="ni" aria-hidden="true"><use href="#ni-road"/></svg><span>Track Development</span></a></li><li><a href="#program-facility-development"><svg class="ni" aria-hidden="true"><use href="#ni-build"/></svg><span>Program &amp; Facility</span></a></li><li><a href="#park-community-development"><svg class="ni" aria-hidden="true"><use href="#ni-leaf"/></svg><span>Park &amp; Community</span></a></li><li><a href="#donate"><svg class="ni" aria-hidden="true"><use href="#ni-heart"/></svg><span>Donate</span></a></li><li><a href="#spirit"><svg class="ni" aria-hidden="true"><use href="#ni-shirt"/></svg><span>Spirit Shop</span></a></li><li><a href="#participate"><svg class="ni" aria-hidden="true"><use href="#ni-pen"/></svg><span>Start a conversation</span></a></li></ul></div></div></div></div></div><div class="nv-item" data-mega="contact"><button type="button" class="nv-top" aria-expanded="false" aria-controls="mega-contact"><svg class="ni" aria-hidden="true"><use href="#ni-mail"/></svg>Contact Us<svg class="ni" aria-hidden="true"><use href="#ni-caret"/></svg></button><div class="nv-mega" id="mega-contact" hidden><div class="nv-panels"><div class="nv-in"><div class="nv-panel" data-cat="0"><p class="nv-ph">Contact us</p><ul class="nv-list"><li><a href="#contact"><svg class="ni" aria-hidden="true"><use href="#ni-mail"/></svg><span>Contact</span></a></li><li><a href="#participate"><svg class="ni" aria-hidden="true"><use href="#ni-clip"/></svg><span>Register / Inquire</span></a></li><li><a href="#plan-event"><svg class="ni" aria-hidden="true"><use href="#ni-tent"/></svg><span>Plan an Event</span></a></li><li><a href="#race-watch"><svg class="ni" aria-hidden="true"><use href="#ni-live"/></svg><span>Live Race</span></a></li></ul></div></div></div></div></div></nav>
-    <div class="nv-icons"><a class="nv-ic" href="#home" title="Home" aria-label="Home"><svg class="ni" aria-hidden="true"><use href="#ni-home"/></svg></a><a class="nv-ic" id="nvDash" href="#program-signin" title="User Dashboard" aria-label="User Dashboard"><svg class="ni" aria-hidden="true"><use href="#ni-gauge"/></svg></a><a class="nv-auth" id="nvAuth" href="#access"><svg class="ni" aria-hidden="true"><use href="#ni-user"/></svg><span>Sign In</span></a></div>
+    <div class="nv-icons"><button class="nv-ic" id="nvSearch" type="button" title="Search the site" aria-label="Search the site" aria-expanded="false" aria-controls="nvSearchPanel"><svg class="ni" aria-hidden="true"><use href="#ni-search"/></svg></button><a class="nv-ic" href="#home" title="Home" aria-label="Home"><svg class="ni" aria-hidden="true"><use href="#ni-home"/></svg></a><a class="nv-ic" id="nvDash" href="#program-signin" title="User Dashboard" aria-label="User Dashboard"><svg class="ni" aria-hidden="true"><use href="#ni-gauge"/></svg></a><a class="nv-auth" id="nvAuth" href="#access"><svg class="ni" aria-hidden="true"><use href="#ni-user"/></svg><span>Sign In</span></a></div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links"><span class="bars" aria-hidden="true"></span><span class="mb-t">Menu</span></button>
+  </div></div>
+  <div class="nv-search" id="nvSearchPanel" role="search" hidden><div class="ns-in">
+    <div class="ns-box"><svg class="ni" aria-hidden="true"><use href="#ni-search"/></svg><input id="nsQ" type="search" placeholder="Search programs, races, dates, forms…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-controls="nsRes" aria-expanded="false" aria-autocomplete="list"><button type="button" class="ns-x" id="nsClose" aria-label="Close search">Close</button></div>
+    <p class="ns-meta" id="nsMeta" aria-live="polite"></p>
+    <ul class="ns-res" id="nsRes" role="listbox" aria-label="Search results"></ul>
   </div></div>
 </header>
 
@@ -10331,7 +10418,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         return '<div class="adm-item"><button type="button" class="adm-top'+(curIn?' is-cur':'')+'" aria-expanded="false" aria-controls="admMega'+gi+'">'+esc(label)+'<i class="adm-dot" aria-hidden="true"></i>'+caret+'</button>'+
           '<div class="adm-mega" id="admMega'+gi+'" hidden><p class="adm-mcat">'+esc(g[0])+'</p><ul class="adm-mlist">'+g[1].map(secBtn).join("")+extra+'</ul></div></div>'}).join("");
     box.innerHTML='<div class="adm-nv'+(ADMNAV?' open':'')+'">'+
-        '<div class="adm-bar"><span class="adm-av" title="'+esc(name)+'" aria-hidden="true">'+esc(first.charAt(0).toUpperCase())+'</span>'+
+        '<div class="adm-bar"><div class="adm-me"><span class="adm-av" title="'+esc(name)+'" aria-hidden="true">'+esc(first.charAt(0).toUpperCase())+'</span><span class="adm-mn"><b>'+esc(name)+'</b><small>Admin portal</small></span></div>'+
         '<button class="adm-menu" type="button" id="admMenu" aria-expanded="'+ADMNAV+'">'+ico("menu")+'<span>Menu</span></button>'+
         '<nav class="adm-links" aria-label="Admin menu">'+tops+'</nav>'+
         '<div class="adm-tools"><div class="adm-find" role="search"><label class="adm-q">'+ico("search")+'<input type="search" id="admQ" placeholder="Search admin" aria-label="Search admin: sections, people, events and more" autocomplete="off" aria-controls="admRes" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label><div class="adm-res" id="admRes" role="listbox" hidden></div></div>'+
@@ -10345,9 +10432,10 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     $$(".adm-item",box).forEach(function(it){var b=$(".adm-top",it),m=$(".adm-mega",it);
       b.onclick=function(e){e.stopPropagation();var on=b.getAttribute("aria-expanded")!=="true";closeAll(it);b.setAttribute("aria-expanded",String(on));m.hidden=!on}});
     nv.addEventListener("click",function(e){e.stopPropagation()});
-    if(!window.__admNvDoc){window.__admNvDoc=1;document.addEventListener("click",function(){$$("#admBox .adm-item").forEach(function(it){$(".adm-top",it).setAttribute("aria-expanded","false");$(".adm-mega",it).hidden=true})});
-      document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=$('#admBox .adm-top[aria-expanded="true"]');$$("#admBox .adm-item").forEach(function(it){$(".adm-top",it).setAttribute("aria-expanded","false");$(".adm-mega",it).hidden=true});if(o)o.focus()}})}
+    if(!window.__admNvDoc){window.__admNvDoc=1;document.addEventListener("click",function(){if(matchMedia("(min-width:901px)").matches)return;$$("#admBox .adm-item").forEach(function(it){$(".adm-top",it).setAttribute("aria-expanded","false");$(".adm-mega",it).hidden=true})});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!matchMedia("(min-width:901px)").matches){var o=$('#admBox .adm-top[aria-expanded="true"]');$$("#admBox .adm-item").forEach(function(it){$(".adm-top",it).setAttribute("aria-expanded","false");$(".adm-mega",it).hidden=true});if(o)o.focus()}})}
     $$(".adm-nv button[data-tab]",box).forEach(function(b){b.onclick=function(){goTab(b.getAttribute("data-tab"))}});
+    if(wideA.matches){var ci=$(".adm-item .adm-top.is-cur",box);if(ci){ci.setAttribute("aria-expanded","true");ci.parentElement.querySelector(".adm-mega").hidden=false}}
     bindAdmSearch();admCounts();
     ({overview:tabOverview,members:tabMembers,team:tabTeam,events:tabEvents,racingev:tabRacingEv,leadership:tabLeadership,uploads:tabUploads,families:tabEvents,notes:tabNotes,inq:tabInq,regs:tabRegs,news:tabNews,resources:tabResources,home:tabHome,spirit:tabSpirit,partners:tabPartners,reviews:tabReviews,edits:tabEdits,race:tabRace,bwsubs:tabBwSubs,bwteams:tabBwTeams,bwpeople:tabBwPeople,donate:tabDonate,leaders:tabLeaders,sprice:tabSprice,savail:tabSavail,printables:tabPrintables,email:tabEmail})[TAB]();
   }
@@ -15357,8 +15445,208 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       out.textContent=how==="none"?"Thanks! Our team will reach out about your $"+amt+" donation. Your shout-out appears after it’s reviewed.":"Thanks! Finish your $"+amt+" donation on Square’s checkout"+(how==="typed"?" (enter $"+amt+" there)":"")+". Your shout-out appears after our team reviews it.";});});
 })();
 </script>
+<script>
+/* ---- Site search (Dec 7, 2026) ----
+   The search icon on the black bar opens a panel. The index is built from the live page
+   (so admins' saved edits are searchable): every public page, every heading/section on it,
+   every menu link and upcoming calendar events. Matching forgives typos, partial words,
+   plurals and common other words for the same thing ("soapbox", "sign up", "merch"). */
+(function(){
+  var btn=document.getElementById("nvSearch"),panel=document.getElementById("nvSearchPanel");
+  if(!btn||!panel)return;
+  var q=document.getElementById("nsQ"),res=document.getElementById("nsRes"),meta=document.getElementById("nsMeta"),closeB=document.getElementById("nsClose");
+  var FR=function(){return window.FR||{}};
+  /* Pages only staff, crews or signed-in members use: never shown in public search */
+  var PRIVATE={admin:1,kiosk:1,"race-control":1,"track-manager":1,crew:1,photographer:1,teacher:1,"workshop-signin":1,volunteers:1,"my-dashboard":1,council:1,stub:1,unsubscribe:1};
+  var TITLE_FIX={about:"Our Story",participate:"Register / Inquire",home:"Home"};
+  var HOME_ANCHORS={"home":1,"story":1,"programs":1,"about-mission":1,"get-involved":1,"spirit":1};
+  var PAGE_ANCHORS={"student-leaders":"leadership-council","lc-program":"leadership-council","lc-council":"leadership-council","impact":"about","photos":"about","news":"news-page","become-a-sponsor":"support","sponsor-avenues":"support","race-day-menu":"support","annual-menu":"support","future-menu":"support","race-day-areas":"support","school-practice":"track-schedule","how-racing":"derby-racing","dr-raceday":"derby-racing","dr-terms":"derby-racing","race-board":"track-schedule","sanctioned-racers":"racing","rally":"racing"};
+  /* Words people use for the same thing. Any word in a group also finds the others. */
+  var GROUPS=[
+    "soapbox soap box derby gravity",
+    "race racing racer racers derby heat heats",
+    "car cars kart karts cart carts vehicle vehicles",
+    "register registration signup enroll enrollment join apply application",
+    "donate donation donations give giving gift contribute contribution fund fundraising money",
+    "sponsor sponsors sponsorship partner partners business businesses",
+    "volunteer volunteers volunteering help helper",
+    "kid kids child children youth student students teen teens young",
+    "camp camps summer",
+    "workshop workshops class classes lesson lessons build building",
+    "stem steam science engineering technology math",
+    "price prices cost costs fee fees pay payment free afford tuition",
+    "location locations address directions map where park",
+    "calendar schedule date dates when upcoming event events",
+    "time times hours practice",
+    "shirt shirts merch merchandise apparel shop store gear spirit hoodie hat",
+    "contact email phone call reach question questions",
+    "job jobs career careers staff hire hiring employ employment team",
+    "parent parents family families mom dad guardian",
+    "rule rules policy policies guideline guidelines safety",
+    "waiver waivers form forms paperwork pdf flyer flyers printable printables",
+    "leader leaders leadership council",
+    "watch live stream spectator spectators view",
+    "news story stories article articles update updates",
+    "login signin sign account dashboard password",
+    "background check checks clearance screening",
+    "track tracks downs cronin hill",
+    "age ages old older year years grade grades",
+    "rally rallies",
+    "fun run runs",
+    "plan event party rental rent book booking"
+  ];
+  var STOP={};"a an the and or of to in on for with at by from is are be i me my we our us you your how do does did can could what which who whom it its this that these those up get got about into as was were will would should need want find looking look page info information please some any there here have has had am just like more most also than then so if not no".split(" ").forEach(function(w){STOP[w]=1});
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+  function stem(w){if(w.length>5&&/ies$/.test(w))return w.slice(0,-3)+"y";if(w.length>6&&/ing$/.test(w))return w.slice(0,-3);if(w.length>5&&/ed$/.test(w)&&!/eed$/.test(w))return w.slice(0,-2);if(w.length>4&&/[^s]s$/.test(w)&&!/(us|is)$/.test(w))return w.slice(0,-1);return w}
+  function toks(s){return norm(s).split(" ").filter(function(w){return w&&!STOP[w]}).map(stem)}
+  var SYN={};GROUPS.forEach(function(g){var ws=g.split(" ").map(stem);ws.forEach(function(w){SYN[w]=(SYN[w]||[]).concat(ws.filter(function(x){return x!==w}))})});
+  function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;var pp=null,p=[],c,i,j,v,lo;for(j=0;j<=b.length;j++)p[j]=j;
+    for(i=1;i<=a.length;i++){c=[i];lo=i;for(j=1;j<=b.length;j++){v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(pp&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);c[j]=v;if(v<lo)lo=v}if(lo>max)return max+1;pp=p;p=c}return p[b.length]}
+  /* sounds-alike key: "donashun" = "donation", "practise" = "practice", "voluntear" = "volunteer" */
+  var PH={};function phon(w){if(PH[w])return PH[w];var k=w.replace(/(t|s|c)ion/g,"shun").replace(/ph/g,"f").replace(/ck|q/g,"k").replace(/c(?=[eiy])/g,"s").replace(/c/g,"k").replace(/z/g,"s").replace(/x/g,"ks").replace(/(.)\1+/g,"$1");k=k.charAt(0)+k.slice(1).replace(/[aeiouyhw]/g,"");return (PH[w]=k)}
+  function wordScore(qw,t){if(t===qw)return 1;
+    if(qw.length>=2&&t.indexOf(qw)===0)return qw.length>=4?.9:.75;
+    if(t.length>=4&&qw.indexOf(t)===0)return .75;
+    var allow=qw.length<=3?0:qw.length<=5?1:2;
+    if(allow){var d=lev(qw,t,allow);if(d<=allow)return d===1?.72:.55}
+    if(qw.length>=4&&t.indexOf(qw)>0)return .6;
+    if(qw.length>=4&&t.length>=4&&qw.charAt(0)===t.charAt(0)){var a=phon(qw),b=phon(t);if(a.length>=3&&a===b)return .6}
+    return 0}
+  function phrase(s){return String(s||"").replace(/\bsign(ing|ed)?\s+(me\s+|my\s+\w+\s+|them\s+|us\s+|him\s+|her\s+)?up\b/gi," register ").replace(/\blog\s*(in|on)\b/gi," signin ").replace(/\bsign\s+in\b/gi," signin ")}
 
+  /* ---------- building the index ---------- */
+  var IDX=null,VOCAB=null,BUILT=0;
+  function skip(el,pg){var x=el.closest("[hidden]");if(x&&x!==pg)return true;for(var e=el;e&&e!==pg;e=e.parentElement)if(e.style&&e.style.display==="none")return true;return !!el.closest("script,style,template,svg,dialog,select,noscript,[aria-hidden='true'],.adm-only,[data-search-skip]")}
+  function textOf(root,cap){var out=[],n=0,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(t){var p=t.parentElement;if(!p)return 2;
+      if(p.closest("script,style,template,svg,dialog,select,noscript,button,.crumbs,[aria-hidden='true'],[data-search-skip]"))return 2;
+      for(var e=p;e&&e!==root.parentElement;e=e.parentElement){if(e.hidden&&e!==root)return 2;if(e.style&&e.style.display==="none")return 2}return 1}});
+    var t;while((t=w.nextNode())){var v=t.nodeValue.replace(/\s+/g," ");if(v.trim()){out.push(v);n+=v.length;if(cap&&n>cap)break}}
+    return out.join(" ").replace(/\s+/g," ").replace(/\s([,.;:!?])/g,"$1").trim()}
+  function clean(s){return String(s||"").replace(/\s+/g," ").trim()}
+  function crumbMap(){var m={};document.querySelectorAll(".site-nav .nv-links a[href^='#']").forEach(function(a){var it=a.closest(".nv-item"),top=it&&it.querySelector(".nv-top"),ph=a.closest(".nv-panel"),h=ph&&ph.querySelector(".nv-ph");
+      var c=[top?clean(top.textContent):"",h?clean(h.textContent):""].filter(Boolean).join(" \u203a ");var href=a.getAttribute("href");if(!m[href])m[href]={c:c,l:[]};m[href].l.push(clean(a.textContent))});return m}
+  function pageTitle(id,pg){var N=FR().NAMES||{};if(TITLE_FIX[id])return TITLE_FIX[id];if(N[id])return N[id];var h=pg.querySelector("h1");return h?clean(h.textContent):id.replace(/-/g," ")}
+  function anchorFor(el,page){for(var e=el;e&&e!==page;e=e.parentElement){if(e.id){if(page.getAttribute("data-page")==="home"&&HOME_ANCHORS[e.id])return "#"+e.id;if(PAGE_ANCHORS[e.id]===page.getAttribute("data-page"))return "#"+e.id}}return null}
+  function build(){
+    var docs=[],menu=crumbMap(),byHash={};
+    function add(d){d.tk=d.tk||{};var put=function(s,w){toks(s).forEach(function(t){if(!(d.tk[t]>=w))d.tk[t]=w})};
+      put(d.body,1);put(d.crumb,1.4);put(d.keys,2.6);put(d.title,4);d.nt=norm(d.title);docs.push(d);return d}
+    document.querySelectorAll("main > .page[data-page]").forEach(function(pg){var id=pg.getAttribute("data-page");if(PRIVATE[id])return;
+      var title=pageTitle(id,pg),hash="#"+id,mm=menu[hash];
+      var pd=add({kind:"Page",icon:"ni-doc",title:title,crumb:mm&&mm.c||(id==="home"?"":"Page"),body:textOf(pg,4000),keys:(mm?mm.l.join(" "):"")+" "+id.replace(/-/g," "),hash:hash,page:id});
+      byHash[hash]=pd;
+      var seen={};seen[norm(title)]=1;
+      pg.querySelectorAll("h1,h2,h3,h4,h5,summary,dt,[data-search-title]").forEach(function(h){if(skip(h,pg))return;
+        var th=h.tagName==="SUMMARY"?(h.querySelector("h2,h3,h4,h5,b,strong")||h):h;var t=clean(h.getAttribute("data-search-title")||textOf(th)).replace(/\s*[\u203a\u00bb\u2192\u2193\u2191]+$/,"");var nt=norm(t);if(t.length<2||t.length>140||seen[nt])return;seen[nt]=1;
+        var box=h.tagName==="SUMMARY"?h.parentElement:h.parentElement;
+        while(box&&box!==pg&&textOf(box,600).length<t.length+70)box=box.parentElement;
+        if(!box||box===pg)box=h.parentElement;
+        var body=textOf(box,900);if(body.indexOf(t)===0)body=body.slice(t.length).trim();
+        var an=anchorFor(h,pg);
+        var d=add({kind:"Section",icon:"ni-book",title:t,crumb:title,body:body,keys:"",hash:an||hash,page:id,el:h,box:box,viaAnchor:!!an});
+        if(an&&!byHash[an])byHash[an]=d});
+    });
+    Object.keys(menu).forEach(function(h){var m=menu[h],d=byHash[h];
+      if(d){d.keys+=" "+m.l.join(" ");if(d.kind==="Section")d.crumb=m.c||d.crumb;toks(m.l.join(" ")).forEach(function(t){if(!(d.tk[t]>=3.4))d.tk[t]=3.4});return}
+      add({kind:"Menu",icon:"ni-folder",title:m.l[0],crumb:m.c,body:"",keys:m.l.join(" "),hash:h})});
+    /* calendar: upcoming events, one result per event name */
+    var ev=(FR().EVENTS||[]),today=new Date().toISOString().slice(0,10),g={};
+    ev.forEach(function(e){if(!e||!e.t||!e.d||e.d<today)return;(g[e.t]=g[e.t]||[]).push(e)});
+    Object.keys(g).forEach(function(t){var l=g[t].sort(function(a,b){return a.d<b.d?-1:1}),first=new Date(l[0].d+"T12:00:00");
+      var nx=first.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+      var months=l.map(function(e){return new Date(e.d+"T12:00:00").toLocaleDateString("en-US",{month:"long"})}).join(" ");
+      add({kind:"Event",icon:"ni-cal",title:t,crumb:"Calendar",body:"Next: "+nx+(l.length>1?" \u00b7 "+l.length+" upcoming dates":""),keys:(l[0].k||"")+" "+months+" calendar date",hash:"#calendar",ev:t})});
+    VOCAB={};docs.forEach(function(d){for(var t in d.tk)VOCAB[t]=1});
+    IDX=docs;BUILT=Date.now()}
 
+  /* ---------- searching ---------- */
+  function search(str){var terms=toks(phrase(str)).filter(function(t,i,a){return a.indexOf(t)===i}).slice(0,8);if(!terms.length)return {hits:[],terms:[],marks:{}};
+    var marks={},per=terms.map(function(qt){var m={},alts=SYN[qt]||[];
+      for(var t in VOCAB){var s=wordScore(qt,t);if(s){m[t]=s;if(s>=.55)marks[t]=1}}
+      if(!SYN[qt])Object.keys(m).forEach(function(t){if(m[t]>=.55&&SYN[t])alts=alts.concat(SYN[t])});
+      alts.forEach(function(a){for(var t in VOCAB){if(t===a||(a.length>=4&&t.indexOf(a)===0)){var s=t===a?.7:.6;if(!(m[t]>=s)){m[t]=s;marks[t]=1}}}});
+      return Object.keys(m).map(function(t){return [t,m[t]]})});
+    var nq=norm(str),cq=nq.replace(/ /g,""),hits=[];
+    IDX.forEach(function(d){var sum=0,got=0;
+      per.forEach(function(ms){var b=0;for(var i=0;i<ms.length;i++){var w=d.tk[ms[i][0]];if(w){var v=ms[i][1]*w;if(v>b)b=v}}if(b>.35*1){sum+=b;got++}});
+      if(!got)return;
+      var cov=got/terms.length,sc=sum*cov*cov;
+      if(nq.length>2){if(d.nt===nq)sc+=8;else if(d.nt.indexOf(nq)===0)sc+=5;else if(d.nt.indexOf(nq)>=0)sc+=3.5;else if(cq.length>4&&d.nt.replace(/ /g,"").indexOf(cq)>=0)sc+=3}
+      if(d.kind==="Page")sc*=1.15;if(d.kind==="Event")sc*=1.05;
+      hits.push({d:d,s:sc,cov:cov})});
+    hits.sort(function(a,b){return b.s-a.s});
+    if(hits.length){var top=hits[0].s;hits=hits.filter(function(h){return h.s>=top*.1})}
+    /* one result per spot: drop a section that points to the same place as a better one */
+    var seen={};hits=hits.filter(function(h){var k=h.d.hash+"|"+norm(h.d.title);if(seen[k])return false;seen[k]=1;return true});
+    return {hits:hits,terms:terms,marks:marks}}
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function hl(s,marks){return String(s).split(/([A-Za-z0-9\u00c0-\u024f'\u2019]+)/).map(function(p,i){if(i%2===0)return esc(p);var t=stem(norm(p).replace(/ /g,""));return marks[t]?"<mark>"+esc(p)+"</mark>":esc(p)}).join("")}
+  function snippet(body,marks){if(!body)return "";var re=/[A-Za-z0-9\u00c0-\u024f'\u2019]+/g,m,at=-1;
+    while((m=re.exec(body))){if(marks[stem(norm(m[0]).replace(/ /g,""))]){at=m.index;break}}
+    var a=0,b;if(at>60){a=body.lastIndexOf(" ",at-50);if(a<0)a=0}b=Math.min(body.length,a+190);if(b<body.length){var sp=body.lastIndexOf(" ",b);if(sp>a+120)b=sp}
+    return (a>0?"\u2026":"")+body.slice(a,b).trim()+(b<body.length?"\u2026":"")}
+
+  var CUR=[],SHOWN=0,SEL=-1,LASTQ="",T=0;
+  var POPULAR=[["#calendar","Calendar","ni-cal"],["#programs","Programs","ni-wrench"],["#race-registration","Race Registration","ni-flag"],["#building-workshops","Building Workshops","ni-build"],["#stem-camps","STEM Camps","ni-tent"],["#race-watch","Live Race","ni-live"],["#donate","Donate","ni-heart"],["#contact","Contact Us","ni-mail"]];
+  function chips(){return '<div class="ns-chips">'+POPULAR.map(function(p){return '<a href="'+p[0]+'"><svg class="ni" aria-hidden="true"><use href="#'+p[2]+'"/></svg>'+esc(p[1])+'</a>'}).join("")+'</div>'}
+  function row(h,i,marks){var d=h.d,s=d.kind==="Page"&&!d.body?"":snippet(d.body,marks);
+    return '<li role="none"><a role="option" id="nsOpt'+i+'" href="'+esc(d.hash)+'" data-i="'+i+'" aria-selected="false"><svg class="ni" aria-hidden="true"><use href="#'+d.icon+'"/></svg>'+
+      (d.crumb?'<span class="ns-c">'+esc(d.crumb)+'</span>':'')+'<span class="ns-t">'+hl(d.title,marks)+'</span>'+(s?'<span class="ns-s">'+hl(s,marks)+'</span>':'')+'<span class="ns-k">'+esc(d.kind==="Menu"?"Link":d.kind)+'</span></a></li>'}
+  var LASTR=null;
+  function render(){var v=q.value;LASTQ=v;SEL=-1;q.removeAttribute("aria-activedescendant");
+    if(!v.trim()){res.innerHTML="";meta.innerHTML='<span class="ns-h" style="display:block;margin:0 0 10px">Popular</span>'+chips();q.setAttribute("aria-expanded","false");return}
+    if(!IDX||Date.now()-BUILT>8000)build();
+    var r=search(v);LASTR=r;CUR=r.hits;SHOWN=Math.min(CUR.length,12);
+    if(!CUR.length){res.innerHTML="";meta.innerHTML='Nothing matched \u201c'+esc(v.trim())+'\u201d. Try fewer or different words, or pick a popular page:'+chips()+'<p class="ns-h">Still stuck?</p><div class="ns-chips"><a href="#contact"><svg class="ni" aria-hidden="true"><use href="#ni-mail"/></svg>Ask us</a></div>';q.setAttribute("aria-expanded","false");return}
+    var close=CUR.filter(function(h){return h.cov===1}).length;
+    meta.textContent=CUR.length+" result"+(CUR.length===1?"":"s")+(close&&close<CUR.length?" \u00b7 best matches first, then close ones":close?"":" \u00b7 nothing exact, showing the closest matches");
+    paint()}
+  function paint(){res.innerHTML=CUR.slice(0,SHOWN).map(function(h,i){return row(h,i,LASTR.marks)}).join("")+(SHOWN<CUR.length?'<li role="none"><button type="button" class="ns-more" id="nsMore">Show '+Math.min(12,CUR.length-SHOWN)+' more of '+(CUR.length-SHOWN)+'</button></li>':"");
+    q.setAttribute("aria-expanded","true");var mb=document.getElementById("nsMore");if(mb)mb.onclick=function(){SHOWN=Math.min(CUR.length,SHOWN+12);var k=SEL;paint();var a=res.querySelector('[data-i="'+(k+1)+'"]');if(a)a.focus()}}
+  function select(i){var opts=res.querySelectorAll("a[role=option]");if(!opts.length)return;SEL=(i+opts.length)%opts.length;
+    opts.forEach(function(o,k){o.setAttribute("aria-selected",String(k===SEL))});q.setAttribute("aria-activedescendant",opts[SEL].id);opts[SEL].scrollIntoView({block:"nearest"})}
+
+  /* ---------- opening a result ---------- */
+  function navH(){var n=document.querySelector(".site-nav");return n?n.offsetHeight:70}
+  function flash(el){if(!el)return;el.classList.remove("ns-flash");void el.offsetWidth;el.classList.add("ns-flash");setTimeout(function(){el.classList.remove("ns-flash")},2700)}
+  function openDoc(d){closeS(false);
+    var same=location.hash===d.hash||(!location.hash&&d.hash==="#home");
+    if(same){if(FR().route)FR().route()}else location.hash=d.hash;
+    if(d.ev){setTimeout(function(){var f=document.getElementById("fq");if(f){f.value=d.ev;f.dispatchEvent(new Event("input",{bubbles:true}))}},60);return}
+    if(!d.el)return;
+    var go=function(){var el=d.el;for(var e=el;e;e=e.parentElement){if(e.tagName==="DETAILS")e.open=true}
+      var target=d.box&&d.box.getBoundingClientRect().height<innerHeight*.7?d.box:el;
+      if(!d.viaAnchor||same){var y=el.getBoundingClientRect().top+scrollY-navH()-16;scrollTo({top:Math.max(0,y),behavior:"instant"})}
+      flash(target)};
+    setTimeout(go,d.viaAnchor?450:90)}
+  res.addEventListener("click",function(e){var a=e.target.closest("a[data-i]");if(!a)return;e.preventDefault();var h=CUR[+a.getAttribute("data-i")];if(h)openDoc(h.d)});
+  meta.addEventListener("click",function(e){if(e.target.closest("a"))closeS(false)});
+
+  /* ---------- open / close ---------- */
+  function closeOthers(){document.querySelectorAll(".site-nav .nv-item").forEach(function(it){var b=it.querySelector(".nv-top"),m=it.querySelector(".nv-mega");if(b)b.setAttribute("aria-expanded","false");if(m)m.hidden=true});
+    var l=document.getElementById("links"),mb=document.getElementById("menuBtn");if(l)l.classList.remove("open");if(mb)mb.setAttribute("aria-expanded","false")}
+  function openS(){closeOthers();panel.hidden=false;btn.setAttribute("aria-expanded","true");build();render();setTimeout(function(){q.focus();q.select()},0)}
+  function closeS(refocus){if(panel.hidden)return;panel.hidden=true;btn.setAttribute("aria-expanded","false");if(refocus)btn.focus()}
+  btn.addEventListener("click",function(e){e.stopPropagation();panel.hidden?openS():closeS(false)});
+  closeB.addEventListener("click",function(){closeS(true)});
+  q.addEventListener("input",function(){clearTimeout(T);T=setTimeout(render,70)});
+  q.addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"){e.preventDefault();select(SEL+1)}
+    else if(e.key==="ArrowUp"){e.preventDefault();select(SEL-1)}
+    else if(e.key==="Enter"){e.preventDefault();clearTimeout(T);if(q.value!==LASTQ)render();var h=CUR[SEL<0?0:SEL];if(h)openDoc(h.d)}
+    else if(e.key==="Escape"){e.preventDefault();if(q.value){q.value="";render()}else closeS(true)}});
+  panel.addEventListener("keydown",function(e){if(e.key==="Escape"&&e.target!==q){e.preventDefault();closeS(true)}});
+  document.addEventListener("click",function(e){if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target))closeS(false)});
+  document.querySelectorAll(".site-nav .nv-top,#menuBtn").forEach(function(b){b.addEventListener("click",function(){closeS(false)})});
+  addEventListener("hashchange",function(){closeS(false)});
+  document.addEventListener("keydown",function(e){var a=document.activeElement||{},typing=/INPUT|TEXTAREA|SELECT/.test(a.tagName||"")||a.isContentEditable;
+    if(typing||location.hash==="#admin"||location.hash.indexOf("#council")===0)return;
+    if(e.key==="/"||(e.key.toLowerCase()==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openS()}});
+  window.FRSearch={build:build,search:function(s){if(!IDX)build();return search(s).hits.map(function(h){return {kind:h.d.kind,title:h.d.title,crumb:h.d.crumb,hash:h.d.hash,score:+h.s.toFixed(2)}})},open:openS};
+})();
+</script>
 
 </body>
 </html>
