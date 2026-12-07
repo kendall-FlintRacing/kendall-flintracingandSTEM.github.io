@@ -3685,6 +3685,86 @@ section.dash{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;ali
 .co-parl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:start}
 .co-parm{display:grid;gap:4px}.co-parp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.88rem}
 @media (max-width:760px){.co-parl li{grid-template-columns:1fr}}
+.co-phead-sm{padding-top:14px;padding-bottom:14px}.co-phead-sm .co-meta{margin:6px 0 8px}
+.co-ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.co-pact{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.co-prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.co-prow>.rk-card{margin:0}.co-pfold>summary{cursor:pointer;list-style:none}.co-pfold>summary::-webkit-details-marker{display:none}
+.co-pfold>summary{display:flex;align-items:center;gap:10px}.co-pfold>summary h3{margin:0;flex:1}
+.co-pfh{position:relative;z-index:1;flex:none;font:700 .8rem/1 var(--body);color:#ffb3b0;border:1px solid rgba(255,90,80,.5);border-radius:999px;padding:6px 12px;background:rgba(0,0,0,.35)}
+.co-pfh::before{content:"Show ▾"}.co-pfold[open] .co-pfh::before{content:"Hide ▴"}.co-pfold[open]>summary{margin-bottom:12px}
+.co-prow .co-core3{grid-template-columns:1fr!important}
+@media (max-width:860px){.co-prow{grid-template-columns:1fr}}
+/* ===== Council Home (Dec 7 redesign) ===== */
+#coBox .hup{margin:0 0 18px}
+#coBox .hup-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+#coBox .hup-h h2,#coBox .hl-h{margin:0;font:italic 800 1.25rem/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+#coBox .cx .hup-h a,#coBox .cx .hg-link,#coBox .cx .hl-note a,#coBox .cx .hl-go{color:#ff6b6b;font-weight:700;font-size:.85rem;text-decoration:none}
+#coBox .hup-h a:hover,#coBox .hg-link:hover{text-decoration:underline}
+#coBox .hup-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#coBox .hup-c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:#1c1e24;border:1px solid #2c2f37;border-radius:8px;padding:12px}
+#coBox .hup-d{display:grid;justify-items:center;align-content:start;min-width:46px;padding:6px 4px;border-radius:6px;background:#111216;border-top:3px solid #ff3b30}
+#coBox .hup-d small{font-size:.62rem;letter-spacing:.1em;color:#9aa0aa}#coBox .hup-d b{font:800 1.5rem/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+#coBox .hup-i{display:grid;gap:4px;align-content:start;min-width:0}
+#coBox .hup-i>b{font-size:.92rem;color:#fff;line-height:1.25}#coBox .hup-i>small{font-size:.76rem;color:#9aa0aa;line-height:1.35}
+#coBox .hup-rs{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-top:8px;border-top:1px solid #2c2f37}
+#coBox .hup-rs .co-rs{font-size:.72rem;padding:5px 9px;min-height:0}
+#coBox .hup-n{font-size:.7rem;color:#9aa0aa;margin-left:auto}
+#coBox .hup-h2{grid-column:1/-1;justify-self:start;font-size:.72rem;font-weight:700;color:#7fdc9f;background:rgba(54,214,122,.12);border:1px solid rgba(54,214,122,.35);border-radius:999px;padding:3px 9px}
+#coBox .htop{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:stretch;margin-bottom:22px}
+#coBox .htop-l{min-width:0}#coBox .htop .hup{margin:0}
+#coBox .hhello{margin:0 0 12px}#coBox .hhello h1{margin-bottom:0}
+#coBox .htop .hup-l{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#coBox .htop .hside{align-content:space-between;padding:12px}
+@media (max-width:880px){#coBox .htop{grid-template-columns:1fr}}
+#coBox .hlist,#coBox .hweek{max-width:760px;margin:0 auto 22px}
+#coBox .hweek .co-ph{display:none}
+#coBox .hl-post1{margin:0 0 8px}#coBox .hl-post1 b{color:#fff}#coBox .hl-post1 small{color:#9aa0aa}#coBox .hl-post1 p{margin:2px 0 0;color:#d9dbe0}
+#coBox .hl-h{margin-bottom:10px}
+#coBox .hlist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#coBox .hl details{background:#1c1e24;border:1px solid #2c2f37;border-radius:8px}
+#coBox .hl summary{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none;font-size:.9rem;color:#e9ebef}
+#coBox .hl summary::-webkit-details-marker{display:none}
+#coBox .hl summary::after{content:"▾";margin-left:6px;color:#8a8f99;font-size:.8rem;transition:transform .15s}
+#coBox .hl details[open] summary::after{transform:rotate(180deg)}
+#coBox .hl-dot{width:7px;height:7px;border-radius:50%;background:#8a8f99;flex:none}
+#coBox .hl-red .hl-dot{background:#ff3b30;box-shadow:0 0 8px rgba(255,59,48,.7)}
+#coBox .hl-t{flex:1;min-width:0;font-weight:600}
+#coBox .hl-red .hl-t{color:#fff}
+#coBox .hl-tag{flex:none;font-size:.7rem;color:#9aa0aa;background:#111216;border-radius:999px;padding:3px 8px}
+#coBox .hl-red .hl-tag{color:#ff8a85}
+#coBox .hl-note{background:#2a2d35;border-radius:0 0 8px 8px;padding:10px 14px 12px;font-size:.84rem;line-height:1.5;color:#f1f2f4}
+#coBox .hl-note p{margin:0 0 6px}#coBox .hl-note a{color:#ff6b6b;font-weight:600}
+#coBox .hl-note .hl-body{margin-bottom:8px}
+#coBox .hl-go{display:inline-block;color:#ff6b6b;font-weight:700;text-decoration:none;font-size:.82rem}
+#coBox .hl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#coBox .hl-btn{background:#ff3b30;color:#fff;border:0;border-radius:999px;padding:6px 12px;font:700 .78rem/1 var(--body);cursor:pointer}
+#coBox .hl-btn:hover{background:#e22c22}#coBox .hl-btn:disabled{opacity:.6}
+#coBox .hl-ok{color:#7fdc9f;font-weight:700;margin:0}
+#coBox .hl-sm{font-size:.76rem;color:#9aa0aa;margin:4px 0 0}
+#coBox .hl-more summary{font-size:.8rem;color:#c7cad0;cursor:pointer;margin-top:6px}
+#coBox .hl-post{margin-top:12px}#coBox .hl-post summary{font-size:.82rem;color:#ff6b6b;cursor:pointer;font-weight:700}
+#coBox .hside{display:grid;gap:10px;justify-items:stretch;background:#16181d;border:1px solid #2c2f37;border-radius:10px;padding:16px 14px}
+#coBox .hg{position:relative;width:168px;max-width:100%;margin:0 auto}
+#coBox .cx .hg-a{display:block;text-decoration:none;color:inherit;border-radius:8px}#coBox .hg-a:hover .hg-sub{color:#fff}#coBox .hg-a:focus-visible{outline:2px solid #ff3b30;outline-offset:4px}
+#coBox .hg svg{display:block;width:100%;height:auto;overflow:visible}
+#coBox .hg-ticks line{stroke:#4a4e58;stroke-width:2}
+#coBox .hg-track{fill:none;stroke:#2a2d35;stroke-width:12;stroke-linecap:round}
+#coBox .hg-fill{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .6s ease}
+#coBox .hg-r .hg-fill{stroke:#ff3b30;filter:drop-shadow(0 0 6px rgba(255,59,48,.8))}
+#coBox .hg-y .hg-fill{stroke:#ffb020;filter:drop-shadow(0 0 6px rgba(255,176,32,.8))}
+#coBox .hg-g .hg-fill{stroke:#36d67a;filter:drop-shadow(0 0 6px rgba(54,214,122,.8))}
+#coBox .hg-sc{fill:#8a8f99;font:600 11px var(--body)}
+#coBox .hg-dig{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center}
+#coBox .hg-dig b{font:italic 800 2.3rem/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+#coBox .hg-r .hg-dig b{text-shadow:0 0 14px rgba(255,59,48,.6)}#coBox .hg-y .hg-dig b{text-shadow:0 0 14px rgba(255,176,32,.6)}#coBox .hg-g .hg-dig b{text-shadow:0 0 14px rgba(54,214,122,.6)}
+#coBox .hg-dig span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#9aa0aa;max-width:120px}
+#coBox .hg-sub{margin:-10px 0 0;font-size:.74rem;color:#c7cad0;text-align:center}
+#coBox .htools{display:grid;gap:6px;width:100%;margin-top:4px}
+#coBox .htool{position:relative;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;background:#1f2128;border:1px solid #31343d;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem}
+#coBox .htool:hover,#coBox .htool:focus-visible{border-color:#ff3b30;background:#24262e}
+#coBox .htool svg{width:18px;height:18px;fill:none;stroke:#ff5a52;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#coBox .htool i{margin-left:auto;font-style:normal;background:#ff3b30;color:#fff;border-radius:999px;padding:2px 7px;font-size:.7rem}
+@media (prefers-reduced-motion:reduce){#coBox .hg-fill{transition:none}}
 .co-rh{margin:18px 0 6px;font:800 1rem/1.2 var(--body)}
 .co-fa{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .co-files a{color:var(--red-deep)}
@@ -12048,9 +12128,10 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       [52,190].map(function(x){return '<circle cx="'+x+'" cy="86" r="19" fill="#07080b"/><circle cx="'+x+'" cy="86" r="12" fill="#2a2e37"/><circle cx="'+x+'" cy="86" r="4" fill="#9aa0ab"/>'}).join("")+'</svg>'}
   function coStages(pct){var st=[["Staging","Idea on the grid"],["Lights out","Planning under way"],["On track","Over halfway there"],["Checkered flag","Planning complete"]],cur=pct>=100?3:pct>=50?2:pct>0?1:0;
     return '<div class="cx-stages" aria-label="Stage: '+st[cur][0]+'">'+st.map(function(x,i){return '<div class="'+(i<cur?"was":i===cur?"now"+(cur===3?" fin":""):"")+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'}
-  var CO_NAV=[["home","Home"],["week","My tasks"],["meeting","Meeting mode"],["events","Calendar"],["projects","Projects"],["bulletins","Team board"],["files","Library"],["hours","Service hours"],["social","Social media"],["team","Team"],["profile","My profile"]];
+  var CO_NAV=[["home","Home"],["events","Calendar"],["projects","Projects"],["social","Social media"],["team","Team"],["profile","My profile"]];
+  var CO_NAVX=[["meeting","Meeting mode"],["bulletins","Team board"],["files","Library"],["week","My tasks"],["hours","Service hours"]]; /* not in the side menu: tools on Home; My tasks on Home; Service hours in My profile */
   var CO_HEAD={home:["Your work before the next meeting","My dashboard"],projects:["Everything the council is working on","Projects"],events:["Meetings, workshops and council events","Calendar"],week:["Everything you’re doing before the next meeting","My tasks"],board:["Team board","Discussions"],thread:["Team board","Discussion"],bulletins:["Meeting notes, announcements and discussions","Team board"],meeting:["One step at a time","Meeting mode"],social:["Ideas for our social media","Social media"],files:["Files, photos, videos and links","Library"],hours:["Meetings, workshops and project work","Service hours"],team:["Who's on the council","Team"],calendar:["Every meeting, workshop and event","Full calendar"],meetings:["Schedule, reschedule and email the council","Meeting controls"],profile:["Achievements, service log and parent updates","Profile"]};
-  function coCrumbs(){var D=CO.D,v=CO.view,L=[],nav=function(k){var t=CO_NAV.filter(function(x){return x[0]===k})[0];return t?t[1]:k},
+  function coCrumbs(){var D=CO.D,v=CO.view,L=[],nav=function(k){var t=CO_NAV.concat(CO_NAVX).filter(function(x){return x[0]===k})[0];return t?t[1]:k},
       tb=["Team board","#council/bulletins"],sec=function(k){return [nav(k),"#council/"+k]};
     if(IS_ADMIN&&!D.me)L.push(["Admin","#admin"]);L.push(["Leadership Council","#council"]);
     if(v==="project"){var pj=D.projects.filter(function(p){return p.id===CO.id})[0];L.push(sec("projects"));L.push([pj?pj.title:"Project"])}
@@ -12062,15 +12143,17 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     else if(v!=="home"&&CO_NAV.some(function(x){return x[0]===v}))L.push([nav(v)]);
     else if(v==="home")L[L.length-1]=["Leadership Council"];
     return '<nav class="co-crumbs" aria-label="Breadcrumb"><ol>'+L.map(function(c,i){var last=i===L.length-1;return '<li>'+(last||!c[1]?'<span'+(last?' aria-current="page"':'')+'>'+esc(c[0])+'</span>':'<a href="'+c[1]+'">'+esc(c[0])+'</a>')+'</li>'}).join("")+'</ol></nav>'}
-  function coDraw(box){if(CO.D){CO.D.me=coPv()?CO.pv:CO.D.me0}var D=CO.D,v=CO.view,mine=D.me&&D.M[D.me],tab=v==="project"?"projects":(v==="thread"||v==="board")?"bulletins":(v==="calendar"||v==="meetings")?"events":v;
+  function coDraw(box){if(CO.D){CO.D.me=coPv()?CO.pv:CO.D.me0}if(CO.view==="hours"&&!IS_ADMIN){CO.view="profile";CO.id=null;CO.ptab="hours"}
+    if((CO.view==="bulletins"||CO.view==="board"||CO.view==="thread")&&CO.D&&CO.D.me&&!coPv())coBoardSeen();
+    var D=CO.D,v=CO.view,mine=D.me&&D.M[D.me],tab=v==="project"?"projects":(v==="thread"||v==="board")?"bulletins":(v==="calendar"||v==="meetings")?"events":v;
     var who=mine?mine.positions.map(function(p){return (CO_POS.filter(function(x){return x[0]===p})[0]||[0,p])[1]}).concat(mine.titles).join(" · "):"",here=location.hash.split("/")[0],nm=coPv()&&mine?mine.name:crewName();
     var badge=function(k){return k==="social"?D.social.filter(function(s){return IS_ADMIN?s.status==="ready":coMedia()&&s.status==="idea"}).length:k==="team"&&coPres()?D.roles.filter(function(r){return r.status==="pending"}).length:k==="week"?(IS_ADMIN?D.reports.filter(function(r){return r.kind==="weekly"&&r.status==="submitted"}).length:(function(){var c=coCkDue();return c&&c.todo?1:0})()):k==="hours"?(IS_ADMIN?D.service_reports.filter(function(r){return r.status==="submitted"}).length:coPos("president")?coLines().filter(function(l){return l.st==="pending"}).length:coTodo().length):k==="events"?coRsvpOpen().length:k==="meeting"?(IS_ADMIN?(D.meeting_runs||[]).filter(function(r){return r.status==="submitted"}).length:0):0};
-    var hd=CO_HEAD[v]||CO_HEAD.home;if(v==="project"){var pj=D.projects.filter(function(p){return p.id===CO.id})[0];hd=[pj?CO_KIND[pj.kind]||"Project":"Project",pj?pj.title:"Project"]}
+    var hd=CO_HEAD[v]||CO_HEAD.home;if(v==="home"||!CO_HEAD[v]){var fn=String(nm||"").trim().split(/\s+/)[0];hd=[fmtDate(todayISO(),{weekday:"long",month:"long",day:"numeric"}),"Hello, "+(fn||"there")]}if(v==="project"){var pj=D.projects.filter(function(p){return p.id===CO.id})[0];hd=[pj?CO_KIND[pj.kind]||"Project":"Project",pj?pj.title:"Project"]}
     var html='<div class="cx cx2"><aside class="co-side" aria-label="Council menu"><div class="co-me"><span class="co-me-k">Leadership Council</span><b>'+esc(nm)+'</b><span class="co-me-seat">'+esc(IS_ADMIN?"Advisor · Admin tools":(who||"Council member"))+'</span></div>'+
-      '<nav class="co-nav" aria-label="Council sections">'+CO_NAV.map(function(t){var n=badge(t[0]);return (t[0]==="hours"?'<span class="co-nav-more">More</span>':'')+'<a href="#council'+(t[0]==="home"?"":"/"+t[0])+'"'+(tab===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CO_ICON[t[0]]+'"/></svg><span>'+esc(t[1])+'</span>'+(n?'<i>'+n+'</i>':'')+'</a>'}).join("")+'</nav>'+
+      '<nav class="co-nav" aria-label="Council sections">'+CO_NAV.concat(IS_ADMIN?[["hours","Service hours"]]:[]).map(function(t){var n=badge(t[0]);return (t[0]==="team"?'<span class="co-nav-more">More</span>':'')+'<a href="#council'+(t[0]==="home"?"":"/"+t[0])+'"'+(tab===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CO_ICON[t[0]]+'"/></svg><span>'+esc(t[1])+'</span>'+(n?'<i>'+n+'</i>':'')+'</a>'}).join("")+'</nav>'+
       '<div class="co-side-foot">'+(IS_ADMIN?'<label class="adm-jump"><span class="sr">Open another portal</span><select data-jump="1"><option value="">Open a portal…</option>'+ADM_PORTALS.filter(function(p){return p[0]!==here}).map(function(p){return '<option value="'+p[0]+'">'+esc(p[1])+'</option>'}).join("")+'</select></label>':'')+
         '<a class="mini" href="'+(ME?"#my-dashboard":"#admin")+'">'+(ME?"My dashboard":"Admin")+'</a><button class="mini" type="button" data-out="1">Sign out</button></div></aside>'+
-      '<div class="co-page">'+coCrumbs()+coViewBar()+'<header class="co-ph"><p>'+esc(hd[0])+'</p><h1>'+esc(hd[1])+'</h1></header><div id="coMain"></div></div></div>';
+      '<div class="co-page">'+coCrumbs()+coViewBar()+(v==="home"?'':'<header class="co-ph"><p>'+esc(hd[0])+'</p><h1>'+esc(hd[1])+'</h1></header>')+'<div id="coMain"></div></div></div>';
     box.innerHTML=html;bindTop(box);var M=$("#coMain",box);
     ({hours:coHours,home:coHome,projects:coProjects,events:coEvents,project:coProject,week:coWeek,bulletins:coBulletins,files:coFiles,social:coSocial,board:coBoard,thread:coThread,team:coTeam,meeting:coMeeting,profile:coProfile,calendar:coCalFull,meetings:coMeetCtl}[v]||coHome)(M);
     coAutoRefresh(v)}
@@ -12219,7 +12302,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coEvRow(x,compact){var mine=CO.D.me?coRsvpMine(x.src,x.ref):"",n=coRsvpGoing(x.src,x.ref),ds=x.d.split("-"),mon=new Date(+ds[0],+ds[1]-1,+ds[2]).toLocaleDateString("en-US",{month:"short"}).toUpperCase();
     var btn=function(a,l){return '<button type="button" class="co-rs'+(mine===a?' on-'+a:'')+'" aria-pressed="'+(mine===a)+'" data-rsvp="'+x.src+'|'+x.ref+'|'+a+'">'+l+'</button>'};
     return '<li class="co-ev'+(x.x?' co-mtg-x':'')+'"><details'+(compact?'':' open')+'><summary><span class="co-evd"><small>'+mon+'</small><b>'+(+ds[2])+'</b></span><span class="co-evt"><b>'+esc(x.title)+'</b><small>'+esc(x.kind)+(x.x?' · Cancelled':x.changed?' · Updated':'')+(mine?' · '+(mine==="going"?"You're going":mine==="maybe"?"Maybe":"You can't go"):'')+'</small></span></summary>'+
-      '<div class="co-evb"><dl><div><dt>When</dt><dd>'+esc(x.when)+'</dd></div>'+(x.where?'<div><dt>Where</dt><dd>'+esc(x.where)+'</dd></div>':'')+(x.hours?'<div><dt>Service hours</dt><dd>'+x.hours+'</dd></div>':'')+'<div><dt>Going</dt><dd>'+n+'</dd></div></dl>'+(x.note?'<p class="rk-fine">'+esc(x.note)+'</p>':'')+
+      '<div class="co-evb"><dl><div><dt>When</dt><dd>'+esc(x.when)+'</dd></div>'+(x.where?'<div><dt>Where</dt><dd>'+esc(x.where)+'</dd></div>':'')+(x.hours?'<div><dt>Service hours</dt><dd>'+x.hours+'</dd></div>':'')+(IS_ADMIN?'<div><dt>Going</dt><dd>'+n+'</dd></div>':'')+'</dl>'+(x.note?'<p class="rk-fine">'+esc(x.note)+'</p>':'')+
       (x.inv&&x.inv.length?'<p class="rk-fine"><b>Invited:</b> '+esc(x.inv.join(", "))+'</p>':'')+(x.m&&(x.m.kind!=="team"||coPres()||!(x.m.invited||[]).length||(x.m.invited||[]).indexOf(CO.D.me)>=0)?mtgJoin(x.m):'')+
       (CO.D.me&&!x.x&&(x.e||x.d)>=todayISO()?'<div class="co-rsg" role="group" aria-label="Will you be there?">'+btn("going","Going")+btn("maybe","Maybe")+btn("no","Can’t go")+'</div>':'')+(x.proj?'<a class="mini" href="#council/project/'+x.proj+'">'+(x.src==="meeting"?"Open the project":"Open the plan")+'</a>':'')+coEvAdm(x)+'</div></details></li>'}
   function coBindRsvp(M){$$("[data-rsvp]",M).forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-rsvp").split("|"),me=CO.D.me,key=me+"|"+p[0]+"|"+p[1],was=coRsvpMine(p[0],p[1]);b.disabled=true;
@@ -12240,7 +12323,16 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var f=$("#coNoteF",M);if(f)f.onsubmit=function(e){e.preventDefault();var t=$("textarea",f).value.trim();if(!t){toast("Write the note first.");return}
       db.from("council_notes").insert({body:t,author_name:crewName()}).then(function(x){coDone(x,"Note posted to every dashboard")})}}
 
-  /* ----- Home ----- */
+  /* ----- Home (Dec 7 redesign): Coming up with RSVP, compact "For you" lines, service-hours speedometer + tools ----- */
+  var CO_HGOAL=[10,25,40];
+  /* Team board alert: posts by others since this student last looked (council_profiles.board_seen_at; first time = last 7 days) */
+  function coBoardNew(){var D=CO.D,me=D.me;if(!me)return [];var pf=(D.profiles||[]).filter(function(x){return x.member_id===me})[0]||{},since=pf.board_seen_at||new Date(Date.now()-7*864e5).toISOString(),
+      mine=function(x){return x.created_by_member===me||x.member_id===me};
+    return D.bulletins.map(function(b){return {t:"Announcement",title:b.title||"Weekly bulletin",body:b.body,at:b.created_at,who:b.author_name,o:b}}).concat(D.threads.filter(function(t){return t.kind==="discussion"}).map(function(t){return {t:"Discussion",title:t.title||"New discussion",body:t.body,at:t.created_at,who:t.author_name,o:t}}))
+      .filter(function(x){return x.at&&x.at>since&&!mine(x.o)}).sort(function(a,b){return a.at<b.at?1:-1})}
+  function coBoardSeen(){var D=CO.D,me=D.me,now=new Date().toISOString();if(!me)return;D.profiles=D.profiles||[];var pf=D.profiles.filter(function(x){return x.member_id===me})[0];
+    if(pf)pf.board_seen_at=now;else D.profiles.push({member_id:me,board_seen_at:now});
+    db.from("council_profiles").upsert({member_id:me,board_seen_at:now},{onConflict:"member_id"}).then(function(){})} /* speedometer: red below 10 h, yellow below 25 h, green from 25 h; the dial tops out at 40 h */
   function coHome(M){var D=CO.D,wk=coMonday(),me=D.me,today=todayISO(),act=D.projects.filter(coLive),pl=function(n,w){return n+" "+w+(n===1?"":"s")};
     var weekly=D.tasks.filter(function(t){return !t.project_id&&t.week_of===wk}),wd=weekly.filter(function(t){return t.done}).length,
       myWk=weekly.filter(function(t){return !t.done&&me&&(!t.assignee_member||t.assignee_member===me)}),
@@ -12262,16 +12354,51 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       if(me&&!D.parents.some(function(x){return x.member_id===me}))N.push([0,"Add a parent or guardian","They get a short update on the 1st of each month","Add one","#council/profile"]);
       var rb=D.meeting_runs.filter(function(r){return r.status==="returned"}).length;if(rb&&coPres())N.push([rb,"Meeting slideshow sent back by Kendall","","Fix it","#council/meeting"])}
     var up=coUpcoming().filter(function(x){return !x.x}).slice(0,3),mine=myWk.filter(function(t){return !t.assignee_member}).concat(coMyOpen());
-    M.innerHTML=coNextHTML()+coNotesHTML()+
-      (N.length?'<details class="rk-card co-next co-alert co-fold"'+(N.length<=3?' open':'')+'><summary><h3>Needs you · '+N.length+'</h3></summary><ol class="rk-list co-nl">'+N.map(function(x){return '<li><i class="co-nn">'+(x[0]||"!")+'</i><div><b>'+esc(x[1])+'</b>'+(x[2]?'<br><small>'+esc(x[2])+'</small>':'')+'</div><a class="mini solid" href="'+x[4]+'">'+esc(x[3])+'</a></li>'}).join("")+'</ol></details>':'')+
-      '<div class="co-cols co-hcols"><div class="co-col">'+
-      '<section class="rk-card"><div class="rk-ordhead"><h3>My tasks</h3><a class="mini" href="#council/week">Open my tasks</a></div>'+
-        (mine.length?coTaskDrop(mine.slice(0,8),true)+(mine.length>8?'<p class="rk-fine">And '+(mine.length-8)+' more in My tasks.</p>':''):'<p class="rk-fine">'+(me?"Nothing assigned to you right now. New tasks are posted after each meeting.":"Admins aren’t assigned tasks.")+'</p>')+
-        (weekly.length?'<p class="co-wk"><b>'+wd+' of '+weekly.length+'</b> team tasks done this week</p><div class="co-track"><i class="'+(wd===weekly.length?"done":"hi")+'" style="width:'+Math.round(wd/weekly.length*100)+'%"></i></div>':'')+'</section>'+
-      '</div><div class="co-col">'+
-      '<section class="rk-card"><div class="rk-ordhead"><h3>Coming up</h3><a class="mini" href="#council/events">Open the calendar</a></div>'+(up.length?'<ul class="co-evs">'+up.map(function(x){return coEvRow(x,true)}).join("")+'</ul>':'<p class="rk-fine">Nothing scheduled yet.</p>')+'</section>'+
-      '</div></div>'+
-      '<section class="rk-card"><div class="rk-ordhead"><h3>Current projects</h3><a class="mini" href="#council/projects">All projects</a></div>'+(act.length?'<div class="co-cards">'+act.slice(0,3).map(coCard).join("")+'</div>'+(act.length>3?'<p class="rk-fine">And '+(act.length-3)+' more.</p>':''):'<p class="rk-fine">No projects yet.</p>')+'</section>';
+    /* compact lines: [id, tone ("red" = needs attention), label, small tag, note HTML (shown when opened)] */
+    var L=[],nx=coNextItem(),ns=(D.notes||[]).slice().sort(function(a,b){return a.created_at<b.created_at?1:-1}),nt=ns[0],
+      rd=function(id){return (D.note_reads||[]).some(function(r){return r.note_id===id&&r.member_id===me})},go=function(h,l){return '<a class="hl-go" href="'+h+'">'+esc(l)+' →</a>'};
+    if(!nx[5])L.push(["next","red",nx[0],"Next step",'<p>'+esc(nx[1])+'</p>'+(nx[4]?'<div class="hl-row">'+nx[4]+'</div>':'')+go(nx[3],nx[2])]);
+    if(nt)L.push(["note",me&&!rd(nt.id)?"red":"","Note from Kendall",fmtDate(nt.created_at.slice(0,10),{month:"short",day:"numeric"}),'<div class="hl-body">'+coText(nt.body)+'</div>'+
+      (me?(rd(nt.id)?'<p class="hl-ok">Read ✓</p>':'<button class="hl-btn" type="button" data-nread="'+nt.id+'">Got it, I read this</button>'):'')+
+      (IS_ADMIN?'<p class="hl-sm">Read by '+(D.note_reads||[]).filter(function(r){return r.note_id===nt.id}).length+' of '+D.roster.length+'</p>':'')+
+      (ns.length>1?'<details class="hl-more"><summary>Earlier notes ('+(ns.length-1)+')</summary>'+ns.slice(1,6).map(function(x){return '<p><b>'+fmtDate(x.created_at.slice(0,10),{month:"short",day:"numeric"})+'</b> '+coText(x.body)+'</p>'}).join("")+'</details>':'')]);
+    N.forEach(function(x,i){L.push(["n"+i,"red",x[1],x[0]?String(x[0]):"!",(x[2]?'<p>'+esc(x[2])+'</p>':'')+go(x[4],x[3])])});
+    var bn=coBoardNew();if(bn.length)L.push(["board","red",bn.length+" new post"+(bn.length===1?"":"s")+" on the Team board","New",bn.slice(0,4).map(function(x){return '<div class="hl-post1"><b>'+esc(x.title)+'</b> <small>'+esc(x.t)+(x.who?' · '+esc(x.who):'')+'</small><p>'+esc(String(x.body||"").slice(0,180))+(String(x.body||"").length>180?'…':'')+'</p></div>'}).join("")+go("#council/bulletins","Open the Team board")]);
+    if(false)mine.slice(0,6).forEach(function(t){var p=t.project_id&&D.projects.filter(function(q){return q.id===t.project_id})[0],late=t.due_date&&t.due_date<today;
+      L.push(["t"+t.id,late?"red":"",t.title,t.due_date?(late?"Late · ":"Due ")+fmtDate(t.due_date,{month:"short",day:"numeric"}):"Task",
+        '<p>'+(p?'Part of <a href="#council/project/'+p.id+'">'+esc(p.title)+'</a>.':'A team task for this week.')+(t.notes?' '+esc(t.notes):'')+'</p>'+
+        '<div class="hl-row"><button class="hl-btn" type="button" data-tdone="'+t.id+'">Mark it done</button>'+go("#council/week","Open my tasks")+'</div>'])});
+
+    if(!L.length)L.push(["ok","","You’re all caught up","",'<p>'+esc(nx[1])+'</p>']);
+    CO.hlo=CO.hlo||{};
+    var lineHTML=function(x){return '<li class="hl'+(x[1]==="red"?' hl-red':'')+'"><details data-hl="'+x[0]+'"'+(CO.hlo[x[0]]?' open':'')+'><summary><span class="hl-dot" aria-hidden="true"></span><span class="hl-t">'+esc(x[2])+'</span>'+(x[3]?'<span class="hl-tag">'+esc(x[3])+'</span>':'')+'</summary><div class="hl-note">'+x[4]+'</div></details></li>'};
+    /* service hours speedometer: red under 10, yellow under 25, green from 25 (scale 0–40) */
+    var hv=me?coHrs(me).v:(D.roster.length?D.roster.reduce(function(s,m){return s+coHrs(m.id).v},0)/D.roster.length:0),hp=me?coHrs(me).p:0,
+      G=CO_HGOAL,band=hv>=G[1]?"g":hv>=G[0]?"y":"r",nextG=hv<G[0]?G[0]:hv<G[1]?G[1]:hv<G[2]?G[2]:null,frac=Math.min(1,hv/G[2]),R=84,C=2*Math.PI*R,ARC=C*0.75;
+    var ticks="";for(var k=0;k<=8;k++){var ang=(135+k*270/8)*Math.PI/180,r1=k%2?92:89,r2=100;ticks+='<line x1="'+(110+r1*Math.cos(ang)).toFixed(1)+'" y1="'+(110+r1*Math.sin(ang)).toFixed(1)+'" x2="'+(110+r2*Math.cos(ang)).toFixed(1)+'" y2="'+(110+r2*Math.sin(ang)).toFixed(1)+'"/>'}
+    var gauge='<a class="hg-a" href="'+(me?'#council/profile':'#council/hours')+'"'+(me?' data-hrs="1"':'')+' title="Open your service hours"><div class="hg hg-'+band+'" role="img" aria-label="'+coH(hv)+' service hours'+(me?'':' (council average)')+'"><svg viewBox="0 0 220 200" aria-hidden="true"><g class="hg-ticks">'+ticks+'</g>'+
+      '<circle class="hg-track" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+ARC.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
+      '<circle class="hg-fill" cx="110" cy="110" r="'+R+'" stroke-dasharray="'+(ARC*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(135 110 110)"/>'+
+      '<text x="24" y="190" class="hg-sc">0</text><text x="196" y="190" class="hg-sc" text-anchor="end">'+G[2]+'+</text></svg>'+
+      '<div class="hg-dig"><b>'+coH(hv)+'</b><span>'+(me?'service hours':'avg. hours per member')+'</span></div></div>'+
+      '<p class="hg-sub">'+(me?(nextG?'Next goal: <b>'+nextG+' h</b>':'Top of the gauge. Amazing work!')+(hp?' · '+coH(hp)+' h waiting':''):'Council average')+'</p></a>';
+    var tools='<div class="htools">'+CO_NAVX.slice(0,3).map(function(t){var n=t[0]==="meeting"&&IS_ADMIN?(D.meeting_runs||[]).filter(function(r){return r.status==="submitted"}).length:0;return '<a class="htool" href="#council/'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+CO_ICON[t[0]]+'"/></svg><span>'+esc(t[1])+'</span>'+(n?'<i>'+n+'</i>':'')+'</a>'}).join("")+'</div>';
+    var rs=function(x,a,l){var m=me?coRsvpMine(x.src,x.ref):"";return '<button type="button" class="co-rs'+(m===a?' on-'+a:'')+'" aria-pressed="'+(m===a)+'" data-rsvp="'+x.src+'|'+x.ref+'|'+a+'">'+l+'</button>'};
+    var coming='<section class="hup" aria-labelledby="hupH"><div class="hup-h"><h2 id="hupH">Coming up</h2><a href="#council/events">Full calendar →</a></div>'+(up.length?'<ul class="hup-l">'+up.map(function(x){var ds=x.d.split("-"),dt=new Date(+ds[0],+ds[1]-1,+ds[2]),n=coRsvpGoing(x.src,x.ref);
+        return '<li class="hup-c"><div class="hup-d"><small>'+dt.toLocaleDateString("en-US",{month:"short"}).toUpperCase()+'</small><b>'+(+ds[2])+'</b><small>'+dt.toLocaleDateString("en-US",{weekday:"short"})+'</small></div><div class="hup-i"><b>'+esc(x.title)+'</b><small>'+esc([x.kind,(x.when||"").indexOf("·")>=0?x.when.split("·").slice(1).join("·").trim():"",x.where].filter(Boolean).join(" · "))+'</small></div>'+
+          (x.hours?'<span class="hup-h2">+'+coH(x.hours)+' service hour'+(x.hours===1?'':'s')+'</span>':'')+
+          (me||IS_ADMIN?'<div class="hup-rs"'+(me?' role="group" aria-label="Will you be there?"':'')+'>'+(me?rs(x,"going","Going")+rs(x,"maybe","Maybe")+rs(x,"no","Can’t go"):'')+(IS_ADMIN?'<span class="hup-n">'+n+' going</span>':'')+'</div>':'')+'</li>'}).join("")+'</ul>':'<p class="hl-sm">Nothing scheduled yet.</p>')+'</section>';
+    var who=D.me&&D.M[D.me]?D.M[D.me].name:crewName(),fn=String(who||"").trim().split(/\s+/)[0];
+    M.innerHTML='<div class="htop"><div class="htop-l"><header class="co-ph hhello"><p>'+esc(fmtDate(today,{weekday:"long",month:"long",day:"numeric"}))+'</p><h1>Hello, '+esc(fn||"there")+'</h1></header>'+coming+'</div>'+
+      '<aside class="hside" aria-label="Your hours and tools">'+gauge+tools+'</aside></div>'+
+      '<section class="hlist" aria-label="For you"><h2 class="hl-h">For you</h2><ul>'+L.map(lineHTML).join("")+'</ul>'+
+        (IS_ADMIN?'<details class="hl-post"><summary>Post a note to every dashboard</summary><form class="co-add" id="coNoteF" novalidate><textarea maxlength="2000" rows="3" aria-label="Note" placeholder="What should the council know before they start working?"></textarea><button class="mini solid" type="submit">Post note</button></form></details>':'')+'</section>'+
+      '<section class="hweek" aria-label="My tasks"><div id="coHomeWeek"></div></section>';
+    coWeek($("#coHomeWeek",M));
+    var bl=$('[data-hl="board"]',M);if(bl)bl.addEventListener("toggle",function(){if(bl.open&&D.me&&!coPv())coBoardSeen()});
+    $$("[data-hl]",M).forEach(function(d){d.addEventListener("toggle",function(){CO.hlo[d.getAttribute("data-hl")]=d.open})});
+    $$("[data-hrs]",M).forEach(function(a){a.onclick=function(){CO.ptab="hours"}});
+    $$("[data-tdone]",M).forEach(function(b){b.onclick=function(){b.disabled=true;db.from("council_tasks").update({done:true,done_by:crewName(),done_at:new Date().toISOString()}).eq("id",b.getAttribute("data-tdone")).then(function(x){coDone(x,"Checked off · +10 XP")})}});
     coBindTasks(M);coBindTaskDrop(M);coBindRsvp(M);coBindNotes(M)}
 
   /* ----- Tasks (shared) ----- */
@@ -12416,9 +12543,9 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coLive(p){return p.status!=="done"&&p.status!=="cancelled"}
   function coMtgKind(m){return m.kind==="team"?"Team meeting":"Council meeting"}
   function coAllItems(){var D=CO.D,out=[];
-    (D.meetings||[]).forEach(function(m){out.push({src:"meeting",ref:m.id,d:m.meeting_date,title:m.title,kind:coMtgKind(m),mk:m.kind||"council",when:mtgWhen(m),where:mtgWhere(m),m:m,hours:+m.hours||1,note:m.notes||"",x:!!m.cancelled_at,changed:mtgChanged(m),
+    (D.meetings||[]).forEach(function(m){out.push({src:"meeting",ref:m.id,d:m.meeting_date,title:m.title,kind:coMtgKind(m),mk:m.kind||"council",when:mtgWhen(m),where:mtgWhere(m),m:m,hours:+m.hours||2,note:m.notes||"",x:!!m.cancelled_at,changed:mtgChanged(m),
       inv:(m.invited||[]).map(coName).filter(Boolean),proj:m.kind==="team"&&m.project_id?m.project_id:null})});
-    ((window.FR&&FR.EVENTS)||[]).forEach(function(e){if(!e.id)return;out.push({src:"site_event",ref:e.id,d:e.d,e:e.e,title:e.t,kind:coCalKind(e.k),when:fmtDate(e.d,{weekday:"short",month:"short",day:"numeric"})+(e.tbc?" (date to be confirmed)":""),where:"",hours:e.k==="workshop"?3:0,note:""})});
+    ((window.FR&&FR.EVENTS)||[]).forEach(function(e){if(!e.id)return;out.push({src:"site_event",ref:e.id,d:e.d,e:e.e,title:e.t,kind:coCalKind(e.k),when:fmtDate(e.d,{weekday:"short",month:"short",day:"numeric"})+(e.tbc?" (date to be confirmed)":""),where:"",hours:e.k==="workshop"?3:2,note:""})});
     D.projects.forEach(function(p){if(p.kind==="event"&&p.event_date&&p.status!=="cancelled")out.push({src:"council_event",ref:p.id,d:p.event_date,title:p.title,kind:"Council event",when:fmtDate(p.event_date,{weekday:"short",month:"short",day:"numeric"})+(p.event_time?" · "+p.event_time:""),where:p.location||"",hours:2,note:"",proj:p.id,fin:p.status==="done"})});
     return out.sort(function(a,b){return a.d>b.d?1:a.d<b.d?-1:0})}
   function coCalFit(x,f){return f==="all"||(f==="meet"?x.src==="meeting":f==="wk"?x.src==="site_event":x.src==="council_event")}
@@ -12549,16 +12676,18 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var pr=coProgress(p),ed=coEditP(p),fd=coFund(p),ev=p.kind==="event",sec=CO.proj,
       ups=D.threads.filter(function(t){return t.project_id===p.id}).sort(function(a,b){return a.created_at<b.created_at?1:-1}),files=D.files.filter(function(f){return f.project_id===p.id}),
       canDel=coPres()||coOwn(p)||(D.me&&p.lead_member===D.me);
-    var head='<section class="rk-card co-phead"><div class="co-ct"><span class="co-tag k-'+p.kind+'">'+esc(CO_KIND[p.kind])+'</span><span class="co-st s-'+p.status+'">'+esc(CO_STAT[p.status])+'</span>'+(p.lead_only?'<span class="co-lock">'+(ev?"Managed":"Lead edits only")+'</span>':'')+'</div>'+
+    var pact=(ed||canDel?'<div class="co-pact">'+(ed?'<button class="mini" type="button" id="coPEdit">Edit details</button>':'')+(canDel?'<button class="mini red" type="button" id="coPRm">Remove '+(ev?"event":"project")+'</button>':'')+'</div>':'');
+    var head='<section class="rk-card co-phead co-phead-sm"><div class="co-ptop"><div class="co-ct"><span class="co-tag k-'+p.kind+'">'+esc(CO_KIND[p.kind])+'</span><span class="co-st s-'+p.status+'">'+esc(CO_STAT[p.status])+'</span>'+(p.lead_only?'<span class="co-lock">'+(ev?"Managed":"Lead edits only")+'</span>':'')+'</div>'+pact+'</div>'+
       '<p class="co-meta">'+(p.lead_member?(ev?"Managed by ":"Lead: ")+'<b>'+esc(coName(p.lead_member))+'</b>':"No lead yet")+(p.event_date?' · '+fmtDate(p.event_date,{weekday:"long",month:"long",day:"numeric"}):'')+(p.event_time?' · '+esc(p.event_time):'')+(p.location?' · '+esc(p.location):'')+(p.due_date?' · Planning due '+fmtDate(p.due_date):'')+'</p>'+
-      coBar(pr,true)+(ed?'':'<p class="rk-fine">'+(ev?"This event is managed by "+esc(coName(p.lead_member)||"its manager")+". You can follow the plan, post updates and check off tasks assigned to you.":"Only the lead can change this project.")+'</p>')+'</section>';
+      coBar(pr,false)+(ed?'':'<p class="rk-fine">'+(ev?"This event is managed by "+esc(coName(p.lead_member)||"its manager")+". You can follow the plan, post updates and check off tasks assigned to you.":"Only the lead can change this project.")+'</p>')+
+'</section>';
     var dels={};pr.tasks.forEach(function(t){var k=t.assignee_member||"";(dels[k]=dels[k]||[]).push(t)});
-    var core='<section class="rk-card co-core"><h3>Project basics</h3><div class="co-core3">'+
+    var core='<details class="rk-card co-core co-pfold" data-pfold="basics"'+(CO.pfo&&CO.pfo.basics?' open':'')+'><summary><h3>Project basics</h3><span class="co-pfh" aria-hidden="true"></span></summary><div class="co-core3">'+
       '<div><h4>Objective</h4><p class="co-obj">'+(p.objective?coText(p.objective):'<span class="rk-fine">No objective yet.'+(ed?' Add one in Edit details.':'')+'</span>')+'</p>'+(p.audience?'<p class="rk-fine"><b>Who it’s for:</b> '+esc(p.audience)+'</p>':'')+(p.description?'<details class="co-fold"><summary>More about it</summary><div class="co-body">'+coText(p.description)+'</div></details>':'')+'</div>'+
       '<div><h4>Delegations</h4>'+(Object.keys(dels).length?'<ul class="co-dels">'+Object.keys(dels).map(function(k){var ts=dels[k],left=ts.filter(function(t){return !t.done}).length;return '<li><b>'+esc(k?coName(k):"Anyone")+'</b><small>'+esc(ts.map(function(t){return t.title}).slice(0,3).join(" · "))+(ts.length>3?' · +'+(ts.length-3):'')+'</small><span class="co-ss '+(left?"x-ready":"x-approved")+'">'+(left?left+" open":"Done")+'</span></li>'}).join("")+'</ul>':'<p class="rk-fine">No one has a task yet.</p>')+'</div>'+
       '<div><h4>Tools</h4>'+(pr.mats.length?'<ul class="co-tools">'+pr.mats.slice(0,6).map(function(m){return '<li class="'+(m.status==="have"?"y":"")+'"><span aria-hidden="true"></span>'+esc(m.item)+(m.qty?' <small>('+esc(m.qty)+')</small>':'')+'</li>'}).join("")+'</ul>'+(pr.mats.length>6?'<p class="rk-fine">And '+(pr.mats.length-6)+' more in Materials.</p>':''):'<p class="rk-fine">No materials listed yet.</p>')+
-        (files.length?'<div class="co-chips">'+files.slice(0,4).map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'</div>':'')+'</div></div></section>';
-    var taskBox='<section class="rk-card"><div class="rk-ordhead"><h3>Tasks · '+(pr.tasks.length-pr.td)+' open</h3></div>'+(ed?'<details class="co-fold"><summary>Add a task</summary>'+coTaskForm("coTF")+'</details>':'')+coTaskDrop(pr.tasks,false)+'</section>';
+        (files.length?'<div class="co-chips">'+files.slice(0,4).map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'</div>':'')+'</div></div></details>';
+    var taskBox='<details class="rk-card co-pfold" data-pfold="tasks"'+(CO.pfo&&CO.pfo.tasks?' open':'')+'><summary><h3>Tasks · '+(pr.tasks.length-pr.td)+' open</h3><span class="co-pfh" aria-hidden="true"></span></summary>'+(ed?'<details class="co-fold"><summary>Add a task</summary>'+coTaskForm("coTF")+'</details>':'')+coTaskDrop(pr.tasks,false)+'</details>';
     var msgs=(D.messages||[]).filter(function(m){return m.project_id===p.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1});
     var chat=p.kind==="collab"?'<section class="rk-card co-chat"><div class="rk-ordhead"><h3>Group chat</h3></div><p class="auth-note">For everyone’s safety, this chat can be read by every council member and Kendall.</p>'+
       '<ul class="co-msgs">'+(msgs.length?msgs.slice(-40).map(function(m){var mine=D.me&&m.created_by_member===D.me;return '<li class="'+(mine?"me":"")+'"><b>'+esc(m.author_name||"")+' · '+coAgo(m.created_at)+'</b>'+coText(m.body)+'</li>'}).join(""):'<li class="rk-fine">No messages yet. Say hi to your group.</li>')+'</ul>'+
@@ -12590,9 +12719,12 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       (ev?'':'<label class="rk-radio"><input type="checkbox" data-k="lead_only"'+(p.lead_only?" checked":"")+'> Only the lead can edit</label>')+
       '<div class="row"><button class="mini solid" type="submit">Save changes</button>'+(canDel?'<button class="mini red" type="button" id="coPDel">Delete '+(ev?"event":"project")+'</button>':'')+'</div></form>'}
     var summ=p.summary?'<details class="rk-card co-notes co-fold" open><summary><h3>Summary from the '+fmtDate(p.summary_on,{month:"short",day:"numeric"})+' meeting</h3></summary><div class="co-body">'+coText(p.summary)+'</div></details>':'';
-    M.innerHTML=head+summ+core+chat+taskBox+'<section class="rk-card"><div class="co-sub" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-ps="'+t[0]+'" aria-selected="'+(sec===t[0])+'">'+esc(t[1])+(t[2]?' <i>'+t[2]+'</i>':'')+'</button>'}).join("")+'</div><div class="co-subbody">'+body+'</div></section>'+
+    M.innerHTML=head+'<div class="co-prow">'+core+taskBox+'</div>'+'<section class="rk-card" id="coPTabs"><div class="co-sub" role="tablist">'+tabs.map(function(t){return '<button type="button" role="tab" data-ps="'+t[0]+'" aria-selected="'+(sec===t[0])+'">'+esc(t[1])+(t[2]?' <i>'+t[2]+'</i>':'')+'</button>'}).join("")+'</div><div class="co-subbody">'+body+'</div></section>'+summ+chat+
       '<p><a class="mini" href="#council/'+(ev?"events":"projects")+'">← All '+(ev?"events":"projects")+'</a></p>';
     $$("[data-ps]",M).forEach(function(b){b.onclick=function(){CO.proj=b.getAttribute("data-ps");coDraw($("#coBox"))}});
+    CO.pfo=CO.pfo||{};$$("[data-pfold]",M).forEach(function(d){d.addEventListener("toggle",function(){CO.pfo[d.getAttribute("data-pfold")]=d.open})});
+    var pEd=$("#coPEdit",M);if(pEd)pEd.onclick=function(){CO.proj="details";coDraw($("#coBox"));setTimeout(function(){var t=$("#coPTabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},40)};
+    var pRm=$("#coPRm",M);if(pRm)pRm.onclick=function(){if(!coConfirm(pRm))return;pRm.disabled=true;db.from("council_projects").delete().eq("id",p.id).then(function(x){pRm.disabled=false;if(okToast(x,(ev?"Event":"Project")+" removed")){CO.proj="updates";location.hash="#council/"+(ev?"events":"projects")}})};
     coBindTasks(M);coBindTaskDrop(M);coBindTaskForm($("#coTF",M),{project_id:p.id});
     var mf2=$("#coMsgF",M);if(mf2)mf2.onsubmit=function(e){e.preventDefault();var v=$("input",mf2).value.trim();if(!v)return;db.from("council_messages").insert(Object.assign({project_id:p.id,body:v},coStamp())).then(function(x){coDone(x,"Sent")})};
     var mf=$("#coMF",M);if(mf)mf.onsubmit=function(e){e.preventDefault();var i=$$("input",mf);if(!i[0].value.trim()){toast("Name the item.");return}
@@ -12612,7 +12744,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var pe=$("#coPE",M);if(pe)pe.onsubmit=function(e){e.preventDefault();var r={updated_at:new Date().toISOString()};$$("[data-k]",pe).forEach(function(i){if(i.disabled)return;r[i.getAttribute("data-k")]=i.type==="checkbox"?i.checked:i.value.trim()||null});
       if(!r.title||r.title.length<2){toast("Give it a name.");return}if(r.kind==="event")r.lead_only=true;
       db.from("council_projects").update(r).eq("id",p.id).then(function(x){if(okToast(x,"Saved")){CO.proj="updates";renderCO(true)}})};
-    var pd=$("#coPDel",M);if(pd)pd.onclick=function(){if(!coConfirm(pd))return;db.from("council_projects").delete().eq("id",p.id).then(function(x){if(okToast(x,"Deleted")){CO.proj="tasks";location.hash="#council/"+(ev?"events":"projects")}})};
+    var pd=$("#coPDel",M);if(pd)pd.onclick=function(){if(!coConfirm(pd))return;db.from("council_projects").delete().eq("id",p.id).then(function(x){if(okToast(x,"Deleted")){CO.proj="updates";location.hash="#council/"+(ev?"events":"projects")}})};
   }
 
   /* ----- This week ----- */
@@ -12689,7 +12821,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     $$("[data-wk]",M).forEach(function(b){b.onclick=function(){var n=+b.getAttribute("data-wk");CO.week=n?coAddDays(wk,n):null;coDraw($("#coBox"))}});
     coBindTasks(M);coBindTaskDrop(M);coBindTaskForm($("#coWF",M),{week_of:coMonday(),project_id:null});coBindReports(M,wk);if(c)coBindCk(M,c);coBindDel(M);coBindSum(M,wk)}
   /* Home: the one thing to do next */
-  function coNextHTML(){var D=CO.D,t=todayISO(),x=null,c=coCkDue(),nx=coNextMtg(),live=(D.meeting_runs||[]).filter(function(r){return (r.status||"draft")==="draft"&&r.meeting_date===t&&(r.step||0)<CO_STEPS.length-1})[0],
+  function coNextHTML(){var x=coNextItem();return '<section class="rk-card co-step"><p class="co-step-k">Next step</p><h2>'+esc(x[0])+'</h2><p>'+esc(x[1])+'</p><a class="rk-go" href="'+x[3]+'">'+esc(x[2])+' →</a>'+(x[4]?'<div class="row">'+x[4]+'</div>':'')+'</section>'}
+  function coNextItem(){var D=CO.D,t=todayISO(),x=null,c=coCkDue(),nx=coNextMtg(),live=(D.meeting_runs||[]).filter(function(r){return (r.status||"draft")==="draft"&&r.meeting_date===t&&(r.step||0)<CO_STEPS.length-1})[0],
       when=function(d){return fmtDate(d,{weekday:"long",month:"short",day:"numeric"})};
     if(IS_ADMIN&&!D.me){var sw=(D.meeting_runs||[]).filter(function(r){return r.status==="submitted"}).length,ck=D.reports.filter(function(r){return r.kind==="weekly"&&r.status==="submitted"}).length;
       if(sw)x=["Meeting slideshow waiting for you","The Co-Presidents submitted it. Approve it to share the notes.","Review the slideshow","#council/meeting"];
@@ -12697,8 +12830,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if(!x&&live){var lm=D.meetings.filter(function(q){return q.id===live.meeting_id})[0];x=["The meeting is on",lm&&lm.virtual?"It’s online today. Join the video call, then follow along in Meeting mode.":"Follow along one step at a time.","Join Meeting mode","#council/meeting",lm?mtgJoin(lm,"mini solid"):""]}
     if(!x&&c&&c.todo)x=[c.rep?"Kendall sent your tasks back":"Send Kendall your tasks",c.rep?"Read her note, fix your list and resend it.":"From the meeting on "+when(c.run.meeting_date)+". It takes a minute.","Send my tasks","#council/week"];
     if(!x&&D.me){var n=coMyOpen().length;if(n)x=["You have "+n+" task"+(n===1?"":"s"),nx?"Get them done before the next meeting on "+when(nx.meeting_date)+".":"Check them off as you finish.","Open my tasks","#council/week"]}
-    if(!x)x=["You’re all caught up",nx?"Next meeting: "+when(nx.meeting_date)+(nx.start_time?" at "+hm12(nx.start_time):"")+(nx.virtual?", online":"")+".":"The next meeting isn’t on the calendar yet.","Open the calendar","#council/events"];
-    return '<section class="rk-card co-step"><p class="co-step-k">Next step</p><h2>'+esc(x[0])+'</h2><p>'+esc(x[1])+'</p><a class="rk-go" href="'+x[3]+'">'+esc(x[2])+' →</a>'+(x[4]?'<div class="row">'+x[4]+'</div>':'')+'</section>'}
+    if(!x)x=["You’re all caught up",nx?"Next meeting: "+when(nx.meeting_date)+(nx.start_time?" at "+hm12(nx.start_time):"")+(nx.virtual?", online":"")+".":"The next meeting isn’t on the calendar yet.","Open the calendar","#council/events","",1];
+    return x}
 
   /* ----- Service hours: confirmed attendance at meetings, seasonal workshops and council events ----- */
   var CO_AK={meeting:"Leadership meeting",seasonal:"Seasonal workshop",building:"Building workshop",event:"Council event"};
@@ -13016,8 +13149,10 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<div class="row"><button class="mini" type="button" id="coPfPh">'+(pf.photo_path?"Change photo":"Add a photo")+'</button>'+(pf.photo_path?'<button class="mini red" type="button" id="coPfPx">Remove photo</button>':'')+'<span class="rk-fine" id="coPfPn"></span></div>'+
         '<p class="rk-fine">Your name and sign-in email stay as they are. Ask Kendall if either needs to change.</p>'+
         '<div class="row"><button class="mini solid" type="submit">Save changes</button><button class="mini" type="button" id="coPfC">Cancel</button></div></form></section>':'';
-    var tabs='<div class="co-sub co-pftabs" role="tablist">'+[["ach","Achievements"],["log","Service log"]].concat(seeParents?[["par","Parent updates"]]:[]).map(function(t){return '<button type="button" role="tab" data-pt="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>',body="";
-    if(tab==="ach"){var seg=function(pct){var on=Math.round(pct/5),o="";for(var k=0;k<20;k++){var c=coMix(k/19);o+=k<on?'<i style="background:'+c+';box-shadow:0 0 6px '+c+'"></i>':'<i></i>'}return '<div class="co-seg">'+o+'</div>'};
+    var tabs='<div class="co-sub co-pftabs" role="tablist">'+(pid===D.me?[["hours","Service hours"]]:[]).concat([["ach","Achievements"],["log","Service log"]]).concat(seeParents?[["par","Parent updates"]]:[]).map(function(t){return '<button type="button" role="tab" data-pt="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>',body="";
+    if(tab==="hours"&&pid!==D.me)tab="ach";
+    if(tab==="hours"){body='<div id="coPfHrs"></div>'}
+    else if(tab==="ach"){var seg=function(pct){var on=Math.round(pct/5),o="";for(var k=0;k<20;k++){var c=coMix(k/19);o+=k<on?'<i style="background:'+c+';box-shadow:0 0 6px '+c+'"></i>':'<i></i>'}return '<div class="co-seg">'+o+'</div>'};
       body='<section class="rk-card"><h3>By project</h3>'+(mine.length?'<div class="co-pl">'+mine.map(function(x){var p=x.p,c=coMix(x.pct/100),n=D.tasks.filter(function(k){return k.project_id===p.id&&k.assignee_member===pid}).length;
           return '<a class="co-pc" href="#council/project/'+p.id+'"><span class="co-pcode" style="color:'+c+';border-color:'+c+'">'+({event:"EVNT",build:"BLD",presentation:"PRES",film:"FILM",collab:"TEAM",video:"VID",instructional:"HOW",fundraiser:"FUND",outreach:"OUT"}[p.kind]||"PROJ")+'</span><span class="co-pct"><b>'+esc(p.title)+'</b><small>'+(p.lead_member===pid?"Lead":(n?n+" task"+(n===1?"":"s"):"Team"))+' · '+esc(CO_KIND[p.kind]||"Project")+'</small>'+seg(x.pct)+'</span><b class="co-pcn" style="color:'+c+'">'+x.pct+'%</b></a>'}).join("")+'</div>':'<p class="rk-fine">No projects yet. Projects you lead or have tasks on show here.</p>')+'</section>'+
         '<section class="rk-card"><h3>Achievements · '+got.length+' of '+ach.length+'</h3><div class="co-ach">'+ach.slice().sort(function(a,b){return (b.ok-a.ok)||(b.have/b.goal-a.have/a.goal)}).map(function(a){var pc=Math.round(a.have/a.goal*100);
@@ -13033,6 +13168,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     M.innerHTML=head+form+tabs+body;
     coSigned($$("[data-src]",M).map(function(e){return e.getAttribute("data-src")})).then(function(U){$$("[data-src]",M).forEach(function(e){var u=U[e.getAttribute("data-src")];if(u)e.src=u})});
     $$("[data-pt]",M).forEach(function(b){b.onclick=function(){CO.ptab=b.getAttribute("data-pt");coDraw($("#coBox"))}});
+    var ph2=$("#coPfHrs",M);if(ph2)coHours(ph2);
     var ed=$("#coPfEd",M);if(ed)ed.onclick=function(){CO.pedit=!CO.pedit;coDraw($("#coBox"))};
     $("#coPfEx",M).onclick=function(){coRecord(pid)};
     var f=$("#coPfF",M);if(f){var photo=pf.photo_path||null,picked=null;
