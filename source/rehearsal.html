@@ -14184,7 +14184,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     $$("[data-fget]",M).forEach(function(b){b.onclick=function(){var f=CO.D.files.concat(CO.D.trash||[]).filter(function(x){return x.id===b.getAttribute("data-fget")})[0];if(!f)return;
       db.storage.from("council-files").createSignedUrl(f.path,600,{download:f.title}).then(function(r){var u=r&&r.data&&r.data.signedUrl;if(!u){toast("Couldn’t get that file.");return}var a=document.createElement("a");a.href=u;a.download=f.title;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()})}});
     $$("[data-fdl]",M).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;var f=CO.D.files.filter(function(x){return x.id===b.getAttribute("data-fdl")})[0];if(!f)return;
-      db.rpc("council_file_trash",{p_id:f.id}).then(function(x){coDone(x,IS_ADMIN?"Moved to Delete requests":"Deleted · an admin will confirm it")})}})}
+      db.rpc("council_file_trash",{p_id:f.id}).then(function(x){coDone(x,IS_ADMIN?"Moved to Delete requests":"Deleted. Contact an admin to restore the file.")})}})}
   function coNear(a,b){if(a.indexOf(b)===0||b.indexOf(a)===0)return true;if(Math.abs(a.length-b.length)>1||b.length<3)return false;var i=0,j=0,m=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{m++;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return m+(a.length-i)+(b.length-j)<=1}
   /* Library upload (Dec 8): every upload asks which project it's for, an official title, notes, and optional hours (sent for approval like at-home hours) */
