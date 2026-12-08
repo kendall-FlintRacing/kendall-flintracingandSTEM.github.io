@@ -5504,7 +5504,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .co-msgs li{max-width:80%;padding:9px 12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#141c29;color:#e9eef6;font-size:.9rem;line-height:1.45}
 #coBox .co-msgs li b{display:block;margin-bottom:3px;color:#ff8a8d;font-size:.74rem}
 #coBox .co-msgs li.me{justify-self:end;background:#2a1014}
-#coBox .co-libbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#coBox .co-libbar .f:first-child{flex:1 1 260px}#coBox .co-libbar .f:last-child{flex:0 0 180px}
+#coBox .co-libbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:flex-end}#coBox .co-libbar .f:first-child,#coBox .co-libbar .tw-plus+.f{flex:1 1 260px}#coBox .co-libbar .tw-plus{order:9;margin-bottom:4px}#coBox .co-libbar .f:last-child{flex:0 0 180px}
 @media (max-width:860px){#coBox .co-core3{grid-template-columns:minmax(0,1fr)}#coBox .co-tdb{padding-left:12px}#coBox .co-tdc{display:none}#coBox .co-msgs li{max-width:92%}}
 /* Council v2 stage 3: meeting mode, team board */
 #coBox .co-steps{display:flex;gap:6px;margin:0 0 18px;padding:0;list-style:none}
@@ -5730,6 +5730,9 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .co-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #coBox .co-ri{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,59,59,.45);color:#ff8a85;border-radius:999px;padding:5px 12px;font:700 .78rem/1 var(--body);cursor:pointer}
 #coBox .co-ri:hover{background:rgba(255,59,59,.12);color:#fff}#coBox .co-ri .ni{width:14px;height:14px}
+#coBox .co-tip{position:relative}
+#coBox .co-tip::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;background:#0b0d12;color:#fff;border:1px solid rgba(255,59,59,.5);border-radius:6px;padding:5px 9px;font:700 .75rem/1 var(--body);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;box-shadow:0 0 10px rgba(255,59,59,.3)}
+#coBox .co-tip:hover::after,#coBox .co-tip:focus-visible::after{opacity:1;transform:none}
 .bw-pickacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 </style>
 </head>
@@ -13863,6 +13866,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           '<div class="row"><button class="mini solid" type="submit">Save</button><button class="mini" type="button" data-twec>Cancel</button>'+(canRm?'<button class="co-lnk" type="button" data-twrm="'+t.id+'">Remove task</button>':'')+'</div></form>':
       !t.done&&canDo?'<form class="tw-form tw-fin" data-twf="'+t.id+'" novalidate><p class="tw-fh">Finish this task</p><label class="f">What did you do? <small>(optional)</small><textarea rows="2" maxlength="900" data-k="note" placeholder="Called the library, they said yes for Jan 10"></textarea></label>'+
           '<div class="tw-grid"><label class="f">Hours spent <small>(optional)</small><input type="number" min="0" max="12" step="0.25" data-k="h" placeholder="1.5"></label><label class="f">Attach files <small>(optional)</small><input type="file" multiple data-k="files"></label></div>'+
+          '<label class="f">Link <small>(optional · Google Doc, Slides, video)</small><input type="url" data-k="url" placeholder="https://docs.google.com/…"></label>'+
           '<button class="mini solid" type="submit">Submit and mark complete</button></form>':
       t.done&&canDo?'<div class="row tw-done">'+(!h?'<form class="co-add tw-addh" data-twh="'+t.id+'" novalidate><input type="number" min="0.25" max="12" step="0.25" class="co-sm" placeholder="Hours" aria-label="Hours spent"><button class="mini" type="submit">Add hours</button></form>':'')+
           '<button class="co-lnk" type="button" data-twre="'+t.id+'">Mark not done</button></div>':'')+
@@ -13892,7 +13896,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         '<div class="tw-pb">'+(ts.length?'<ul class="tw-ts">'+ts.map(coTwRow).join("")+'</ul>':'<p class="rk-fine">'+(key===me?'Nothing yet. Use + to add what you’re working on.':'Nothing assigned.')+'</p>')+
         (lead&&key!=="none"&&key!==me?'<button class="co-lnk tw-give" type="button" data-twadd="'+key+'">+ Give '+esc(String(label).split(" ")[0])+' a task</button>':'')+'</div></details>'};
     return '<section class="rk-card co-tw" id="coTW"><div class="tw-head"><div><h3>This week’s tasks</h3><p class="tw-sub">'+(nx?'Next meeting '+esc(fmtDate(nx.meeting_date,{weekday:"short",month:"short",day:"numeric"})):'From the last meeting')+' · open a name to see their tasks</p></div>'+
-      '<button class="tw-plus" type="button" data-twadd="'+(me||"")+'" aria-label="Add a task" title="Add a task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'+
+      '<button class="tw-plus co-tip" type="button" data-twadd="'+(me||"")+'" aria-label="Add a task" data-tip="Add a task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'+
       (IS_ADMIN&&!o.meeting?'<div class="row tw-adm">'+(wait.length?'<span class="co-ss x-ready">'+wait.length+' task hours waiting</span><button class="mini solid" type="button" id="coTwAll">Approve all '+wait.length+'</button>':'<span class="rk-fine">No task hours waiting.</span>')+'<button class="mini" type="button" id="coTwCp">Copy summary</button></div><textarea class="co-sumtx" id="coTwTx" rows="10" readonly hidden aria-label="Summary text">'+esc(coTwSum())+'</textarea>':'')+
       (CO.twAdd!=null?coTwAddForm(CO.twAdd):'')+
       '<div class="tw-list">'+ppl.map(function(m){return row(m.id,coTwList(m.id),m.name,m.id)}).join("")+(loose.length?row(null,loose,"Not assigned yet","none"):'')+'</div></section>'}
@@ -13906,9 +13910,11 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         db.rpc("council_task_add",{p_title:t,p_project:g(af,"proj")||null,p_who:who,p_due:done?null:(g(af,"due")||null),p_notes:g(af,"notes")||null,p_done:!!done,p_hours:done?h:null,p_done_note:done?(g(af,"dn")||null):null})
           .then(function(x){if(x&&!x.error){CO.twAdd=null;CO.twOpen[who]=1}coDone(x,done?"Added · marked complete":who===D.me?"Task added":"Task sent to "+(coName(who).split(" ")[0]||"them"))})}}
     $$("[data-twf]",B).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var id=f.getAttribute("data-twf"),t=D.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
-      var h=g(f,"h")===""?null:+g(f,"h"),files=Array.prototype.slice.call(($('[data-k="files"]',f)||{}).files||[]),btn=$("button[type=submit]",f);if(h!=null&&(isNaN(h)||h<0||h>12)){toast("Hours should be between 0 and 12.");return}
+      var h=g(f,"h")===""?null:+g(f,"h"),files=Array.prototype.slice.call(($('[data-k="files"]',f)||{}).files||[]),btn=$("button[type=submit]",f),lk=g(f,"url");if(h!=null&&(isNaN(h)||h<0||h>12)){toast("Hours should be between 0 and 12.");return}
+      if(lk&&!/^https:\/\//i.test(lk)){toast("Links need to start with https://");return}
       btn.disabled=true;btn.textContent=files.length?"Uploading…":"Saving…";
       (files.length?coUpload(files,"files/"+(t.project_id||"tasks")).then(function(up){return up.length?db.from("council_files").insert(up.map(function(u){return Object.assign({folder:coFolderOf(u.mime,u.name),title:u.name,path:u.path,mime:u.mime,size:u.size,url:null,project_id:t.project_id||null,task_id:t.id},coStamp())})):null}):Promise.resolve())
+        .then(function(){return lk?db.from("council_files").insert(coLinkRow(lk,t.title+" (link)",t.project_id,t.id,g(f,"note")||null)):null})
         .then(function(){return db.rpc("council_task_done",{p_id:id,p_note:g(f,"note")||null,p_hours:h,p_reopen:false})}).then(function(x){if(x&&!x.error)CO.twT=null;else{btn.disabled=false;btn.textContent="Submit and mark complete"}coDone(x,"Marked complete"+(h?" · hours sent for approval":""))})}});
     $$("[data-twh]",B).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var h=+$("input",f).value;if(!(h>0)){toast("Enter the hours.");return}db.rpc("council_task_done",{p_id:f.getAttribute("data-twh"),p_note:null,p_hours:h,p_reopen:false}).then(function(x){coDone(x,"Hours sent for approval")})}});
     $$("[data-twre]",B).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;db.rpc("council_task_done",{p_id:b.getAttribute("data-twre"),p_note:null,p_hours:null,p_reopen:true}).then(function(x){coDone(x,"Marked not done")})}});
@@ -13980,15 +13986,18 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       '<div class="co-hreq-row"><label class="f">Date<input type="date" data-k="d" value="'+t+'" max="'+t+'"></label><label class="f">Hours<input type="number" min="0.25" max="12" step="0.25" placeholder="2" data-k="h"></label></div>'+
       '<label class="f">Notes <small>(optional)</small><input type="text" maxlength="240" data-k="n" placeholder="Anything we should know"></label>'+
       '<label class="f">Attach files <small>(optional · saved to the library under the project)</small><input type="file" multiple data-k="files"></label>'+
+      '<label class="f">Link <small>(optional · Google Doc, Slides, video)</small><input type="url" data-k="url" placeholder="https://docs.google.com/…"></label>'+
       '<button class="mini solid" type="submit">Add hours</button></form>'+
       '<p class="rk-fine">A Co-President checks it, then an admin approves it and it’s added to your total.</p></section>'}
   function coBindReq(M){var ph=$("#coPH",M);if(!ph)return;ph.onsubmit=function(e){e.preventDefault();var g=function(k){var el=$('[data-k="'+k+'"]',ph);return el?el.value.trim():""},h=+g("h"),pj=g("proj"),
       files=Array.prototype.slice.call(($('[data-k="files"]',ph)||{}).files||[]);
     if(g("what").length<3){toast("Say what you worked on.");return}if(!pj){toast("Pick the project (or No project).");$('[data-k="proj"]',ph).focus();return}if(!g("d")){toast("Pick the date.");return}if(!(h>0)){toast("Enter the hours.");return}
+    var lk=g("url");if(lk&&!/^https:\/\//i.test(lk)){toast("Links need to start with https://");return}
     var pid=pj==="none"?null:pj,btn=$("button[type=submit]",ph);btn.disabled=true;
     db.rpc("council_hours_add",{p_what:g("what"),p_date:g("d"),p_hours:h,p_note:g("n")||null,p_project:pid}).then(function(x){if(x&&x.error||!files.length)return x;
       return coUpload(files,"files/"+(pid||"docs")).then(function(up){if(!up.length)return x;return db.from("council_files").insert(up.map(function(u){return Object.assign({folder:coFolderOf(u.mime,u.name),title:u.name,path:u.path,mime:u.mime,size:u.size,url:null,project_id:pid,notes:g("what")+(g("n")?" · "+g("n"):"")},coStamp())})).then(function(){return x})})})
-      .then(function(x){if(x&&x.error)btn.disabled=false;coDone(x,"Hours added · waiting for approval"+(files.length?" · files saved to the library":""))})}}
+      .then(function(x){if(x&&x.error||!lk)return x;return db.from("council_files").insert(coLinkRow(lk,g("what"),pid,null,g("n")||null)).then(function(){return x})})
+      .then(function(x){if(x&&x.error)btn.disabled=false;coDone(x,"Hours added · waiting for approval"+(files.length||lk?" · saved to the library":""))})}}
 
   /* Admin hours editing: CO.hed = {"att|id": hours} while "Edit hours" is on. Unsaved changes ask before leaving. */
   function coLineH(key){var p=key.split("|"),l=coLines().filter(function(x){return x.t===p[0]&&x.id===p[1]})[0];return l?l.hours:null}
@@ -14161,7 +14170,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function coNear(a,b){if(a.indexOf(b)===0||b.indexOf(a)===0)return true;if(Math.abs(a.length-b.length)>1||b.length<3)return false;var i=0,j=0,m=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{m++;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return m+(a.length-i)+(b.length-j)<=1}
   /* Library upload (Dec 8): every upload asks which project it's for, an official title, notes, and optional hours (sent for approval like at-home hours) */
-  var CO_UPK=[["file","File or doc"],["slides","Slides"],["video","Video"],["image","Image"],["link","Link"],["forms","Form"]];
+  /* where a link belongs: Google Docs → Docs, Slides → Slides, YouTube/Vimeo/Drive video → Videos, everything else → Links */
+  function coLinkFold(u){u=String(u||"").toLowerCase();return /docs\.google\.com\/presentation|\.pptx?(\?|$)|canva\.com/.test(u)?"slides":/docs\.google\.com\/(document|spreadsheets|forms)|\.docx?(\?|$)|\.pdf(\?|$)/.test(u)?"docs":/youtube\.com|youtu\.be|vimeo\.com/.test(u)?"videos":"links"}
+  function coLinkRow(url,title,pid,tid,notes){return Object.assign({folder:coLinkFold(url),title:(title||url.replace(/^https:\/\/(www\.)?/i,"")).slice(0,140),url:url,path:null,project_id:pid||null,task_id:tid||null,notes:notes||null},coStamp())}
+  var CO_UPK=[["file","File or doc"],["slides","Slides"],["video","Video"],["image","Image"],["link","Link (Google Doc, Slides, video…)"],["forms","Form"]];
   function coUpHTML(){var D=CO.D,forms=coPres()||coPos("secretary"),k=CO.upKind||"file";
     return '<form class="tw-form co-upf" id="coUpF" novalidate><p class="tw-fh">Upload to the library</p>'+
       '<div class="tw-grid"><label class="f">Project<select data-k="proj" required><option value="" disabled'+(CO.upProj==null?' selected':'')+'>Pick a project…</option><option value="none"'+(CO.upProj==="none"?' selected':'')+'>No project (just the library)</option>'+D.projects.filter(function(p){return coLive(p)||p.id===CO.upProj}).map(function(p){return '<option value="'+p.id+'"'+(CO.upProj===p.id?' selected':'')+'>'+esc(p.title)+'</option>'}).join("")+'</select></label>'+
@@ -14183,20 +14195,20 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(isNaN(h)||h<0||h>12){toast("Hours should be between 0 and 12.");return}
       var pid=pj==="none"?null:pj,btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent=kind==="link"?"Saving…":"Uploading…";
       var fold=function(u){return kind==="forms"?"forms":kind==="slides"?"slides":kind==="video"?"videos":kind==="image"?"photos":kind==="link"?"links":(coFolderOf(u.mime,u.name)==="slides"?"slides":/^image\//.test(u.mime)?"photos":/^video\//.test(u.mime)?"videos":"docs")};
-      (kind==="link"?db.from("council_files").insert(Object.assign({folder:"links",title:title,url:url,path:null,project_id:pid,notes:notes},coStamp())):
+      (kind==="link"?db.from("council_files").insert(coLinkRow(url,title,pid,null,notes)):
         coUpload(files,"files/"+(pid||"docs")).then(function(up){if(!up.length)return {error:{message:"Nothing uploaded"}};return db.from("council_files").insert(up.map(function(u,i){return Object.assign({folder:fold(u),title:up.length>1?title+" ("+(i+1)+")":title,path:u.path,mime:u.mime,size:u.size,url:null,project_id:pid,notes:notes},coStamp())}))}))
       .then(function(x){if(x&&x.error)return x;return h>0&&D.me?db.rpc("council_hours_add",{p_what:title,p_date:todayISO(),p_hours:h,p_note:notes,p_project:pid}).then(function(y){return y&&y.error?y:x}):x})
-      .then(function(x){if(x&&!x.error){CO.upOpen=false;CO.upProj=null;CO.libP=pid||"none"}else{btn.disabled=false;btn.textContent="Upload"}coDone(x,(kind==="link"?"Link added":"Uploaded")+(h>0?" · hours sent for approval":""))})}}
+      .then(function(x){if(x&&!x.error){CO.upOpen=false;CO.upProj=null}else{btn.disabled=false;btn.textContent="Upload"}coDone(x,(kind==="link"?"Link added":"Uploaded")+(h>0?" · hours sent for approval":""))})}}
   function coFiles(M){var D=CO.D,fo=CO.folder,q=(CO.libQ||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean),so=CO.libS||"new",
       pname=function(id){var p=id&&D.projects.filter(function(x){return x.id===id})[0];return p?p.title:""},
       lp=CO.libP||"",list=D.files.filter(function(f){if(!(fo==="all"||f.folder===fo))return false;if(lp&&(lp==="none"?!!f.project_id:f.project_id!==lp))return false;if(!q.length)return true;var w=(f.title+" "+pname(f.project_id)+" "+(f.notes||"")+" "+(f.author_name||"")).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/);return q.every(function(t){return w.some(function(x){return coNear(x,t)})})});
     list=list.slice().sort(function(a,b){return so==="az"?a.title.localeCompare(b.title):so==="old"?(a.created_at>b.created_at?1:-1):(a.created_at<b.created_at?1:-1)});
-    M.innerHTML='<section class="rk-card"><div class="co-libbar"><label class="f">Search<input type="search" id="coLibQ" value="'+esc(CO.libQ||"")+'" placeholder="Try “snak list” or “axel video”"></label>'+
+    M.innerHTML='<section class="rk-card"><div class="co-libbar">'+(CO.upOpen?'':'<button class="tw-plus co-tip" type="button" id="coUpGo" aria-label="Upload an attachment" data-tip="Upload an attachment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>')+'<label class="f">Search<input type="search" id="coLibQ" value="'+esc(CO.libQ||"")+'" placeholder="Try “snak list” or “axel video”"></label>'+
         '<label class="f">Project<select id="coLibP"><option value="">All projects</option>'+D.projects.filter(function(p){return D.files.some(function(f){return f.project_id===p.id})||coLive(p)}).map(function(p){return '<option value="'+p.id+'"'+(lp===p.id?' selected':'')+'>'+esc(p.title)+' ('+D.files.filter(function(f){return f.project_id===p.id}).length+')</option>'}).join("")+'<option value="none"'+(lp==="none"?' selected':'')+'>No project</option></select></label>'+
         '<label class="f">Sort<select id="coLibS"><option value="new"'+(so==="new"?" selected":"")+'>Newest first</option><option value="old"'+(so==="old"?" selected":"")+'>Oldest first</option><option value="az"'+(so==="az"?" selected":"")+'>A to Z</option></select></label></div>'+
       '<div class="co-sub">'+[["all","Everything"]].concat(CO_FOLD).map(function(f){var n=f[0]==="all"?D.files.length:D.files.filter(function(x){return x.folder===f[0]}).length;return '<button type="button" data-fo="'+f[0]+'" aria-selected="'+(fo===f[0])+'">'+esc(f[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join("")+'</div>'+
       (fo==="forms"?'<p class="rk-fine">Forms the council needs: permission slips, sign-up sheets, release forms. Public flyers and registration forms are also on <a href="#printables">Flyers &amp; Forms</a>.</p>':'')+
-      (CO.upOpen?coUpHTML():'<div class="row co-upbar"><button class="mini solid" type="button" id="coUpGo">+ Upload a file, doc, video, image or link</button></div>')+
+      (CO.upOpen?coUpHTML():'')+
       '<div id="coLibList">'+(list.length||!q.length?coFileGrid(list):'<p class="rk-fine">Nothing close to that. Try fewer letters.</p>')+'</div></section>';
     $$("[data-fo]",M).forEach(function(b){b.onclick=function(){CO.folder=b.getAttribute("data-fo");coDraw($("#coBox"))}});
     var lq=$("#coLibQ",M),tm;lq.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){CO.libQ=lq.value;coDraw($("#coBox"));var n=$("#coLibQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
