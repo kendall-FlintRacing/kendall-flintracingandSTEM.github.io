@@ -1,0 +1,6 @@
+-- Dec 8, 2026: applied as migration council_files_delete_requests.
+-- council_files.deleted_at, deleted_by: a deleted file is hidden (the page filters it out) until an admin decides.
+-- council_file_trash(id): whoever added it, a project editor, a Co-President or an admin; emails admins with the
+--   'council_file_delete' alert (added to every admin_notify row that already had 'issue', i.e. kendall@flintsoapbox.org).
+-- council_file_restore(id): admin only. council_file_purge(id): admin only; deletes the row (only if requested) and
+--   returns the storage path; the page then removes the stored file.

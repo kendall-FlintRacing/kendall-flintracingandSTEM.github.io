@@ -352,6 +352,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(fn==="council_task_save"){var t3=(T.council_tasks||[]).filter(function(x){return x.id===args.p_id})[0];if(!t3)return R(null,"Task not found");
         if(args.p_remove){T.council_tasks=T.council_tasks.filter(function(x){return x.id!==t3.id});save();return R(null)}
         Object.assign(t3,{title:args.p_title,project_id:args.p_project||null,assignee_member:args.p_who||null,due_date:args.p_due||null,notes:args.p_notes||null});save();return R(null)}
+      if(fn==="council_file_trash"||fn==="council_file_restore"||fn==="council_file_purge"){var cf=(T.council_files||[]).filter(function(x){return x.id===args.p_id})[0];if(!cf)return R(null,"File not found");
+        if(fn==="council_file_trash"){cf.deleted_at=new Date().toISOString();cf.deleted_by=(curM()||{}).display_name||"Test admin";save();return R(null)}
+        if(fn==="council_file_restore"){cf.deleted_at=null;cf.deleted_by=null;save();return R(null)}
+        T.council_files=T.council_files.filter(function(x){return x.id!==cf.id});save();return R(cf.path||null)}
       if(fn==="council_hours_admin"){(args.p_items||[]).forEach(function(it){var hl=(it.k==="att"?T.council_attendance:T.council_task_hours).filter(function(x){return x.id===it.id})[0];if(!hl)return;
           var w=hl.status==="pending"||hl.status==="confirmed";if(it.h!=null){if(it.k==="proj"&&it.h<=0)it.x=true;else hl.hours=+it.h}
           if(it.x)hl.status="rejected";else if(args.p_approve&&w){hl.status="verified";hl.verified_by="Test admin";hl.confirmed_by=hl.confirmed_by||"Test admin"}});save();return R((args.p_items||[]).length)}
