@@ -1,0 +1,10 @@
+-- Dec 8, 2026: staff names taken out of messages and emails (applied as migrations
+-- remove_staff_names_from_messages and remove_staff_name_meeting_share_email).
+-- Done in place with replace() on each function's definition:
+--   council_meeting_remove:      'Only Kendall can remove a council meeting.' -> 'Only an admin can remove a council meeting.'
+--   council_hours_request:       'Ask Kendall to add those hours.' -> 'Ask an admin to add those hours.'
+--   private.council_team_mail:   'once Kendall approves it.' -> 'once it’s approved.'
+--   admin_council_meeting_save:  'Only Kendall or a Co-President…' -> 'Only an admin or a Co-President…';
+--                                'Only Kendall can change this meeting. Ask her to reschedule it.' -> 'Only an admin can change this meeting. Ask an admin to reschedule it.'
+--   admin_invite_add:            inviter name fallback 'Kendall' -> 'A Flint Racing admin'
+--   council_meeting_share:       notes email to the summary address: 'Hi Kevin,' -> 'Hi,' (recipient name null)
