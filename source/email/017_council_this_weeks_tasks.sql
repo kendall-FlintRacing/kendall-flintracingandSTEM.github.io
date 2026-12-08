@@ -1,0 +1,8 @@
+-- Dec 8, 2026: This week's tasks (one box). Applied in Supabase as migration council_this_weeks_tasks.
+-- council_tasks.notes (≤1000). RPCs (security definer, authenticated only):
+--   council_task_add(title, project, who, due, notes, done, hours, done_note): anyone on the council for themselves; Co-Presidents/admins for anyone.
+--   council_task_done(id, note, hours, reopen): the person it's for (or anyone, if unassigned), a Co-President or an admin.
+--       Note -> council_task_notes "Done: …"; hours (0–12) -> council_task_hours (pending: Co-President confirms, admin approves).
+--       Reopen deletes the task's unapproved hours.
+--   council_task_save(id, title, project, who, due, notes, remove): whoever added it, the person it's for (not reassign) or a Co-President/admin. Remove = adder or Co-President.
+-- Full definitions: see the migration in Supabase (supabase_migrations.schema_migrations, name council_this_weeks_tasks).
