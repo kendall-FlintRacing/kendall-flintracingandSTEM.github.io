@@ -1,0 +1,7 @@
+-- Dec 8, 2026: applied as migration council_note_files_and_welcome_screen.
+-- council_files.note_id (attachments on admin notes; files/links still live in the Library); council_notes.updated_at ("edited").
+-- council_welcome (meeting_id → council_meetings, kind text|link|file|question, title, body, url https only, file_id → council_files, sort):
+--   council members read; admins add, change, remove.
+-- council_welcome_replies (item_id → council_welcome, member_id, author_name, body ≤1500): council members read and add their own;
+--   the writer or an admin can change or remove.
+-- Existing policies already let admins update/delete council_notes.
