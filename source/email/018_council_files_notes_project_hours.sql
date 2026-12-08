@@ -1,0 +1,5 @@
+-- Dec 8, 2026: applied as migration council_files_notes_and_project_hours.
+-- council_files.notes (≤1000) — notes saved with Library uploads.
+-- public.council_hours_add(p_what, p_date, p_hours, p_note, p_project): same rules as council_hours_request
+--   (≤ today, ≤ 60 days back, 0.25–12 h) plus the project; writes council_task_hours (task_id null, project_id set),
+--   same approval path (Co-President confirms, admin approves). Used by Add at-home hours and Library uploads with hours.

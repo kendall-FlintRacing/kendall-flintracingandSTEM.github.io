@@ -10326,10 +10326,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         if(!hx_rr){hx_rr={member_id:hx_rid,season:hx_ss,racing:null,half_ok:false};T.council_race.push(hx_rr)}hx_rr.racing=args.p_racing;hx_rr.half_ok=fn==="council_race_admin"?!!(args.p_half&&args.p_racing):(args.p_racing?hx_rr.half_ok:false);save();return R(null)}
       if(fn==="poll_vote"){T.polls=T.polls||[];T.polls.push(args.p_answers);save();return R(null)}
       if(fn==="poll_results"){var pv=T.polls||[],pc=function(k){var o={};pv.forEach(function(v){[].concat(v[k]).forEach(function(x){o[x]=(o[x]||0)+1})});return o};return R({total:pv.length,join:pc("join"),season:pc("season"),nights:pc("nights")})}
-      if(fn==="council_hours_request"){var rq=curM();if(!rq)return R(null,"Council members only");var rw=String(args.p_what||"").trim();if(rw.length<3)return R(null,"Say what you worked on.");if(!(+args.p_hours>0))return R(null,"Enter the hours you worked.");if(+args.p_hours>12)return R(null,"That’s more than 12 hours for one entry. Split it into separate days.");
+      if(fn==="council_hours_request"||fn==="council_hours_add"){var rq=curM();if(!rq)return R(null,"Council members only");var rw=String(args.p_what||"").trim();if(rw.length<3)return R(null,"Say what you worked on.");if(!(+args.p_hours>0))return R(null,"Enter the hours you worked.");if(+args.p_hours>12)return R(null,"That’s more than 12 hours for one entry. Split it into separate days.");
         var rt=args.p_task?T.council_tasks.filter(function(x){return x.id===args.p_task})[0]:null,rd=new Date(args.p_date+"T12:00:00"),rdw=(rd.getDay()+6)%7;rd.setDate(rd.getDate()-rdw);var rwk=rd.getFullYear()+"-"+String(rd.getMonth()+1).padStart(2,"0")+"-"+String(rd.getDate()).padStart(2,"0");
         var rlab=new Date(args.p_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
-        T.council_task_hours.push({id:"ph"+Date.now(),member_id:rq.id,task_id:rt?rt.id:null,project_id:rt?rt.project_id:null,task_title:rw,week_of:rwk,hours:+args.p_hours,note:rlab+(args.p_note?" · "+args.p_note:""),status:"pending",confirmed_by:null,created_at:new Date().toISOString()});save();return R(null)}
+        T.council_task_hours.push({id:"ph"+Date.now(),member_id:rq.id,task_id:rt?rt.id:null,project_id:rt?rt.project_id:(args.p_project||null),task_title:rw,week_of:rwk,hours:+args.p_hours,note:rlab+(args.p_note?" · "+args.p_note:""),status:"pending",confirmed_by:null,created_at:new Date().toISOString()});save();return R(null)}
       if(fn==="council_hours_task"){var hm=curM(),hx_t=T.council_tasks.filter(function(x){return x.id===args.p_task})[0];if(!hm)return R(null,"Council members only");if(!hx_t)return R(null,"Task not found");if(hx_t.assignee_member&&hx_t.assignee_member!==hm.id)return R(null,"That task is assigned to someone else.");
         T.council_task_hours=T.council_task_hours.filter(function(x){return !(x.member_id===hm.id&&x.task_id===args.p_task&&x.week_of===args.p_week)});
         T.council_task_hours.push({id:"ph"+Date.now(),member_id:hm.id,task_id:hx_t.id,project_id:hx_t.project_id,task_title:hx_t.title,week_of:args.p_week,hours:args.p_hours,note:args.p_note,status:"pending",confirmed_by:null,created_at:new Date().toISOString()});save();return R(null)}
@@ -13961,7 +13961,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   /* every hours line (events attended + project hours) as one list */
   function coLines(){var D=CO.D,out=[];
     D.attendance.forEach(function(a){out.push({t:"att",id:a.id,member_id:a.member_id,title:a.title,sub:CO_AK[a.kind]+" · "+fmtDate(a.session_date),date:a.session_date,week:coMonday(a.session_date),hours:+a.hours||0,credit:(+a.hours||0)*coFactor(a),f:coFactor(a),kind:a.kind,st:coASt(a),by:a.verified_by==="Check-in record"?"check-in record":""})});
-    D.task_hours.forEach(function(x){var p=D.projects.filter(function(q){return q.id===x.project_id})[0];out.push({t:"proj",id:x.id,member_id:x.member_id,title:x.task_title||"Outside work",sub:(p?p.title+" · ":"")+"outside work · "+(x.note||"week of "+fmtDate(x.week_of)),date:x.week_of,week:x.week_of,hours:+x.hours,credit:+x.hours,f:1,kind:"project",st:x.status,by:"",pid:x.project_id})});
+    D.task_hours.forEach(function(x){var p=D.projects.filter(function(q){return q.id===x.project_id})[0];out.push({t:"proj",id:x.id,member_id:x.member_id,title:x.task_title||"Outside work",sub:(p?p.title+" · ":"")+(x.task_id?"task · ":"at home · ")+(x.note||"week of "+fmtDate(x.week_of)),date:x.week_of,week:x.week_of,hours:+x.hours,credit:+x.hours,f:1,kind:"project",st:x.status,by:"",pid:x.project_id})});
     return out}
   var CO_HS={pending:["Waiting to be confirmed","x-idea"],confirmed:["Confirmed · waiting for admin","x-ready"],verified:["Approved","x-approved"],rejected:["Not approved","x-returned"],absent:["Wasn’t there","x-idea"]};
   /* collapsible cards: a card marked data-empty starts closed; it eases shut when it becomes empty */
@@ -13973,16 +13973,22 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     function tog(){var o=sec.classList.contains("is-shut");CO.fold[k]={e:em,o:o};set(o)}
     h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}}})}
   /* "Add at-home hours" form (student's own profile). Same approval path: a Co-President confirms, Kendall approves. */
-  function coReqHTML(){var t=todayISO();
+  function coReqHTML(){var t=todayISO(),D=CO.D;
     return '<section class="rk-card co-hreqc"><h3>Add at-home hours</h3><p class="rk-fine">Worked on something at home or outside our meetings? Add it here.</p><form class="co-hreq" id="coPH" novalidate>'+
       '<label class="f">What did you work on?<input type="text" maxlength="140" data-k="what" placeholder="e.g. Edited our race day video"></label>'+
+      '<label class="f">Project<select data-k="proj"><option value="" disabled selected>Pick a project…</option><option value="none">No project</option>'+D.projects.filter(coLive).map(function(p){return '<option value="'+p.id+'">'+esc(p.title)+'</option>'}).join("")+'</select></label>'+
       '<div class="co-hreq-row"><label class="f">Date<input type="date" data-k="d" value="'+t+'" max="'+t+'"></label><label class="f">Hours<input type="number" min="0.25" max="12" step="0.25" placeholder="2" data-k="h"></label></div>'+
-      '<label class="f">Details <small>(optional)</small><input type="text" maxlength="240" data-k="n" placeholder="Anything we should know"></label>'+
+      '<label class="f">Notes <small>(optional)</small><input type="text" maxlength="240" data-k="n" placeholder="Anything we should know"></label>'+
+      '<label class="f">Attach files <small>(optional · saved to the library under the project)</small><input type="file" multiple data-k="files"></label>'+
       '<button class="mini solid" type="submit">Add hours</button></form>'+
       '<p class="rk-fine">A Co-President checks it, then an admin approves it and it’s added to your total.</p></section>'}
-  function coBindReq(M){var ph=$("#coPH",M);if(!ph)return;ph.onsubmit=function(e){e.preventDefault();var g=function(k){var el=$('[data-k="'+k+'"]',ph);return el?el.value.trim():""},h=+g("h");
-    if(g("what").length<3){toast("Say what you worked on.");return}if(!g("d")){toast("Pick the date.");return}if(!(h>0)){toast("Enter the hours.");return}
-    db.rpc("council_hours_request",{p_what:g("what"),p_date:g("d"),p_hours:h,p_note:g("n")||null,p_task:null}).then(function(x){coDone(x,"Hours added · waiting for approval")})}}
+  function coBindReq(M){var ph=$("#coPH",M);if(!ph)return;ph.onsubmit=function(e){e.preventDefault();var g=function(k){var el=$('[data-k="'+k+'"]',ph);return el?el.value.trim():""},h=+g("h"),pj=g("proj"),
+      files=Array.prototype.slice.call(($('[data-k="files"]',ph)||{}).files||[]);
+    if(g("what").length<3){toast("Say what you worked on.");return}if(!pj){toast("Pick the project (or No project).");$('[data-k="proj"]',ph).focus();return}if(!g("d")){toast("Pick the date.");return}if(!(h>0)){toast("Enter the hours.");return}
+    var pid=pj==="none"?null:pj,btn=$("button[type=submit]",ph);btn.disabled=true;
+    db.rpc("council_hours_add",{p_what:g("what"),p_date:g("d"),p_hours:h,p_note:g("n")||null,p_project:pid}).then(function(x){if(x&&x.error||!files.length)return x;
+      return coUpload(files,"files/"+(pid||"docs")).then(function(up){if(!up.length)return x;return db.from("council_files").insert(up.map(function(u){return Object.assign({folder:coFolderOf(u.mime,u.name),title:u.name,path:u.path,mime:u.mime,size:u.size,url:null,project_id:pid,notes:g("what")+(g("n")?" · "+g("n"):"")},coStamp())})).then(function(){return x})})})
+      .then(function(x){if(x&&x.error)btn.disabled=false;coDone(x,"Hours added · waiting for approval"+(files.length?" · files saved to the library":""))})}}
 
   /* Admin hours editing: CO.hed = {"att|id": hours} while "Edit hours" is on. Unsaved changes ask before leaving. */
   function coLineH(key){var p=key.split("|"),l=coLines().filter(function(x){return x.t===p[0]&&x.id===p[1]})[0];return l?l.hours:null}
@@ -14137,14 +14143,15 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           return Object.assign({folder:fo,title:u.name,path:u.path,mime:u.mime,size:u.size,url:null},base,coStamp())})).then(function(x){coDone(x,done.length+" uploaded")})})})};
     if(ln)ln.onsubmit=function(e){e.preventDefault();var i=$$("input",ln),u=i[1].value.trim();if(!/^https:\/\//i.test(u)){toast("Links need to start with https://");return}
       db.from("council_files").insert(Object.assign({folder:fold()&&fold()!=="photos"&&fold()!=="videos"?fold():"links",title:i[0].value.trim()||u.replace(/^https:\/\/(www\.)?/i,"").slice(0,80),url:u,path:null},base,coStamp())).then(function(x){coDone(x,"Link added")})}}
-  function coFileGrid(list){var D=CO.D;if(!list.length)return '<p class="rk-fine">Nothing here yet.</p>';
+  function coFileGrid(list){var D=CO.D,pn=function(id){var p=D.projects.filter(function(x){return x.id===id})[0];return p?p.title:""};if(!list.length)return '<p class="rk-fine">Nothing here yet.</p>';
     list=list.slice().sort(function(a,b){return a.created_at<b.created_at?1:-1});
     var media=list.filter(function(f){return f.path&&(coIsImg(f)||coIsVid(f))}),other=list.filter(function(f){return media.indexOf(f)<0});
     var canDel=coCanDelFile;
     return (media.length?'<div class="co-media">'+media.map(function(f){return '<figure data-file="'+f.id+'">'+(coIsImg(f)?'<img data-src="'+esc(f.path)+'" alt="'+esc(f.title)+'" loading="lazy">':'<video data-src="'+esc(f.path)+'" controls preload="metadata"></video>')+
-        '<figcaption><span>'+esc(f.title)+'</span><span class="co-fa"><button class="mini" type="button" data-fget="'+f.id+'">Download</button>'+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></figcaption></figure>'}).join("")+'</div>':'')+
+        '<figcaption><span>'+esc(f.title)+(f.project_id&&pn(f.project_id)?'<small class="co-fproj">'+esc(pn(f.project_id))+'</small>':'')+'</span><span class="co-fa"><button class="mini" type="button" data-fget="'+f.id+'">Download</button>'+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></figcaption></figure>'}).join("")+'</div>':'')+
       (other.length?'<ul class="co-tasks co-files">'+other.map(function(f){var fo=(CO_FOLD.filter(function(x){return x[0]===f.folder})[0]||[0,""])[1];
-        return '<li data-file="'+f.id+'"><span><b>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':esc(f.title))+'</b><small>'+esc(fo)+(f.size?' · '+(f.size/1048576).toFixed(1)+' MB':'')+' · '+esc(f.author_name||"")+' · '+coAgo(f.created_at)+'</small></span><span class="co-fa">'+(f.path?'<button class="mini" type="button" data-fget="'+f.id+'">Download</button>':'')+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></li>'}).join("")+'</ul>':'')}
+        var fp=f.project_id&&D.projects.filter(function(x){return x.id===f.project_id})[0];
+        return '<li data-file="'+f.id+'"><span><b>'+(f.url?'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':esc(f.title))+'</b>'+(f.notes?'<small class="co-fnote">'+esc(f.notes)+'</small>':'')+'<small>'+(fp?'<a href="#council/project/'+fp.id+'">'+esc(fp.title)+'</a> · ':'')+esc(fo)+(f.size?' · '+(f.size/1048576).toFixed(1)+' MB':'')+' · '+esc(f.author_name||"")+' · '+coAgo(f.created_at)+'</small></span><span class="co-fa">'+(f.path?'<button class="mini" type="button" data-fget="'+f.id+'">Download</button>':'')+(canDel(f)?'<button class="co-x" type="button" data-fdl="'+f.id+'" aria-label="Delete">×</button>':'')+'</span></li>'}).join("")+'</ul>':'')}
   function coCanDelFile(f){var D=CO.D,p=f.project_id&&D.projects.filter(function(x){return x.id===f.project_id})[0];return IS_ADMIN||coPres()||coOwn(f)||!!(p&&coEditP(p))}
   function coSignGrid(M,list){coSigned($$("[data-src]",M).map(function(e){return e.getAttribute("data-src")})).then(function(U){$$("[data-src]",M).forEach(function(e){var u=U[e.getAttribute("data-src")];if(u)e.src=u})});
     $$("[data-fget]",M).forEach(function(b){b.onclick=function(){var f=CO.D.files.filter(function(x){return x.id===b.getAttribute("data-fget")})[0];if(!f)return;
@@ -14153,20 +14160,50 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       db.from("council_files").delete().eq("id",f.id).then(function(x){if(okToast(x,"File removed")){if(f.path)db.storage.from("council-files").remove([f.path]).then(function(){},function(){});renderCO(true)}})}})}
   function coNear(a,b){if(a.indexOf(b)===0||b.indexOf(a)===0)return true;if(Math.abs(a.length-b.length)>1||b.length<3)return false;var i=0,j=0,m=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{m++;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return m+(a.length-i)+(b.length-j)<=1}
+  /* Library upload (Dec 8): every upload asks which project it's for, an official title, notes, and optional hours (sent for approval like at-home hours) */
+  var CO_UPK=[["file","File or doc"],["slides","Slides"],["video","Video"],["image","Image"],["link","Link"],["forms","Form"]];
+  function coUpHTML(){var D=CO.D,forms=coPres()||coPos("secretary"),k=CO.upKind||"file";
+    return '<form class="tw-form co-upf" id="coUpF" novalidate><p class="tw-fh">Upload to the library</p>'+
+      '<div class="tw-grid"><label class="f">Project<select data-k="proj" required><option value="" disabled'+(CO.upProj==null?' selected':'')+'>Pick a project…</option><option value="none"'+(CO.upProj==="none"?' selected':'')+'>No project (just the library)</option>'+D.projects.filter(function(p){return coLive(p)||p.id===CO.upProj}).map(function(p){return '<option value="'+p.id+'"'+(CO.upProj===p.id?' selected':'')+'>'+esc(p.title)+'</option>'}).join("")+'</select></label>'+
+      '<label class="f">What is it?<select data-k="kind">'+CO_UPK.filter(function(x){return x[0]!=="forms"||forms}).map(function(x){return '<option value="'+x[0]+'"'+(k===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join("")+'</select></label></div>'+
+      '<label class="f">Official title<input type="text" maxlength="140" data-k="title" placeholder="e.g. Spring Kickoff Night flyer (final)"></label>'+
+      '<label class="f co-upfile"'+(k==="link"?' hidden':'')+'>File<input type="file" data-k="file" multiple'+(k==="video"?' accept="video/*"':k==="image"?' accept="image/*"':'')+'></label>'+
+      '<label class="f co-uplink"'+(k==="link"?'':' hidden')+'>Link<input type="url" data-k="url" placeholder="https://…"></label>'+
+      '<label class="f">Notes <small>(optional)</small><textarea rows="2" maxlength="1000" data-k="notes" placeholder="What this is, what changed, who it’s for"></textarea></label>'+
+      (CO.D.me?'<div class="tw-grid"><label class="f">Hours spent <small>(optional, sent for approval)</small><input type="number" min="0" max="12" step="0.25" data-k="h" placeholder="1.5"></label><span></span></div>':'')+
+      '<div class="row"><button class="mini solid" type="submit">Upload</button><button class="mini" type="button" data-upc>Cancel</button></div>'+
+      '<p class="rk-fine">Up to 50 MB per file. For longer videos, upload to YouTube or Google Drive and add it as a link.</p></form>'}
+  function coBindUp(M){var f=$("#coUpF",M);if(!f)return;var D=CO.D,g=function(k){var el=$('[data-k="'+k+'"]',f);return el?el.value.trim():""};
+    $('[data-k="kind"]',f).onchange=function(){CO.upKind=this.value;CO.upProj=g("proj")||null;var t=g("title"),n=g("notes"),h=g("h");coDraw($("#coBox"));var f2=$("#coUpF");if(f2){$('[data-k="title"]',f2).value=t;$('[data-k="notes"]',f2).value=n;var hi=$('[data-k="h"]',f2);if(hi)hi.value=h}};
+    $("[data-upc]",f).onclick=function(){CO.upOpen=false;coDraw($("#coBox"))};
+    f.onsubmit=function(e){e.preventDefault();var pj=g("proj"),kind=g("kind"),title=g("title"),notes=g("notes")||null,h=g("h")===""?0:+g("h"),url=g("url"),files=Array.prototype.slice.call(($('[data-k="file"]',f)||{}).files||[]);
+      if(!pj){toast("Pick the project this belongs to (or No project).");$('[data-k="proj"]',f).focus();return}
+      if(title.length<2){toast("Give it an official title.");$('[data-k="title"]',f).focus();return}
+      if(kind==="link"){if(!/^https:\/\//i.test(url)){toast("Links need to start with https://");return}}else if(!files.length){toast("Choose a file to upload.");return}
+      if(isNaN(h)||h<0||h>12){toast("Hours should be between 0 and 12.");return}
+      var pid=pj==="none"?null:pj,btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent=kind==="link"?"Saving…":"Uploading…";
+      var fold=function(u){return kind==="forms"?"forms":kind==="slides"?"slides":kind==="video"?"videos":kind==="image"?"photos":kind==="link"?"links":(coFolderOf(u.mime,u.name)==="slides"?"slides":/^image\//.test(u.mime)?"photos":/^video\//.test(u.mime)?"videos":"docs")};
+      (kind==="link"?db.from("council_files").insert(Object.assign({folder:"links",title:title,url:url,path:null,project_id:pid,notes:notes},coStamp())):
+        coUpload(files,"files/"+(pid||"docs")).then(function(up){if(!up.length)return {error:{message:"Nothing uploaded"}};return db.from("council_files").insert(up.map(function(u,i){return Object.assign({folder:fold(u),title:up.length>1?title+" ("+(i+1)+")":title,path:u.path,mime:u.mime,size:u.size,url:null,project_id:pid,notes:notes},coStamp())}))}))
+      .then(function(x){if(x&&x.error)return x;return h>0&&D.me?db.rpc("council_hours_add",{p_what:title,p_date:todayISO(),p_hours:h,p_note:notes,p_project:pid}).then(function(y){return y&&y.error?y:x}):x})
+      .then(function(x){if(x&&!x.error){CO.upOpen=false;CO.upProj=null;CO.libP=pid||"none"}else{btn.disabled=false;btn.textContent="Upload"}coDone(x,(kind==="link"?"Link added":"Uploaded")+(h>0?" · hours sent for approval":""))})}}
   function coFiles(M){var D=CO.D,fo=CO.folder,q=(CO.libQ||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean),so=CO.libS||"new",
       pname=function(id){var p=id&&D.projects.filter(function(x){return x.id===id})[0];return p?p.title:""},
-      list=D.files.filter(function(f){if(!(fo==="all"||f.folder===fo))return false;if(!q.length)return true;var w=(f.title+" "+pname(f.project_id)+" "+(f.author_name||"")).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/);return q.every(function(t){return w.some(function(x){return coNear(x,t)})})});
+      lp=CO.libP||"",list=D.files.filter(function(f){if(!(fo==="all"||f.folder===fo))return false;if(lp&&(lp==="none"?!!f.project_id:f.project_id!==lp))return false;if(!q.length)return true;var w=(f.title+" "+pname(f.project_id)+" "+(f.notes||"")+" "+(f.author_name||"")).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/);return q.every(function(t){return w.some(function(x){return coNear(x,t)})})});
     list=list.slice().sort(function(a,b){return so==="az"?a.title.localeCompare(b.title):so==="old"?(a.created_at>b.created_at?1:-1):(a.created_at<b.created_at?1:-1)});
     M.innerHTML='<section class="rk-card"><div class="co-libbar"><label class="f">Search<input type="search" id="coLibQ" value="'+esc(CO.libQ||"")+'" placeholder="Try “snak list” or “axel video”"></label>'+
+        '<label class="f">Project<select id="coLibP"><option value="">All projects</option>'+D.projects.filter(function(p){return D.files.some(function(f){return f.project_id===p.id})||coLive(p)}).map(function(p){return '<option value="'+p.id+'"'+(lp===p.id?' selected':'')+'>'+esc(p.title)+' ('+D.files.filter(function(f){return f.project_id===p.id}).length+')</option>'}).join("")+'<option value="none"'+(lp==="none"?' selected':'')+'>No project</option></select></label>'+
         '<label class="f">Sort<select id="coLibS"><option value="new"'+(so==="new"?" selected":"")+'>Newest first</option><option value="old"'+(so==="old"?" selected":"")+'>Oldest first</option><option value="az"'+(so==="az"?" selected":"")+'>A to Z</option></select></label></div>'+
       '<div class="co-sub">'+[["all","Everything"]].concat(CO_FOLD).map(function(f){var n=f[0]==="all"?D.files.length:D.files.filter(function(x){return x.folder===f[0]}).length;return '<button type="button" data-fo="'+f[0]+'" aria-selected="'+(fo===f[0])+'">'+esc(f[1])+(n?' <i>'+n+'</i>':'')+'</button>'}).join("")+'</div>'+
       (fo==="forms"?'<p class="rk-fine">Forms the council needs: permission slips, sign-up sheets, release forms. Public flyers and registration forms are also on <a href="#printables">Flyers &amp; Forms</a>.</p>':'')+
-      '<details class="co-fold"><summary>Add a file or link</summary>'+coFileAdd("cf",true)+'</details>'+
+      (CO.upOpen?coUpHTML():'<div class="row co-upbar"><button class="mini solid" type="button" id="coUpGo">+ Upload a file, doc, video, image or link</button></div>')+
       '<div id="coLibList">'+(list.length||!q.length?coFileGrid(list):'<p class="rk-fine">Nothing close to that. Try fewer letters.</p>')+'</div></section>';
     $$("[data-fo]",M).forEach(function(b){b.onclick=function(){CO.folder=b.getAttribute("data-fo");coDraw($("#coBox"))}});
     var lq=$("#coLibQ",M),tm;lq.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){CO.libQ=lq.value;coDraw($("#coBox"));var n=$("#coLibQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
     $("#coLibS",M).onchange=function(){CO.libS=this.value;coDraw($("#coBox"))};
-    coBindFileAdd(M,"cf",{project_id:null});coSignGrid(M,list)}
+    $("#coLibP",M).onchange=function(){CO.libP=this.value;coDraw($("#coBox"))};
+    var ug=$("#coUpGo",M);if(ug)ug.onclick=function(){CO.upOpen=true;CO.upProj=CO.libP&&CO.libP!==""?CO.libP:null;coDraw($("#coBox"));var s=$("#coUpF select");if(s)s.focus()};
+    coBindUp(M);coSignGrid(M,list)}
 
   /* ----- Social media ----- */
   function coSocial(M){var D=CO.D,media=coMedia(),order={ready:0,returned:1,idea:2,approved:3,posted:4},allS=D.social.slice().sort(function(a,b){return (order[a.status]-order[b.status])||(a.created_at<b.created_at?1:-1)}),
