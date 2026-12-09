@@ -45,6 +45,14 @@
     return svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140"><rect x="4" y="4" width="312" height="132" rx="18" fill="#fff" stroke="'+sp[1]+'" stroke-width="8"/>'+
       '<text x="160" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="'+sp[1]+'">'+top.replace(/&/g,"&amp;")+'</text>'+
       '<text x="160" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#333">'+bot.replace(/&/g,"&amp;")+'</text></svg>')}
+  /* n fake racers for one division (used by the form and by Race control's "Fill open spots with fake racers") */
+  var LAST="ABCDEFGHJKLMNPRSTVW";
+  function makeRacers(n,division,taken,ads,start){var out=[],names=shuffle(FIRST),sch=shuffle(SCHOOLS),num=shuffle(Array.from({length:Math.max(120,n*3)},function(_,i){return String(i+1)})).filter(function(c){return !taken[c]});
+    for(var i=0;i<n;i++){var sc=sch[(start+i)%sch.length],sp=ads&&ads.length?ads[(start+i)%ads.length]:null,car=num[i]||String(1000+i);taken[car]=1;
+      out.push({display_name:names[(start+i)%names.length]+" "+LAST.charAt(Math.floor(Math.random()*LAST.length))+".",team:sc[0]+" "+sc[1],car_number:car,sponsor:sp?sp.name:null,division:division,logo_url:mascotLogo(sc),sample:true})}
+    return out}
+  window.FR_FAKE_RACERS=function(n,division,taken){var T=null;try{T=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+    var ads=T&&T.race_ads?T.race_ads.filter(function(a){return a.active!==false}):[];return makeRacers(n,division,taken||{},ads,(T&&T.race_racers?T.race_racers.length:0))};
   function whenFRB(fn,n){if(window.FRB)return fn();if((n||0)>80){overlay("Couldn’t build the sample race. Reload the page and try again.",[["Reload",function(){location.reload()}]]);return}setTimeout(function(){whenFRB(fn,(n||0)+1)},100)}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function fillSample(o){overlay("Filling the driver spots with sample racers…");
@@ -55,12 +63,11 @@
       var F=window.FRB,now=new Date().toISOString(),day=now.slice(0,10),R=[],B=[],H=[];
       var A=(o.sponsors==="mine"&&ra&&ra.data)?ra.data.filter(function(a){return a.active!==false}):[];
       if(o.sponsors!=="mine")A=SPONS.slice(0,o.nSpons).map(function(x,i){return{id:"sad"+i,name:x[0],tagline:null,logo_url:sponsorLogo(x),active:true,sort_order:i}});
-      var names=shuffle(FIRST),L="ABCDEFGHJKLMNPRSTVW",sch=shuffle(SCHOOLS),cars=shuffle(Array.from({length:120},function(_,i){return i+1})),k=0;
+      var taken={};
       o.divs.forEach(function(d){if(d.n<2)return;var ids=[];
-        for(var i=0;i<d.n;i++){var id="sr"+R.length,sc=sch[R.length%sch.length],sp=A.length?A[R.length%A.length]:null;
-          R.push({id:id,display_name:names[k%names.length]+" "+L.charAt(Math.floor(Math.random()*L.length))+".",team:sc[0]+" "+sc[1],car_number:String(cars[k]),sponsor:sp?sp.name:null,division:d.name,logo_url:mascotLogo(sc),sample:true});k++;ids.push(id)}
+        makeRacers(d.n,d.name,taken,A,R.length).forEach(function(x){x.id="sr"+R.length;R.push(x);ids.push(x.id)});
         if(!o.draw)return;
-        var n=ids.length,size=n<=4?4:n<=8?8:n<=16?16:n<=32?32:64,pairs=[];for(var j=0;j<size/2;j++)pairs.push([ids[j]||null,null]);
+        var n=ids.length,size=n+F.autoByes(n),pairs=[];for(var j=0;j<size/2;j++)pairs.push([ids[j]||null,null]);
         ids.slice(size/2).forEach(function(id,j){pairs[j][1]=id});
         var b=F.build({name:d.name,kind:d.kind,cars:n,byes:size-n,wheel_swap:"2/4/2 Progressive",timing:o.timing||"differential",race_date:day,pairs:pairs});b.bracket.sort_order=B.length+1;B.push(b.bracket);H=H.concat(b.heats)});
       if(H.length){F.order(H,B,"alt");H.sort(function(x,y){return x.sort_order-y.sort_order});H.forEach(function(h){h.updated_at=now})}
@@ -72,26 +79,40 @@
       try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}
       history.replaceState(null,"",location.pathname+"#race-control");location.reload()})})})}
   /* The setup form: how many cars per division, elimination, sponsors, and whether to draw the brackets */
-  function showForm(){var o=overlay("");o.querySelector("p").innerHTML='Fill the driver spots with fake racers from made-up schools, then run the race with your real run of show. Viewers never see it.';
+  function divRow(d){return '<fieldset class="reh-div"><legend><input type="text" maxlength="40" value="'+String(d[0]).replace(/[&"<>]/g,function(c){return {"&":"&amp;","\"":"&quot;","<":"&lt;",">":"&gt;"}[c]})+'" aria-label="Division name" data-nm style="font:inherit;font-weight:700;width:11em"></legend>'+
+      '<label>Cars <input type="number" min="0" max="64" step="1" inputmode="numeric" value="'+d[1]+'" data-n style="width:5em"></label>'+
+      '<label><select data-k><option value="single"'+(d[2]==="single"?" selected":"")+'>Single elimination</option><option value="double"'+(d[2]==="double"?" selected":"")+'>Double elimination</option></select></label>'+
+      '<button type="button" class="btn" data-rmdiv aria-label="Remove this division">×</button></fieldset>'}
+  function showForm(pre){var o=overlay("");o.querySelector("p").innerHTML='Fill the driver spots with fake racers from made-up schools, then run the race with your real run of show. Viewers never see it. Type any number of cars (2 to 64 per division); byes are added for you.';
     var row=o.querySelector(".row");row.innerHTML="";
-    var f=el('<form class="reh-form" novalidate>'+
-      [["Stock",8,"single"],["Super Stock",8,"double"],["Masters",6,"single"]].map(function(d,i){return '<fieldset class="reh-div"><legend>'+d[0]+'</legend><label>Cars <input type="number" min="0" max="32" value="'+d[1]+'" data-n="'+i+'"></label>'+
-        '<label><select data-k="'+i+'"><option value="single"'+(d[2]==="single"?" selected":"")+'>Single elimination</option><option value="double"'+(d[2]==="double"?" selected":"")+'>Double elimination</option></select></label></fieldset>'}).join("")+
+    var start=pre&&pre.divs?pre.divs:[["Stock",8,"single"],["Super Stock",8,"double"],["Masters",6,"single"]];
+    var f=el('<form class="reh-form" novalidate><div id="rehDivs">'+start.map(divRow).join("")+'</div>'+
+      '<div class="row"><button class="btn" type="button" id="rehAddDiv">+ Add a division</button></div>'+
       '<fieldset class="reh-div"><legend>Sponsors &amp; ads</legend><label class="reh-r"><input type="radio" name="rsp" value="sample" checked> Sample sponsors <input type="number" min="0" max="10" value="6" id="rehNS"></label>'+
       '<label class="reh-r"><input type="radio" name="rsp" value="mine"> Use my Sponsors &amp; ads library</label></fieldset>'+
-      '<label class="reh-r">Timer <select id="rehTiming"><option value="differential" selected>Differential (winner and margin only)</option><option value="elapsed">Elapsed times for each car</option></select></label>'+
+      '<label class="reh-r">Timer <select id="rehTiming"><option value="differential"'+(pre&&pre.timing==="elapsed"?'':' selected')+'>Differential (winner and margin only)</option><option value="elapsed"'+(pre&&pre.timing==="elapsed"?' selected':'')+'>Elapsed times for each car</option></select></label>'+
       '<label class="reh-r"><input type="checkbox" id="rehDraw" checked> Draw the brackets for me (untick to practice the bingo draw in Race control)</label>'+
       '<p class="reh-msg" role="status"></p><div class="row"><button class="btn deep" type="submit">Fill with fake racers</button><button class="btn" type="button" id="rehReal">Use my real racers instead</button></div></form>');
     row.appendChild(f);
+    var box=f.querySelector("#rehDivs"),wire=function(){Array.prototype.forEach.call(box.querySelectorAll("[data-rmdiv]"),function(b){b.onclick=function(){b.parentNode.remove()}})};wire();
+    f.querySelector("#rehAddDiv").onclick=function(){box.appendChild(el(divRow(["Division "+(box.children.length+1),8,"single"])));wire();var i=box.lastChild.querySelector("[data-nm]");i.focus();i.select()};
     f.querySelector("#rehReal").onclick=importReal;
-    f.onsubmit=function(e){e.preventDefault();var divs=["Stock","Super Stock","Masters"].map(function(nm,i){var n=Math.max(0,Math.min(32,parseInt(f.querySelector('[data-n="'+i+'"]').value,10)||0));return{name:nm,n:n,kind:f.querySelector('[data-k="'+i+'"]').value}});
+    f.onsubmit=function(e){e.preventDefault();var msg=f.querySelector(".reh-msg"),seen={},bad="";
+      var divs=Array.prototype.map.call(box.children,function(fs){var nm=fs.querySelector("[data-nm]").value.trim().slice(0,40),n=parseInt(fs.querySelector("[data-n]").value,10)||0;
+        if(n>64)bad=bad||(nm||"A division")+" has "+n+" cars. Up to 64 fit in one bracket; add a second division for the rest.";
+        if(n>=2&&!nm)bad=bad||"Name every division that has cars.";
+        if(n>=2&&seen[nm.toLowerCase()])bad=bad||"Two divisions are both called "+nm+". Give each its own name.";seen[nm.toLowerCase()]=1;
+        return{name:nm,n:Math.max(0,Math.min(64,n)),kind:fs.querySelector("[data-k]").value}});
+      if(bad){msg.textContent=bad;return}
       var tot=divs.reduce(function(t,d){return t+(d.n>=2?d.n:0)},0);
-      if(!tot){f.querySelector(".reh-msg").textContent="Give at least one division 2 or more cars.";return}
+      if(!tot){msg.textContent="Give at least one division 2 or more cars.";return}
       fillSample({divs:divs,sponsors:f.querySelector('input[name=rsp]:checked').value,nSpons:Math.max(0,Math.min(10,parseInt(f.querySelector("#rehNS").value,10)||0)),draw:f.querySelector("#rehDraw").checked,timing:f.querySelector("#rehTiming").value})}}
   function choose(){showForm()}
   function start(){
     var T=null;try{T=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
-    var wantSample=/[?&]sample=1/.test(location.search);
+    var wantSample=/[?&]sample=1/.test(location.search),Q={};location.search.replace(/[?&]([^=&]+)=([^&]*)/g,function(_,k,v){try{Q[k]=decodeURIComponent(v.replace(/\+/g," "))}catch(e){}});
+    if(wantSample&&Q.cars){history.replaceState(null,"",location.pathname+location.hash);
+      showForm({divs:[[(Q.div||"Practice").slice(0,40),Math.max(2,Math.min(64,parseInt(Q.cars,10)||8)),Q.kind==="single"?"single":"double"]],timing:Q.timing});return}
     if(wantSample&&!(T&&T.rehearsal_sample)){history.replaceState(null,"",location.pathname+location.hash);showForm();return}
     if(wantSample)history.replaceState(null,"",location.pathname+location.hash);
     if(!T||!T.rehearsal_from){choose();return}

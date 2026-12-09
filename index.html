@@ -8605,6 +8605,8 @@ window.FRB=(function(){
   function autoByes(cars){var p=2;while(p<cars)p*=2;return p-cars}
   function check(cars,byes){cars=+cars;byes=+byes;
     if(!(cars>=2))return "Enter at least 2 cars.";
+    if(cars>64)return "Up to 64 cars in one bracket. Split a bigger division into two brackets.";
+    if(cars!==Math.floor(cars))return "Enter a whole number of cars.";
     if(!(byes>=0))return "Byes can’t be negative.";
     var p=cars+byes; if(!pow2(p)||p>64) return "Cars + byes must add up to 4, 8, 16, 32 or 64 (you have "+p+"). Try "+autoByes(cars)+" byes.";
     if(byes>p/2) return "Too many byes: each bye needs a car on the other side.";
@@ -11543,25 +11545,31 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<section class="rk-card"><h3>New bracket</h3><div class="rk-form">'+
           '<label class="f" for="bk-name">Bracket<input type="text" id="bk-name" maxlength="40" list="bkNames" placeholder="Super Stock"></label><datalist id="bkNames">'+[].concat.apply([],racers.map(function(x){return x.division?[x.division]:[]})).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(v){return '<option value="'+esc(v)+'">'}).join("")+'</datalist>'+
           '<label class="f" for="bk-kind">Type<select id="bk-kind"><option value="double">Double elimination (out after 2 losses)</option><option value="single">Single elimination (out after 1 loss)</option></select></label>'+
-          '<label class="f" for="bk-cars">Cars racing<input type="number" id="bk-cars" min="2" max="64" value="8"></label><label class="f" for="bk-byes">Byes<input type="number" id="bk-byes" min="0" max="32" value="0"></label>'+
+          '<label class="f" for="bk-cars">Cars racing <small>(any number from 2 to 64)</small><input type="number" id="bk-cars" min="2" max="64" step="1" inputmode="numeric" value="8"></label><label class="f" for="bk-byes">Byes <small>(added for you)</small><input type="number" id="bk-byes" min="0" max="63" value="0" readonly tabindex="-1" aria-readonly="true" style="background:#f1f2f4"></label>'+
           '<label class="f" for="bk-swap">Wheel swap (Rule A-12.01)<select id="bk-swap">'+SWAPS.map(function(w){return '<option>'+w+'</option>'}).join("")+'</select></label>'+
           '<label class="f" for="bk-timing">Timer<select id="bk-timing"><option value="differential" selected>Differential (winner and margin only)</option><option value="elapsed">Elapsed times for each car</option></select></label>'+
           '<label class="f" for="bk-date">Race date<input type="date" id="bk-date" value="'+new Date().toISOString().slice(0,10)+'"></label></div>'+
-          '<p id="bkCheck" class="rk-check"></p><button class="rk-go" type="button" id="bkNext">Next: draw the cars</button></section>';
+          '<p id="bkCheck" class="rk-check"></p><button class="rk-go" type="button" id="bkNext">Next: draw the cars</button>'+
+          (window.FR_TEST?'<div class="row" style="margin-top:8px"><button class="mini solid" type="button" id="bkFakeGo">Next, filled with fake racers</button></div><p class="rk-fine">Practice only: fake racers stay in this browser and never reach the real race.</p>'
+            :'<div class="row" style="margin-top:8px"><a class="mini" id="bkTest" href="rehearsal.html?sample=1#race-control" target="_blank" rel="noopener">Test this bracket with fake racers ↗</a></div><p class="rk-fine">Opens a practice copy with this many fake racers, so you can run the whole bracket before race day. Nothing there reaches the real race or the Live Race page.</p>')+'</section>';
       M.innerHTML=h;
-      var cars=$("#bk-cars"),byes=$("#bk-byes"),nm=$("#bk-name"),chk=function(){var m=FRB.check(cars.value,byes.value),t=(+cars.value)+(+byes.value),dn=nm.value.trim().toLowerCase(),need=/master/.test(dn)?6:/stock/.test(dn)?12:0;
-        var heats=$("#bk-kind").value==="double"&&t>=4?" · "+(2*(+cars.value)-2)+" heats + 1 runoff if required":"";
-        $("#bkCheck").textContent=m||("Bracket of "+t+": "+cars.value+" cars + "+byes.value+" byes · "+t/2+" first-round races"+heats+(need&&+cars.value<need?". Note: the champion needs at least "+need+" qualified racers in this division to qualify for Akron (Rule B-2).":""));$("#bkCheck").className="rk-check "+(m?"bad":"good")};
-      cars.oninput=function(){byes.value=FRB.autoByes(+cars.value||2);chk()}; byes.oninput=chk;
-      nm.oninput=function(){var c=racers.filter(function(x){return (x.division||"").toLowerCase()===nm.value.trim().toLowerCase()}).length;if(c>=2){cars.value=c;byes.value=FRB.autoByes(c);chk()}};
-      byes.value=FRB.autoByes(8); chk(); $("#bk-kind").onchange=chk;
+      var cars=$("#bk-cars"),byes=$("#bk-byes"),nm=$("#bk-name"),chk=function(){var c=+cars.value;if(c>=2&&c<=64&&c===Math.floor(c))byes.value=FRB.autoByes(c);
+        var m=FRB.check(cars.value,byes.value),t=c+(+byes.value),dn=nm.value.trim().toLowerCase(),need=/master/.test(dn)?6:/stock/.test(dn)?12:0;
+        var heats=$("#bk-kind").value==="double"&&t>=4?" · "+(2*c-2)+" heats + 1 runoff if required":" · "+(c-1)+" heats";
+        $("#bkCheck").textContent=m||(c+" cars"+(+byes.value?" + "+byes.value+" bye"+(+byes.value===1?"":"s")+" (added so every round pairs up) = bracket of "+t:" = bracket of "+t)+" · "+(t/2-(+byes.value))+" first-round race"+(t/2-(+byes.value)===1?"":"s")+heats+(need&&c<need?". Note: the champion needs at least "+need+" qualified racers in this division to qualify for Akron (Rule B-2).":""));$("#bkCheck").className="rk-check "+(m?"bad":"good");
+        var tl=$("#bkTest");if(tl)tl.href=rkTestUrl(nm.value.trim()||"Practice",c,$("#bk-kind").value,$("#bk-timing").value)};
+      cars.oninput=chk;
+      nm.oninput=function(){var c=racers.filter(function(x){return (x.division||"").toLowerCase()===nm.value.trim().toLowerCase()}).length;if(c>=2&&c<=64)cars.value=c;chk()};
+      chk(); $("#bk-kind").onchange=chk; $("#bk-timing").onchange=chk;
       $$("[data-swap]",M).forEach(function(sl){sl.onchange=function(){db.from("race_brackets").update({wheel_swap:sl.value}).eq("id",sl.getAttribute("data-swap")).then(function(x){rkOk(x,"Wheel swap saved")})}});
       $$("[data-timing]",M).forEach(function(sl){sl.onchange=function(){db.from("race_brackets").update({timing:sl.value}).eq("id",sl.getAttribute("data-timing")).then(function(x){rkOk(x,"Timer setting saved")})}});
       $$("[data-sheet]",M).forEach(function(bt){bt.onclick=function(){var id=bt.getAttribute("data-sheet");FRB.printSheet({brackets:id==="all"?C.brackets:C.brackets.filter(function(b){return b.id===id}),heats:C.heats,racers:racers,city:"Flint Soap Box Derby · Flint, MI",title:"Race Day Heat Record"})}});
       var bc=$("#bkCsv"); if(bc) bc.onclick=function(){FRB.downloadCSV({brackets:C.brackets,heats:C.heats,racers:racers},"flint-soap-box-derby-heats.csv")};
-      $("#bkNext").onclick=function(){var name=nm.value.trim(),m=FRB.check(cars.value,byes.value);if(!name){toast("Name the bracket.");return}if(m){toast(m);return}
-        if(C.brackets.some(function(b){return b.name.toLowerCase()===name.toLowerCase()})){toast("There’s already a bracket with that name.");return}
-        var c=+cars.value,y=+byes.value,half=(c+y)/2;RK.bd={name:name,kind:$("#bk-kind").value,cars:c,byes:y,pairs:[],wheel_swap:$("#bk-swap").value,timing:$("#bk-timing").value,race_date:$("#bk-date").value||null};for(var i=0;i<half;i++)RK.bd.pairs.push(["",i>=half-y?"BYE":""]);RK.lastPick=[];renderRK(true)};
+      var startBd=function(){var name=nm.value.trim();chk();var m=FRB.check(cars.value,byes.value);if(!name){toast("Name the bracket.");return false}if(m){toast(m);return false}
+        if(C.brackets.some(function(b){return b.name.toLowerCase()===name.toLowerCase()})){toast("There’s already a bracket with that name.");return false}
+        var c=+cars.value,y=+byes.value,half=(c+y)/2;RK.bd={name:name,kind:$("#bk-kind").value,cars:c,byes:y,pairs:[],wheel_swap:$("#bk-swap").value,timing:$("#bk-timing").value,race_date:$("#bk-date").value||null};for(var i=0;i<half;i++)RK.bd.pairs.push(["",i>=half-y?"BYE":""]);RK.lastPick=[];return true};
+      $("#bkNext").onclick=function(){if(startBd())renderRK(true)};
+      var fg=$("#bkFakeGo"); if(fg) fg.onclick=function(){if(!startBd())return;fg.disabled=true;rkFakeFill(RK.bd,racers).then(function(){renderRK(true)})};
       $$("[data-delb]",M).forEach(function(b){b.onclick=function(){if(b.textContent!=="Confirm delete"){b.textContent="Confirm delete";return}var id=b.getAttribute("data-delb");delBracket(C,id).then(function(x){rkOk(x,"Bracket deleted")})}});
       $$("[data-edit]",M).forEach(function(b){b.onclick=function(){var br=C.brackets.filter(function(x){return x.id===b.getAttribute("data-edit")})[0],r1=C.heats.filter(function(x){return x.bracket_id===br.id&&x.side==="W"&&x.round===1}).sort(function(a,c){return a.slot-c.slot});
         RK.bd={name:br.name,kind:br.kind,cars:br.car_count,byes:br.bye_count,wheel_swap:br.wheel_swap,timing:br.timing,race_date:br.race_date,pairs:r1.map(function(x){return [x.lane1||"",x.b_bye?"BYE":(x.lane2||"")]}),replace:br.id};RK.lastPick=[];renderRK(true)}});
@@ -11577,7 +11585,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       '<p class="rk-count"><b>Cars placed: '+placed.length+' of '+D.cars+'</b> · <b>Byes: '+nb+' of '+D.byes+'</b>'+(inDiv.length?' · '+inDiv.length+' racers listed in '+esc(D.name):'')+'</p>'+
       '<ol class="rk-pairs">'+D.pairs.map(function(p,i){var slot=function(k){var v=p[k];if(k===1&&v==="BYE")return '<span class="rk-slot bye">BYE</span>';return v?'<span class="rk-slot"><b>'+esc(label(v))+'</b><button class="rk-x" type="button" data-rm="'+i+','+k+'" aria-label="Remove">×</button></span>':'<span class="rk-slot empty'+(nextSpot&&nextSpot[0]===i&&nextSpot[1]===k?' next':'')+'">Lane '+(k+1)+' · open</span>'};
         return '<li><span class="rk-rn">Race '+(i+1)+'</span>'+slot(0)+'<span class="rk-vs">vs</span>'+slot(1)+'<button class="mini" type="button" data-bye="'+i+'">'+(p[1]==="BYE"?"Remove bye":"Make bye")+'</button></li>'}).join("")+'</ol>'+
-      '<div class="row"><button class="rk-go" type="button" id="bkBuild">'+(D.replace?'Rebuild bracket':'Build bracket')+'</button></div><div class="row"><button class="mini" type="button" id="bkFill">Fill the rest in list order</button><button class="mini" type="button" id="bkEmpty">Clear all cars</button><button class="mini" type="button" id="bkCancel">Cancel</button></div></section>';
+      '<div class="row"><button class="rk-go" type="button" id="bkBuild">'+(D.replace?'Rebuild bracket':'Build bracket')+'</button></div><div class="row"><button class="mini" type="button" id="bkFill">Fill the rest in list order</button>'+(window.FR_TEST?'<button class="mini solid" type="button" id="bkFake">Fill open spots with fake racers</button>':'<a class="mini" href="'+rkTestUrl(D.name,D.cars,D.kind,D.timing)+'" target="_blank" rel="noopener">Test this bracket with fake racers ↗</a>')+'<button class="mini" type="button" id="bkEmpty">Clear all cars</button><button class="mini" type="button" id="bkCancel">Cancel</button></div></section>';
     M.innerHTML=h;
     function find(txt){txt=(txt||"").trim().toLowerCase().replace(/^#/,"");if(!txt)return null;
       var m=racers.filter(function(x){return x.car_number&&x.car_number.toLowerCase()===txt});if(m.length>1){var f=m.filter(function(x){return (x.division||"").toLowerCase()===D.name.toLowerCase()});if(f.length)m=f}
@@ -11593,6 +11601,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     $$("[data-bye]",M).forEach(function(b){b.onclick=function(){var p=D.pairs[+b.getAttribute("data-bye")];p[1]=p[1]==="BYE"?"":"BYE";renderRK(true)}});
     $("#bkCancel").onclick=function(){RK.bd=null;renderRK(true)};
     $("#bkEmpty").onclick=function(){if(this.textContent!=="Confirm clear"){this.textContent="Confirm clear";return}D.pairs.forEach(function(p){p[0]="";if(p[1]!=="BYE")p[1]=""});RK.lastPick=[];renderRK(true)};
+    var fk=$("#bkFake"); if(fk) fk.onclick=function(){fk.disabled=true;rkFakeFill(D,racers).then(function(){renderRK(true)})};
     $("#bkFill").onclick=function(){var pool=inDiv.concat(racers.filter(function(x){return inDiv.indexOf(x)<0})).map(function(x){return x.id}).filter(function(id){return placed.indexOf(id)<0}),k=0;
       D.pairs.forEach(function(p){if(!p[0])p[0]=pool[k++]||""});D.pairs.forEach(function(p){if(!p[1])p[1]=pool[k++]||""});renderRK(true)};
     $("#bkBuild").onclick=function(){var ids=[],err="",nb2=0;
@@ -11609,6 +11618,21 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       .then(function(x){if(x.error)throw x.error;RK.bd=null;RK.tab="order";toast("Bracket built. Set the running order next.");renderRK(true)})
       .catch(function(e){toast("Couldn’t build the bracket: "+(e.message||e))})};
   }
+  /* Testing a bracket: the live site sends you to the practice copy (rehearsal.html) with this many fake racers;
+     the practice copy (and the preview) can fill open spots with fake racers right here. Fake racers never reach the real database. */
+  function rkTestUrl(name,cars,kind,timing){return "rehearsal.html?sample=1&div="+encodeURIComponent(name||"Practice")+"&cars="+(+cars||8)+"&kind="+(kind==="single"?"single":"double")+"&timing="+(timing==="elapsed"?"elapsed":"differential")+"#race-control"}
+  var RKFAKE={first:["Maya","Jalen","Ava","Noah","Zoe","Eli","Mia","Leo","Aria","Caleb","Nora","Owen","Lila","Isaiah","Ruby","Miles","Jada","Xavier","Hazel","Isaac","Gianna","Theo","Amir","Brooke","Carter","Dani","Ezra","Faith","Gavin","Harper","Ivy","Jonah","Kira","Logan","Malik","Naomi","Omar","Paige","Quinn","Reese","Sam","Tessa","Uriah","Vera","Wes","Ximena","Yara","Zane"],
+    teams:["Riverbend Hawks","Maple Grove Tigers","Lakeview Lions","Cedar Hill Wolves","Northgate Knights","Brookside Bears","Pine Ridge Panthers","Westwood Wildcats","Sunnyside Stallions","Oak Park Owls","Eastfield Eagles","Harbor Huskies"]};
+  function rkFakeFill(D,racers){if(!window.FR_TEST)return Promise.resolve();
+    var open=0;D.pairs.forEach(function(p){if(!p[0])open++;if(!p[1])open++});if(!open){toast("Every spot is already filled.");return Promise.resolve()}
+    var taken={};racers.forEach(function(x){if(x.car_number)taken[x.car_number]=1});
+    var list=window.FR_FAKE_RACERS?window.FR_FAKE_RACERS(open,D.name,taken):null;
+    if(!list){list=[];var L="ABCDEFGHJKLMNPRSTVW",n=1;for(var i=0;i<open;i++){while(taken[String(n)])n++;taken[String(n)]=1;
+      list.push({display_name:RKFAKE.first[Math.floor(Math.random()*RKFAKE.first.length)]+" "+L.charAt(Math.floor(Math.random()*L.length))+".",team:RKFAKE.teams[i%RKFAKE.teams.length],car_number:String(n),division:D.name,sample:true})}}
+    list.forEach(function(x){x.id=x.id||window.FRB.uid()});
+    return db.from("race_racers").insert(list).then(function(x){if(x&&x.error){toast("Couldn’t add fake racers: "+(x.error.message||x.error));return}
+      var k=0;D.pairs.forEach(function(p){if(!p[0])p[0]=list[k++].id});D.pairs.forEach(function(p){if(!p[1])p[1]=list[k++].id});
+      toast(list.length+" fake racers placed. Press Build bracket.")})}
   function delBracket(C,id){var inB=C.heats.some(function(h){return h.bracket_id===id&&h.id===C.st.current_heat});
     return (inB?db.from("race_state").update({current_heat:null}).eq("id",1):Promise.resolve({})).then(function(){return db.from("race_heats").delete().eq("bracket_id",id)}).then(function(){return db.from("race_brackets").delete().eq("id",id)})}
   /* Running order tab */
