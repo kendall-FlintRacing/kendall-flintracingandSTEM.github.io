@@ -1,0 +1,11 @@
+-- Applied in Supabase on Dec 9, 2026 (migration kiosk_seasonal_workshop_signin). Kept here for reference.
+-- Seasonal Workshop sign-in at the kiosk (#kiosk/seasonal):
+--   public.kiosk_seasonal_signin(p_name, p_email, p_kids, p_adults, p_code, p_event, p_prefs)
+--     name + email + headcount -> workshop_signins (source 'seasonal'). Optional 4-digit member code (members.family_code):
+--     starts a member_hours clock (kind workshop, added_by kiosk). Wrong codes count toward the kiosk's 5-tries lockout.
+--   public.kiosk_seasonal_today()  -> today's open seasonal sign-ins for the "Leaving? Check out" list
+--   public.kiosk_seasonal_checkout(p_id, p_rating, p_note)
+--     closes the sign-in and the member's clock; council members with a calendar event that day get pending
+--     service hours in council_attendance (kind seasonal, verified_by 'Kiosk check-in') for a Co-President or admin to verify.
+-- All three require a workshop staff (or admin) sign-in on the tablet, like the other kiosk functions.
+-- Full function bodies: see Supabase → Database → Functions.

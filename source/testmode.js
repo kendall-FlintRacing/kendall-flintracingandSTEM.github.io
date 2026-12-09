@@ -378,6 +378,22 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         var nb={id:rid(),created_at:new Date().toISOString(),season:ss2,kind:args.p_kind,via:"portal",team_id:args.p_team_id||null,person_id:null,member_id:cs.id,submitted_by:cs.display_name,team_name:args.p_team_name||null,note:args.p_note||null,file_path:args.p_path||null,file_name:args.p_name||null,mime:args.p_mime||null,size:args.p_size||null,status:"new",admin_note:null};
         T.bw_submissions.push(nb);save();return R(nb.id)}
       if(fn==="my_member"){var c1=curM();return R(c1?{id:c1.id,username:c1.username,display_name:c1.display_name,kind:c1.kind,roles:c1.roles,first_year:c1.first_year,family_code:c1.family_code||null}:null)}
+      /* Seasonal Workshop kiosk (Dec 9). Demo member code: 2468 = Ava Johnson (council), or any member's own code */
+      if(fn==="kiosk_seasonal_signin"||fn==="kiosk_seasonal_today"||fn==="kiosk_seasonal_checkout"){var sd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);T.workshop_signins=T.workshop_signins||[];T.member_hours=T.member_hours||[];
+        if(fn==="kiosk_seasonal_signin"){var sn=String(args.p_name||"").trim().replace(/\s+/g," "),se=String(args.p_email||"").trim().toLowerCase(),sc=String(args.p_code||"").trim(),sm=null;
+          if(sn.length<2)return R(null,"Add your name");if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(se))return R(null,"Add your email");
+          if(sc){if(!/^\d{4}$/.test(sc))return R(null,"Your member code is 4 digits");sm=T.members.filter(function(m){return m.status==="approved"&&(m.family_code===sc||(sc==="2468"&&m.username==="avaj"))})[0];if(!sm)return R(null,"That member code didn’t match");
+            if(T.workshop_signins.some(function(w){return w.member_id===sm.id&&w.session_date===sd&&w.source==="seasonal"&&!w.checked_out_at}))return R(null,"You’re already signed in today. Tap Checking out when you leave")}
+          var sid="wss"+Date.now();T.workshop_signins.push({id:sid,created_at:new Date().toISOString(),session_date:sd,event_id:args.p_event||null,team:null,last_name:sn,kids:Math.max(0,Math.min(20,args.p_kids|0)),volunteers:Math.max(0,Math.min(20,args.p_adults|0)),notes:null,member_id:sm?sm.id:null,kid_names:null,source:"seasonal",guest_email:se,guest_phone:null,wants_account:false});
+          if(sm&&!T.member_hours.some(function(h){return h.member_id===sm.id&&!h.ended_at}))T.member_hours.push({id:"h"+Date.now(),member_id:sm.id,kind:"workshop",started_at:new Date(Date.now()-90*6e4).toISOString(),ended_at:null,note:"Seasonal Workshop · kiosk",added_by:"kiosk"});
+          save();return R({ok:true,id:sid,member:!!sm,first:sm?sm.display_name.split(" ")[0]:null,council:!!(sm&&(sm.roles||[]).indexOf("council")>=0),clock:!!sm})}
+        if(fn==="kiosk_seasonal_today")return R(T.workshop_signins.filter(function(w){return w.session_date===sd&&w.source==="seasonal"&&!w.checked_out_at}).map(function(w){var p=w.last_name.split(" ");return{id:w.id,name:p.length>1?p[0]+" "+p[p.length-1][0]+".":w.last_name,kids:w.kids,adults:w.volunteers,member:!!w.member_id}}));
+        var srow=T.workshop_signins.filter(function(w){return w.id===args.p_id&&w.session_date===sd&&w.source==="seasonal"})[0];if(!srow)return R(null,"We couldn’t find today’s sign-in");
+        var hrs=null,svc=false;if(srow.member_id&&!srow.checked_out_at){var oh=T.member_hours.filter(function(h){return h.member_id===srow.member_id&&!h.ended_at})[0];
+          if(oh){oh.ended_at=new Date().toISOString();hrs=Math.round((Date.parse(oh.ended_at)-Date.parse(oh.started_at))/36e3)/100}
+          var smm=T.members.filter(function(m){return m.id===srow.member_id})[0];svc=!!(smm&&(smm.roles||[]).indexOf("council")>=0&&srow.event_id&&hrs>=0.25)}
+        srow.checked_out_at=srow.checked_out_at||new Date().toISOString();if(args.p_rating>=1&&args.p_rating<=5)srow.rating=args.p_rating;if(String(args.p_note||"").trim())srow.review=String(args.p_note).trim().slice(0,600);
+        save();return R({ok:true,hours:hrs,service:svc})}
       if(fn==="kiosk_guest_signin"||fn==="kiosk_guests_today"||fn==="kiosk_checkout"){var td=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
         if(fn==="kiosk_guest_signin"){var gn=String(args.p_name||"").trim().replace(/\s+/g," "),ge=String(args.p_email||"").trim(),gp=String(args.p_phone||"").trim();
           if(gn.length<2)return R(null,"Add your name");if(ge&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ge))return R(null,"That email doesn’t look right");
