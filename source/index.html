@@ -5771,6 +5771,21 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
 #coBox .tw-note{margin:0}#coBox .tw-ed{margin:0}
 #coBox .tw-give{margin-top:8px}
 #coBox .mm-tw{margin-top:18px}#coBox .mm-tw .co-tw{margin:8px 0 0}
+/* Meeting mode full screen (Dec 9): only the meeting, for a TV */
+.co-fs{display:inline-flex;align-items:center;gap:7px;margin-left:auto;min-height:40px;padding:0 14px;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 .86rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.co-fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.co-fs:hover,.co-fs:focus-visible{border-color:#ff3b3b;background:rgba(255,59,59,.16)}
+#coMain>.co-fs{float:right;margin:0 0 10px 12px}
+html.co-present header.site-nav,html.co-present footer.site-foot,html.co-present .crumbs,html.co-present .co-side,html.co-present .co-topbar,html.co-present .co-ph,
+html.co-present .fr-pill,html.co-present .fr-mode,html.co-present .fr-test,html.co-present .co-vbar{display:none!important}
+html.co-present,html.co-present body{background:#070a10}
+html.co-present .co-page .cx2,html.co-present .cx2{grid-template-columns:minmax(0,1fr)!important}
+html.co-present .co-page.rk-page,html.co-present [data-page="council"]{padding-top:0}
+html.co-present [data-page="council"] .rk-wrap{max-width:1500px;padding:clamp(12px,2vw,28px) clamp(14px,3vw,40px)}
+html.co-present #coMain{font-size:1.08rem}
+@media (min-width:1280px){html.co-present #coMain{zoom:1.12}}
+@media (min-width:1600px){html.co-present #coMain{zoom:1.3}}
+html.co-present .co-fs{position:sticky;top:10px;z-index:5;background:#070a10}
 /* Meeting mode: Opening / Closing */
 #coBox .co-stg{display:grid;grid-template-columns:4fr 3fr;gap:14px;margin:0 0 18px}
 #coBox .co-stg small{display:block;margin:0 0 6px;font:italic 800 .78rem/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8fa0b8}
@@ -12599,7 +12614,25 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     return {run:cur?runs.filter(function(r){return r.meeting_id===cur.id})[0]:null,m:cur}}
   function coPrevDate(d){var ms=CO.D.meetings.filter(function(m){return !m.cancelled_at&&m.meeting_date<d}).sort(function(a,b){return a.meeting_date<b.meeting_date?1:-1});return ms[0]?ms[0].meeting_date:coAddDays(d,-14)}
   function coRunSave(run,patch){var r=Object.assign({},patch);if(patch.data)r.data=Object.assign({},run.data||{},patch.data);return db.from("council_meeting_runs").update(r).eq("id",run.id)}
-  function coMeeting(M){coMeeting0(M);if($("#coTW",M))coBindTW(M);var cur=coRunNow(),box=coMtgBox(cur.run),live=$(".co-steps,.co-slide,#coMSub",M)&&cur.run&&(cur.run.status||"draft")!=="submitted"&&cur.run.status!=="approved";
+  /* ----- Meeting mode full screen (Dec 9): for showing the meeting on a TV. Only the meeting shows (no site menu, council menu,
+     browser bars or other tabs); the browser's own full screen is used where it's allowed, and the page-only view everywhere else
+     (iPhone). Esc, the Exit button or leaving Meeting mode turns it off. Auto-refresh redraws keep it on. ----- */
+  function coFsOn(){return document.documentElement.classList.contains("co-present")}
+  function coFsSet(on){var H=document.documentElement,el=H;H.classList.toggle("co-present",!!on);
+    try{if(on&&!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen({navigationUI:"hide"}).catch(function(){});
+      else if(on&&!document.webkitFullscreenElement&&el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+      else if(!on&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+      else if(!on&&document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen()}catch(e){}
+    var b=$("#coFsBtn");if(b)coFsLabel(b);if(on)window.scrollTo(0,0)}
+  function coFsLabel(b){var on=coFsOn();b.setAttribute("aria-pressed",String(on));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+'"/></svg><span>'+(on?'Exit full screen':'Full screen')+'</span>'}
+  function coFsBtn(M){var b=document.createElement("button");b.type="button";b.id="coFsBtn";b.className="co-fs";b.title="Show only the meeting, for a TV or projector";coFsLabel(b);
+    b.onclick=function(){coFsSet(!coFsOn())};var tabs=$(".co-mtabs",M);if(tabs)tabs.appendChild(b);else M.insertBefore(b,M.firstChild)}
+  if(!window.__coFs){window.__coFs=1;
+    ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,function(){if(!(document.fullscreenElement||document.webkitFullscreenElement)&&coFsOn())coFsSet(false)})});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&coFsOn()&&!document.querySelector("dialog[open]"))coFsSet(false)});
+    window.addEventListener("hashchange",function(){if(coFsOn()&&location.hash.split("?")[0]!=="#council/meeting")coFsSet(false)})}
+  function coMeeting(M){coMeeting1(M);coFsBtn(M)}
+  function coMeeting1(M){coMeeting0(M);if($("#coTW",M))coBindTW(M);var cur=coRunNow(),box=coMtgBox(cur.run),live=$(".co-steps,.co-slide,#coMSub",M)&&cur.run&&(cur.run.status||"draft")!=="submitted"&&cur.run.status!=="approved";
     if(live)M.insertAdjacentHTML("beforeend",box);else{var w=$(".co-alert",M);if(w&&/Slideshows waiting/.test(w.textContent))w.insertAdjacentHTML("afterend",box);else M.insertAdjacentHTML("afterbegin",box)}
     coBindRsvp($("#coMtgs",M));coBindMF(M,cur.run);
     var wm=!CO.revId&&coWelMtg();if(!wm)return;
