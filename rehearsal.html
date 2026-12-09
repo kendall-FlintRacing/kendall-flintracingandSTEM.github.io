@@ -4852,6 +4852,16 @@ body.spx-prices-on .spx-noprice{display:none}
 .adm-back p{font-size:.95rem;line-height:1.45}
 .adm-back b{color:#fff}
 .adm-back .cs-go{justify-self:start;min-height:46px;font-size:1rem}
+/* Sign-in page cards (Dec 9): signed-in panel, "not set up" note, Sign out of portal */
+.pass-go{display:grid;gap:8px}
+.pass-go .cs-go{min-height:48px}
+.pass-on .pass-pv{justify-self:start;color:#c9cbd0}
+.pass-out{justify-self:start;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff;font:800 .95rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.pass-out:hover,.pass-out:focus-visible{background:var(--n,#e8222b);border-color:var(--n,#e8222b);color:#0b0b0e}
+.pass-nope{display:grid;gap:10px;background:#16171c;border:1px solid color-mix(in srgb,var(--n,#e8222b) 55%,#333);border-radius:12px;padding:14px 16px;margin-bottom:12px;color:#c9cbd0}
+.pass-nope p{font-size:.95rem;line-height:1.45}
+.pass-nope b{color:#fff}
+.pass-nope a{color:var(--n,#e8222b);font-weight:700}
 .news-more{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:10px}
 .news-more a{font-weight:800;color:var(--red-deep)}
 .news-more small{color:#6b6e75}
@@ -4890,7 +4900,7 @@ html.fr-gated #frGate{display:grid;place-items:center;min-height:100vh;min-heigh
 .gate-co-reg small{color:#9aa0ab;font-weight:400}
 .gco-back{background:none;border:0;padding:0;color:#ff6b6b;font:600 .92rem/1.4 var(--body);text-decoration:underline;cursor:pointer;justify-self:start}
 #frGateBar{display:none}
-html.fr-gate-co header.site-nav,html.fr-gate-co footer.site-foot,html.fr-gate-co .fr-pill,html.fr-gate-co .fr-mode,html.fr-gate-co main>.page:not([data-page="council"]),html.fr-gate-co .co-page .crumbs,html.fr-gate-co #coBox a[href="#my-dashboard"]{display:none!important}
+html.fr-gate-co header.site-nav,html.fr-gate-co footer.site-foot,html.fr-gate-co .fr-pill,html.fr-gate-co .fr-mode,html.fr-gate-co main>.page:not([data-page="council"]):not([data-page="access"]),html.fr-gate-co .co-page .crumbs,html.fr-gate-co #coBox a[href="#my-dashboard"]{display:none!important}
 html.fr-gate-co #frGateBar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#07080b;color:#c9ccd3;border-bottom:1px solid #1f232c;padding:10px clamp(14px,4vw,32px);font:600 .88rem/1.35 var(--body)}
 #frGateBar b{color:#fff;font-weight:800;letter-spacing:.04em}
 #frGateBar span{flex:1 1 260px}
@@ -7072,15 +7082,15 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
         <div class="gx-legend" aria-hidden="true"><span><i>◀ ▶</i> Pick your pass</span><span class="gx-below">Then sign in below <i>▼</i></span><span class="gx-beside">Then sign in on the right <i>▶</i></span></div>
       </div>
       <div class="cs-info">
-        <article class="cs-card" data-card="0" aria-label="Family Pass">
-          <h2>Family Pass</h2>
-          <p class="cs-desc">For registered families. See workshop dates, times and places, this month’s bulletin and your family’s racing stats.</p>
+        <article class="cs-card" data-card="0" aria-label="Family Garage">
+          <h2>Family Garage</h2>
+          <p class="cs-desc">For families and everyday participants. See the schedule, workshop dates, times and places, event details and this month’s bulletin.</p>
           <div class="mem-in" data-mem="fam" data-kind="family"></div>
         </article>
-        <article class="cs-card" data-card="1" aria-label="Crew Pass" hidden>
-          <h2>Crew Pass</h2>
-          <p class="cs-desc">For volunteers, workshop crew, teachers, photographers and race-day crew. Your dashboard opens the tools your role uses and keeps track of your hours.</p>
-          <div class="mem-in" data-mem="crew" data-kind="crew"></div>
+        <article class="cs-card" data-card="1" aria-label="Race Day Controls" hidden>
+          <h2>Race Day Controls</h2>
+          <p class="cs-desc">For race-day volunteers and track management. Sign in to open the race-day job an admin approved you for: race control, track operations or the volunteer lists.</p>
+          <div class="mem-in" data-mem="race" data-kind="crew"></div>
           <p class="cs-fine">Only want one race-day shift? <a href="#race-volunteer">Sign up to volunteer</a>. No profile needed.</p>
         </article>
         <article class="cs-card" data-card="2" aria-label="Leadership Council" hidden>
@@ -7089,9 +7099,9 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
           <div class="mem-in" data-mem="council" data-kind="crew"></div>
           <p class="cs-fine">Not on the council yet? <a href="#leadership-council">Learn about the council</a>.</p>
         </article>
-        <article class="cs-card" data-card="3" aria-label="Staff Garage" hidden>
-          <h2>Staff Garage</h2>
-          <p class="cs-desc">For Flint Racing staff: admins, teachers, photographers and race-day leads. Sign in once and you go straight to the portal you’re approved for.</p>
+        <article class="cs-card" data-card="3" aria-label="Admin Garage" hidden>
+          <h2>Admin Garage</h2>
+          <p class="cs-desc">For Flint Racing admins and teachers. What opens depends on your account: admins get the Admin dashboard, teachers get the Teacher portal.</p>
           <div class="mem-in staff-in" id="accAuth"></div>
         </article>
       </div>
@@ -7532,7 +7542,7 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   var $=function(s){return document.querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   /* ---- Pages not yet rebuilt: name shown on the placeholder ---- */
-  var NAMES={"garage":"Flint Racing Garage","kiosk":"Workshop kiosk","calendar":"Calendar","cronin-derby-downs":"Cronin Derby Downs","plan-event":"Plan an Event","race-watch":"Live Race","race-control":"Race control","race-volunteer":"Volunteer on race day","volunteers":"Race-day volunteers","workshop-signin":"Workshop sign-in","photographer":"Photographer","teacher":"Teacher planning","council":"Leadership Council","team":"Staff Garage","printables":"Flyers & Forms","my-dashboard":"My dashboard","new-profile":"Register","resources":"Programs & Resources","rules":"Rules & Guidelines","parent-resources":"Parent Resources","forms":"Registration & Forms","stem-camps":"STEM Camps","fun-runs":"Summer Fun Runs","leadership-council":"Student Leadership Program","crew":"Crew pass","track-manager":"Track operations","access":"Sign in","donate":"Donate","program-signin":"Program Dashboard","building-workshops":"Building & Workshops","racing":"Track & Racing","derby-racing":"About Derby Racing","track-schedule":"Track Schedule","racing-get-involved":"How to Get Involved","race-registration":"Race Registration","workshop-registration":"Building Workshop Registration","rally-registration":"Rally Registration","steam-and-beyond":"STEM Programs","seasonal-workshops":"Seasonal Workshops","leadership":"Student Volunteers","serve":"Community Volunteers","support":"Sponsors & Partners","annual-sponsors":"Annual Sponsors","race-day-sponsors":"Race Day Sponsors","building-the-future":"Building the Future","track-development":"Track Development","program-facility-development":"Program & Facility Development","park-community-development":"Park & Community Development","join-our-team":"Join Our Team","about":"About","participate":"Get Involved","background-check":"Background Checks","news-page":"News & Stories","privacy":"Privacy","contact":"Contact","admin":"Admin"};
+  var NAMES={"garage":"Flint Racing Garage","kiosk":"Workshop kiosk","calendar":"Calendar","cronin-derby-downs":"Cronin Derby Downs","plan-event":"Plan an Event","race-watch":"Live Race","race-control":"Race control","race-volunteer":"Volunteer on race day","volunteers":"Race-day volunteers","workshop-signin":"Workshop sign-in","photographer":"Photographer","teacher":"Teacher planning","council":"Leadership Council","team":"Admin Garage","printables":"Flyers & Forms","my-dashboard":"My dashboard","new-profile":"Register","resources":"Programs & Resources","rules":"Rules & Guidelines","parent-resources":"Parent Resources","forms":"Registration & Forms","stem-camps":"STEM Camps","fun-runs":"Summer Fun Runs","leadership-council":"Student Leadership Program","crew":"Crew pass","track-manager":"Track operations","access":"Sign in","donate":"Donate","program-signin":"Program Dashboard","building-workshops":"Building & Workshops","racing":"Track & Racing","derby-racing":"About Derby Racing","track-schedule":"Track Schedule","racing-get-involved":"How to Get Involved","race-registration":"Race Registration","workshop-registration":"Building Workshop Registration","rally-registration":"Rally Registration","steam-and-beyond":"STEM Programs","seasonal-workshops":"Seasonal Workshops","leadership":"Student Volunteers","serve":"Community Volunteers","support":"Sponsors & Partners","annual-sponsors":"Annual Sponsors","race-day-sponsors":"Race Day Sponsors","building-the-future":"Building the Future","track-development":"Track Development","program-facility-development":"Program & Facility Development","park-community-development":"Park & Community Development","join-our-team":"Join Our Team","about":"About","participate":"Get Involved","background-check":"Background Checks","news-page":"News & Stories","privacy":"Privacy","contact":"Contact","admin":"Admin"};
   var HOME_ANCHORS={"home":1,"story":1,"programs":1,"about-mission":1,"get-involved":1,"spirit":1};
 
   function megaOpen(item,on){var b=item.querySelector(".nv-top"),m=item.querySelector(".nv-mega");if(on&&m.hidden)item.__at=Date.now();b.setAttribute("aria-expanded",String(on));m.hidden=!on}
@@ -8326,9 +8336,9 @@ main .topic,main .cal-filters input,main .cal-filters select,main .q-card input,
   (function(){var root=document.getElementById("carSelect");if(!root)return;
     var CARS=[
       {paint:"#c0141b",trim:"#ffffff",helmet:"#f5b82e",num:"8",label:"Family",neon:"#ffffff",key:"Email + 4-digit code",stats:[["Young racers reached","kids"],["Years racing (since 2019)","years"],["Cars in the build","cars"]]},
-      {paint:"#f2b01e",trim:"#111113",helmet:"#d2141c",num:"12",label:"Crew",neon:"#ffc233",key:"Email + 4-digit code",stats:[["Volunteers this year","volunteers_this_year"],["Meals served","meals"],["Participants served","participants"]]},
+      {paint:"#f2b01e",trim:"#111113",helmet:"#d2141c",num:"12",label:"Race Day",neon:"#ffc233",key:"Email + 4-digit code",stats:[["Volunteers this year","volunteers_this_year"],["Meals served","meals"],["Participants served","participants"]]},
       {paint:"#1f4fd1",trim:"#f5b82e",helmet:"#f4f4f4",num:"16",label:"Council",neon:"#7fb2ff",key:"Email + 4-digit code",stats:[["Council members","council_members"],["Projects underway","council_projects"],["Days to race day","countdown"]]},
-      {paint:"#16171c",trim:"#d2141c",helmet:"#d2141c",num:"6",label:"Staff",neon:"#d2141c",key:"Username or admin email",stats:[["Events this season","events"],["Paths to participate","paths"],["Historic home track","track"]]}];
+      {paint:"#16171c",trim:"#d2141c",helmet:"#d2141c",num:"6",label:"Admin",neon:"#d2141c",key:"Admin email + password · Teachers: email + code",stats:[["Events this season","events"],["Paths to participate","paths"],["Historic home track","track"]]}];
     var LIVE={};
     function impact(i){var el=document.querySelectorAll(".impact .stat strong")[i];return el?el.textContent.trim():""}
     function gxStat(k){var t=new Date();t.setHours(0,0,0,0);var iso=t.toISOString().slice(0,10),up=EVENTS.filter(function(e){return (e.e||e.d)>=iso});
@@ -10412,7 +10422,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         var mt=T.bw_teams.filter(function(t){return t.season===ss&&(t.member_id===cb.id||T.bw_people.some(function(p){return p.team_id===t.id&&p.member_id===cb.id}))});
         return R({member:cb.id,season:ss,teams:mt.map(function(t){return {id:t.id,name:t.name,school:t.school,car_number:t.car_number,status:t.status}}),
           submissions:T.bw_submissions.filter(function(x){return x.member_id===cb.id}).sort(function(a,b){return a.created_at<b.created_at?1:-1}).slice(0,25).map(function(x){var t=T.bw_teams.filter(function(y){return y.id===x.team_id})[0];return {id:x.id,created_at:x.created_at,kind:x.kind,team_name:t?t.name:x.team_name,file_name:x.file_name,note:x.note,status:x.status,admin_note:x.admin_note}})})}
-      if(fn==="bw_submit"){var cs=curM();if(!cs)return R(null,"Sign in with your Family or Crew Pass first.");T.bw_submissions=T.bw_submissions||[];var ss2=(new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear());
+      if(fn==="bw_submit"){var cs=curM();if(!cs)return R(null,"Sign in on the Family Garage first.");T.bw_submissions=T.bw_submissions||[];var ss2=(new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear());
         if(args.p_kind!=="request"&&args.p_kind!=="spiritwear"&&args.p_kind!=="team"&&!args.p_path)return R(null,"Attach the file for this form.");
         var nb={id:rid(),created_at:new Date().toISOString(),season:ss2,kind:args.p_kind,via:"portal",team_id:args.p_team_id||null,person_id:null,member_id:cs.id,submitted_by:cs.display_name,team_name:args.p_team_name||null,note:args.p_note||null,file_path:args.p_path||null,file_name:args.p_name||null,mime:args.p_mime||null,size:args.p_size||null,status:"new",admin_note:null};
         T.bw_submissions.push(nb);save();return R(nb.id)}
@@ -10864,7 +10874,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   var USER=null, IS_ADMIN=false, IS_CTRL=false, IS_TRACK=false;
   /* Admin modes. ADMIN_REAL = this account is an admin. On portal pages an admin is either in
      "member" (Participant view: their own profile, exactly what users see) or "admin" (Admin tools).
-     Signing in on a portal's own form picks Participant view; Staff Garage and Admin pick Admin tools. */
+     Signing in on a portal's own form picks Participant view; Admin Garage and Admin pick Admin tools. */
   var ADMIN_REAL=false, MODE="admin", PENDING_MODE=null, MODE_BUSY=false, MODE_TRIED="";
   try{MODE=localStorage.getItem("fr-admin-mode")==="member"?"member":"admin"}catch(e){}
   var PORTAL_PAGES={council:1,teacher:1,photographer:1,"workshop-signin":1,kiosk:1,"race-control":1,"track-manager":1,volunteers:1,"my-dashboard":1,"program-signin":1};
@@ -10916,9 +10926,9 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     try{localStorage.setItem("fr-gate",on?"on":"off");if(ADMIN_REAL)localStorage.setItem("fr-gate-adm","1");else localStorage.removeItem("fr-gate-adm");if(gateCouncil())localStorage.setItem("fr-gate-cou","1");else localStorage.removeItem("fr-gate-cou")}catch(e){}
     H.classList.remove("fr-gate-wait");H.classList.toggle("fr-gated",!open&&!co);H.classList.toggle("fr-gate-co",co);
     if(on&&!mt){mt=document.createElement("meta");mt.name="robots";mt.content="noindex";mt.setAttribute("data-gate","1");document.head.appendChild(mt)}else if(!on&&mt)mt.remove();
-    if(co){var ob=$("#frGateOut");if(ob)ob.onclick=signOut;if(hashBase()!=="council")location.replace(location.pathname+location.search+"#council");return}
+    if(co){var ob=$("#frGateOut");if(ob)ob.onclick=signOut;if(hashBase()!=="council"&&hashBase()!=="access")location.replace(location.pathname+location.search+"#council");return}
     if(!open)drawGate()}
-  /* Council box on the notice: sign in (same email + 4-digit code as the Crew Pass) or register for the council (an admin still approves it). */
+  /* Council box on the notice: sign in (same email + 4-digit code as every other card) or register for the council (an admin still approves it). */
   var GCO={view:"in",done:null};
   /* ---------- Student Leadership Program application (one form: closed-site notice and #new-profile/council) ---------- */
   function coAppHTML(px,cls){var f=cls||"mem-f",o=function(id,lab,inner){return '<label class="'+f+'" for="'+px+'-'+id+'">'+lab+inner+'</label>'};
@@ -10980,10 +10990,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     return db.from("site_content").upsert({key:"data|gate",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){if(x.error){toast("Couldn’t change it: "+x.error.message);return false}
       CONTENT["data|gate"]={key:"data|gate",kind:"text",value:val};applyGate();updatePill();toast(on?"The site is now closed to the public. Admins still see everything.":"The site is open to the public again.");return true})}
   /* Signed-in admins always see a way back to the Admin dashboard (every page, both viewing modes); "Edit this page" sits beside it in Admin tools. */
-  /* Header: dashboard icon goes to the right place; Sign In becomes Sign Out when someone is signed in */
-  function updateAuthNav(){var a=$("#nvAuth"),d=$("#nvDash");if(!a)return;var on=!!((USER&&!USER.is_anonymous)||ME);
-    a.classList.toggle("on",on);a.lastChild.textContent=on?"Sign Out":"Sign In";a.setAttribute("href",on?"#":"#access");a.title=on?"Sign out":"Sign in";
-    a.onclick=on?function(e){e.preventDefault();signOut()}:null;
+  /* Header: dashboard icon goes to the right place. Sign In always opens the sign-in page (Dec 9: it never turns into Sign Out;
+     signing out happens on the sign-in page with "Sign out of portal"). */
+  function updateAuthNav(){var a=$("#nvAuth"),d=$("#nvDash");if(!a)return;
+    a.classList.remove("on");a.lastChild.textContent="Sign In";a.setAttribute("href","#access");a.title="Sign in";a.onclick=null;
     if(d)d.setAttribute("href",(IS_ADMIN||ADMIN_REAL||ME)?"#my-dashboard":"#program-signin")}
   function updatePill(){var p=$(".fr-pill");applyGate();updateAuthNav();
     if(ADMIN_REAL&&!EDITING&&location.hash!=="#admin"){if(!p){p=document.createElement("div");p.className="fr-pill";p.setAttribute("role","group");p.setAttribute("aria-label","Admin shortcuts");
@@ -11598,17 +11608,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function canSpace(k){if(IS_ADMIN)return true;if(k==="controller")return IS_CTRL;if(k==="track")return IS_TRACK;if(k==="volunteers")return IS_CTRL||IS_TRACK||IS_VOLS;return !!STAFF[k]}
   var STAFFUI=null;
   function renderAccess(){var box=$("#accAuth");if(!box||!window.FR_DB)return;
-    if(RECOVERY||STAFFUI){if(!box.querySelector("#accAuthBody")){AUTHUI.acc={mode:RECOVERY?"reset":STAFFUI,email:""};
-        box.innerHTML='<div class="staff-auth">'+signInHTML("acc").replace("Admin sign in",RECOVERY?"Choose a new password":STAFFUI==="up"?"New admin account":"Admin password reset")+'<button type="button" class="mem-lnk" id="staffBack">← Back to staff sign in</button></div>';
-        bindSignIn("acc");$("#staffBack").onclick=function(){STAFFUI=null;RECOVERY=false;AUTH_NOTE="";box.innerHTML="";renderAccess()}}return}
-    if(USER&&!USER.is_anonymous){var name=(USER.user_metadata&&USER.user_metadata.full_name)||USER.email;
-      box.innerHTML='<div class="mem mem-on mem-dark"><p class="mem-k">Signed in'+(IS_ADMIN?' · Admin':'')+'</p><h2 class="mem-h">'+esc(name)+'</h2><p>'+esc(USER.email||"")+'</p>'+(AUTH_NOTE?'<p class="auth-note">'+esc(AUTH_NOTE)+'</p>':'')+
-        (IS_ADMIN?'<a class="cs-go" href="#admin">← Admin dashboard</a><p class="mem-sub">Admin includes race control, track operations and every other portal.</p>':'<p class="mem-sub">This account isn’t an admin yet. Another admin can turn it on in Admin → Admins, then sign in again.</p>')+
-        '<button class="mem-out" type="button">Sign out</button></div>';$(".mem-out",box).onclick=signOut;return}
-    if(ME){box.innerHTML=memOnHTML("mistaff",true);$(".mem-out",box).onclick=signOut;return}
-    if(box.querySelector("#staffMem"))return;
-    box.innerHTML=memHTML("staff",{dark:true,staff:true,go:"Start engine",kicker:"Staff Garage sign in",sub:"Admins: use your email. Staff: use your username."});bindMem("staff");
-    $$("[data-staffui]",box).forEach(function(x){x.onclick=function(){STAFFUI=x.getAttribute("data-staffui");box.innerHTML="";renderAccess()}});
+    if(RECOVERY||STAFFUI){box.removeAttribute("data-sig");if(!box.querySelector("#accAuthBody")){AUTHUI.acc={mode:RECOVERY?"reset":STAFFUI,email:""};
+        box.innerHTML='<div class="staff-auth">'+signInHTML("acc").replace("Admin sign in",RECOVERY?"Choose a new password":STAFFUI==="up"?"New admin account":"Admin password reset")+'<button type="button" class="mem-lnk" id="staffBack">← Back to Admin Garage sign in</button></div>';
+        bindSignIn("acc");$("#staffBack").onclick=function(){STAFFUI=null;RECOVERY=false;AUTH_NOTE="";box.innerHTML="";box.removeAttribute("data-sig");renderAccess()}}return}
+    passBox(box,"staff");
   }
   /* Links from emails: confirmation, password reset or an expired link */
   function handleAuthLink(){var flag=AUTH_Q.get("auth"),hp=new URLSearchParams(AUTH_HASH.replace(/^#/,"")),err=hp.get("error_description");
@@ -11931,7 +11934,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
             (have.length?'<ul class="rt-list">'+have.map(function(m){return '<li><span><b>'+esc(m.display_name)+'</b> <small>@'+esc(m.username)+'</small></span><button class="mini red" type="button" data-rm="'+m.id+'" data-role="'+role+'">Remove</button></li>'}).join("")+'</ul>':'')+
             (c?'<ul class="rt-list"><li><span><b>'+esc(c.email)+'</b> <small>older email assignment</small></span><button class="mini red" type="button" data-clear="'+role+'">Remove</button></li></ul>':'')+
             (rest.length?'<div class="team-add"><label class="sr" for="rt-'+role+'">Give this role to</label><select id="rt-'+role+'"><option value="">Give this role to…</option>'+rest.map(function(m){return '<option value="'+m.id+'">'+esc(m.display_name)+' (@'+esc(m.username)+')</option>'}).join("")+'</select><button class="mini solid" type="button" data-add="'+role+'">Add</button></div>':'<p class="rk-fine">Everyone approved already has this role, or no one is approved yet.</p>')+'</div>'};
-        body='<p style="color:#4a4d55;max-width:72ch">Pick people from your approved members. They sign in on the Staff Garage card with their email and 4-digit code and land on their screen. Admins can always use both screens. <button class="mini" type="button" id="rtMem">Open Members</button></p>'+
+        body='<p style="color:#4a4d55;max-width:72ch">Pick people from your approved members. They sign in on the Race Day Controls card with their email and 4-digit code and land on their screen. Admins can always use both screens. <button class="mini" type="button" id="rtMem">Open Members</button></p>'+
           card("controller","Race controller","build the brackets on race morning (bingo draw and byes), set the running order, go live, run the starting lights, enter run times, post and fix results, and post announcements.","edit racers, sponsors, ads or the website, or approve shout-outs.")+
           card("track","Track operations","approve or hide shout-outs, spotlight one, run intermissions, feature sponsor ads, set “brought to you by” sponsors for heats, send hype moments and fun facts.","change brackets, heats, times or results, or edit the website.")+
           card("volunteers","Race-day volunteer lists","see and sort volunteer sign-ups, place people on the event or track list, make crew links and check people in.","run the race or edit the website.");
@@ -12614,7 +12617,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
 
   /* ---------- Crew link (#crew/<token>) ---------- */
   function renderCrew(){var box=$("#crewBox"),tok=(location.hash.split("/")[1]||"").trim();if(!box)return;
-    if(!tok){box.innerHTML='<div class="crew-pass"><h1>Crew pass</h1><p>Open the crew link from your email to see your race-day role.</p><p>No link yet? Sign up to help, or sign in with your Crew Pass.</p><div class="cta-row" style="justify-content:center"><a class="btn deep" href="#race-volunteer">Volunteer on race day</a><a class="btn outline-red" href="#access">Sign in</a></div></div>';return}
+    if(!tok){box.innerHTML='<div class="crew-pass"><h1>Crew pass</h1><p>Open the crew link from your email to see your race-day role.</p><p>No link yet? Sign up to help, or sign in under Race Day Controls.</p><div class="cta-row" style="justify-content:center"><a class="btn deep" href="#race-volunteer">Volunteer on race day</a><a class="btn outline-red" href="#access">Sign in</a></div></div>';return}
     var sample=tok==="sample"&&IS_ADMIN;
     (sample?Promise.resolve({data:{first_name:"Marcus",role:"Check-in table",area:"event",shift:"Morning",assignment:"Welcome tent at 7:45 AM. Hand out wristbands and programs.",checked_in_at:null}}):db.rpc("crew_view",{p_token:tok})).then(function(r){var c=r.data;
       if(r.error||!c){box.innerHTML='<div class="crew-pass"><h1>Link not found</h1><p>This crew link isn’t active. Check the newest email from Flint Racing, or email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>';return}
@@ -14990,7 +14993,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       '<label class="mem-keep"><input type="checkbox" id="'+px+'-k"><span>Keep me signed in on this device<small>Leave this off on shared tablets and phones.</small></span></label>'+
       '<button class="cs-go mem-go" type="submit">'+esc(o.go||"Start engine")+'</button><p class="t-msg mem-msg" role="status"></p>'+
       '<p class="mem-links"><a href="mailto:info@flintsoapbox.org?subject=Forgot%20my%20Flint%20Racing%20code">Forgot your code?</a>'+(o.staff?'<span>·</span><button type="button" class="mem-lnk" data-staffui="forgot">Admin password reset</button>':'')+'</p>'+
-      (o.staff?'<div class="mem-new"><span>New here?</span><span><a href="#new-profile" data-regkind="crew">Register as staff →</a> <button type="button" class="mem-lnk" data-staffui="up">New admin account</button></span></div>':
+      (o.staff?'<div class="mem-new"><span>New here?</span><span><a href="#new-profile" data-regkind="crew">Teachers: register →</a> <button type="button" class="mem-lnk" data-staffui="up">New admin account</button></span></div>':
       '<div class="mem-new"><span>First time here?</span><a href="#new-profile" data-regkind="'+(o.kind||"")+'">Register once →</a></div>')+'</form>'}
   function memOnHTML(px,dark){var r=(ME.roles||[]).map(function(k){return MROLES[k]?MROLES[k][0]:k});
     return '<div class="mem mem-on'+(dark?' mem-dark':'')+'"><p class="mem-k">Signed in</p><h2 class="mem-h">'+esc(ME.display_name)+'</h2><p>@'+esc(ME.username)+(r.length?' · '+esc(r.join(", ")):'')+'</p>'+
@@ -15031,7 +15034,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       tryAdmin.then(function(r){if(!r)return false;
           return db.auth.getSession().then(function(s){return setUser(s.data&&s.data.session?s.data.session.user:null)}).then(function(){if(!ADMIN_REAL)return false;
             b.disabled=false;m.textContent="";
-            /* Staff Garage = Admin tools. Every other sign-in form = that portal, as a participant */
+            /* Admin Garage = Admin tools. Every other sign-in form = that portal, as a participant */
             if(px==="staff"){switchMode("admin");toast("Welcome back!");location.hash="#admin";return true}
             setMode("member");applyMode();MODE_BUSY=true;
             return db.rpc("admin_member_session",{p_keep:!!k}).then(function(){MODE_BUSY=false;return setUser(USER)}).then(function(){toast("Welcome back! Participant view");if(after)after();else location.hash=landing()[0];return true})})})
@@ -15041,14 +15044,65 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
           d.locked?"Too many wrong tries. Wait "+(d.mins>90?Math.round(d.mins/60)+" hours":(d.mins||15)+" minutes")+", then try again, or email info@flintsoapbox.org for help.":"That email and code don’t match. Check them and try again.";pw.value="";pw.focus();return}
         m.textContent="";toast("Welcome, "+firstName(d.display_name)+"!");if(after)after();else location.hash=landing()[0]})})
       .catch(function(err){b.disabled=false;m.textContent=err.message||"Couldn’t sign in. Try again."})}}
-  function renderMemCards(){$$("a.util.dash").forEach(function(a){a.setAttribute("href",ME?"#my-dashboard":"#program-signin")});$$(".mem-in[data-mem]").forEach(function(box){var px="mi"+box.getAttribute("data-mem");
-    if(ME){box.innerHTML=memOnHTML(px,true);$(".mem-out",box).onclick=signOut;admBack(box);return}
-    if(box.querySelector("form.mem")){admBack(box);return}
-    box.innerHTML=memHTML(px,{dark:true,kind:box.getAttribute("data-kind"),kicker:(box.getAttribute("data-mem")==="council"?"Leadership Council":box.getAttribute("data-kind")==="family"?"Family Pass":"Crew Pass")+" sign in",sub:box.getAttribute("data-mem")==="council"?"Use the same email and 4-digit code as your Crew Pass. Admins: your email and password open the council too.":"One email and 4-digit code work on both the Family and Crew Pass."});
-    bindMem(px,box.getAttribute("data-mem")==="council"?function(){location.hash=hasRole("council")||ADMIN_REAL?"#council":landing()[0]}:undefined);admBack(box)})}
-  function admBack(box){var el=$(".adm-back",box),want=ADMIN_REAL&&USER&&!USER.is_anonymous;
-    if(!want){if(el)el.remove();return}
-    if(!el){el=document.createElement("div");el.className="adm-back";el.innerHTML='<p><b>You’re already signed in as an admin.</b> '+(ME?"You’re looking at this pass in Participant view.":"Sign in below only to see this pass the way a participant does.")+'</p><a class="cs-go" href="#admin">← Admin dashboard</a>';box.insertBefore(el,box.firstChild)}}
+  function renderMemCards(){$$("a.util.dash").forEach(function(a){a.setAttribute("href",ME?"#my-dashboard":"#program-signin")});
+    $$(".mem-in[data-mem]").forEach(function(box){passBox(box,box.getAttribute("data-mem"))})}
+  /* ---------- Sign-in page cards (Dec 9) ----------
+     Family Garage (fam), Race Day Controls (race), Leadership Council (council), Admin Garage (staff).
+     The page works whether or not someone is signed in. Each card shows one of three things:
+       - not signed in: the sign-in form ("Sign into portal");
+       - signed in with access to this card: the buttons that open it, plus "Sign out of portal";
+       - signed in without access (e.g. a council student who isn't on race day yet): a note, "Sign out of portal",
+         and the form, so they can sign in with an account that has it.
+     Race Day Controls = the controller / track / volunteers roles an admin gives in Admin → Race day (or Members).
+     Admin Garage = admins (email + password → Admin) and teachers (email + 4-digit code → Teacher portal). */
+  var PASSES={fam:{name:"Family Garage",px:"mifam"},race:{name:"Race Day Controls",px:"mirace"},council:{name:"Leadership Council",px:"micouncil"},staff:{name:"Admin Garage",px:"staff"}};
+  function passLinks(k){var L=[];
+    if(k==="fam"){if(ME||ADMIN_REAL)L.push(["#my-dashboard","Open my dashboard"])}
+    else if(k==="race"){if(ADMIN_REAL||IS_CTRL)L.push(["#race-control","Open race control"]);if(ADMIN_REAL||IS_TRACK)L.push(["#track-manager","Open track operations"]);
+      if(ADMIN_REAL||IS_CTRL||IS_TRACK||IS_VOLS)L.push(["#volunteers","Open race-day volunteer lists"])}
+    else if(k==="council"){if(ADMIN_REAL||hasRole("council"))L.push(["#council","Open the council portal"])}
+    else if(k==="staff"){if(ADMIN_REAL)L.push(["#admin","Open the Admin dashboard"]);
+      else{if(hasRole("teacher"))L.push(["#teacher","Open the Teacher portal"]);if(hasRole("workshop"))L.push(["#workshop-signin","Open workshop sign-in"]);if(hasRole("photographer"))L.push(["#photographer","Open the photographer portal"])}}
+    return L}
+  function passWho(){if(ME)return {name:ME.display_name,sub:"@"+ME.username};var n=(USER.user_metadata&&USER.user_metadata.full_name)||USER.email||"";return {name:n,sub:ADMIN_REAL?(USER.email||"")+" · Admin":USER.email||""}}
+  var PASS_NOPE={race:"Race-day controls aren’t turned on for this account. An admin chooses who gets them in Admin → Race day.",
+    council:"This account isn’t on the Student Leadership Council. <a href=\"#leadership-council\">Learn about the council</a>.",
+    staff:"Admin Garage is for admins and teachers. An admin marks teachers in Admin → Members.",fam:""};
+  function passForm(k){var P=PASSES[k],again=!!(ME||(USER&&!USER.is_anonymous));
+    if(k==="staff")return memHTML("staff",{dark:true,staff:true,go:"Sign into portal",kicker:again?"Sign in with a different account":"Admin Garage sign in",sub:"Admins: your email and password. Teachers: your email and 4-digit code."});
+    return memHTML(P.px,{dark:true,kind:k==="fam"?"family":"crew",go:"Sign into portal",kicker:again?"Sign in with a different account":P.name+" sign in",
+      sub:k==="council"?"Use the same email and 4-digit code as your other cards. Admins: your email and password open the council too.":
+        k==="race"?"Use your email and 4-digit code. You’ll see the race-day jobs an admin approved you for.":"Use your email and 4-digit code."})}
+  function passAfter(k){
+    if(k==="fam")return function(){location.hash="#my-dashboard"};
+    if(k==="council")return function(){location.hash=hasRole("council")||ADMIN_REAL?"#council":"#access"};
+    return function(){var L=passLinks(k);
+      /* straight to the main job (race control, then track operations, then volunteer lists; teacher first in the Admin Garage).
+         Anyone with more than one can come back to Sign in to open the others. */
+      if(L.length){location.hash=L[0][0];return}
+      toast(k==="race"?"Signed in, but no race-day controls are on for this account yet.":"Signed in, but this account isn’t an admin or teacher.")}}
+  function passBox(box,k){var P=PASSES[k];if(!P)return;
+    var on=!!(ME||(USER&&!USER.is_anonymous)),L=on?passLinks(k):[],
+      sig=on?[k,USER&&USER.id,ME&&ME.id,(ME&&ME.roles||[]).join(","),ADMIN_REAL,MODE,IS_CTRL,IS_TRACK,IS_VOLS].join("|"):"out";
+    if(box.getAttribute("data-sig")===sig&&box.firstChild)return;
+    box.setAttribute("data-sig",sig);
+    if(!on){box.innerHTML=passForm(k)}
+    else{var w=passWho(),html;
+      if(L.length){html='<div class="mem mem-on mem-dark pass-on"><p class="mem-k">Signed in · '+esc(P.name)+'</p><h2 class="mem-h">'+esc(w.name)+'</h2><p>'+esc(w.sub)+'</p>'+
+          (AUTH_NOTE&&k==="staff"?'<p class="auth-note">'+esc(AUTH_NOTE)+'</p>':'')+
+          '<div class="pass-go">'+L.map(function(x,i){return '<a class="'+(i?'mem-alt pass-alt':'cs-go')+'" href="'+x[0]+'" data-passgo="'+x[0]+'">'+esc(x[1])+'</a>'}).join("")+'</div>'+
+          (ADMIN_REAL&&MODE!=="member"&&k!=="staff"?'<button class="mem-lnk pass-pv" type="button">See it as a participant</button>':'')+
+          '<button class="pass-out" type="button">Sign out of portal</button></div>'}
+      else html='<div class="pass-nope"><p><b>You’re signed in as '+esc(w.name)+'.</b> '+PASS_NOPE[k]+'</p><button class="pass-out" type="button">Sign out of portal</button></div>'+passForm(k);
+      box.innerHTML=html}
+    $$(".pass-out",box).forEach(function(b){b.onclick=signOut});
+    /* Admins: the Admin dashboard always opens in Admin tools; "See it as a participant" opens the card's portal in Participant view */
+    $$("[data-passgo]",box).forEach(function(a){a.onclick=function(e){if(!ADMIN_REAL)return;var to=a.getAttribute("data-passgo");
+      if(to==="#admin"&&MODE==="member"){e.preventDefault();switchMode("admin").then(function(){location.hash="#admin"})}}});
+    var pv=$(".pass-pv",box);if(pv)pv.onclick=function(){var to=L[0][0];switchMode("member").then(function(){location.hash=to})};
+    if($("form.mem",box)){
+      if(k==="staff"){bindMem("staff",passAfter("staff"));$$("[data-staffui]",box).forEach(function(x){x.onclick=function(){STAFFUI=x.getAttribute("data-staffui");box.innerHTML="";box.removeAttribute("data-sig");renderAccess()}})}
+      else bindMem(P.px,passAfter(k))}}
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-regkind]");if(a&&a.getAttribute("data-regkind"))REG.kind=a.getAttribute("data-regkind")});
   function crewName(){if(ME)return ME.display_name;if(!USER)return "";if(USER.is_anonymous)return "Guest";return (USER.user_metadata&&USER.user_metadata.full_name)||USER.email}
 
@@ -15060,7 +15114,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function renderReg(){var box=$("#regBox");if(!box||hashBase()!=="new-profile")return;
     if(REG.done){var d=REG.done;box.innerHTML='<div class="reg-card"><p class="me-k">You’re on the roster</p><h2>Thanks, '+esc(firstName(d.name))+'!</h2>'+
         '<p>You’ll sign in with your email</p><p><span class="reg-uname">'+esc(d.email)+'</span></p><p class="reg-hint">and the 4-digit code you just picked. '+(d.kind==="family"?'The same code checks your family in and out at workshops.':'Keep it to yourself.')+'</p>'+
-        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>We review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':d.council?' for the Leadership Council':' for your crew role')+'. We’ll email you when it’s ready'+(d.council?', and send your parent or guardian the permission form':'')+'.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Pass':'Crew Pass')+' with your email and 4-digit code.</span></li></ol>'+
+        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>We review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':d.council?' for the Leadership Council':' for your crew role')+'. We’ll email you when it’s ready'+(d.council?', and send your parent or guardian the permission form':'')+'.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Garage':d.council?'Leadership Council card':'card for your role (Race Day Controls for race-day jobs, Admin Garage for teachers)')+' with your email and 4-digit code.</span></li></ol>'+
         '<div class="reg-go"><a class="btn deep" href="#access">Go to Sign in</a><a href="#home">Back to the homepage</a></div></div>';return}
     var forCo=(location.hash.split("/")[1]||"")==="council";if(forCo&&!ME)REG.kind="crew";
     if(forCo&&!ME&&!REG.done){box.innerHTML='<div class="reg-card ap-card"><p class="me-k">Student Leadership Program</p><h2>Apply for the Student Leadership Council</h2><p class="reg-hint">For students 12 and up. This creates your account too: fill it in yourself, with your own email. We read every application and approve the account before it opens the council.</p>'+
@@ -15173,7 +15227,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     var tell=function(on,cls,label,svg){return '<span class="ck-tell '+cls+(on?' on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+svg+'</svg>'+esc(label)+'</span>'};
     return '<section class="ck" aria-label="Your dashboard">'+
       '<div class="ck-shift" aria-hidden="true">'+leds+'</div>'+
-      '<div class="ck-drv"><button class="ck-av" type="button" id="meProf" aria-haspopup="dialog" aria-label="Your profile: account, sign-in code and email settings">'+esc((m.display_name||"?").charAt(0).toUpperCase())+'<span class="ck-gear" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg></span></button><div><p class="ck-k">'+(fam?"Family Pass":"Crew Pass")+' · Since '+esc(m.first_year)+'</p><h1>'+esc(m.display_name)+'</h1><p class="ck-u">@'+esc(m.username)+'</p>'+(m.family_code?'<p class="ck-code"><span>Code</span><b id="ckCode" data-c="'+esc(m.family_code)+'">••••</b><button type="button" id="ckCodeBtn" aria-pressed="false" aria-label="Show my 4-digit code">Show</button></p>':'')+'</div>'+
+      '<div class="ck-drv"><button class="ck-av" type="button" id="meProf" aria-haspopup="dialog" aria-label="Your profile: account, sign-in code and email settings">'+esc((m.display_name||"?").charAt(0).toUpperCase())+'<span class="ck-gear" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg></span></button><div><p class="ck-k">'+(fam?"Family Garage":"Crew")+' · Since '+esc(m.first_year)+'</p><h1>'+esc(m.display_name)+'</h1><p class="ck-u">@'+esc(m.username)+'</p>'+(m.family_code?'<p class="ck-code"><span>Code</span><b id="ckCode" data-c="'+esc(m.family_code)+'">••••</b><button type="button" id="ckCodeBtn" aria-pressed="false" aria-label="Show my 4-digit code">Show</button></p>':'')+'</div>'+
         '<div class="ck-modes"><span class="ck-st'+(P.open?' on':'')+'"><i></i>'+(P.open?"Checked in":"Not checked in")+'</span><span class="ck-st sp">'+roles.length+' space'+(roles.length===1?"":"s")+' unlocked</span><button class="ck-out" type="button" id="meOut">Sign out</button></div><button class="ck-tb" type="button" id="meTools" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 9V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"/><path d="M3 13h18M10 13v2h4v-2"/></svg><span><b>Toolbox</b><small>Forms, workshop uploads, contact</small></span></button></div>'+
       '<div class="ck-mid">'+ckTach(hrs,fam?"Hours at the shop":"Volunteer hours","h")+
         (P.open?'<div class="ck-in on"><span><b>Checked in · '+esc(MKIND[P.open.kind]||"Here")+'</b><small>Since '+fmtTime(P.open.started_at)+'</small></span><button class="ck-go out" type="button" id="meClock">Check out</button></div>':
@@ -15535,7 +15589,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function fileHref(f){return f&&f.bucket==="event-files"&&f.path?'href="#" data-evf="'+esc(f.path)+'"':'href="'+esc(f&&f.url||"#")+'" target="_blank" rel="noopener"'}
   function fileOk(f){return !!(f&&((f.bucket==="event-files"&&f.path)||/^https:\/\//.test(f.url||"")))}
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-evf]");if(!a)return;e.preventDefault();var w=window.open("about:blank","_blank");
-    db.storage.from("event-files").createSignedUrl(a.getAttribute("data-evf"),600).then(function(r){if(r.error||!r.data){if(w)w.close();toast("Sign in with your Family or Crew Pass to open event files.");return}if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl},function(){if(w)w.close();toast("Couldn’t open that file. Try again.")})});
+    db.storage.from("event-files").createSignedUrl(a.getAttribute("data-evf"),600).then(function(r){if(r.error||!r.data){if(w)w.close();toast("Sign in on the Family Garage to open event files.");return}if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl},function(){if(w)w.close();toast("Couldn’t open that file. Try again.")})});
   /* copy a file from the public library into private event storage (used when attaching an older upload to an event, and to move older event files) */
   function toPrivate(u,evId){var path="program/"+new Date().toISOString().slice(0,10)+"/"+Date.now()+"-"+String(u.path||u.name||"file").split("/").pop().slice(-80);
     return fetch(u.url).then(function(r){if(!r.ok)throw new Error("couldn’t read the original ("+r.status+")");return r.blob()}).then(function(b){
@@ -15818,7 +15872,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     d.innerHTML='<div class="tb-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2-5H5z"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M9 10V7h5l2 3"/></svg><div><p class="tb-k">Building Workshop</p><h2 id="bwH">Send us a form</h2></div><button class="tb-x" type="button" data-bwx aria-label="Close">×</button></div><div id="bwBody"><p class="bw-wait">Loading…</p></div>';
     if(!d.open)d.showModal();
     db.rpc("bw_my").then(function(r){var b=$("#bwBody",d);if(!b)return;
-      if(r.error||!r.data){b.innerHTML='<p class="bw-wait">Sign in with your Family Pass or Crew Pass to send forms. You can also hand them to a staff member at any workshop.</p>';return}
+      if(r.error||!r.data){b.innerHTML='<p class="bw-wait">Sign in on the Family Garage to send forms. You can also hand them to a staff member at any workshop.</p>';return}
       bwDraw(d,r.data)},function(){var b=$("#bwBody",d);if(b)b.innerHTML='<p class="bw-wait">Couldn’t reach Flint Racing. Check your connection and try again.</p>'})}
   function bwDraw(d,my){var b=$("#bwBody",d),k=BWM.kind,teams=my.teams||[],subs=my.submissions||[],needTeam=k==="design"||k==="team";
     b.innerHTML='<p class="bw-k">What are you sending?</p><div class="bw-kinds" role="radiogroup" aria-label="What are you sending?">'+BW_KINDS.map(function(a){return '<button type="button" role="radio" aria-checked="'+(k===a[0])+'" data-mk="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[2]+'</small></button>'}).join("")+'</div>'+
@@ -15916,7 +15970,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
           '<label class="inv-chk"><input type="checkbox" id="invSend" checked> Email them the steps to create their account</label>'+
           '<div class="row" style="margin:0;grid-column:1/-1"><button class="btn deep" type="submit">Invite as admin</button></div></form>'+
           (inv.length?'<p style="margin:14px 0 6px;font-weight:700">Waiting to create their account</p><div><table class="adm-table inv-table" style="min-width:0"><tbody>'+inv.map(function(i){return '<tr><td><b>'+esc(i.name||"(no name)")+'</b><br><small>'+esc(i.email)+'</small></td><td><small>Invited '+fmtDate(String(i.created_at).slice(0,10),{month:"short",day:"numeric"})+(i.has_account?' · account made, email not confirmed yet':'')+'</small></td><td style="text-align:right"><button class="mini" type="button" data-inv-re="'+esc(i.email)+'" data-inv-nm="'+esc(i.name||"")+'">Send the steps again</button> <button class="mini red" type="button" data-inv-x="'+esc(i.email)+'">Cancel invite</button></td></tr>'}).join("")+'</tbody></table></div>':'')+
-          '<p class="rk-fine">They open Sign in → Staff Garage → New admin account and use the email you entered here. Only that email, once confirmed from its inbox, gets admin.</p></div>'+'<div class="inq"><header><b>Admin accounts</b><small>Email sign-in in the Staff Garage</small><button class="mini" type="button" id="accCsv">Download (.csv)</button></header>'+
+          '<p class="rk-fine">They open Sign in → Admin Garage → New admin account and use the email you entered here. Only that email, once confirmed from its inbox, gets admin.</p></div>'+'<div class="inq"><header><b>Admin accounts</b><small>Email sign-in in the Admin Garage</small><button class="mini" type="button" id="accCsv">Download (.csv)</button></header>'+
           '<p style="color:#4a4d55;max-width:78ch">Admins run the whole site and sign in with email. Everyone else (families, volunteers, teachers, photographers and race-day crew) registers a username profile instead: approve them and choose their roles in <button class="mini" type="button" id="toMem">Members</button></p>'+
           (acc.length?'<div class="adm-scroll"><table class="adm-table acc-table" style="min-width:560px"><thead><tr><th>Person</th><th>Joined · last sign in</th><th>Admin</th></tr></thead><tbody>'+
             acc.map(function(a){var me=USER&&a.user_id===USER.id;return '<tr data-email="'+esc(a.email)+'" data-id="'+a.user_id+'"><td><b>'+esc(a.full_name||"(no name)")+'</b>'+(me?' <small>(you)</small>':'')+'<br><small>'+esc(a.email)+'</small></td>'+
@@ -15924,7 +15978,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
               '<td><label class="tgl"><input type="checkbox" data-r="admin"'+(a.is_admin?' checked':'')+(me?' disabled':'')+' aria-label="Admin for '+esc(a.email)+'"><span></span></label></td></tr>'}).join("")+'</tbody></table></div>':'<p class="rk-fine">No accounts yet.</p>')+
           '<p class="rk-fine">Already have an account here? Turn Admin on or off with the switch.</p></div>';
       function invite(em,nm,send){return db.rpc("admin_invite_add",{p_email:em,p_name:nm,p_send:send}).then(function(x){if(x.error){toast(x.error.message);return false}
-        var d=x.data||{};toast(d.status==="granted"?"Admin turned on for "+d.email+".":"Invited "+d.email+(d.sent?". The steps are on their way by email.":". Send them the steps yourself: Sign in → Staff Garage → New admin account."));tabTeam();return true})}
+        var d=x.data||{};toast(d.status==="granted"?"Admin turned on for "+d.email+".":"Invited "+d.email+(d.sent?". The steps are on their way by email.":". Send them the steps yourself: Sign in → Admin Garage → New admin account."));tabTeam();return true})}
       $("#invForm").onsubmit=function(e){e.preventDefault();var em=$("#invEmail").value.trim();if(!em){$("#invEmail").focus();return}var b=$("#invForm button");b.disabled=true;
         invite(em,$("#invName").value.trim(),$("#invSend").checked).then(function(){b.disabled=false})};
       $$("[data-inv-re]",P).forEach(function(b){b.onclick=function(){b.disabled=true;invite(b.getAttribute("data-inv-re"),b.getAttribute("data-inv-nm"),true)}});
