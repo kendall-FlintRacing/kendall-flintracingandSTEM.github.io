@@ -12617,7 +12617,13 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   var CO_WRAP=5; /* the check-in (send Kendall your tasks) opens once the meeting reaches Wrap up */
   var CO_OWN={nk:"the Secretary",cp:"the Co-Presidents",all:"everyone",adm:"the advisors"};
   function coAutoRefresh(v){clearInterval(CO.tick);if(v!=="meeting")return;CO.tick=setInterval(function(){if(hashBase()!=="council"||CO.view!=="meeting"){clearInterval(CO.tick);return}
-    var a=document.activeElement;if(CO.mtgForm||CO.twAdd!=null||CO.twEdit||CO.welEdit||$$("#coWel input,#coWel textarea").some(function(x){return !!x.value})||$$("#coTW .tw-fin textarea,#coTW .tw-fin input").some(function(x){return !!x.value})||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest("#coBox")))return;coLoad().then(function(){coDraw($("#coBox"))},function(){})},15000)}
+    var a=document.activeElement;if(CO.mtgForm||CO.twAdd!=null||CO.twEdit||CO.welEdit||$$("#coWel input,#coWel textarea").some(function(x){return !!x.value})||$$("#coTW .tw-fin textarea,#coTW .tw-fin input").some(function(x){return !!x.value})||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest("#coBox"))||coVidBusy())return;coLoad().then(function(){coDraw($("#coBox"))},function(){})},15000)}
+  /* don't rebuild the page while someone is watching a video (Dec 9): clicking a YouTube player moves focus into it; uploaded videos are checked directly.
+     Pauses for good once a video has been started on this visit, until they leave Meeting mode or open the slides tab. */
+  function coVidBusy(){var a=document.activeElement,box=$("#coBox");if(!box)return false;
+    if(a&&a.tagName==="IFRAME"&&box.contains(a)){CO.vidOn=1;return true}
+    if($$("video",box).some(function(v){return !v.paused&&!v.ended})){CO.vidOn=1;return true}
+    return !!(CO.vidOn&&$("#coWel .wel-vid",box))}
   function coNK(){return IS_ADMIN||coPos("president")||coPos("secretary")||coPos("note_keeper")}
   function coCan(o){return o==="all"?!!(CO.D.me||IS_ADMIN):o==="nk"?coNK():coPres()} /* "adm" slides: Co-Presidents move them on; Kendall/Kevin (and Co-Presidents) type the updates */
   /* Which meeting Meeting mode is on (Dec 8): 1) a slideshow still in progress (or sent back) — unless it's stale: a later meeting has already
@@ -12692,7 +12698,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var wrap=document.createElement("div");wrap.id="coMSl";while(M.firstChild)wrap.appendChild(M.firstChild);
     M.innerHTML='<div class="co-sub co-mtabs" role="tablist" aria-label="Meeting mode"><button type="button" role="tab" data-mtab="welcome" aria-selected="'+(tab==="welcome")+'">Welcome</button><button type="button" role="tab" data-mtab="slides" aria-selected="'+(tab==="slides")+'">Meeting slides</button></div>'+(tab==="welcome"?coWelHTML(wm):'');
     M.appendChild(wrap);wrap.hidden=tab==="welcome";coBindWel(M,wm);
-    $$("[data-mtab]",M).forEach(function(b){b.onclick=function(){CO.mTab=b.getAttribute("data-mtab");coDraw($("#coBox"))}})}
+    $$("[data-mtab]",M).forEach(function(b){b.onclick=function(){CO.mTab=b.getAttribute("data-mtab");CO.vidOn=0;coDraw($("#coBox"))}})}
   /* ----- Meeting mode: Welcome screen (Dec 8). Admins post links, files, videos and questions for the next meeting;
      students watch and add notes to the questions while everyone arrives. ----- */
   function coWelMtg(){var c=coRunNow(),D=CO.D,t=todayISO();if(c.m&&c.m.kind!=="team")return c.m;
@@ -13829,6 +13835,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   /* Library → Meetings: every turned-in meeting slideshow (waiting or approved), opened read-only by anyone on the council */
   window.addEventListener("hashchange",function(){if(typeof CO!=="undefined"&&CO.revView&&!/^#council\/meeting/.test(location.hash)){CO.revId=null;CO.revView=0}});
   function coLibRuns(){return (CO.D.meeting_runs||[]).filter(function(r){return r.status==="submitted"||r.status==="approved"}).sort(function(a,b){return a.meeting_date<b.meeting_date?1:-1})}
+  window.addEventListener("hashchange",function(){if(typeof CO!=="undefined"&&!/^#council\/meeting/.test(location.hash))CO.vidOn=0});
   function coLibMeetings(q){return coLibMtgHTML(q)}
   function coLibMtgHTML(q){var D=CO.D,rs=coLibRuns().filter(function(r){if(!q.length)return true;var m=D.meetings.filter(function(x){return x.id===r.meeting_id})[0],w=((m?m.title:"")+" "+fmtDate(r.meeting_date,{month:"long",day:"numeric",year:"numeric"})+" "+((r.data||{}).summary_text||"")).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/);return q.every(function(t){return w.some(function(x){return coNear(x,t)})})});
     if(!rs.length)return '<p class="rk-fine">'+(q.length?'No meeting matches that.':'Turned-in meeting slideshows show up here, with their notes, for everyone on the council.')+'</p>';
