@@ -5821,6 +5821,43 @@ html.co-present .co-fs{background:#070a10}
 #coBox .mm-done li{color:#c9f2d6}#coBox .mm-dn{display:block;color:#9aa0aa;font-size:.8rem;padding-left:14px}
 #coBox .mm-files{margin-top:10px}#coBox .mm-files>b{display:block;font-size:.8rem;color:#c7cad0;margin-bottom:4px}
 #coBox .co-libmtg .co-body{white-space:normal}
+/* Project tasks: small card + pop-up list (Open | Completed) */
+#coBox .co-tkpeek{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+#coBox .co-tkpeek li{display:grid;gap:1px}#coBox .co-tkpeek b{color:#fff;font-weight:600}#coBox .co-tkpeek small{color:#8fa0b8;font-size:.78rem}
+#coBox .co-tkmore{color:#8fa0b8;font-size:.8rem}
+.co-tkdlg{width:min(760px,96vw);max-height:88vh;padding:0;border:1px solid rgba(255,59,59,.45);border-radius:14px;background:#0f131b;color:#e9ebef;box-shadow:0 0 40px rgba(255,59,59,.25),0 20px 60px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
+.co-tkdlg[open]{display:flex}
+.co-tkdlg::backdrop{background:rgba(5,7,12,.72);backdrop-filter:blur(2px)}
+.co-tkhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px 6px}
+.co-tkhd small{color:#ff8a85;font-size:.78rem;font-weight:700}
+.co-tkhd h2{margin:0;font:italic 800 1.6rem/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#fff}
+.co-tkx{background:none;border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:50%;width:36px;height:36px;font-size:1.3rem;line-height:1;cursor:pointer}
+.co-tkx:hover{border-color:#ff3b3b;color:#ff3b3b}
+.co-tkdlg .co-tktabs{margin:6px 18px 10px}
+.co-tkdlg .co-tkbar,.co-tkdlg .co-tkadd{margin:0 18px 10px}
+.co-tkdlg .co-tkbar{gap:10px;align-items:center}
+.co-tklist{list-style:none;margin:0;padding:0 18px 18px;overflow-y:auto;flex:1;display:grid;gap:6px;align-content:start;overscroll-behavior:contain}
+.co-tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:#151a24;border:1px solid #232b3a}
+.co-tk.late{border-color:rgba(255,59,59,.5)}
+.co-tk.done .co-tkm b{color:#9aa0aa;text-decoration:line-through}
+.co-tkck{width:22px;height:22px;margin-top:1px;border-radius:6px;border:2px solid #5d6778;background:none;cursor:pointer;position:relative;padding:0}
+.co-tkck:hover{border-color:#ff3b3b}
+span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
+.co-tkck.y{background:#22c55e;border-color:#22c55e}.co-tkck.y::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #0b0d12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.co-tkm{display:grid;gap:2px;min-width:0}.co-tkm b{color:#fff;font-weight:600}.co-tkm small{color:#8fa0b8;font-size:.76rem}
+.co-tkn{margin:0;color:#c7cad0;font-size:.82rem;white-space:pre-wrap}.co-tkdn{color:#9fe1b6;font-style:italic}
+.co-tka{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:.8rem}
+.co-tkwho select{background:#0b0e14;color:#fff;border:1px solid #2c3546;border-radius:8px;padding:5px 8px;font:inherit;max-width:170px}
+.co-tkp{color:#c7cad0}
+.co-tkdlg .co-lnk{background:none;border:0;color:#ff8a85;font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.co-tkdlg .co-tkrm{color:#9aa0aa}
+.co-tked{display:block}.co-tked form{display:grid;gap:8px}
+.co-tkempty{color:#8fa0b8;padding:16px;text-align:center}
+.co-tkdlg .f{display:grid;gap:4px;font-size:.82rem;color:#c7cad0}
+.co-tkdlg input,.co-tkdlg textarea,.co-tkdlg select{background:#0b0e14;color:#fff;border:1px solid #2c3546;border-radius:8px;padding:8px 10px;font:inherit}
+.co-tkdlg .tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.co-tkdlg .tw-form{border:1px solid rgba(255,59,59,.35);border-radius:10px;padding:12px 14px;background:rgba(255,59,59,.04);display:grid;gap:8px}
+@media (max-width:620px){.co-tkdlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.co-tk{grid-template-columns:auto minmax(0,1fr)}.co-tka{grid-column:2;justify-content:flex-start}}
 .bw-pickacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 </style>
 
@@ -13352,6 +13389,61 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     applyMode();CO.calAdd=false;CO.pedit=false;CO.revId=null;coDraw($("#coBox"));toast(CO.pv?"Student view: look only":"Admin tools on")});
   document.addEventListener("change",function(e){if(e.target&&e.target.id==="coPvSel"){CO.pv=e.target.value;coDraw($("#coBox"))}});
 
+  /* Project task list pop-up (Dec 11): Open | Completed tabs, quick to scroll. Co-Presidents/admins assign and reassign right in the row;
+     whoever added a task (or a Co-President) can edit or remove it; the person it's for can tick it off. */
+  window.addEventListener("hashchange",function(){if(typeof CO!=="undefined"&&!/^#council\/project\//.test(location.hash)){CO.tkDlg=null;CO.tkEdit=null;CO.tkAdd=false}});
+  function coTkCard(p,pr,ed){var op=pr.tasks.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),dn=pr.tasks.length-op.length,t0=todayISO();
+    return '<section class="rk-card co-tkcard"><div class="rk-ordhead"><h3>Tasks</h3><span class="co-ss '+(op.length?'x-ready':'x-approved')+'">'+op.length+' open · '+dn+' done</span></div>'+
+      (op.length?'<ul class="co-tkpeek">'+op.slice(0,4).map(function(t){var late=t.due_date&&t.due_date<t0;return '<li><b>'+esc(t.title)+'</b><small>'+esc(coName(t.assignee_member)||"Not assigned")+(t.due_date?' · <span class="'+(late?'co-late':'')+'">'+(late?'late, was due ':'due ')+fmtDate(t.due_date,{month:"short",day:"numeric"})+'</span>':'')+'</small></li>'}).join("")+(op.length>4?'<li class="co-tkmore">+'+(op.length-4)+' more</li>':'')+'</ul>':'<p class="rk-fine">'+(dn?'Every task is done. 🎉':'No tasks yet.')+'</p>')+
+      '<div class="row"><button class="mini solid" type="button" data-tkopen="open">Open task list</button>'+(dn?'<button class="mini" type="button" data-tkopen="done">Completed · '+dn+'</button>':'')+(ed||coPres()||CO.D.me?'<button class="co-lnk" type="button" data-tkopen="add">+ Add a task</button>':'')+'</div></section>'}
+  function coTkRow(t){var D=CO.D,me=D.me,t0=todayISO(),lead=coPres(),canDo=lead||(me&&(t.assignee_member===me||!t.assignee_member)),canEd=lead||coOwn(t)||(me&&t.assignee_member===me),canRm=lead||coOwn(t),
+      late=!t.done&&t.due_date&&t.due_date<t0,h=coTwHrs(t.id),dnote=(D.task_notes||[]).filter(function(x){return x.task_id===t.id&&/^Done: /.test(x.body||"")}).sort(function(a,b){return a.created_at<b.created_at?1:-1})[0],
+      from=t.created_by_member&&t.created_by_member!==t.assignee_member?coName(t.created_by_member):(t.author_name||"");
+    if(CO.tkEdit===t.id)return '<li class="co-tk co-tked"><form data-tke="'+t.id+'" novalidate><label class="f">Task<input type="text" maxlength="200" data-k="title" value="'+esc(t.title)+'"></label>'+
+      '<div class="tw-grid">'+(lead?'<label class="f">Who<select data-k="who">'+coWhoOpts(t.assignee_member,"Not assigned")+'</select></label>':'')+'<label class="f">Due<input type="date" data-k="due" value="'+(t.due_date||"")+'"></label></div>'+
+      '<label class="f">Notes <small>(optional)</small><textarea rows="2" maxlength="1000" data-k="notes">'+esc(t.notes||"")+'</textarea></label>'+
+      '<div class="row"><button class="mini solid" type="submit">Save</button><button class="mini" type="button" data-tkec>Cancel</button></div></form></li>';
+    return '<li class="co-tk'+(t.done?' done':'')+(late?' late':'')+'">'+
+      (canDo?'<button class="co-tkck'+(t.done?' y':'')+'" type="button" data-tkck="'+t.id+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'" title="'+(t.done?'Mark not done':'Mark done')+'"></button>':'<span class="co-tkck'+(t.done?' y':'')+'" aria-hidden="true"></span>')+
+      '<div class="co-tkm"><b>'+esc(t.title)+'</b>'+(t.notes?'<p class="co-tkn">'+esc(t.notes)+'</p>':'')+
+        '<small>'+(t.done?'Done '+(t.done_at?fmtDate(t.done_at.slice(0,10),{month:"short",day:"numeric"}):'')+(t.done_by?' by '+esc(String(t.done_by).split(" ")[0]):''):t.due_date?'<span class="'+(late?'co-late':'')+'">'+(late?'Late · was due ':'Due ')+fmtDate(t.due_date,{month:"short",day:"numeric"})+'</span>':'No due date')+(from?' · from '+esc(String(from).split(" ")[0]):'')+'</small>'+
+        (t.done&&dnote?'<p class="co-tkn co-tkdn">“'+esc(dnote.body.replace(/^Done: /,""))+'”</p>':'')+'</div>'+
+      '<div class="co-tka">'+(lead&&!t.done?'<label class="co-tkwho"><span class="sr">Who</span><select data-tkwho="'+t.id+'">'+coWhoOpts(t.assignee_member,"Not assigned")+'</select></label>':'<span class="co-tkp">'+esc(coName(t.assignee_member)||"Not assigned")+'</span>')+
+        (h?'<span class="tw-hc '+CO_TWH[h.status][1]+'">'+coH(h.hours)+' h</span>':'')+
+        (canEd&&!t.done?'<button class="co-lnk" type="button" data-tked="'+t.id+'">Edit</button>':'')+(canRm?'<button class="co-lnk co-tkrm" type="button" data-tkrm="'+t.id+'">Remove</button>':'')+'</div></li>'}
+  function coTkDlgHTML(p,pr){var tab=CO.tkTab||"open",op=pr.tasks.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),
+      dn=pr.tasks.filter(function(t){return t.done}).sort(function(a,b){return (a.done_at||"")<(b.done_at||"")?1:-1}),lead=coPres(),D=CO.D,list=tab==="done"?dn:op;
+    return '<dialog class="co-tkdlg" id="coTkDlg" aria-labelledby="coTkH"><div class="co-tkhd"><div><small>'+esc(p.title)+'</small><h2 id="coTkH">Tasks</h2></div><button class="co-tkx" type="button" data-tkclose aria-label="Close">×</button></div>'+
+      '<div class="co-sub co-tktabs" role="tablist"><button type="button" role="tab" data-tktab="open" aria-selected="'+(tab==="open")+'">Open <i>'+op.length+'</i></button><button type="button" role="tab" data-tktab="done" aria-selected="'+(tab==="done")+'">Completed <i>'+dn.length+'</i></button></div>'+
+      (tab==="open"?(CO.tkAdd?'<form class="tw-form co-tkadd" id="coTkAdd" novalidate><label class="f">Task<input type="text" maxlength="200" data-k="title" placeholder="What needs to happen?"></label>'+
+          '<div class="tw-grid">'+(lead?'<label class="f">Who<select data-k="who">'+coWhoOpts(null,"Not assigned")+'</select></label>':'')+'<label class="f">Due<input type="date" data-k="due" value="'+coTwDue()+'"></label></div>'+
+          '<label class="f">Notes <small>(optional)</small><textarea rows="2" maxlength="1000" data-k="notes"></textarea></label><div class="row"><button class="mini solid" type="submit">Add task</button><button class="mini" type="button" data-tkac>Cancel</button></div></form>':
+        '<div class="row co-tkbar"><button class="mini solid" type="button" data-tkaddgo>+ Add a task</button>'+(lead?'<span class="rk-fine">Pick who each task is for right in the list.</span>':'')+'</div>'):'')+
+      '<ul class="co-tklist" id="coTkList">'+(list.length?list.map(coTkRow).join(""):'<li class="co-tkempty">'+(tab==="done"?'Nothing finished yet.':'No open tasks. Add one above.')+'</li>')+'</ul></dialog>'}
+  function coBindTkDlg(M,p){var D=CO.D,g=function(f,k){var el=$('[data-k="'+k+'"]',f);return el?el.value.trim():""},dlg=$("#coTkDlg",M),find=function(id){return D.tasks.filter(function(t){return t.id===id})[0]},
+      keep=function(){var l=$("#coTkList");CO.tkScroll=l?l.scrollTop:0;CO.tkKeep=1},
+      save=function(t,o,msg){keep();db.rpc("council_task_save",Object.assign({p_id:t.id,p_title:t.title,p_project:t.project_id,p_who:t.assignee_member,p_due:t.due_date,p_notes:t.notes,p_remove:false},o)).then(function(x){if(x&&!x.error)CO.tkEdit=null;coDone(x,msg)})};
+    $$("[data-tkopen]",M).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-tkopen");CO.tkDlg=p.id;CO.tkTab=k==="done"?"done":"open";CO.tkAdd=k==="add";CO.tkScroll=0;coDraw($("#coBox"))}});
+    if(!dlg)return;
+    CO.tkKeep=0;
+    if(CO.tkDlg===p.id&&!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}var l=$("#coTkList",dlg);if(l&&CO.tkScroll)l.scrollTop=CO.tkScroll;var fi=$("#coTkAdd input",dlg);if(fi)fi.focus()}
+    dlg.addEventListener("close",function(){if(CO.tkDlg===p.id&&!CO.tkKeep){CO.tkDlg=null;CO.tkEdit=null;CO.tkAdd=false}});
+    dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+    $("[data-tkclose]",dlg).onclick=function(){dlg.close()};
+    $$("[data-tktab]",dlg).forEach(function(b){b.onclick=function(){CO.tkTab=b.getAttribute("data-tktab");CO.tkEdit=null;CO.tkScroll=0;CO.tkKeep=1;coDraw($("#coBox"))}});
+    var redraw=function(){keep();coDraw($("#coBox"))};
+    var ag=$("[data-tkaddgo]",dlg);if(ag)ag.onclick=function(){CO.tkAdd=true;redraw()};
+    var ac=$("[data-tkac]",dlg);if(ac)ac.onclick=function(){CO.tkAdd=false;redraw()};
+    var af=$("#coTkAdd",dlg);if(af)af.onsubmit=function(e){e.preventDefault();var t=g(af,"title");if(t.length<2){toast("Type the task.");return}$("button[type=submit]",af).disabled=true;keep();
+      db.rpc("council_task_add",{p_title:t,p_project:p.id,p_who:coPres()?(g(af,"who")||null):(D.me||null),p_due:g(af,"due")||null,p_notes:g(af,"notes")||null,p_done:false,p_hours:null,p_done_note:null}).then(function(x){if(x&&!x.error)CO.tkAdd=false;coDone(x,"Task added")})};
+    $$("[data-tkwho]",dlg).forEach(function(s){s.onchange=function(){var t=find(s.getAttribute("data-tkwho"));if(t)save(t,{p_who:s.value||null},s.value?"Now for "+coName(s.value).split(" ")[0]:"Unassigned")}});
+    $$("[data-tked]",dlg).forEach(function(b){b.onclick=function(){CO.tkEdit=b.getAttribute("data-tked");redraw()}});
+    $$("[data-tkec]",dlg).forEach(function(b){b.onclick=function(){CO.tkEdit=null;redraw()}});
+    $$("[data-tke]",dlg).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var t=find(f.getAttribute("data-tke"));if(!t)return;if(g(f,"title").length<2){toast("Type the task.");return}
+      save(t,{p_title:g(f,"title"),p_who:$('[data-k="who"]',f)?(g(f,"who")||null):t.assignee_member,p_due:g(f,"due")||null,p_notes:g(f,"notes")||null},"Saved")}});
+    $$("[data-tkrm]",dlg).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;var t=find(b.getAttribute("data-tkrm"));if(t)save(t,{p_remove:true},"Task removed")}});
+    $$("[data-tkck]",dlg).forEach(function(b){b.onclick=function(){var t=find(b.getAttribute("data-tkck"));if(!t)return;b.disabled=true;keep();
+      db.rpc("council_task_done",{p_id:t.id,p_note:null,p_hours:null,p_reopen:!!t.done}).then(function(x){coDone(x,t.done?"Moved back to Open":"Done · moved to Completed")})}})}
   function coProject(M){var D=CO.D,p=D.projects.filter(function(x){return x.id===CO.id})[0];if(!p){M.innerHTML='<div class="rk-card"><p>That project was deleted or the link is wrong.</p><a class="mini" href="#council/projects">All projects</a></div>';return}
     var pr=coProgress(p),ed=coEditP(p),fd=coFund(p),ev=p.kind==="event",sec=CO.proj,
       ups=D.threads.filter(function(t){return t.project_id===p.id}).sort(function(a,b){return a.created_at<b.created_at?1:-1}),files=D.files.filter(function(f){return f.project_id===p.id}),
@@ -13367,7 +13459,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       '<div><h4>Delegations</h4>'+(Object.keys(dels).length?'<ul class="co-dels">'+Object.keys(dels).map(function(k){var ts=dels[k],left=ts.filter(function(t){return !t.done}).length;return '<li><b>'+esc(k?coName(k):"Anyone")+'</b><small>'+esc(ts.map(function(t){return t.title}).slice(0,3).join(" · "))+(ts.length>3?' · +'+(ts.length-3):'')+'</small><span class="co-ss '+(left?"x-ready":"x-approved")+'">'+(left?left+" open":"Done")+'</span></li>'}).join("")+'</ul>':'<p class="rk-fine">No one has a task yet.</p>')+'</div>'+
       '<div><h4>Tools</h4>'+(pr.mats.length?'<ul class="co-tools">'+pr.mats.slice(0,6).map(function(m){return '<li class="'+(m.status==="have"?"y":"")+'"><span aria-hidden="true"></span>'+esc(m.item)+(m.qty?' <small>('+esc(m.qty)+')</small>':'')+'</li>'}).join("")+'</ul>'+(pr.mats.length>6?'<p class="rk-fine">And '+(pr.mats.length-6)+' more in Materials.</p>':''):'<p class="rk-fine">No materials listed yet.</p>')+
         (files.length?'<div class="co-chips">'+files.slice(0,4).map(function(f){return f.url?'<a class="co-chip" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.title)+' ↗</a>':'<button class="co-chip" type="button" data-fget="'+f.id+'">'+esc(f.title)+'</button>'}).join("")+'</div>':'')+'</div></div></details>';
-    var taskBox='<details class="rk-card co-pfold" data-pfold="tasks"'+(CO.pfo&&CO.pfo.tasks?' open':'')+'><summary><h3>Tasks · '+(pr.tasks.length-pr.td)+' open</h3><span class="co-pfh" aria-hidden="true"></span></summary>'+(ed?'<details class="co-fold"><summary>Add a task</summary>'+coTaskForm("coTF")+'</details>':'')+coTaskDrop(pr.tasks,false)+'</details>';
+    var taskBox=coTkCard(p,pr,ed)+coTkDlgHTML(p,pr);
     var msgs=(D.messages||[]).filter(function(m){return m.project_id===p.id}).sort(function(a,b){return a.created_at>b.created_at?1:-1});
     var chat=p.kind==="collab"?'<section class="rk-card co-chat"><div class="rk-ordhead"><h3>Group chat</h3></div><p class="auth-note">For everyone’s safety, this chat can be read by every council member and the advisors.</p>'+
       '<ul class="co-msgs">'+(msgs.length?msgs.slice(-40).map(function(m){var mine=D.me&&m.created_by_member===D.me;return '<li class="'+(mine?"me":"")+'"><b>'+esc(m.author_name||"")+' · '+coAgo(m.created_at)+'</b>'+coText(m.body)+'</li>'}).join(""):'<li class="rk-fine">No messages yet. Say hi to your group.</li>')+'</ul>'+
@@ -13405,7 +13497,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     CO.pfo=CO.pfo||{};$$("[data-pfold]",M).forEach(function(d){d.addEventListener("toggle",function(){CO.pfo[d.getAttribute("data-pfold")]=d.open})});
     var pEd=$("#coPEdit",M);if(pEd)pEd.onclick=function(){CO.proj="details";coDraw($("#coBox"));setTimeout(function(){var t=$("#coPTabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},40)};
     var pRm=$("#coPRm",M);if(pRm)pRm.onclick=function(){if(!coConfirm(pRm))return;pRm.disabled=true;db.from("council_projects").delete().eq("id",p.id).then(function(x){pRm.disabled=false;if(okToast(x,(ev?"Event":"Project")+" removed")){CO.proj="updates";location.hash="#council/"+(ev?"events":"projects")}})};
-    coBindTasks(M);coBindTaskDrop(M);coBindTaskForm($("#coTF",M),{project_id:p.id});
+    coBindTasks(M);coBindTaskDrop(M);coBindTkDlg(M,p);
     var mf2=$("#coMsgF",M);if(mf2)mf2.onsubmit=function(e){e.preventDefault();var v=$("input",mf2).value.trim();if(!v)return;db.from("council_messages").insert(Object.assign({project_id:p.id,body:v},coStamp())).then(function(x){coDone(x,"Sent")})};
     var mf=$("#coMF",M);if(mf)mf.onsubmit=function(e){e.preventDefault();var i=$$("input",mf);if(!i[0].value.trim()){toast("Name the item.");return}
       db.from("council_materials").insert(Object.assign({project_id:p.id,item:i[0].value.trim(),qty:i[1].value.trim()||null,est_cost:+i[2].value||0,status:"needed"},coStamp())).then(function(x){coDone(x,"Added")})};
