@@ -5859,6 +5859,10 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
 .co-tkdlg .co-tkrm{color:#9aa0aa}
 .co-tked{display:block}.co-tked form{display:grid;gap:8px}
 .co-tkempty{color:#8fa0b8;padding:16px;text-align:center}
+.co-tkconf{margin-top:8px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,59,59,.6);background:rgba(255,59,59,.1);display:grid;gap:6px}
+.co-tkconf b{color:#fff}.co-tkconf span{color:#ffb3b0;font-size:.82rem}
+.co-tkatt{margin-top:8px}
+.co-tkdlg .co-chips{margin-top:6px}
 .co-tkdlg .f{display:grid;gap:4px;font-size:.82rem;color:#c7cad0}
 .co-tkdlg input,.co-tkdlg textarea,.co-tkdlg select{background:#0b0e14;color:#fff;border:1px solid #2c3546;border-radius:8px;padding:8px 10px;font:inherit}
 .co-tkdlg .tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -13396,7 +13400,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
 
   /* Project task list pop-up (Dec 11): Open | Completed tabs, quick to scroll. Co-Presidents/admins assign and reassign right in the row;
      whoever added a task (or a Co-President) can edit or remove it; the person it's for can tick it off. */
-  window.addEventListener("hashchange",function(){if(typeof CO!=="undefined"&&!/^#council\/project\//.test(location.hash)){CO.tkDlg=null;CO.tkEdit=null;CO.tkAdd=false}});
+  window.addEventListener("hashchange",function(){if(typeof CO!=="undefined"&&!/^#council\/project\//.test(location.hash)){CO.tkDlg=null;CO.tkEdit=null;CO.tkAdd=false;CO.tkRm=null;CO.tkAtt=null}});
   function coTkCard(p,pr,ed){var op=pr.tasks.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),dn=pr.tasks.length-op.length,t0=todayISO();
     return '<section class="rk-card co-tkcard"><div class="rk-ordhead"><h3>Tasks</h3><span class="co-ss '+(op.length?'x-ready':'x-approved')+'">'+op.length+' open · '+dn+' done</span></div>'+
       (op.length?'<ul class="co-tkpeek">'+op.slice(0,4).map(function(t){var late=t.due_date&&t.due_date<t0;return '<li><b>'+esc(t.title)+'</b><small>'+esc(coName(t.assignee_member)||"Not assigned")+(t.due_date?' · <span class="'+(late?'co-late':'')+'">'+(late?'late, was due ':'due ')+fmtDate(t.due_date,{month:"short",day:"numeric"})+'</span>':'')+'</small></li>'}).join("")+(op.length>4?'<li class="co-tkmore">+'+(op.length-4)+' more</li>':'')+'</ul>':'<p class="rk-fine">'+(dn?'Every task is done. 🎉':'No tasks yet.')+'</p>')+
@@ -13412,10 +13416,14 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       (canDo?'<button class="co-tkck'+(t.done?' y':'')+'" type="button" data-tkck="'+t.id+'" aria-label="'+(t.done?'Mark not done':'Mark done')+'" title="'+(t.done?'Mark not done':'Mark done')+'"></button>':'<span class="co-tkck'+(t.done?' y':'')+'" aria-hidden="true"></span>')+
       '<div class="co-tkm"><b>'+esc(t.title)+'</b>'+(t.notes?'<p class="co-tkn">'+esc(t.notes)+'</p>':'')+
         '<small>'+(t.done?'Done '+(t.done_at?fmtDate(t.done_at.slice(0,10),{month:"short",day:"numeric"}):'')+(t.done_by?' by '+esc(String(t.done_by).split(" ")[0]):''):t.due_date?'<span class="'+(late?'co-late':'')+'">'+(late?'Late · was due ':'Due ')+fmtDate(t.due_date,{month:"short",day:"numeric"})+'</span>':'No due date')+(from?' · from '+esc(String(from).split(" ")[0]):'')+'</small>'+
-        (t.done&&dnote?'<p class="co-tkn co-tkdn">“'+esc(dnote.body.replace(/^Done: /,""))+'”</p>':'')+'</div>'+
+        (t.done&&dnote?'<p class="co-tkn co-tkdn">“'+esc(dnote.body.replace(/^Done: /,""))+'”</p>':'')+coFileChips(D.files.filter(function(f){return f.task_id===t.id}))+
+        (CO.tkAtt===t.id?'<form class="tw-form co-tkatt" data-tkaf="'+t.id+'" novalidate><p class="tw-fh">Attach to this task</p>'+coAttachFields()+
+          '<label class="f">Save it under<select data-k="proj"><option value="'+(t.project_id||"none")+'">'+esc(t.project_id?(D.projects.filter(function(x){return x.id===t.project_id})[0]||{}).title||"This project":"No project (Library only)")+' (this task’s project)</option>'+D.projects.filter(function(x){return coLive(x)&&x.id!==t.project_id}).map(function(x){return '<option value="'+x.id+'">'+esc(x.title)+'</option>'}).join("")+(t.project_id?'<option value="none">No project (Library only)</option>':'')+'</select></label>'+
+          '<p class="rk-fine">Everything you attach is also saved in the Library.</p><div class="row"><button class="mini solid" type="submit">Attach</button><button class="mini" type="button" data-tkatc>Cancel</button></div></form>':'')+
+        (CO.tkRm===t.id?'<div class="co-tkconf" role="alert"><b>Remove “'+esc(t.title)+'”?</b><span>This can’t be undone.'+(D.files.some(function(f){return f.task_id===t.id})?' Its attachments stay in the Library.':'')+'</span><div class="row"><button class="mini red" type="button" data-tkrmy="'+t.id+'">Yes, remove it</button><button class="mini" type="button" data-tkrmn>Keep it</button></div></div>':'')+'</div>'+
       '<div class="co-tka">'+(lead&&!t.done?'<label class="co-tkwho"><span class="sr">Who</span><select data-tkwho="'+t.id+'">'+coWhoOpts(t.assignee_member,"Not assigned")+'</select></label>':'<span class="co-tkp">'+esc(coName(t.assignee_member)||"Not assigned")+'</span>')+
         (h?'<span class="tw-hc '+CO_TWH[h.status][1]+'">'+coH(h.hours)+' h</span>':'')+
-        (canEd&&!t.done?'<button class="co-lnk" type="button" data-tked="'+t.id+'">Edit</button>':'')+(canRm?'<button class="co-lnk co-tkrm" type="button" data-tkrm="'+t.id+'">Remove</button>':'')+'</div></li>'}
+        (D.me||IS_ADMIN?'<button class="co-lnk" type="button" data-tkat="'+t.id+'">Attach</button>':'')+(canEd&&!t.done?'<button class="co-lnk" type="button" data-tked="'+t.id+'">Edit</button>':'')+(canRm?'<button class="co-lnk co-tkrm" type="button" data-tkrm="'+t.id+'">Remove</button>':'')+'</div></li>'}
   function coTkDlgHTML(p,pr){var tab=CO.tkTab||"open",op=pr.tasks.filter(function(t){return !t.done}).sort(function(a,b){return (a.due_date||"9")>(b.due_date||"9")?1:-1}),
       dn=pr.tasks.filter(function(t){return t.done}).sort(function(a,b){return (a.done_at||"")<(b.done_at||"")?1:-1}),lead=coPres(),D=CO.D,list=tab==="done"?dn:op;
     return '<dialog class="co-tkdlg" id="coTkDlg" aria-labelledby="coTkH"><div class="co-tkhd"><div><small>'+esc(p.title)+'</small><h2 id="coTkH">Tasks</h2></div><button class="co-tkx" type="button" data-tkclose aria-label="Close">×</button></div>'+
@@ -13430,7 +13438,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       save=function(t,o,msg){keep();db.rpc("council_task_save",Object.assign({p_id:t.id,p_title:t.title,p_project:t.project_id,p_who:t.assignee_member,p_due:t.due_date,p_notes:t.notes,p_remove:false},o)).then(function(x){if(x&&!x.error)CO.tkEdit=null;coDone(x,msg)})};
     $$("[data-tkopen]",M).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-tkopen");CO.tkDlg=p.id;CO.tkTab=k==="done"?"done":"open";CO.tkAdd=k==="add";CO.tkScroll=0;coDraw($("#coBox"))}});
     if(!dlg)return;
-    CO.tkKeep=0;
+    CO.tkKeep=0;coSignGrid(dlg,[]);
     if(CO.tkDlg===p.id&&!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}var l=$("#coTkList",dlg);if(l&&CO.tkScroll)l.scrollTop=CO.tkScroll;var fi=$("#coTkAdd input",dlg);if(fi)fi.focus()}
     dlg.addEventListener("close",function(){if(CO.tkDlg===p.id&&!CO.tkKeep){CO.tkDlg=null;CO.tkEdit=null;CO.tkAdd=false}});
     dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
@@ -13446,7 +13454,14 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     $$("[data-tkec]",dlg).forEach(function(b){b.onclick=function(){CO.tkEdit=null;redraw()}});
     $$("[data-tke]",dlg).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var t=find(f.getAttribute("data-tke"));if(!t)return;if(g(f,"title").length<2){toast("Type the task.");return}
       save(t,{p_title:g(f,"title"),p_who:$('[data-k="who"]',f)?(g(f,"who")||null):t.assignee_member,p_due:g(f,"due")||null,p_notes:g(f,"notes")||null},"Saved")}});
-    $$("[data-tkrm]",dlg).forEach(function(b){b.onclick=function(){if(!coConfirm(b))return;var t=find(b.getAttribute("data-tkrm"));if(t)save(t,{p_remove:true},"Task removed")}});
+    $$("[data-tkrm]",dlg).forEach(function(b){b.onclick=function(){CO.tkRm=b.getAttribute("data-tkrm");CO.tkAtt=null;redraw()}});
+    $$("[data-tkrmn]",dlg).forEach(function(b){b.onclick=function(){CO.tkRm=null;redraw()}});
+    $$("[data-tkrmy]",dlg).forEach(function(b){b.onclick=function(){var t=find(b.getAttribute("data-tkrmy"));if(!t)return;b.disabled=true;CO.tkRm=null;save(t,{p_remove:true},"Task removed")}});
+    $$("[data-tkat]",dlg).forEach(function(b){b.onclick=function(){CO.tkAtt=CO.tkAtt===b.getAttribute("data-tkat")?null:b.getAttribute("data-tkat");CO.tkRm=null;redraw()}});
+    $$("[data-tkatc]",dlg).forEach(function(b){b.onclick=function(){CO.tkAtt=null;redraw()}});
+    $$("[data-tkaf]",dlg).forEach(function(f){f.onsubmit=function(e){e.preventDefault();var t=find(f.getAttribute("data-tkaf")),a=coAttachRead(f);if(!t||!a)return;if(!a.files.length&&!a.link){toast("Choose a file or paste a link.");return}
+      var pj=g(f,"proj"),btn=$("button[type=submit]",f);btn.disabled=true;btn.textContent=a.files.length?"Uploading…":"Saving…";keep();
+      coAttachSave(a.files,a.link,t.title+" (link)",{project_id:pj==="none"?null:pj,task_id:t.id,notes:"Attached to the task “"+t.title+"”"}).then(function(x){if(x&&!x.error)CO.tkAtt=null;else{btn.disabled=false;btn.textContent="Attach"}coDone(x,"Attached · saved to the Library")})}});
     $$("[data-tkck]",dlg).forEach(function(b){b.onclick=function(){var t=find(b.getAttribute("data-tkck"));if(!t)return;b.disabled=true;keep();
       db.rpc("council_task_done",{p_id:t.id,p_note:null,p_hours:null,p_reopen:!!t.done}).then(function(x){coDone(x,t.done?"Moved back to Open":"Done · moved to Completed")})}})}
   function coProject(M){var D=CO.D,p=D.projects.filter(function(x){return x.id===CO.id})[0];if(!p){M.innerHTML='<div class="rk-card"><p>That project was deleted or the link is wrong.</p><a class="mini" href="#council/projects">All projects</a></div>';return}
