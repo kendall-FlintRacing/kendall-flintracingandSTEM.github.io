@@ -1,5 +1,11 @@
--- Dec 14: service hours per event (applied as migration council_event_service_hours)
--- events.service_hours / council_projects.service_hours (null = usual: workshops 3, others 2)
--- council_meetings.hours: new meetings start at 2; changed only through council_event_hours (admins)
--- council_event_hours(p_source, p_ref, p_hours, p_apply): admin-only; also updates still-waiting (pending) hour lines; approved lines untouched
--- council_confirm uses the set hours; a set value wins over check-in clock time
+-- Dec 14: service hours per event
+-- 1) migration council_event_service_hours: events.service_hours, council_projects.service_hours; council_event_hours() (now revoked, unused)
+-- 2) migration council_hours_from_event_times:
+--    setup_time / close_time (text HH:MM) on events, council_projects, council_meetings
+--    hours = setup (or event start) -> official close (or event end), quarter hours; site events x number of days (max 100)
+--    meetings: trigger council_meeting_hours2 computes on insert or when times change (2 if no times); meetings from Dec 14 on recomputed
+--    events: trigger council_event_len (reads event_details start/end); event_details trigger refreshes it
+--    council events: trigger council_project_len (event_time -> close_time)
+--    trigger council_hours_follow: when hours change, pending council_attendance lines follow; approved stay
+--    council_attendance hours limit 0-100 (was 0-24)
+--    admin RPC council_event_times(p_source, p_ref, p_setup, p_close)

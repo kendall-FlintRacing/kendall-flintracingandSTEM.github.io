@@ -5853,8 +5853,9 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
 .co-tkdlg .co-tkrm{color:#9aa0aa}
 .co-tked{display:block}.co-tked form{display:grid;gap:8px}
 .co-tkempty{color:#8fa0b8;padding:16px;text-align:center}
-#coBox .co-evhrs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(255,59,59,.35);border-radius:10px;background:rgba(255,59,59,.05)}
-#coBox .co-evhrs label{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff}#coBox .co-evhrs input{width:84px}
+#coBox .co-evhrs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(255,59,59,.35);border-radius:10px;background:rgba(255,59,59,.05)}
+#coBox .co-evhh{flex-basis:100%;display:flex;gap:10px;align-items:baseline}#coBox .co-evhh b{color:#fff}#coBox .co-evhv{font-weight:800;color:#ff3b3b;font-size:1.05rem}#coBox .co-evhv.bad{color:#ffb020;font-size:.85rem}
+#coBox .co-evhrs label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:#c7d2e0;font-weight:700}#coBox .co-evhrs input{width:128px}
 #coBox .co-evhrs small{color:#8fa0b8;font-size:.78rem}#coBox .co-evhrs .co-evhn{flex-basis:100%}
 .co-tkconf{margin-top:8px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,59,59,.6);background:rgba(255,59,59,.1);display:grid;gap:6px}
 .co-tkconf b{color:#fff}.co-tkconf span{color:#ffb3b0;font-size:.82rem}
@@ -12598,9 +12599,9 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coAddDays(iso,n){var x=new Date(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10));x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
   function coMoney(n){n=+n||0;return "$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
   function coAgo(t){if(!t)return "";var s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" hr ago";if(s<86400*7)return Math.floor(s/86400)+" day"+(s<172800?"":"s")+" ago";return fmtDate(String(t).slice(0,10))}
-  function coLoad(){var T=["council_task_hours","council_service_reports","council_reports","council_meetings","council_attendance","council_race","events","council_officers","council_roles","council_projects","council_tasks","council_materials","council_funding","council_bulletins","council_files","council_social","council_threads","council_replies","council_rsvps","council_notes","council_note_reads","council_task_notes","council_messages","council_proposals","council_meeting_runs","council_profiles","council_hours_reports","council_links","council_welcome","council_welcome_replies"];
+  function coLoad(){var T=["council_task_hours","council_service_reports","council_reports","council_meetings","council_attendance","council_race","events","council_officers","council_roles","council_projects","council_tasks","council_materials","council_funding","council_bulletins","council_files","council_social","council_threads","council_replies","council_rsvps","council_notes","council_note_reads","council_task_notes","council_messages","council_proposals","council_meeting_runs","council_profiles","council_hours_reports","council_links","council_welcome","council_welcome_replies","event_details"];
     return Promise.all(T.map(function(t){return db.from(t).select("*")}).concat([db.rpc("council_roster"),db.from("council_parents").select("id,member_id,name,email,relationship,confirmed_at,stopped_at,last_sent_at,invited_at,created_at,permission,permission_at,permission_name,permission_note,permission_version")])).then(function(rs){
-      var bad=rs.filter(function(r,i){return r&&r.error&&T[i]!=="events"})[0];if(bad)throw bad.error;var D={};T.forEach(function(t,i){D[t.replace("council_","")]=(rs[i].error&&t==="events")?[]:rs[i].data||[]});
+      var bad=rs.filter(function(r,i){return r&&r.error&&T[i]!=="events"&&T[i]!=="event_details"})[0];if(bad)throw bad.error;var D={};T.forEach(function(t,i){D[t.replace("council_","")]=(rs[i].error&&(t==="events"||t==="event_details"))?[]:rs[i].data||[]});
       var ro=rs[T.length].data||{};D.parents=(rs[T.length+1]&&!rs[T.length+1].error&&rs[T.length+1].data)||[];D.roster=ro.members||[];D.me=D.me0=ro.me||(ME&&ME.id)||null;D.M={};D.roster.forEach(function(m){D.M[m.id]=m});
       D.O={};D.officers.forEach(function(o){D.O[o.position]=o.member_id});
       D.trash=D.files.filter(function(f){return f.deleted_at});D.files=D.files.filter(function(f){return !f.deleted_at});CO.D=D;return D})}
@@ -13297,15 +13298,35 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coCalChips(f){return '<div class="co-qa" role="group" aria-label="Show">'+[["all","All"],["meet","Meetings"],["wk","Workshops & events"],["ce","Council events"]].map(function(x){return '<button type="button" class="mini'+(f===x[0]?' solid':'')+'" aria-pressed="'+(f===x[0])+'" data-calf="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
   /* who may change an item: Kendall everything; Co-Presidents their team meetings */
   function coEvCan(x){if(x.src==="meeting")return IS_ADMIN||(x.mk==="team"&&coPres());return IS_ADMIN}
-  function coEvHrsBox(x){if(!IS_ADMIN||x.x)return '';var h=coEvHours(x.src,x.ref),cu=coEvCustom(x.src,x.ref),usual=x.src==="site_event"&&/workshop/i.test(x.kind)?3:2;
-    return '<form class="co-evhrs" data-evh="'+x.src+'|'+x.ref+'" novalidate><label><span>Service hours</span><input type="number" min="0" max="12" step="0.25" value="'+h+'" aria-label="Service hours for '+esc(x.title)+'"></label><button class="mini solid" type="submit">Save hours</button>'+
-      (cu?'<button class="co-lnk" type="button" data-evhr>Back to the usual ('+usual+' h)</button>':'<small>The usual for this kind of event</small>')+'<small class="co-evhn">Also updates hours students marked for it that aren’t approved yet. Approved hours stay as they are (change those in Service hours).</small></form>'}
-  function coBindEvHrs(M){$$("[data-evh]",M).forEach(function(f){var p=f.getAttribute("data-evh").split("|"),dt=f.closest("details");
+  /* service hours = setup starts → official close (Dec 14). Mirrors private.council_tm / council_len in the database. */
+  function coTm(t){var s=String(t||"").trim().toUpperCase().replace(/\./g,"").replace(/\s+/g," ");if(!s)return null;if(s==="NOON")s="12:00 PM";
+    var ap=(s.match(/(AM|PM)$/)||[])[1];s=s.replace(/(AM|PM)$/,"").trim();if(!/^\d{1,2}(:\d{2})?$/.test(s))return null;if(s.indexOf(":")<0)s+=":00";
+    var h=+s.split(":")[0],m=+s.split(":")[1];if(ap==="PM"&&h<12)h+=12;else if(ap==="AM"&&h===12)h=0;return h>23||m>59?null:h*60+m}
+  function coHM(t){var v=coTm(t);return v==null?"":String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0")}
+  function coLen(a,b){var x=coTm(a),y=coTm(b);return x==null||y==null||y<=x?null:Math.round((y-x)/15)/4}
+  function coT12(t){var v=coTm(t);if(v==null)return "";var h=Math.floor(v/60),m=v%60;return ((h%12)||12)+":"+String(m).padStart(2,"0")+(h<12?" AM":" PM")}
+  /* the event's own times and the stored setup/close */
+  function coEvTimes(x){var D=CO.D;
+    if(x.src==="meeting"){var m=x.m||{};return {s:m.start_time,e:m.end_time,su:m.setup_time,cl:m.close_time,days:1}}
+    if(x.src==="site_event"){var ev=(D.events||[]).filter(function(e){return e.id===x.ref})[0]||{},dt=(D.event_details||[]).filter(function(d){return d.event_id===x.ref})[0]||{},
+      days=ev.end_date&&ev.start_date?Math.max(1,Math.round((new Date(ev.end_date+"T12:00")-new Date(ev.start_date+"T12:00"))/864e5)+1):1;return {s:dt.start_time,e:dt.end_time,su:ev.setup_time,cl:ev.close_time,days:days}}
+    var p=D.projects.filter(function(q){return q.id===x.ref})[0]||{};return {s:(String(p.event_time||"").split(/\s*[–-]\s*/)[0]),e:"",su:p.setup_time,cl:p.close_time,days:1}}
+  function coEvHrsBox(x){if(!IS_ADMIN||x.x)return '';var T=coEvTimes(x),su=coHM(T.su||T.s),cl=coHM(T.cl||T.e),own=coT12(T.s)&&coT12(T.e)?coT12(T.s)+" – "+coT12(T.e):coT12(T.s)?"starts "+coT12(T.s):"",
+      cu=!!(T.su||T.cl),usual=x.src==="site_event"&&/workshop/i.test(x.kind)?3:2;
+    return '<form class="co-evhrs" data-evh="'+x.src+'|'+x.ref+'" data-days="'+T.days+'" data-usual="'+usual+'" data-now="'+coEvHours(x.src,x.ref)+'" novalidate><div class="co-evhh"><b>Service hours</b><span class="co-evhv" aria-live="polite"></span></div>'+
+      '<label><span>Setup starts</span><input type="time" step="900" name="su" value="'+su+'"></label><label><span>Official close</span><input type="time" step="900" name="cl" value="'+cl+'"></label>'+
+      '<button class="mini solid" type="submit">Save</button>'+(cu?'<button class="co-lnk" type="button" data-evhr>Use the event’s own times'+(own?' ('+own+')':'')+'</button>':'')+
+      '<small class="co-evhn">'+(own?'Event time: '+own+(T.days>1?', '+T.days+' days':'')+'. ':'No event times yet. ')+'Hours = setup to close'+(T.days>1?', times the number of days':'')+'. Without both times it’s '+usual+' h. Changing this also updates hours students marked that are still waiting for approval; approved hours stay as they are.</small></form>'}
+  function coBindEvHrs(M){$$("[data-evh]",M).forEach(function(f){var p=f.getAttribute("data-evh").split("|"),dt=f.closest("details"),days=+f.getAttribute("data-days")||1,usual=+f.getAttribute("data-usual")||2,
+      a=$("[name=su]",f),z=$("[name=cl]",f),out=$(".co-evhv",f);
     if(CO.evhOpen===f.getAttribute("data-evh")&&dt){dt.open=true;CO.evhOpen=null}
-    var send=function(v){var b=$("button[type=submit]",f);b.disabled=true;CO.evhOpen=f.getAttribute("data-evh");
-      db.rpc("council_event_hours",{p_source:p[0],p_ref:p[1],p_hours:v,p_apply:true}).then(function(x){var d=x&&x.data||{};coDone(x,"Service hours: "+coH(d.hours!=null?d.hours:v)+" h"+(d.updated?" · "+d.updated+" waiting line"+(d.updated===1?"":"s")+" updated":""))})};
-    f.onsubmit=function(e){e.preventDefault();var v=+$("input",f).value;if($("input",f).value===""||isNaN(v)||v<0||v>12){toast("Service hours should be between 0 and 12.");return}send(v)};
-    var r=$("[data-evhr]",f);if(r)r.onclick=function(){send(null)}})}
+    var show=function(){var l=coLen(a.value,z.value);out.textContent=a.value&&z.value&&l==null?"Close should be after setup":(l==null?usual:Math.min(l*days,100))+" h"+(l!=null&&days>1?" ("+l+" h × "+days+" days)":"");out.classList.toggle("bad",!!(a.value&&z.value&&l==null))};
+    a.oninput=z.oninput=show;out.textContent=coH(+f.getAttribute("data-now"))+" h";
+    var send=function(su,cl){var b=$("button[type=submit]",f);b.disabled=true;CO.evhOpen=f.getAttribute("data-evh");
+      db.rpc("council_event_times",{p_source:p[0],p_ref:p[1],p_setup:su,p_close:cl}).then(function(x){var d=x&&x.data||{};if(x&&x.error)b.disabled=false;
+        coDone(x,"Service hours: "+coH(d.hours)+" h"+(d.waiting?" · "+d.waiting+" waiting line"+(d.waiting===1?"":"s")+" updated":""))})};
+    f.onsubmit=function(e){e.preventDefault();if(a.value&&z.value&&coLen(a.value,z.value)==null){toast("The official close should be after setup starts.");return}send(a.value||null,z.value||null)};
+    var r=$("[data-evhr]",f);if(r)r.onclick=function(){send(null,null)}})}
   function coEvAdm(x){if(x.src==="site_event")return IS_ADMIN?'<div class="co-evadm"><span class="co-k">Admin</span><a class="mini" href="#admin" data-admtab="events">Edit in Admin → Events</a></div>':'';
     if(x.src==="meeting"){var mm=x.m||{},mine=coMtgCan(mm);
       return IS_ADMIN?'<div class="co-evadm"><span class="co-k">Admin</span><a class="mini" href="#admin" data-admtab="leadership">Change in Admin → Events</a></div>':
