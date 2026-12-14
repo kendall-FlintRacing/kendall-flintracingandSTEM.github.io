@@ -5853,6 +5853,9 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
 .co-tkdlg .co-tkrm{color:#9aa0aa}
 .co-tked{display:block}.co-tked form{display:grid;gap:8px}
 .co-tkempty{color:#8fa0b8;padding:16px;text-align:center}
+#coBox .co-evhrs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(255,59,59,.35);border-radius:10px;background:rgba(255,59,59,.05)}
+#coBox .co-evhrs label{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff}#coBox .co-evhrs input{width:84px}
+#coBox .co-evhrs small{color:#8fa0b8;font-size:.78rem}#coBox .co-evhrs .co-evhn{flex-basis:100%}
 .co-tkconf{margin-top:8px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,59,59,.6);background:rgba(255,59,59,.1);display:grid;gap:6px}
 .co-tkconf b{color:#fff}.co-tkconf span{color:#ffb3b0;font-size:.82rem}
 .co-tkatt{margin-top:8px}
@@ -13002,8 +13005,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     return '<li class="co-ev'+(x.x?' co-mtg-x':'')+'"><details'+(compact?'':' open')+'><summary><span class="co-evd"><small>'+mon+'</small><b>'+(+ds[2])+'</b></span><span class="co-evt"><b>'+esc(x.title)+'</b><small>'+esc(x.kind)+(x.x?' · Cancelled':x.changed?' · Updated':'')+(mine?' · '+(mine==="going"?"You're going":mine==="maybe"?"Maybe":"You can't go"):'')+'</small></span></summary>'+
       '<div class="co-evb"><dl><div><dt>When</dt><dd>'+esc(x.when)+'</dd></div>'+(x.where?'<div><dt>Where</dt><dd>'+esc(x.where)+'</dd></div>':'')+(x.hours?'<div><dt>Service hours</dt><dd>'+x.hours+'</dd></div>':'')+(IS_ADMIN?'<div><dt>Going</dt><dd>'+n+'</dd></div>':'')+'</dl>'+(x.note?'<p class="rk-fine">'+esc(x.note)+'</p>':'')+
       (x.inv&&x.inv.length?'<p class="rk-fine"><b>Invited:</b> '+esc(x.inv.join(", "))+'</p>':'')+(x.m&&(x.m.kind!=="team"||coPres()||!(x.m.invited||[]).length||(x.m.invited||[]).indexOf(CO.D.me)>=0)?mtgJoin(x.m):'')+
-      (CO.D.me&&!x.x&&(x.e||x.d)>=todayISO()?'<div class="co-rsg" role="group" aria-label="Will you be there?">'+btn("going","Going")+btn("maybe","Maybe")+btn("no","Can’t go")+'</div>':'')+(x.proj?'<a class="mini" href="#council/project/'+x.proj+'">'+(x.src==="meeting"?"Open the project":"Open the plan")+'</a>':'')+coEvAdm(x)+'</div></details></li>'}
-  function coBindRsvp(M){$$("[data-rsvp]",M).forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-rsvp").split("|"),me=CO.D.me,key=me+"|"+p[0]+"|"+p[1],was=coRsvpMine(p[0],p[1]);b.disabled=true;
+      (CO.D.me&&!x.x&&(x.e||x.d)>=todayISO()?'<div class="co-rsg" role="group" aria-label="Will you be there?">'+btn("going","Going")+btn("maybe","Maybe")+btn("no","Can’t go")+'</div>':'')+(x.proj?'<a class="mini" href="#council/project/'+x.proj+'">'+(x.src==="meeting"?"Open the project":"Open the plan")+'</a>':'')+coEvHrsBox(x)+coEvAdm(x)+'</div></details></li>'}
+  function coBindRsvp(M){coBindEvHrs(M);$$("[data-rsvp]",M).forEach(function(b){b.onclick=function(){var p=b.getAttribute("data-rsvp").split("|"),me=CO.D.me,key=me+"|"+p[0]+"|"+p[1],was=coRsvpMine(p[0],p[1]);b.disabled=true;
     (was===p[2]?db.from("council_rsvps").delete().eq("key",key):db.from("council_rsvps").upsert({key:key,member_id:me,source:p[0],ref_id:p[1],answer:p[2],updated_at:new Date().toISOString()},{onConflict:"key"})).then(function(x){coDone(x,was===p[2]?"Answer cleared":"Thanks! Saved")})}})}
 
   /* ----- Notes from the advisor (shown first on Home) ----- */
@@ -13287,13 +13290,22 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function coAllItems(){var D=CO.D,out=[];
     (D.meetings||[]).forEach(function(m){out.push({src:"meeting",ref:m.id,d:m.meeting_date,title:m.title,kind:coMtgKind(m),mk:m.kind||"council",when:mtgWhen(m),where:mtgWhere(m),m:m,hours:+m.hours||2,note:m.notes||"",x:!!m.cancelled_at,changed:mtgChanged(m),
       inv:(m.invited||[]).map(coName).filter(Boolean),proj:m.kind==="team"&&m.project_id?m.project_id:null})});
-    ((window.FR&&FR.EVENTS)||[]).forEach(function(e){if(!e.id)return;out.push({src:"site_event",ref:e.id,d:e.d,e:e.e,title:e.t,kind:coCalKind(e.k),when:fmtDate(e.d,{weekday:"short",month:"short",day:"numeric"})+(e.tbc?" (date to be confirmed)":""),where:"",hours:e.k==="workshop"?3:2,note:""})});
-    D.projects.forEach(function(p){if(p.kind==="event"&&p.event_date&&p.status!=="cancelled")out.push({src:"council_event",ref:p.id,d:p.event_date,title:p.title,kind:"Council event",when:fmtDate(p.event_date,{weekday:"short",month:"short",day:"numeric"})+(p.event_time?" · "+p.event_time:""),where:p.location||"",hours:2,note:"",proj:p.id,fin:p.status==="done"})});
+    ((window.FR&&FR.EVENTS)||[]).forEach(function(e){if(!e.id)return;out.push({src:"site_event",ref:e.id,d:e.d,e:e.e,title:e.t,kind:coCalKind(e.k),when:fmtDate(e.d,{weekday:"short",month:"short",day:"numeric"})+(e.tbc?" (date to be confirmed)":""),where:"",hours:coEvHours("site_event",e.id),note:""})});
+    D.projects.forEach(function(p){if(p.kind==="event"&&p.event_date&&p.status!=="cancelled")out.push({src:"council_event",ref:p.id,d:p.event_date,title:p.title,kind:"Council event",when:fmtDate(p.event_date,{weekday:"short",month:"short",day:"numeric"})+(p.event_time?" · "+p.event_time:""),where:p.location||"",hours:coEvHours("council_event",p.id),note:"",proj:p.id,fin:p.status==="done"})});
     return out.sort(function(a,b){return a.d>b.d?1:a.d<b.d?-1:0})}
   function coCalFit(x,f){return f==="all"||(f==="meet"?x.src==="meeting":f==="wk"?x.src==="site_event":x.src==="council_event")}
   function coCalChips(f){return '<div class="co-qa" role="group" aria-label="Show">'+[["all","All"],["meet","Meetings"],["wk","Workshops & events"],["ce","Council events"]].map(function(x){return '<button type="button" class="mini'+(f===x[0]?' solid':'')+'" aria-pressed="'+(f===x[0])+'" data-calf="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
   /* who may change an item: Kendall everything; Co-Presidents their team meetings */
   function coEvCan(x){if(x.src==="meeting")return IS_ADMIN||(x.mk==="team"&&coPres());return IS_ADMIN}
+  function coEvHrsBox(x){if(!IS_ADMIN||x.x)return '';var h=coEvHours(x.src,x.ref),cu=coEvCustom(x.src,x.ref),usual=x.src==="site_event"&&/workshop/i.test(x.kind)?3:2;
+    return '<form class="co-evhrs" data-evh="'+x.src+'|'+x.ref+'" novalidate><label><span>Service hours</span><input type="number" min="0" max="12" step="0.25" value="'+h+'" aria-label="Service hours for '+esc(x.title)+'"></label><button class="mini solid" type="submit">Save hours</button>'+
+      (cu?'<button class="co-lnk" type="button" data-evhr>Back to the usual ('+usual+' h)</button>':'<small>The usual for this kind of event</small>')+'<small class="co-evhn">Also updates hours students marked for it that aren’t approved yet. Approved hours stay as they are (change those in Service hours).</small></form>'}
+  function coBindEvHrs(M){$$("[data-evh]",M).forEach(function(f){var p=f.getAttribute("data-evh").split("|"),dt=f.closest("details");
+    if(CO.evhOpen===f.getAttribute("data-evh")&&dt){dt.open=true;CO.evhOpen=null}
+    var send=function(v){var b=$("button[type=submit]",f);b.disabled=true;CO.evhOpen=f.getAttribute("data-evh");
+      db.rpc("council_event_hours",{p_source:p[0],p_ref:p[1],p_hours:v,p_apply:true}).then(function(x){var d=x&&x.data||{};coDone(x,"Service hours: "+coH(d.hours!=null?d.hours:v)+" h"+(d.updated?" · "+d.updated+" waiting line"+(d.updated===1?"":"s")+" updated":""))})};
+    f.onsubmit=function(e){e.preventDefault();var v=+$("input",f).value;if($("input",f).value===""||isNaN(v)||v<0||v>12){toast("Service hours should be between 0 and 12.");return}send(v)};
+    var r=$("[data-evhr]",f);if(r)r.onclick=function(){send(null)}})}
   function coEvAdm(x){if(x.src==="site_event")return IS_ADMIN?'<div class="co-evadm"><span class="co-k">Admin</span><a class="mini" href="#admin" data-admtab="events">Edit in Admin → Events</a></div>':'';
     if(x.src==="meeting"){var mm=x.m||{},mine=coMtgCan(mm);
       return IS_ADMIN?'<div class="co-evadm"><span class="co-k">Admin</span><a class="mini" href="#admin" data-admtab="leadership">Change in Admin → Events</a></div>':
@@ -13726,11 +13738,19 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   var CO_AK={meeting:"Leadership meeting",seasonal:"Seasonal workshop",building:"Building workshop",event:"Council event"};
   function coSeason(d){var y=+d.slice(0,4),m=+d.slice(5,7);return m>=8?y+1:y}
   var CO_HRS_FROM="2026-12-03"; /* hours were reset to 2 on Dec 7, 2026 (starting line on the Dec 2 meeting); only ask about sessions after that */
+  /* service hours per event (Dec 14): what an admin set, else the usual — meetings 2, workshops 3, other events 2 */
+  function coEvHours(src,ref){var D=CO.D;
+    if(src==="meeting"){var m=D.meetings.filter(function(x){return x.id===ref})[0];return m?(+m.hours||0):2}
+    if(src==="site_event"){var e=(D.events||[]).filter(function(x){return x.id===ref})[0];if(e&&e.service_hours!=null)return +e.service_hours;var k=e?e.kind:(((window.FR&&FR.EVENTS)||[]).filter(function(x){return x.id===ref})[0]||{}).k;return k==="workshop"?3:2}
+    var p=D.projects.filter(function(x){return x.id===ref})[0];return p&&p.service_hours!=null?+p.service_hours:2}
+  function coEvCustom(src,ref){var D=CO.D;if(src==="meeting"){var m=D.meetings.filter(function(x){return x.id===ref})[0];return !!m&&+m.hours!==2}
+    if(src==="site_event"){var e=(D.events||[]).filter(function(x){return x.id===ref})[0];return !!e&&e.service_hours!=null}
+    var p=D.projects.filter(function(x){return x.id===ref})[0];return !!p&&p.service_hours!=null}
   function coSessions(){var D=CO.D,t=todayISO(),from=(coSeason(t)-1)+"-08-01",out=[];if(from<CO_HRS_FROM)from=CO_HRS_FROM;
     D.meetings.forEach(function(m){if(m.cancelled_at)return;out.push({source:"meeting",ref:m.id,kind:"meeting",date:m.meeting_date,title:m.title,hours:+m.hours})});
     /* every published Flint Racing event: workshops 3 h (building or seasonal), anything else 2 h as an event; officers and Kendall can adjust */
-    (D.events||[]).forEach(function(e){if(e.published===false||!e.start_date)return;var w=e.kind==="workshop";out.push({source:"site_event",ref:e.id,kind:w?(/^building workshop/i.test(e.title)?"building":"seasonal"):"event",date:e.start_date,title:e.title,hours:w?3:2})});
-    D.projects.forEach(function(p){if(p.kind==="event"&&p.event_date)out.push({source:"council_event",ref:p.id,kind:"event",date:p.event_date,title:p.title,hours:2})});
+    (D.events||[]).forEach(function(e){if(e.published===false||!e.start_date)return;var w=e.kind==="workshop";out.push({source:"site_event",ref:e.id,kind:w?(/^building workshop/i.test(e.title)?"building":"seasonal"):"event",date:e.start_date,title:e.title,hours:coEvHours("site_event",e.id)})});
+    D.projects.forEach(function(p){if(p.kind==="event"&&p.event_date)out.push({source:"council_event",ref:p.id,kind:"event",date:p.event_date,title:p.title,hours:coEvHours("council_event",p.id)})});
     return out.filter(function(x){return x.date<=t&&x.date>=from}).sort(function(a,b){return a.date<b.date?1:-1})}
   function coTodo(){var D=CO.D;if(!D.me)return [];return coSessions().filter(function(s){return !D.attendance.some(function(a){return a.member_id===D.me&&a.source===s.source&&a.ref_id===s.ref})})}
   function coRace(id,season){return CO.D.race.filter(function(r){return r.member_id===id&&r.season===season})[0]||{}}

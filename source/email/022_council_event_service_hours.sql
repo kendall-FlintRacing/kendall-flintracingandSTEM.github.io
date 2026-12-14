@@ -1,0 +1,5 @@
+-- Dec 14: service hours per event (applied as migration council_event_service_hours)
+-- events.service_hours / council_projects.service_hours (null = usual: workshops 3, others 2)
+-- council_meetings.hours: new meetings start at 2; changed only through council_event_hours (admins)
+-- council_event_hours(p_source, p_ref, p_hours, p_apply): admin-only; also updates still-waiting (pending) hour lines; approved lines untouched
+-- council_confirm uses the set hours; a set value wins over check-in clock time
