@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://zoypyxeaxxxjvkmsjgro.supabase.co; connect-src 'self' https://zoypyxeaxxxjvkmsjgro.supabase.co wss://zoypyxeaxxxjvkmsjgro.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src 'self' https://www.youtube-nocookie.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var p=location.pathname;if(location.protocol!=="file:"&&!/\/$/.test(p)&&!/\.html?$/i.test(p))location.replace(p+"/"+location.search+location.hash)})()</script>
 <title>Flint Racing and STEM</title>
@@ -7265,7 +7266,7 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
 <div class="page dark prog-page" data-page="parent-resources" hidden>
   <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#resources">Programs &amp; Resources</a><span aria-hidden="true">/</span><span aria-current="page">Parent Resources</span></div></nav>
   <header class="prog-hero"><div class="wrap">
-    <div class="txt"><p class="eyebrow">Family resources</p><h1>Parent Resources</h1><p class="lede">Guides and resources for the parents and guardians of Flint Racing students.</p><p class="lead-cta"><a class="btn deep" href="#my-dashboard">Sign in to your dashboard</a></p><p class="lead-note">Your family dashboard includes upcoming events, forms, photos and the monthly bulletin. Sign in with your email address and 4-digit code.</p></div>
+    <div class="txt"><p class="eyebrow">Family resources</p><h1>Parent Resources</h1><p class="lede">Guides and resources for the parents and guardians of Flint Racing students.</p><p class="lead-cta"><a class="btn deep" href="#my-dashboard">Sign in to your dashboard</a></p><p class="lead-note">Your family dashboard includes upcoming events, forms, photos and the monthly bulletin. Sign in with your email address and password.</p></div>
     <div class="pic"><img src="img/web/header-placeholder.webp" alt=""></div>
   </div></header>
   <div class="tape" aria-hidden="true"></div>
@@ -8032,7 +8033,7 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
         L=function(lab,v,w){return '<span class="fl">'+rgEsc(lab)+u(v,w)+'</span>'},
         fill=function(k){return u(k==="p"?d.participant_name:k==="g"?d.parent_name:k==="city"?RG.city:k==="rc"?RG.raceCity:(d.director_name||""),k==="city"||k==="rc"?10:16)},
         box=function(on){return '<span class="bx">'+(on?"✕":"")+'</span>'},
-        sig=function(lab,img,date){return '<div class="sg"><span class="fl">'+rgEsc(lab)+'<span class="u sgi">'+(img?'<img src="'+img+'" alt="">':'')+'</span></span><span class="fl">Date'+u(rgUS(date),12)+'</span></div>'};
+        sig=function(lab,img,date){return '<div class="sg"><span class="fl">'+rgEsc(lab)+'<span class="u sgi">'+(img&&/^data:image\/png;base64,[A-Za-z0-9+\/]+={0,2}$/.test(img)?'<img src="'+rgEsc(img)+'" alt="">':'')+'</span></span><span class="fl">Date'+u(rgUS(date),12)+'</span></div>'};
     return '<!doctype html><html><head><meta charset="utf-8"><title>'+RG.year+' Local Race Registration Form – '+rgEsc(d.participant_name)+'</title><style>'+
       '@page{size:letter;margin:.35in .45in}*{box-sizing:border-box}body{font:8.6pt/1.27 Arial,Helvetica,sans-serif;color:#000;margin:0}'+
       '.hd{display:flex;align-items:center;gap:14px;border-bottom:1.5pt solid #000;padding-bottom:8px;margin-bottom:10px}.hd img{width:52px;height:52px;object-fit:contain}.hd h1{font-size:15pt;margin:0}.hd p{margin:2px 0 0;font-size:9.5pt}'+
@@ -8416,9 +8417,9 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
   /* ---- Sign in: 3D car select (hand-built WebGL, no libraries) ---- */
   (function(){var root=document.getElementById("carSelect");if(!root)return;
     var CARS=[
-      {paint:"#c0141b",trim:"#ffffff",helmet:"#f5b82e",num:"8",label:"Family",neon:"#ffffff",key:"Email + 4-digit code",stats:[["Young racers reached","kids"],["Years racing (since 2019)","years"],["Cars in the build","cars"]]},
-      {paint:"#f2b01e",trim:"#111113",helmet:"#d2141c",num:"12",label:"Race Day",neon:"#ffc233",key:"Email + 4-digit code",stats:[["Volunteers this year","volunteers_this_year"],["Meals served","meals"],["Participants served","participants"]]},
-      {paint:"#1f4fd1",trim:"#f5b82e",helmet:"#f4f4f4",num:"16",label:"Council",neon:"#7fb2ff",key:"Email + 4-digit code",stats:[["Council members","council_members"],["Projects underway","council_projects"],["Days to race day","countdown"]]},
+      {paint:"#c0141b",trim:"#ffffff",helmet:"#f5b82e",num:"8",label:"Family",neon:"#ffffff",key:"Email + password",stats:[["Young racers reached","kids"],["Years racing (since 2019)","years"],["Cars in the build","cars"]]},
+      {paint:"#f2b01e",trim:"#111113",helmet:"#d2141c",num:"12",label:"Race Day",neon:"#ffc233",key:"Email + password",stats:[["Volunteers this year","volunteers_this_year"],["Meals served","meals"],["Participants served","participants"]]},
+      {paint:"#1f4fd1",trim:"#f5b82e",helmet:"#f4f4f4",num:"16",label:"Council",neon:"#7fb2ff",key:"Email + password",stats:[["Council members","council_members"],["Projects underway","council_projects"],["Days to race day","countdown"]]},
       {paint:"#16171c",trim:"#d2141c",helmet:"#d2141c",num:"6",label:"Admin",neon:"#d2141c",key:"Admin email + password · Teachers: email + code",stats:[["Events this season","events"],["Paths to participate","paths"],["Historic home track","track"]]}];
     var LIVE={};
     function impact(i){var el=document.querySelectorAll(".impact .stat strong")[i];return el?el.textContent.trim():""}
@@ -10127,7 +10128,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   window.FRSL={html:html,mount:mount,fx:fx,ANIMS:ANIMS,elHTML:elHTML,items:items,lineupNow:lineupNow,slotKey:slotKey,itemName:itemName};
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous"></script>
 <script>
 /* ===== Supabase layer: live content, events, notes, inquiries, and the Admin portal =====
    Public key below is the project's publishable key (safe to ship in a website).
@@ -10239,6 +10240,27 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     setItem:function(k,v){var ok=false;try{window.localStorage.setItem(k,v);ok=window.localStorage.getItem(k)===v}catch(e){}if(ok)delete SB_MEM[k];else SB_MEM[k]=v},
     removeItem:function(k){delete SB_MEM[k];try{window.localStorage.removeItem(k)}catch(e){}}};
   var db; try{db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:SB_STORE}})}catch(e){return}
+  /* ---------- Bot check for sign-ins and sign-ups (Cloudflare Turnstile, Dec 14) ----------
+     Off while TURNSTILE_KEY is empty. To turn it on: paste the Turnstile *site key* here, publish,
+     then turn on CAPTCHA in Supabase → Authentication → Attack Protection with the matching *secret key*.
+     Every Supabase sign-in, sign-up and password email then carries a fresh one-time token. */
+  var TURNSTILE_KEY="", TS_P=null;
+  function tsLoad(){if(TS_P)return TS_P;TS_P=new Promise(function(ok,no){var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;
+    sc.onload=function(){ok(window.turnstile)};sc.onerror=function(){TS_P=null;no(new Error("The quick security check didn’t load. Check your connection and try again."))};document.head.appendChild(sc)});return TS_P}
+  function botToken(){if(!TURNSTILE_KEY)return Promise.resolve(null);
+    return tsLoad().then(function(ts){return new Promise(function(ok,no){var box=document.getElementById("tsBox");
+      if(!box){box=document.createElement("div");box.id="tsBox";box.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000";document.body.appendChild(box)}
+      box.innerHTML="";var wid,done=function(){setTimeout(function(){try{ts.remove(wid)}catch(e){}box.innerHTML=""},0)};
+      wid=ts.render(box,{sitekey:TURNSTILE_KEY,appearance:"interaction-only",
+        callback:function(t){done();ok(t)},
+        "error-callback":function(){done();no(new Error("The quick security check didn’t work. Try again."))},
+        "expired-callback":function(){done();no(new Error("The quick security check timed out. Try again."))}})})})}
+  (function(){var A=db&&db.auth;if(!A)return;
+    ["signInAnonymously","signInWithPassword","signUp"].forEach(function(n){if(typeof A[n]!=="function")return;var f=A[n].bind(A);
+      A[n]=function(c){if(!TURNSTILE_KEY)return f(c);return botToken().then(function(t){c=Object.assign({},c||{});c.options=Object.assign({},c.options||{},{captchaToken:t});return f(c)})}});
+    if(typeof A.resetPasswordForEmail==="function"){var rp=A.resetPasswordForEmail.bind(A);
+      A.resetPasswordForEmail=function(e,o){if(!TURNSTILE_KEY)return rp(e,o);return botToken().then(function(t){return rp(e,Object.assign({},o||{},{captchaToken:t}))})}}})();
+
 
   /* ---------- Load live data (falls back silently to the built-in content) ---------- */
   function loadEvents(){return db.from("events").select("*").order("start_date").then(function(r){
@@ -10320,7 +10342,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   /* While closed, signed-in Student Leadership Council members (approved, with the council role) get the council portal only: no menu,
      no footer, every other page sends them back to #council. Turning the site back on removes all of this; nothing here runs when it's open. */
   function gateCouncil(){return !!($("#gateCo")&&!ADMIN_REAL&&ME&&(ME.roles||[]).indexOf("council")>=0)}
-  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe"||hashBase()==="parent",co=!open&&gateCouncil(),H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
+  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe"||hashBase()==="parent"||hashBase()==="reset",co=!open&&gateCouncil(),H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
     try{localStorage.setItem("fr-gate",on?"on":"off");if(ADMIN_REAL)localStorage.setItem("fr-gate-adm","1");else localStorage.removeItem("fr-gate-adm");if(gateCouncil())localStorage.setItem("fr-gate-cou","1");else localStorage.removeItem("fr-gate-cou")}catch(e){}
     H.classList.remove("fr-gate-wait");H.classList.toggle("fr-gated",!open&&!co);H.classList.toggle("fr-gate-co",co);
     if(on&&!mt){mt=document.createElement("meta");mt.name="robots";mt.content="noindex";mt.setAttribute("data-gate","1");document.head.appendChild(mt)}else if(!on&&mt)mt.remove();
@@ -10368,7 +10390,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var intro='<p class="gate-co-k">Student Leadership Council</p>';
     if(st==="adm"){b.innerHTML="";b.hidden=true;return}b.hidden=false;
     if(ME){b.innerHTML=intro+'<div class="gate-co-note"><p><b>Signed in as '+esc(ME.display_name)+'.</b> This profile isn’t on the Leadership Council yet, so it can’t open the council while the site is being updated. If you’re on the council, ask an admin to add it in Admin → Members, then sign in again.</p><div class="row"><button class="mini" type="button" id="gcoOut">Sign out</button></div></div>';$("#gcoOut").onclick=signOut;return}
-    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your application is in. We’ll read it and approve your account. We’ll email <b>'+esc(d.email)+'</b> when it’s ready, and send your parent or guardian the permission form.</p><p>Then come back here and sign in with that email and the 4-digit code you just picked.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
+    if(st==="done"){var d=GCO.done;b.innerHTML=intro+'<div class="gate-co-note"><h2>Thanks, '+esc(firstName(d.name))+'!</h2><p>Your application is in. We’ll read it and approve your account. We’ll email <b>'+esc(d.email)+'</b> when it’s ready, and send your parent or guardian the permission form.</p><p>When you’re approved, we’ll email you a link to set your password. Then come back here and sign in with that email and password.</p><button type="button" class="gco-back" id="gcoBack">Back to council sign in</button></div>';
       $("#gcoBack").onclick=function(){GCO.done=null;GCO.view="in";drawGateCouncil()};return}
     if(st==="reg"){b.innerHTML=intro+'<form class="gate-co-reg ap-form" id="gcoReg" novalidate><h2>Apply for the Student Leadership Council</h2><p class="gate-co-sub">For students 12 and up. This creates your account too. We read every application and approve the account before it opens the council.</p>'+
         coAppHTML("gco")+'<button class="cs-go mem-go" type="submit" id="gcoGo">Send my application</button><p class="t-msg mem-msg" id="gcoMsg" role="status"></p>'+
@@ -10376,7 +10398,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       var f=$("#gcoReg");$("#gcoBack").onclick=function(){GCO.view="in";drawGateCouncil()};
       coAppBind(f,"gco",$("#gcoGo"),$("#gcoMsg"),function(d){GCO.done=d;drawGateCouncil()});
       return}
-    b.innerHTML=intro+'<p class="gate-co-sub">Council members: your portal stays open while we update. Sign in with your email and 4-digit code.</p>'+memHTML("gco",{dark:true,kind:"crew",go:"Open the council"});
+    b.innerHTML=intro+'<p class="gate-co-sub">Council members: your portal stays open while we update. Sign in with your email and password.</p>'+memHTML("gco",{dark:true,kind:"crew",go:"Open the council"});
     var nw=$(".mem-new",b);if(nw)nw.innerHTML='<span>On the council but no account yet?</span><button type="button" class="mem-lnk" id="gcoNew">Apply for the council →</button>';
     $("#gcoNew").onclick=function(){GCO.view="reg";drawGateCouncil();var n=$("#gco-name");if(n)n.focus()};
     bindMem("gco",function(){if(hashBase()!=="council")location.hash="#council"})}
@@ -11338,7 +11360,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
             (have.length?'<ul class="rt-list">'+have.map(function(m){return '<li><span><b>'+esc(m.display_name)+'</b> <small>@'+esc(m.username)+'</small></span><button class="mini red" type="button" data-rm="'+m.id+'" data-role="'+role+'">Remove</button></li>'}).join("")+'</ul>':'')+
             (c?'<ul class="rt-list"><li><span><b>'+esc(c.email)+'</b> <small>older email assignment</small></span><button class="mini red" type="button" data-clear="'+role+'">Remove</button></li></ul>':'')+
             (rest.length?'<div class="team-add"><label class="sr" for="rt-'+role+'">Give this role to</label><select id="rt-'+role+'"><option value="">Give this role to…</option>'+rest.map(function(m){return '<option value="'+m.id+'">'+esc(m.display_name)+' (@'+esc(m.username)+')</option>'}).join("")+'</select><button class="mini solid" type="button" data-add="'+role+'">Add</button></div>':'<p class="rk-fine">Everyone approved already has this role, or no one is approved yet.</p>')+'</div>'};
-        body='<p style="color:#4a4d55;max-width:72ch">Pick people from your approved members. They sign in on the Race Day Controls card with their email and 4-digit code and land on their screen. Admins can always use both screens. <button class="mini" type="button" id="rtMem">Open Members</button></p>'+
+        body='<p style="color:#4a4d55;max-width:72ch">Pick people from your approved members. They sign in on the Race Day Controls card with their email and password and land on their screen. Admins can always use both screens. <button class="mini" type="button" id="rtMem">Open Members</button></p>'+
           card("controller","Race controller","build the brackets on race morning (bingo draw and byes), set the running order, go live, run the starting lights, enter run times, post and fix results, and post announcements.","edit racers, sponsors, ads or the website, or approve shout-outs.")+
           card("track","Track operations","approve or hide shout-outs, spotlight one, run intermissions, feature sponsor ads, set “brought to you by” sponsors for heats, send hype moments and fun facts.","change brackets, heats, times or results, or edit the website.")+
           card("volunteers","Race-day volunteer lists","see and sort volunteer sign-ups, place people on the event or track list, make crew links and check people in.","run the race or edit the website.");
@@ -11414,7 +11436,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       var ar=$("[data-addrole]",box);if(ar)ar.onclick=function(){ar.disabled=true;switchMode("member",gr)};
       $("[data-toadm]",box).onclick=function(){switchMode("admin")};return false}
     if(ME){box.innerHTML='<div class="rk-card rk-sign"><h2>'+esc(title)+' isn’t on your profile</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Ask an admin to add <b>'+esc(title)+'</b> to your profile in Admin → Members, then sign in again.</p><div class="row"><a class="mini" href="#my-dashboard">My dashboard</a><button class="mini" type="button" data-out="1">Sign out</button></div></div>';$("[data-out]",box).onclick=signOut;return false}
-    if(USER&&!USER.is_anonymous){box.innerHTML='<div class="rk-card rk-sign"><h2>Not set up for '+esc(title.toLowerCase())+'</h2><p>You’re signed in as <b>'+esc(crewName())+'</b>, but this account doesn’t have access. Crew sign in with their email and 4-digit code instead.</p><div class="row"><button class="mini" type="button" data-out="1">Sign out</button></div></div>';$("[data-out]",box).onclick=signOut;return false}
+    if(USER&&!USER.is_anonymous){box.innerHTML='<div class="rk-card rk-sign"><h2>Not set up for '+esc(title.toLowerCase())+'</h2><p>You’re signed in as <b>'+esc(crewName())+'</b>, but this account doesn’t have access. Crew sign in with their email and password instead.</p><div class="row"><button class="mini" type="button" data-out="1">Sign out</button></div></div>';$("[data-out]",box).onclick=signOut;return false}
     if(box.querySelector("#"+px+"mMem"))return false;
     box.innerHTML='<div class="rk-card rk-sign">'+memHTML(px+"m",{kicker:title,title:"Sign in to "+title.toLowerCase(),sub:"Use your Flint Racing username and passcode.",kind:"crew"})+'</div>'+
       '<details class="rk-card rk-sign gate-acct"><summary>Admin? Sign in with admin tools</summary>'+signInHTML(px)+'</details>';
@@ -11951,7 +11973,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if((ME&&ME.kind==="family"&&!IS_ADMIN)||(IS_ADMIN&&!ME)){location.replace(location.pathname+location.search+(IS_ADMIN&&!ME?"#my-dashboard/family":"#my-dashboard"));return}
     if(!PD.data){
       if((ME||IS_ADMIN)&&!PD.gal&&!PD.galLoading){PD.galLoading=true;pdGalLoad().then(function(){PD.galLoading=false;if(PD.data)renderPD()})}
-      if(!ME&&!IS_ADMIN){if(!box.querySelector("#pdMem")){box.innerHTML='<div class="pd-gate">'+memHTML("pd",{kicker:"Families and crew",title:"Sign in to see dates, times and places",sub:"Use your email and the 4-digit code you picked when you registered.",kind:"family"})+'</div>';bindMem("pd",function(){})}return}
+      if(!ME&&!IS_ADMIN){if(!box.querySelector("#pdMem")){box.innerHTML='<div class="pd-gate">'+memHTML("pd",{kicker:"Families and crew",title:"Sign in to see dates, times and places",sub:"Use your email and your password.",kind:"family"})+'</div>';bindMem("pd",function(){})}return}
       if(!PD.loading){PD.loading=true;box.innerHTML='<p class="pd-loading">Opening your dashboard…</p>';
         db.rpc("program_dashboard_member").then(function(r){PD.loading=false;if(r.error){box.innerHTML='<p class="pd-loading">Couldn’t open the dashboard. Refresh to try again.</p>';return}PD.data=r.data||{events:[]};renderPD()})}
       return}
@@ -12203,7 +12225,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<label class="ki-in"><span>Email'+(acc?'':' <small>(or phone)</small>')+'</span><input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off" value="'+esc(g.email||"")+'"></label>'+
         '<label class="ki-in"><span>Phone <small>(optional'+(acc?'':' if you gave an email')+')</small></span><input type="tel" name="phone" maxlength="40" inputmode="tel" autocomplete="off" value="'+esc(g.phone||"")+'"></label>'+
         (acc?'<fieldset class="ki-in full ki-racers"><legend>Your racers</legend><div id="kiRacers">'+kiRacerRow()+'</div><button type="button" class="ki-add" id="kiAddKid">+ Add another racer</button></fieldset>'+
-          '<div class="full ki-codebox"><p class="ki-k">Choose your 4-digit code</p><p class="ki-hint">You’ll type it here to check in and out, and use it with your email to sign in on our website. Pick 4 digits that aren’t easy to guess.</p>'+
+          '<div class="full ki-codebox"><p class="ki-k">Choose your 4-digit code</p><p class="ki-hint">You’ll type it here to check in and out. Pick 4 digits that aren’t easy to guess. We’ll email you a link to set a password for our website.</p>'+
           '<div class="ki-code2"><label class="ki-in">Your code<input type="password" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="ki-pin"></label><label class="ki-in">Type it again<input type="password" name="code2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="ki-pin"></label></div></div>':'')+
         '<div class="ki-counts full">'+(acc?'':'<div class="ki-adults"><span id="kiKdL">Kids with you</span><div class="ki-step" role="group" aria-labelledby="kiKdL"><button type="button" data-gs="kids" data-d="-1" aria-label="One fewer kid">−</button><b data-gv="kids" aria-live="polite">1</b><button type="button" data-gs="kids" data-d="1" aria-label="One more kid">+</button></div></div>')+
           '<div class="ki-adults"><span id="kiGaL">Grown-ups with you</span><div class="ki-step" role="group" aria-labelledby="kiGaL"><button type="button" data-gs="adults" data-d="-1" aria-label="One fewer grown-up">−</button><b data-gv="adults" aria-live="polite">1</b><button type="button" data-gs="adults" data-d="1" aria-label="One more grown-up">+</button></div></div></div>'+
@@ -12215,7 +12237,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     else if(KI.step==="gdone"){var gd=KI.g||{};
       body=gd.account?'<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Welcome to Flint Racing!</h2>'+
           '<p class="ki-names">'+esc(kiNames(gd.names||[]))+'</p><p>You’re checked in. When you leave, type your 4-digit code to check out.</p>'+
-          '<p>Your code also signs you in on our website with your email. That’s where you’ll find workshop dates, times and your family dashboard.</p>'+
+          '<p>Check your email for a link to set a password for our website. That’s where you’ll find workshop dates, times and your family dashboard.</p>'+
           (gd.updates?'<p>We’ll email you the updates you picked.</p>':'')+'<button type="button" class="ki-back" id="kiBack">Done · next family</button></section>':
         '<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Welcome, '+esc(String(gd.name||"").split(" ")[0])+'!</h2>'+
         '<p>You’re signed in for today'+(gd.kids?' with '+gd.kids+' kid'+(gd.kids===1?'':'s'):'')+'. When you leave, tap <b>Guest checking out?</b> on the start screen.</p>'+
@@ -14373,7 +14395,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
 
   /* ---------- Route the new pages ---------- */
   function renderPortals(){var h=hashBase();
-    if(h==="unsubscribe")renderUnsub(); if(h==="parent")renderParentLink(); if(h==="program-signin")renderPD(); if(h==="printables")renderPrintables(); if(h==="my-dashboard")renderMe(); if(h==="new-profile")renderReg(); if(RES_MAP[h])renderRes(); if(h==="crew")renderCrew(); if(h==="news-page")renderNews(); if(h==="unsubscribe")renderUnsub();
+    if(h==="unsubscribe")renderUnsub(); if(h==="parent")renderParentLink(); if(h==="reset")renderReset(); if(h==="program-signin")renderPD(); if(h==="printables")renderPrintables(); if(h==="my-dashboard")renderMe(); if(h==="new-profile")renderReg(); if(RES_MAP[h])renderRes(); if(h==="crew")renderCrew(); if(h==="news-page")renderNews(); if(h==="unsubscribe")renderUnsub();
     renderKiosk();renderCamps();renderWS();renderVol();renderPH();renderTE();renderCO();}
   window.addEventListener("hashchange",renderPortals);
   /* ---------- Admin → Families: private times and places ---------- */
@@ -14619,10 +14641,10 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function memHTML(px,o){o=o||{};
     return '<form class="mem'+(o.dark?' mem-dark':'')+'" id="'+px+'Mem" novalidate>'+(o.kicker?'<p class="mem-k">'+esc(o.kicker)+'</p>':'')+(o.title?'<h2 class="mem-h">'+esc(o.title)+'</h2>':'')+(o.sub?'<p class="mem-sub">'+o.sub+'</p>':'')+
       '<label class="mem-f" for="'+px+'-u">Email or username<input type="text" id="'+px+'-u" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160"></label>'+
-      '<label class="mem-f" for="'+px+'-p">4-digit code or password<span class="mem-pw"><input type="password" id="'+px+'-p" autocomplete="current-password" maxlength="64"><button type="button" class="mem-eye" aria-label="Show code" aria-pressed="false">Show</button></span></label>'+
+      '<label class="mem-f" for="'+px+'-p">Password<span class="mem-pw"><input type="password" id="'+px+'-p" autocomplete="current-password" maxlength="64"><button type="button" class="mem-eye" aria-label="Show password" aria-pressed="false">Show</button></span></label>'+
       '<label class="mem-keep"><input type="checkbox" id="'+px+'-k"><span>Keep me signed in on this device<small>Leave this off on shared tablets and phones.</small></span></label>'+
       '<button class="cs-go mem-go" type="submit">'+esc(o.go||"Start engine")+'</button><p class="t-msg mem-msg" role="status"></p>'+
-      '<p class="mem-links"><a href="mailto:info@flintsoapbox.org?subject=Forgot%20my%20Flint%20Racing%20code">Forgot your code?</a>'+(o.staff?'<span>·</span><button type="button" class="mem-lnk" data-staffui="forgot">Admin password reset</button>':'')+'</p>'+
+      '<p class="mem-links"><button type="button" class="mem-lnk" data-pwreset>Forgot your password?</button>'+(o.staff?'<span>·</span><button type="button" class="mem-lnk" data-staffui="forgot">Admin password reset</button>':'')+'</p>'+
       (o.staff?'<div class="mem-new"><span>New here?</span><span><a href="#new-profile" data-regkind="crew">Teachers: register →</a> <button type="button" class="mem-lnk" data-staffui="up">New admin account</button></span></div>':
       '<div class="mem-new"><span>First time here?</span><a href="#new-profile" data-regkind="'+(o.kind||"")+'">Register once →</a></div>')+'</form>'}
   function memOnHTML(px,dark){var r=(ME.roles||[]).map(function(k){return MROLES[k]?MROLES[k][0]:k});
@@ -14644,7 +14666,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       if(x.error)throw new Error(x.error.message);
       var d=x.data||{ok:false};if(!d.ok)return d;
       return db.auth.getSession().then(function(s){return setUser(s.data&&s.data.session?s.data.session.user:null)}).then(function(){return d})})}
-  /* 4-digit codes: everyone picks one at registration. It checks families in at the kiosk and signs everyone in on the site. */
+  /* 4-digit codes: everyone picks one at registration. It checks families in at the workshop kiosk only. The website signs in with a password (Dec 14). */
   var WEAK_CODES=["1234","4321","0123","3210","9876","6789","2580","1212","6969"];
   function codeErr(c,c2){return !/^\d{4}$/.test(c)?"Your code needs to be exactly 4 digits.":/^(\d)\1{3}$/.test(c)||WEAK_CODES.indexOf(c)>=0?"Pick a code that isn’t easy to guess (not 1234 or 1111).":c2!=null&&c!==c2?"The two codes don’t match.":""}
   var PREFS=[["account","My account","When your profile is approved, plus sign-in help"],["building","Building workshops","Building workshop dates, registration and reminders"],["workshops","Seasonal workshops","Workshop, camp and fun run dates as they’re set"],["volunteers","Volunteers","Volunteer shifts, race-day help and crew news"],["council","Leadership Council updates & promotions","Council news, opportunities and special offers"]];
@@ -14657,7 +14679,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function bindMem(px,after){var f=$("#"+px+"Mem");if(!f)return;
     var eye=$(".mem-eye",f),pw=$("#"+px+"-p");eye.onclick=function(){var on=pw.type==="password";pw.type=on?"text":"password";eye.textContent=on?"Hide":"Show";eye.setAttribute("aria-pressed",String(on))};
     f.onsubmit=function(e){e.preventDefault();var u=$("#"+px+"-u").value.trim().toLowerCase(),p=pw.value,k=$("#"+px+"-k").checked,m=$(".mem-msg",f),b=$(".mem-go",f);
-      if(!u||!p){m.textContent="Enter your email and your 4-digit code or password.";return}
+      if(!u||!p){m.textContent="Enter your email and your password.";return}
       b.disabled=true;m.textContent="Checking…";
       /* an email with a longer password may be an admin account: try that first, then the member profile */
       var tryAdmin=u.indexOf("@")>0&&!/^\d{4}$/.test(p)?db.auth.signInWithPassword({email:u,password:p}).then(function(r){return r.error?null:r},function(){return null}):Promise.resolve(null);
@@ -14671,7 +14693,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       .then(function(done){if(done)return;return memSignIn(u,p,k).then(function(d){b.disabled=false;
         if(!d.ok){m.textContent=d.status==="pending"?"Thanks for registering! Your profile still needs to be approved. We’ll email you when it’s ready.":
           d.status==="paused"?"This profile is paused. Email info@flintsoapbox.org to turn it back on.":d.status==="declined"?"This profile wasn’t approved. Email info@flintsoapbox.org with any questions.":
-          d.locked?"Too many wrong tries. Wait "+(d.mins>90?Math.round(d.mins/60)+" hours":(d.mins||15)+" minutes")+", then try again, or email info@flintsoapbox.org for help.":"That email and code don’t match. Check them and try again.";pw.value="";pw.focus();return}
+          d.locked?"Too many wrong tries. Wait "+(d.mins>90?Math.round(d.mins/60)+" hours":(d.mins||15)+" minutes")+", then try again, or email info@flintsoapbox.org for help.":"That email and password don’t match. Haven’t set a password yet, or forgot it? Choose “Forgot your password?” below and we’ll email you a link.";pw.value="";pw.focus();return}
         m.textContent="";toast("Welcome, "+firstName(d.display_name)+"!");if(after)after();else location.hash=landing()[0]})})
       .catch(function(err){b.disabled=false;m.textContent=err.message||"Couldn’t sign in. Try again."})}}
   function renderMemCards(){$$("a.util.dash").forEach(function(a){a.setAttribute("href",ME?"#my-dashboard":"#program-signin")});
@@ -14707,10 +14729,10 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     council:"This account isn’t on the Student Leadership Council. <a href=\"#leadership-council\">Learn about the council</a>.",
     staff:"Admin Garage is for admins and teachers. An admin marks teachers in Admin → Members.",fam:""};
   function passForm(k){var P=PASSES[k],again=!!(ME||(USER&&!USER.is_anonymous));
-    if(k==="staff")return memHTML("staff",{dark:true,staff:true,go:"Sign into portal",kicker:again?"Sign in with a different account":"Admin Garage sign in",sub:"Admins: your email and password. Teachers: your email and 4-digit code."});
+    if(k==="staff")return memHTML("staff",{dark:true,staff:true,go:"Sign into portal",kicker:again?"Sign in with a different account":"Admin Garage sign in",sub:"Admins and teachers: your email and password."});
     return memHTML(P.px,{dark:true,kind:k==="fam"?"family":"crew",go:"Sign into portal",kicker:again?"Sign in with a different account":P.name+" sign in",
-      sub:k==="council"?"Use the same email and 4-digit code as your other cards. Admins: your email and password open the council too.":
-        k==="race"?"Use your email and 4-digit code. You’ll go straight to the race-day job an admin approved you for.":"Use your email and 4-digit code."})}
+      sub:k==="council"?"Use the same email and password as your other cards. Admins: your email and password open the council too.":
+        k==="race"?"Use your email and password. You’ll go straight to the race-day job an admin approved you for.":"Use your email and password."})}
   function passAfter(k){
     if(k==="fam")return function(){location.hash="#my-dashboard"};
     if(k==="council")return function(){location.hash=hasRole("council")||ADMIN_REAL?"#council":"#access"};
@@ -14755,15 +14777,15 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
   function kidRow(k){k=k||{};return '<div class="reg-kid"><input type="text" maxlength="40" placeholder="First name and last initial (Maya R.)" aria-label="Racer’s first name and last initial" value="'+esc(k.name||"")+'"><input type="text" maxlength="10" inputmode="numeric" placeholder="Age" aria-label="Age" value="'+esc(k.age||"")+'"><button type="button" aria-label="Remove this racer">×</button></div>'}
   function renderReg(){var box=$("#regBox");if(!box||hashBase()!=="new-profile")return;
     if(REG.done){var d=REG.done;box.innerHTML='<div class="reg-card"><p class="me-k">You’re on the roster</p><h2>Thanks, '+esc(firstName(d.name))+'!</h2>'+
-        '<p>You’ll sign in with your email</p><p><span class="reg-uname">'+esc(d.email)+'</span></p><p class="reg-hint">and the 4-digit code you just picked. '+(d.kind==="family"?'The same code checks your family in and out at workshops.':'Keep it to yourself.')+'</p>'+
-        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>We review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':d.council?' for the Leadership Council':' for your crew role')+'. We’ll email you when it’s ready'+(d.council?', and send your parent or guardian the permission form':'')+'.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Garage':d.council?'Leadership Council card':'card for your role (Race Day Controls for race-day jobs, Admin Garage for teachers)')+' with your email and 4-digit code.</span></li></ol>'+
+        '<p>You’ll sign in with your email</p><p><span class="reg-uname">'+esc(d.email)+'</span></p><p class="reg-hint">and the password you just picked. '+(d.kind==="family"?'Your 4-digit code checks your family in and out at workshops.':'Keep it to yourself.')+'</p>'+
+        '<ol class="reg-steps"><li class="done"><span><b>Profile created.</b></span></li><li><span><b>We review it</b>, usually within a few days, and turn on what you need'+(d.kind==="family"?'':d.council?' for the Leadership Council':' for your crew role')+'. We’ll email you when it’s ready'+(d.council?', and send your parent or guardian the permission form':'')+'.</span></li><li><span><b>Sign in</b> on the '+(d.kind==="family"?'Family Garage':d.council?'Leadership Council card':'card for your role (Race Day Controls for race-day jobs, Admin Garage for teachers)')+' with your email and password.</span></li></ol>'+
         '<div class="reg-go"><a class="btn deep" href="#access">Go to Sign in</a><a href="#home">Back to the homepage</a></div></div>';return}
     var forCo=(location.hash.split("/")[1]||"")==="council";if(forCo&&!ME)REG.kind="crew";
     if(forCo&&!ME&&!REG.done){box.innerHTML='<div class="reg-card ap-card"><p class="me-k">Student Leadership Program</p><h2>Apply for the Student Leadership Council</h2><p class="reg-hint">For students 12 and up. This creates your account too: fill it in yourself, with your own email. We read every application and approve the account before it opens the council.</p>'+
         '<form class="ap-form" id="apF" novalidate>'+coAppHTML("ap","f")+'<button class="btn deep" type="submit" id="apGo">Send my application</button><p class="t-msg" id="apMsg" role="status"></p></form>'+
         '<p class="reg-hint">Not applying for the council? <a href="#new-profile">Use the regular sign-up</a>.</p></div>';
       coAppBind($("#apF"),"ap",$("#apGo"),$("#apMsg"),function(d){REG.done={name:d.name,email:d.email,kind:"crew",council:true};renderReg();scrollTo(0,0)});return}
-    if(ME&&forCo){box.innerHTML='<div class="reg-card"><p class="me-k">Student Leadership Program</p><h2>Your student signs up with their own email</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Leadership is for students 12 and up. Sign out here (or use your student’s own phone or computer), then fill in the form with your student’s name, email and 4-digit code, and your email as their parent or guardian. We email you the permission form once the account is approved.</p><div class="reg-go"><button class="btn deep" type="button" id="regOutCo">Sign out and open the form</button><a href="#my-dashboard">Back to my dashboard</a></div></div>';
+    if(ME&&forCo){box.innerHTML='<div class="reg-card"><p class="me-k">Student Leadership Program</p><h2>Your student signs up with their own email</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Leadership is for students 12 and up. Sign out here (or use your student’s own phone or computer), then fill in the form with your student’s name, email and password, and your email as their parent or guardian. We email you the permission form once the account is approved.</p><div class="reg-go"><button class="btn deep" type="button" id="regOutCo">Sign out and open the form</button><a href="#my-dashboard">Back to my dashboard</a></div></div>';
       $("#regOutCo").onclick=function(){signOut();setTimeout(function(){location.hash="#new-profile/council";renderReg()},400)};return}
     if(ME){box.innerHTML='<div class="reg-card"><h2>You’re already registered</h2><p>You’re signed in as <b>'+esc(ME.display_name)+'</b>. Registering another person? Sign out first.</p><div class="reg-go"><a class="btn deep" href="#my-dashboard">My dashboard</a><button class="mini" type="button" id="regOut">Sign out</button></div></div>';$("#regOut").onclick=signOut;return}
     if(box.querySelector("#regForm")){setKind();return}
@@ -14780,9 +14802,10 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         '<label class="f" for="rg-pn">Their full name<input type="text" id="rg-pn" autocomplete="off" maxlength="80"></label>'+
         '<label class="f" for="rg-pe">Their email<input type="email" id="rg-pe" autocomplete="off" maxlength="160" autocapitalize="none" spellcheck="false"></label>'+
         '<label class="f" for="rg-pr">They are my<select id="rg-pr"><option value="parent">Parent</option><option value="guardian">Guardian</option><option value="other">Other adult responsible for me</option></select></label></fieldset>'+'</div>'+
-      '<div class="reg-sec"><h3><i>3</i>Your 4-digit code</h3><p class="reg-hint">This is how you sign in here, with your email. Families also use it to check in and out at workshops. Pick 4 digits you’ll remember that aren’t easy to guess.</p>'+
-        '<div class="reg-2"><label class="f" for="rg-code">Choose your code<input type="password" id="rg-code" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4" class="reg-pin"></label><label class="f" for="rg-code2">Type it again<input type="password" id="rg-code2" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="4" class="reg-pin"></label></div>'+
-        '<details class="reg-pwd"><summary>Prefer a password too? <small>(optional)</small></summary><p class="reg-hint">You can sign in with either one. At least 6 characters.</p><div class="reg-2"><label class="f" for="rg-pass">Password<input type="password" id="rg-pass" autocomplete="new-password" maxlength="64"></label><label class="f" for="rg-pass2">Type it again<input type="password" id="rg-pass2" autocomplete="new-password" maxlength="64"></label></div></details></div>'+
+      '<div class="reg-sec"><h3><i>3</i>Your password and check-in code</h3><p class="reg-hint">Your password signs you in on this website with your email. Use at least 6 characters that aren’t easy to guess.</p>'+
+        '<div class="reg-2"><label class="f" for="rg-pass">Choose a password<input type="password" id="rg-pass" autocomplete="new-password" maxlength="64"></label><label class="f" for="rg-pass2">Type it again<input type="password" id="rg-pass2" autocomplete="new-password" maxlength="64"></label></div>'+
+        '<p class="reg-hint">Your 4-digit code is for the check-in tablet at workshops. Families type it to check in and out. Pick 4 digits you’ll remember that aren’t easy to guess.</p>'+
+        '<div class="reg-2"><label class="f" for="rg-code">Choose your check-in code<input type="password" id="rg-code" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" class="reg-pin"></label><label class="f" for="rg-code2">Type it again<input type="password" id="rg-code2" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" class="reg-pin"></label></div></div>'+
       '<div class="reg-sec"><h3><i>4</i>Emails from us</h3><p class="reg-hint">Emails start on. Untick anything you don’t want, or turn emails off any time in your dashboard settings.</p><div class="reg-checks">'+prefsHTML("",PREFS.map(function(x){return x[0]}))+'</div></div>'+
       '<label class="f" for="rg-about">Anything we should know? <small>(optional)</small><textarea id="rg-about" maxlength="600" placeholder="Team name, school, allergies or how you heard about us"></textarea></label>'+
       '<label class="reg-ok"><input type="checkbox" id="rg-ok"><span>I understand an admin reviews every profile before it can see program dates, times and places, and that Flint Racing logs sign-ins to keep families safe.</span></label>'+
@@ -14802,11 +14825,11 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         !fam&&req.indexOf("council")>=0&&$("#rg-pn").value.trim().length<2?"Add your parent or guardian’s name (the Leadership Council needs it).":
         !fam&&req.indexOf("council")>=0&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#rg-pe").value.trim())?"Add your parent or guardian’s email (the Leadership Council needs it).":
         !fam&&req.indexOf("council")>=0&&$("#rg-pe").value.trim().toLowerCase()===$("#rg-email").value.trim().toLowerCase()?"Use your parent or guardian’s own email, not yours.":codeErr(c1,c2)||
-        (p1&&p1.length<6?"Your password needs at least 6 characters, or leave it blank.":p1!==p2?"The two passwords don’t match.":!$("#rg-ok").checked?"Check the box to confirm you understand the review.":"");
+        (p1.length<6?"Choose a password with at least 6 characters.":p1!==p2?"The two passwords don’t match.":!$("#rg-ok").checked?"Check the box to confirm you understand the review.":"");
       if(err){m.textContent=err;return}
       var b=$("#rgGo");b.disabled=true;m.textContent="Saving your profile…";
-      (!fam&&req.indexOf("council")>=0?db.rpc("member_register_council",{p_name:$("#rg-name").value.trim(),p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1||null,p_prefs:prefsOf(f),p_parent_name:$("#rg-pn").value.trim(),p_parent_email:$("#rg-pe").value.trim(),p_parent_rel:$("#rg-pr").value})
-        :db.rpc("member_register",{p_name:$("#rg-name").value.trim(),p_kind:fam?"family":"crew",p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_kids:kids,p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1||null,p_prefs:prefsOf(f)})).then(function(x){b.disabled=false;
+      (!fam&&req.indexOf("council")>=0?db.rpc("member_register_council",{p_name:$("#rg-name").value.trim(),p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1,p_prefs:prefsOf(f),p_parent_name:$("#rg-pn").value.trim(),p_parent_email:$("#rg-pe").value.trim(),p_parent_rel:$("#rg-pr").value})
+        :db.rpc("member_register",{p_name:$("#rg-name").value.trim(),p_kind:fam?"family":"crew",p_email:$("#rg-email").value.trim(),p_phone:$("#rg-phone").value.trim(),p_kids:kids,p_requested:req,p_about:$("#rg-about").value.trim(),p_code:c1,p_passcode:p1,p_prefs:prefsOf(f)})).then(function(x){b.disabled=false;
         if(x.error){m.textContent=x.error.message;return}
         REG.done={name:$("#rg-name").value.trim(),email:$("#rg-email").value.trim().toLowerCase(),kind:fam?"family":"crew"};renderReg();scrollTo(0,0)})};
   }
@@ -14820,7 +14843,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       box.__pv=null;
       if(USER&&!USER.is_anonymous){box.innerHTML='<div class="me-gate"><p class="me-k">Admin account</p><h2 class="mem-h">You’re signed in as an admin</h2><p class="mem-sub" style="margin:8px 0 14px">Admins work from the Admin portal. Personal dashboards are for families and crew who sign in with a username.</p><a class="btn deep" href="#admin">Open Admin</a></div>';return}
       if(box.querySelector("#meMem"))return;
-      box.innerHTML='<div class="me-gate">'+memHTML("me",{kicker:"My dashboard",title:"Sign in",sub:"Families and crew: use your email and your 4-digit code."})+'</div>';bindMem("me",function(){});return}
+      box.innerHTML='<div class="me-gate">'+memHTML("me",{kicker:"My dashboard",title:"Sign in",sub:"Families and crew: use your email and your password."})+'</div>';bindMem("me",function(){});return}
     if(box.__fpP&&$(".fp1",box)&&box.__fpP.member&&ME&&box.__fpP.member.username===ME.username&&box.__fpMe===ME.id){fpView(box,box.__fpP,false);return}
     if(box.__busy)return;box.__busy=true;box.__fpMe=ME.id;
     db.rpc("my_profile").then(function(r){box.__busy=false;if(r.error||!r.data){box.innerHTML='<div class="me-gate"><p>Couldn’t load your profile. Refresh to try again.</p></div>';return}drawMe(box,r.data);logView("my-dashboard")});
@@ -15056,10 +15079,10 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       return '<li><span>'+esc(MKIND[h.kind]||h.kind)+'<small>'+new Date(h.started_at).toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+' · '+fmtTime(h.started_at)+(h.ended_at?'–'+fmtTime(h.ended_at):' · still checked in')+'</small>'+(h.note?'<small>'+esc(h.note)+'</small>':'')+'</span><em>'+(hrs==null?'—':fmtHrs(Math.round(hrs*10)/10)+' h')+'</em></li>'}).join("");
     var kids=(m.kids||[]).map(function(k){return '<span>'+esc(k.name)+(k.age?' <small>age '+esc(k.age)+'</small>':'')+'</span>'}).join("");
     var pfDlg='<dialog class="tb-dlg pf-dlg" id="meProfDlg" aria-labelledby="pfH"><div class="tb-top"><span class="pf-av" aria-hidden="true">'+esc((m.display_name||"?").charAt(0).toUpperCase())+'</span><div><p class="tb-k">Your profile</p><h2 id="pfH">'+esc(m.display_name)+'</h2></div><button class="tb-x" type="button" data-pfx aria-label="Close">×</button></div>'+
-          (m.family_code?'<div class="me-card me-code"><p class="me-k">Sign-in'+(fam?' and workshop check-in':'')+'</p><h2>Your 4-digit code</h2><div class="me-digits" id="meDigits" data-c="'+esc(m.family_code)+'">'+[0,1,2,3].map(function(){return '<span aria-hidden="true">•</span>'}).join("")+'</div><button class="mini" type="button" id="meShow" aria-pressed="false">Show</button><p>'+(fam?'Sign in here with your email and this code, and type it on the check-in tablet on workshop day. Keep it in the family.':'Sign in here with your email and this code. Keep it to yourself.')+'</p></div>':'')+
+          (m.family_code?'<div class="me-card me-code"><p class="me-k">Workshop check-in</p><h2>Your 4-digit code</h2><div class="me-digits" id="meDigits" data-c="'+esc(m.family_code)+'">'+[0,1,2,3].map(function(){return '<span aria-hidden="true">•</span>'}).join("")+'</div><button class="mini" type="button" id="meShow" aria-pressed="false">Show</button><p>'+(fam?'Type it on the check-in tablet on workshop day. Keep it in the family. You sign in on this website with your email and password.':'Type it on the check-in tablet to log your hours. Keep it to yourself.')+'</p></div>':'')+
           '<div class="me-card"><p class="me-k">Your profile</p><h2>Account</h2><ul class="me-list"><li><span>Email<small>'+esc(m.email||"—")+'</small></span></li><li><span>Phone<small>'+esc(m.phone||"—")+'</small></span></li></ul>'+
-            '<details><summary>Change my 4-digit code</summary><form class="me-pw" id="meCode" novalidate><label class="f">Current code or password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New 4-digit code<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="f">Type the new code again<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn deep" type="submit" style="justify-self:start">Save new code</button><p class="t-msg" role="status"></p></form></details>'+
-            '<details><summary>'+(P.member.has_password?'Change my password':'Add a password (optional)')+'</summary><form class="me-pw" id="mePw" novalidate><label class="f">Current code or password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New password <small>(6+ characters)</small><input type="password" autocomplete="new-password" maxlength="64"></label><label class="f">Type it again<input type="password" autocomplete="new-password" maxlength="64"></label><button class="btn deep" type="submit" style="justify-self:start">Save password</button><p class="t-msg" role="status"></p></form></details>'+
+            '<details><summary>Change my 4-digit code</summary><form class="me-pw" id="meCode" novalidate><label class="f">Your password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New 4-digit code<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="f">Type the new code again<input type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn deep" type="submit" style="justify-self:start">Save new code</button><p class="t-msg" role="status"></p></form></details>'+
+            '<details><summary>Change my password</summary><form class="me-pw" id="mePw" novalidate><label class="f">Current password<input type="password" autocomplete="current-password" maxlength="64"></label><label class="f">New password <small>(6+ characters)</small><input type="password" autocomplete="new-password" maxlength="64"></label><label class="f">Type it again<input type="password" autocomplete="new-password" maxlength="64"></label><button class="btn deep" type="submit" style="justify-self:start">Save password</button><p class="t-msg" role="status"></p></form></details>'+
             '<p class="me-fine">To change your name, email or roles, email <a href="mailto:info@flintsoapbox.org">info@flintsoapbox.org</a>.</p></div>'+
           '<div class="me-card"><p class="me-k">Emails from us</p><h2>Email notifications</h2><label class="me-sw"><span><b>Emails from Flint Racing</b><small id="meEmailTxt">On. You’ll get the updates ticked below.</small></span><input type="checkbox" role="switch" id="meEmailOn" checked><i aria-hidden="true"></i></label><form id="mePrefs" class="me-prefs"><p class="me-fine">Choose what you’d like in your inbox. Changes save right away.</p>'+prefsHTML("me-pref",m.email_prefs||[])+'</form><p class="t-msg" id="mePrefMsg" role="status"></p></div></dialog>';
     box.innerHTML=(true?fpShell(P,m,preview):ckHTML(P,m,fam,roles)+'<div class="me-row"><section class="gs" id="meGarage" aria-label="Garage: events, photos and forms"></section>'+
@@ -15083,10 +15106,10 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
     var mc=$("#meClock",box);if(mc)mc.onclick=function(){box.__clk(this,"other")};
     var pf=$("#mePw");pf.onsubmit=function(e){e.preventDefault();var i=$$("input",pf),msg=$(".t-msg",pf);
       if(i[1].value.length<6){msg.textContent="Use at least 6 characters.";return}if(i[1].value!==i[2].value){msg.textContent="The new passwords don’t match.";return}
-      db.rpc("member_set_passcode",{p_old:i[0].value,p_new:i[1].value}).then(function(x){if(x.error){msg.textContent=x.error.message;return}i.forEach(function(n){n.value=""});msg.textContent="";toast("Password saved. You can sign in with it or your code.");pf.closest("details").open=false})};
+      db.rpc("member_set_passcode",{p_old:i[0].value,p_new:i[1].value}).then(function(x){if(x.error){msg.textContent=x.error.message;return}i.forEach(function(n){n.value=""});msg.textContent="";toast("Password saved. Use it next time you sign in.");pf.closest("details").open=false})};
     var cf=$("#meCode");if(cf){$$("input",cf).slice(1).forEach(function(n){n.oninput=function(){n.value=n.value.replace(/\D/g,"").slice(0,4)}});
       cf.onsubmit=function(e){e.preventDefault();var i=$$("input",cf),msg=$(".t-msg",cf),er=codeErr(i[1].value,i[2].value);if(er){msg.textContent=er;return}
-        db.rpc("member_set_code",{p_current:i[0].value,p_new:i[1].value}).then(function(x){if(x.error){msg.textContent=x.error.message;return}i.forEach(function(n){n.value=""});msg.textContent="";if(ME)ME.family_code=null;toast("New code saved. Use it next time you sign in"+(fam?" or check in":"")+".");renderMe()})}}
+        db.rpc("member_set_code",{p_current:i[0].value,p_new:i[1].value}).then(function(x){if(x.error){msg.textContent=x.error.message;return}i.forEach(function(n){n.value=""});msg.textContent="";if(ME)ME.family_code=null;toast("New code saved. Use it next time you check in at a workshop.");renderMe()})}}
     var sh=$("#meShow");if(sh)sh.onclick=function(){var d=$("#meDigits"),on=sh.getAttribute("aria-pressed")!=="true",c=d.getAttribute("data-c");
       d.innerHTML=c.split("").map(function(n){return '<span aria-hidden="true">'+(on?esc(n):"•")+'</span>'}).join("");d.setAttribute("aria-label",on?"Your code: "+c.split("").join(" "):"");sh.setAttribute("aria-pressed",String(on));sh.textContent=on?"Hide":"Show"};
     var esw=$("#meEmailOn"),pr0=$("#mePrefs"),eset=function(on,prefs){esw.checked=on;pr0.hidden=!on;$("#meEmailTxt").textContent=on?"On. You’ll get the updates ticked below.":"Off. You won’t get any Flint Racing updates. Turn this on any time.";
@@ -15099,7 +15122,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
 
   /* ---------- Admin → Members: approvals, roles, hours and the sign-in log ---------- */
   var MSUB="people", MFIND={q:"",f:"all"}, MOPEN={};
-  var LOGACT={sign_in:"Signed in",sign_out:"Signed out",signin_failed:"Wrong email, code or password",code_changed:"Changed their 4-digit code",signin_blocked:"Tried to sign in before approval",register:"Registered",clock_in:"Checked in",clock_out:"Checked out",
+  var LOGACT={sign_in:"Signed in",sign_out:"Signed out",signin_failed:"Wrong email or password",password_reset:"Set a new password from an email link",reset_requested:"Asked for a password link",code_changed:"Changed their 4-digit code",signin_blocked:"Tried to sign in before approval",register:"Registered",clock_in:"Checked in",clock_out:"Checked out",
     passcode_changed:"Changed their passcode",admin_update:"Admin updated profile",admin_reset_passcode:"Admin reset passcode","view:dates":"Viewed program dates, times and places","view:my-dashboard":"Opened their dashboard",admin_sign_in:"Admin signed in",admin_sign_out:"Admin signed out"};
   function logLabel(a){if(LOGACT[a])return LOGACT[a];if(a.indexOf("view:")===0)return "Opened "+a.slice(5).replace(/-/g," ");return a}
   function logMonth(){var d=new Date(),cur=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return MFIND.lm||cur}
@@ -15139,7 +15162,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
             '<button class="mini" type="button" data-ma="hours">Hours ('+h.list.length+')</button>'+(m.email?emMenu("members",m.id,"Email"):"")+'<button class="mini" type="button" data-ma="reset">Set password</button><button class="mini red" type="button" data-ma="del">Delete</button>')+'</div>'+
           '<div class="mb-more" hidden></div></div>'}
       if(MSUB==="people"){
-        P.innerHTML=sub+'<p style="color:#4a4d55;max-width:78ch">Each person picks their own 4-digit code when they register. It signs them in here and checks families in at the kiosk. <button class="mini" type="button" id="mbCodes">Download family codes</button> <button class="mini" type="button" id="mbMail">Download email list</button></p><p style="color:#4a4d55;max-width:78ch">Everyone registers once with their email and a 4-digit code they choose (the code also checks families in at the kiosk). Families who register at the kiosk are approved on the spot. Approve the rest here and tick their roles: roles decide what their dashboard opens. Families get the Program Dashboard; crew roles open Workshop sign-in, Teacher, Photographer, Race control, Track operations or Volunteer lists.</p>'+
+        P.innerHTML=sub+'<p style="color:#4a4d55;max-width:78ch">Each person picks a password (to sign in here) and a 4-digit code (to check in at the workshop kiosk) when they register. <button class="mini" type="button" id="mbCodes">Download family codes</button> <button class="mini" type="button" id="mbMail">Download email list</button></p><p style="color:#4a4d55;max-width:78ch">Everyone registers once with their email, a password and a 4-digit check-in code. Families who register at the kiosk are approved on the spot and get an email link to set their password. Approve the rest here and tick their roles: roles decide what their dashboard opens. Families get the Program Dashboard; crew roles open Workshop sign-in, Teacher, Photographer, Race control, Track operations or Volunteer lists.</p>'+
           (pend.length?'<h3 class="ov-h">Waiting for approval ('+pend.length+')</h3>'+pend.map(card).join(""):'<p class="rk-fine">No one is waiting for approval.</p>')+
           (doneToday.length?'<h3 class="ov-h">Approved today ('+doneToday.length+')</h3><p class="rk-fine" style="margin-top:-4px">These move to the archive after today.</p>'+doneToday.map(function(m){return slim(m,(m.kind==="family"?"Family":"Crew")+" · approved as "+esc(rolesTxt(m)))}).join(""):'')+
           (week.length?'<h3 class="ov-h">Registered or signed in this week ('+week.length+')</h3>'+week.map(function(m){return slim(m,actLine(m))}).join(""):'')+
@@ -15192,7 +15215,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
               else{toast(m.display_name+" is approved. "+(auto&&m.email?"Sign-in instructions go out automatically.":"Let them know they can sign in."));tabMembers()}});return}
           if(a==="decline"){if(b.textContent!=="Confirm decline"){b.textContent="Confirm decline";return}upd("declined","Declined");return}
           if(a==="save"){upd(m.status,"Roles saved");return}
-          if(a==="code"){if(b.textContent!=="Confirm new code"){b.textContent="Confirm new code";return}db.rpc("admin_new_family_code",{p_id:m.id}).then(function(x){if(okToast(x,m.display_name+"’s new 4-digit code is "+x.data+". Let them know: it’s also how they sign in.")){m.family_code=x.data;$$("[data-code]",c).forEach(function(e){e.textContent=x.data});b.textContent="New code"}});return}
+          if(a==="code"){if(b.textContent!=="Confirm new code"){b.textContent="Confirm new code";return}db.rpc("admin_new_family_code",{p_id:m.id}).then(function(x){if(okToast(x,m.display_name+"’s new 4-digit code is "+x.data+". Let them know: it’s how they check in at the kiosk.")){m.family_code=x.data;$$("[data-code]",c).forEach(function(e){e.textContent=x.data});b.textContent="New code"}});return}
           if(a==="pause"){upd("paused","Paused. They’re signed out everywhere.");return}
           if(a==="activate"){upd("approved","Approved");return}
           if(a==="del"){if(b.textContent!=="Confirm delete"){b.textContent="Confirm delete";return}db.from("members").delete().eq("id",id).then(function(x){if(okToast(x,"Profile deleted"))tabMembers()});return}
@@ -15887,7 +15910,46 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
         box.innerHTML='<div class="un-done"><p><b>'+esc(d.email)+'</b> won’t get '+esc(nm)+' emails anymore.</p><p class="un-fine">Changed your mind? Sign in and turn emails back on from your dashboard settings.</p><div class="un-go"><button class="btn deep" type="button" data-unx>Done</button></div></div>'})}},bad)}
   document.addEventListener("click",function(e){var o=e.target.closest("[data-unsub]");if(o){e.preventDefault();unsubForm();unsubOpen();return}
     if(e.target.closest("[data-unx]")||e.target.id==="unsubDlg")unsubClose()});
-  (function(){var d=$("#unsubDlg");if(d)d.addEventListener("close",function(){if(hashBase()==="unsubscribe"||hashBase()==="parent")history.replaceState(null,"","#home");var hh=$("#unH");if(hh)hh.textContent="Unsubscribe";var kk=$("#unK");if(kk)kk.textContent="Emails from us"})})();
+  (function(){var d=$("#unsubDlg");if(d)d.addEventListener("close",function(){if(hashBase()==="unsubscribe"||hashBase()==="parent"||hashBase()==="reset")history.replaceState(null,"","#home");var hh=$("#unH");if(hh)hh.textContent="Unsubscribe";var kk=$("#unK");if(kk)kk.textContent="Emails from us"})})();
+  /* ---------- Password links (Dec 14): "Forgot your password?" emails a link; #reset/<token> sets the new password.
+     Each link works once and expires (1 hour when someone asks for it). The website signs in with email + password;
+     the 4-digit code is only for the workshop kiosk. ---------- */
+  function pwTitle(){var hh=$("#unH"),kk=$("#unK");if(hh)hh.textContent="Set your password";if(kk)kk.textContent="Your Flint Racing account"}
+  function pwAskForm(email,note){var box=$("#unsubBox");if(!box)return;pwTitle();
+    box.innerHTML='<form class="un-form" id="pwAsk" novalidate>'+(note?'<p class="un-fine">'+esc(note)+'</p>':'')+'<p>Type the email address you registered with. We’ll email you a link to set a new password. The link works once and expires in 1 hour.</p>'+
+      '<label class="un-f">Email address<input type="email" id="pwEmail" autocomplete="email" required maxlength="254" placeholder="name@example.com" value="'+esc(email||"")+'"></label>'+
+      '<div class="un-go"><button class="btn deep" type="submit">Email me a link</button><button class="un-keep" type="button" data-unx>Cancel</button></div><p class="t-msg" id="pwMsg" role="status"></p></form>';
+    unsubOpen();var f=$("#pwAsk");setTimeout(function(){var i=$("#pwEmail");if(i)i.focus()},60);
+    f.onsubmit=function(e){e.preventDefault();var em=$("#pwEmail").value.trim(),msg=$("#pwMsg"),b=$("button[type=submit]",f);
+      if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,24}$/.test(em)){msg.textContent="Enter a full email address, like name@example.com.";return}
+      if(!window.FR_DB){msg.textContent="Couldn’t reach our system. Email info@flintsoapbox.org for help.";return}
+      b.disabled=true;msg.textContent="Sending…";
+      db.rpc("member_reset_request",{p_email:em}).then(function(x){b.disabled=false;if(x.error){msg.textContent=x.error.message;return}
+        box.innerHTML='<div class="un-done"><p>If <b>'+esc(em)+'</b> has a Flint Racing account, a link to set your password is on its way. Check your inbox (and spam folder) in the next few minutes.</p><p class="un-fine">The link works once and expires in 1 hour. Didn’t get it? Close this and ask again, or email info@flintsoapbox.org.</p><div class="un-go"><button class="btn deep" type="button" data-unx>Done</button></div></div>'},
+        function(){b.disabled=false;msg.textContent="Couldn’t reach our system. Try again in a minute."})}}
+  function renderReset(){if(hashBase()!=="reset")return;var box=$("#unsubBox");if(!box)return;pwTitle();unsubOpen();
+    var tok=((location.hash||"").split("/")[1]||"").toLowerCase();
+    var bad=function(){pwAskForm("","This link has expired or was already used. Ask for a new one below.")};
+    if(!window.FR_DB||!/^[0-9a-f]{64}$/.test(tok)){bad();return}
+    box.innerHTML='<p class="un-fine">Checking your link…</p>';
+    db.rpc("member_reset_check",{p_token:tok}).then(function(r){if(r.error||!r.data||!r.data.ok){bad();return}var d=r.data;
+      box.innerHTML='<form class="un-form" id="pwSet" novalidate><p>Hi '+esc(d.first_name||"there")+'! Choose a password for <b>'+esc(d.email)+'</b>. Use at least 6 characters that aren’t easy to guess.</p>'+
+        '<input type="email" autocomplete="username" value="'+esc(d.email)+'" hidden>'+
+        '<label class="un-f">New password<input type="password" id="pwNew" autocomplete="new-password" maxlength="64"></label>'+
+        '<label class="un-f">Type it again<input type="password" id="pwNew2" autocomplete="new-password" maxlength="64"></label>'+
+        '<div class="un-go"><button class="btn deep" type="submit">Save my password</button></div><p class="t-msg" id="pwMsg" role="status"></p></form>';
+      var f=$("#pwSet");setTimeout(function(){var i=$("#pwNew");if(i)i.focus()},60);
+      f.onsubmit=function(e){e.preventDefault();var a=$("#pwNew").value,a2=$("#pwNew2").value,msg=$("#pwMsg"),b=$("button[type=submit]",f);
+        if(a.length<6){msg.textContent="Use at least 6 characters.";return}if(a!==a2){msg.textContent="The two passwords don’t match.";return}
+        b.disabled=true;msg.textContent="Saving…";
+        db.rpc("member_reset_complete",{p_token:tok,p_new:a}).then(function(x){b.disabled=false;
+          if(x.error){if(/expired|already used|doesn’t work/i.test(x.error.message||"")){pwAskForm(d.email,x.error.message);return}msg.textContent=x.error.message;return}
+          box.innerHTML='<div class="un-done"><p><b>Your password is saved.</b> Sign in with <b>'+esc(d.email)+'</b> and your new password.</p>'+(x.data&&x.data.status&&x.data.status!=="approved"?'<p class="un-fine">Your profile still needs to be approved. We’ll email you when it’s ready.</p>':'')+'<div class="un-go"><button class="btn deep" type="button" id="pwGo">Go to sign in</button></div></div>';
+          $("#pwGo").onclick=function(){unsubClose();location.hash="#access"}},
+          function(){b.disabled=false;msg.textContent="Couldn’t reach our system. Try again in a minute."})}},bad)}
+  document.addEventListener("click",function(e){var o=e.target.closest("[data-pwreset]");if(!o)return;e.preventDefault();
+    var f=o.closest("form"),u=f?f.querySelector('input[autocomplete="username"]'):null,v=u&&u.value.indexOf("@")>0?u.value.trim():"";pwAskForm(v)});
+
   /* Parent / guardian links from Leadership Council emails: #parent/confirm/<token> or #parent/stop/<token> */
   function renderParentLink(){var box=$("#unsubBox");if(!box)return;var p=(location.hash||"").split("/"),act=p[1]==="stop"?"stop":"confirm",tok=p[2]||"",hh=$("#unH"),kk=$("#unK");if(hh)hh.textContent="Leadership Council";if(kk)kk.textContent="Flint Racing & STEM";unsubOpen();
     var bad=function(){box.innerHTML='<div class="un-done"><p>That link didn’t work. It may be incomplete or out of date. Email info@flintsoapbox.org and we’ll sort it out.</p><div class="un-go"><button class="btn deep" type="button" data-unx>Close</button></div></div>'};

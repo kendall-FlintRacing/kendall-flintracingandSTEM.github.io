@@ -93,8 +93,26 @@ def build(embed):
 # Launched on flintracing.org (Nov 11, 2026). Set True to hide a test copy from search engines.
 NOINDEX = False
 
-CDN_TAG = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>'
+CDN_TAG = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha256-hZaWX+kY5lZgChtWjToWj1wNPSKmAIhrtvRKZVXbAec=" crossorigin="anonymous"></script>'
 
+
+# Content-Security-Policy (Dec 14): which outside hosts the page may load from or send data to.
+# If you add a new embed or outside service, add its host to the right line here.
+SB_HOST = "zoypyxeaxxxjvkmsjgro.supabase.co"
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    "media-src 'self' blob: https://" + SB_HOST,
+    "connect-src 'self' https://" + SB_HOST + " wss://" + SB_HOST + " https://fonts.googleapis.com https://fonts.gstatic.com",
+    "frame-src 'self' https://www.youtube-nocookie.com https://challenges.cloudflare.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+])
+CSP_META = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % CSP
 
 if __name__ == "__main__":
     art = build(True)
@@ -105,8 +123,8 @@ if __name__ == "__main__":
     page = build(False)
     i = page.index("</style>") + len("</style>")
     open(os.path.join(HERE, "index.html"), "w").write(
-        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + CSP_META
+        + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         + ('<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else '')
         # The repo name ends in ".github.io", so the address can open without its final "/".
         # Without it, every photo and logo path points to the wrong folder. Add the slash first.
@@ -119,8 +137,8 @@ if __name__ == "__main__":
                       + open(os.path.join(HERE, "testmode.js")).read() + "</script>\n<script>\n" + open(os.path.join(HERE, "rehearsal.js")).read() + "</script>")
     j = reh.index("</style>") + len("</style>")
     open(os.path.join(HERE, "rehearsal.html"), "w").write(
-        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + CSP_META
+        + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
         '<meta name="robots" content="noindex, nofollow">\n'
         + reh[:j] + "\n</head>\n<body>\n" + reh[j:] + "\n</body>\n</html>\n")
     print("artifact bytes:", len(art))
