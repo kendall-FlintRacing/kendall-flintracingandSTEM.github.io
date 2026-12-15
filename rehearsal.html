@@ -2835,6 +2835,95 @@ html.kiosk-on body{background:#0e0f12}
 .ki-guest small{display:block;font:600 .9rem/1.2 var(--body);text-transform:none;color:var(--ki-dim);margin-top:4px}
 @media (max-width:560px){.ki-form{grid-template-columns:minmax(0,1fr)}.ki-new-b{grid-template-columns:minmax(0,1fr)}.ki-hint{padding:0}}
 @media (prefers-reduced-motion:reduce){.ki-dots.bad{animation:none}.ki-exit.hold::after{transition:none}}
+/* ===== Kiosk, Dec 15: one screen that never scrolls. Two halves (Sign in · Sign up); every flow is a click-through pop-up ===== */
+html.kiosk-on:has(.ki-box.kx),html.kiosk-on:has(.ki-box.kx) body{overflow:hidden;overscroll-behavior:none;height:100%}
+html.kiosk-on:has(.ki-box.kx) .kiosk-page{height:100vh;height:100dvh;min-height:0;align-items:stretch;padding-block:max(14px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-bottom,0px))}
+html.kiosk-locked .kiosk-page{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kiosk-locked .kiosk-page input,html.kiosk-locked .kiosk-page textarea{-webkit-user-select:text;user-select:text}
+.ki-box.kx{width:min(1400px,100%);height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,2vh,18px);position:relative;touch-action:manipulation}
+.kx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;border-bottom:4px solid var(--red);padding-bottom:10px}
+.kx-ht p{margin:0;font:700 .74rem/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#ff5a60}
+.kx-ht h1{margin:.12em 0 0;font:italic 800 clamp(1.5rem,3.4vw,2.4rem)/.95 var(--display);text-transform:uppercase}
+.kx-hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kx-date{color:var(--ki-dim);font:600 .98rem/1.2 var(--body);margin-right:6px}
+.kx-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #3a3c44;background:#18191e;color:#d6d8dd;font:800 .95rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.kx-chip svg{width:17px;height:17px;fill:currentColor}.kx-chip i{font-style:normal;color:#ff5a60}
+.kx-chip:active{border-color:#fff;color:#fff}
+.kx-halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);min-height:0}
+.kx-half{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,14px);min-height:0;padding:clamp(16px,3vw,36px);border-radius:24px;border:0;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .12s;overflow:hidden}
+.kx-half:active{transform:scale(.985)}
+.kx-in{background:linear-gradient(160deg,#d2141c,#9e0f16);color:#fff;box-shadow:0 14px 40px rgba(210,20,28,.28)}
+.kx-up{background:#f3f1ec;color:#141519;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.kx-k{font:700 clamp(.8rem,1.4vw,1rem)/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.kx-ic{width:clamp(48px,7vh,76px);height:clamp(48px,7vh,76px)}.kx-ic svg{width:100%;height:100%;display:block}
+.kx-in .kx-ic svg{fill:rgba(255,255,255,.92)}.kx-up .kx-ic{color:#d2141c}
+.kx-t{font:italic 800 clamp(2.8rem,min(8vw,11vh),6.2rem)/.9 var(--display);text-transform:uppercase}
+.kx-p{max-width:32ch;font:500 clamp(.98rem,1.7vw,1.2rem)/1.4 var(--body);opacity:.92}
+.kx-btn{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(2px,1vh,10px);min-height:58px;padding:12px 26px;border-radius:999px;font:800 clamp(1.05rem,1.9vw,1.35rem)/1 var(--display);text-transform:uppercase}
+.kx-btn i{font:700 1.6em/1 var(--body);font-style:normal;margin-top:-.08em}
+.kx-in .kx-btn{background:#fff;color:#b5121b}.kx-up .kx-btn{background:#141519;color:#fff}
+.kx-foot{display:flex;justify-content:space-between;align-items:center;gap:6px 18px;color:var(--ki-dim);font-size:.9rem;line-height:1.35}
+.kx-foot b{color:#fff;font-variant-numeric:tabular-nums}
+.kx-photo{max-width:70ch;text-align:right;font-size:.82rem}
+.kx-scrim{position:absolute;inset:-14px -16px;z-index:40;background:rgba(5,6,8,.78);display:grid;place-items:center;padding:14px;animation:kxIn .16s ease-out}
+@keyframes kxIn{from{opacity:0}}
+.kx-modal{position:relative;width:min(560px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--ki-panel);border:1px solid var(--ki-line);border-radius:22px;padding:clamp(20px,3vh,32px) clamp(18px,3vw,34px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.kx-modal.kx-wide{width:min(780px,100%)}
+.kx-modal.kx-good{border-color:var(--ki-ok)}
+.kx-modal h2{margin:0;font:800 clamp(1.6rem,3.6vw,2.3rem)/1.02 var(--display);text-transform:uppercase;text-wrap:balance}
+.kx-modal>p{margin:0;color:var(--ki-dim);font-size:1.02rem;max-width:44ch}
+.kx-modal .ki-go{min-height:64px;font-size:1.45rem}
+.kx-modal .ki-alt{min-height:56px}
+.kx-modal .ki-pad{width:min(360px,100%);gap:10px}.kx-modal .ki-pad button{min-height:clamp(54px,8.5vh,78px);font-size:2rem}
+.kx-modal .ki-dots{margin:2px 0}
+.kx-modal .ki-counts{width:100%}
+.kx-modal .ki-photo-s{margin:0}
+.kx-x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:2px solid #3a3c44;background:transparent;color:#d6d8dd;font:400 1.9rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.kx-x:active{border-color:#fff;color:#fff}
+.kx-prog{display:flex;gap:6px;margin:0 0 2px}.kx-prog span{width:26px;height:6px;border-radius:3px;background:#3a3c44}.kx-prog span.on{background:var(--red)}
+.kx-form{display:grid;gap:12px;width:100%;text-align:left}
+.kx-form .ki-in input{font-size:1.35rem;padding:14px 16px}
+.kx-form .ki-msg{text-align:center}
+.kx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.kx-kid{min-height:56px;padding:10px 18px;border-radius:999px;border:3px solid #3a3c44;background:#22242a;color:#fff;font:800 1.2rem/1 var(--display);text-transform:uppercase;cursor:pointer}
+.kx-kid[aria-pressed="true"]{border-color:var(--red);background:#3a1517}.kx-kid[aria-pressed="true"]::before{content:"✓ "}
+.kx-lists1{display:grid;gap:8px;width:100%}
+.kx-opt{display:flex;gap:14px;align-items:center;width:100%;min-height:64px;padding:10px 14px;border-radius:14px;border:2px solid #3a3c44;background:#22242a;color:#fff;text-align:left;cursor:pointer}
+.kx-opt i{flex:none;width:30px;height:30px;border-radius:8px;border:3px solid #6b6e77;display:grid;place-items:center;font:900 1.1rem/1 var(--body);font-style:normal}
+.kx-opt b{display:block;font:800 1.15rem/1.1 var(--display);text-transform:uppercase}.kx-opt small{display:block;color:var(--ki-dim);font-size:.9rem;margin-top:2px}
+.kx-opt[aria-pressed="true"]{border-color:var(--red);background:#2a1416}.kx-opt[aria-pressed="true"] i{background:var(--red);border-color:var(--red)}.kx-opt[aria-pressed="true"] i::before{content:"✓"}
+.kx-acct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;text-align:left}
+.kx-acct-t{display:grid;gap:10px}.kx-acct-t p{margin:0;color:var(--ki-dim)}
+.kx-acct-q{display:grid;gap:6px;justify-items:center;color:var(--ki-dim);font-size:.85rem;text-align:center}
+.kx-acct-q .ki-qr{width:min(170px,30vw);padding:8px}
+.kx-qrs{width:min(230px,50vw)}
+.kx-start{position:absolute;inset:-14px -16px;z-index:45;background:rgba(5,6,8,.86);display:grid;place-items:center;padding:16px}
+.kx-startc{width:min(560px,100%);background:var(--ki-panel);border:2px solid var(--red);border-radius:22px;padding:clamp(22px,4vh,34px);display:grid;gap:14px;text-align:center;justify-items:center}
+.kx-startc h2{margin:0;font:800 clamp(1.8rem,4vw,2.5rem)/1 var(--display);text-transform:uppercase}
+.kx-startc>p{margin:0;color:var(--ki-dim);max-width:46ch}.kx-startc b{color:#fff}
+.kx-sum{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,22px);min-height:0;max-width:1000px;width:100%;margin:0 auto}
+.kx-sumh{display:flex;gap:16px;align-items:center}.kx-sumh .ki-flag{flex:none;width:64px;height:64px;font-size:2rem}
+.kx-sumh h2{margin:0;font:800 clamp(1.8rem,4vw,2.6rem)/1 var(--display);text-transform:uppercase}.kx-sumh p{margin:4px 0 0;color:var(--ki-dim)}
+.kx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kx-tiles div{background:var(--ki-panel);border:1px solid var(--ki-line);border-radius:16px;padding:clamp(12px,2.4vh,22px) 10px;text-align:center}
+.kx-tiles b{display:block;font:800 clamp(2.4rem,7vh,4rem)/1 var(--display);font-variant-numeric:tabular-nums}.kx-tiles div:first-child b{color:#ff5a60}
+.kx-tiles span{display:block;margin-top:6px;color:var(--ki-dim);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.kx-pops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kx-pops button{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:16px;border:2px solid #3a3c44;background:#22242a;color:#fff;text-align:left;cursor:pointer}
+.kx-pops button>b{font:800 2.2rem/1 var(--display);min-width:1.6em;text-align:center;color:#ff5a60}
+.kx-pops span{flex:1;font:800 1.15rem/1.1 var(--display);text-transform:uppercase}.kx-pops small{display:block;font:500 .85rem/1.3 var(--body);text-transform:none;color:var(--ki-dim);margin-top:3px}
+.kx-pops i{font:700 1.8rem/1 var(--body);font-style:normal;color:var(--ki-dim)}
+.kx-pops button:active{border-color:#fff}
+.kx-sumf{display:flex;gap:12px;flex-wrap:wrap}.kx-sumf>*{flex:1 1 200px;width:auto}
+.kx-n{display:inline-grid;place-items:center;min-width:1.6em;padding:0 .3em;margin-left:6px;border-radius:999px;background:var(--red);font-size:.6em;vertical-align:middle;font-style:normal}
+.kx-list{list-style:none;margin:0;padding:0;width:100%;max-height:min(56vh,520px);overflow:auto;text-align:left;border-top:1px solid var(--ki-line)}
+.kx-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--ki-line)}
+.kx-list b{display:block;font-size:1.05rem}.kx-list small{display:block;color:var(--ki-dim);margin-top:2px}.kx-list p{margin:4px 0 0;color:#d6d8dd}
+.kx-list li>span{flex:none;color:var(--ki-dim);font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kx-stars{color:#ffc53d;font-style:normal;margin-left:6px;letter-spacing:.05em}
+@media (max-width:700px),(max-aspect-ratio:3/4) and (max-width:820px){.kx-halves{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}.kx-half{padding:14px}.kx-t{font-size:clamp(2.4rem,7vh,4.4rem)}}
+@media (max-width:700px){.kx-photo{display:none}.kx-date{display:none}.kx-p{display:none}.kx-pops,.kx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-acct{grid-template-columns:minmax(0,1fr)}.kx-acct-q{display:none}}
+@media (max-height:640px){.kx-ic,.kx-k{display:none}.kx-photo{display:none}}
 /* Workshop sign-in: kiosk link and headcount by event */
 .ws-kiosk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#111216;color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .ws-kiosk p{margin:0;font-size:.9rem;color:#c9cbd1;max-width:62ch}
@@ -7645,6 +7734,7 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
   document.addEventListener("click",function(e){var a=e.target.closest("a[data-interest]");if(a){pendingInterest=a.getAttribute("data-interest");pendingNote=a.getAttribute("data-note")}});
   function route(){
     var h=(location.hash||"#home").slice(1); if(h.indexOf("crew/")===0) h="crew"; if(h.indexOf("my-dashboard/")===0) h="my-dashboard"; if(h.indexOf("council/")===0) h="council"; if(h.indexOf("printables/")===0) h="printables"; if(h.indexOf("unsubscribe/")===0) h="unsubscribe"; if(h.indexOf("kiosk/")===0) h="kiosk";
+    try{if(localStorage.getItem("fr-kiosk-lock")==="1"&&h!=="kiosk"){location.replace("#kiosk");return}}catch(e){}
     if(ALIAS[h]){pendingInterest=pendingInterest||ALIAS[h];h="participate"}
     var anchor=null; if(PAGE_ANCHORS[h]){anchor=h;h=PAGE_ANCHORS[h]}
     var real=document.querySelector('[data-page="'+h+'"]');
@@ -10548,6 +10638,39 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         var nb={id:rid(),created_at:new Date().toISOString(),season:ss2,kind:args.p_kind,via:"portal",team_id:args.p_team_id||null,person_id:null,member_id:cs.id,submitted_by:cs.display_name,team_name:args.p_team_name||null,note:args.p_note||null,file_path:args.p_path||null,file_name:args.p_name||null,mime:args.p_mime||null,size:args.p_size||null,status:"new",admin_note:null};
         T.bw_submissions.push(nb);save();return R(nb.id)}
       if(fn==="my_member"){var c1=curM();return R(c1?{id:c1.id,username:c1.username,display_name:c1.display_name,kind:c1.kind,roles:c1.roles,first_year:c1.first_year,family_code:c1.family_code||null}:null)}
+      /* Kiosk, Dec 15: code sign-in, sign-up, staff unlock, close-out. Demo codes: 4821 Taylor family, 2468 Ava Johnson. Staff: test-admin@flintracing.org + any password */
+      if(/^kiosk_(code_lookup|code_signin|signup|staff_unlock|close_day|day_summary)$/.test(fn)){var kd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);T.workshop_signins=T.workshop_signins||[];T.member_hours=T.member_hours||[];T.kiosk_days=T.kiosk_days||{};
+        var kmem=function(c){return T.members.filter(function(m){return m.status==="approved"&&(m.family_code===c||(c==="2468"&&m.username==="avaj"))})[0]};
+        var ksum=function(d){var rs=T.workshop_signins.filter(function(w){return w.session_date===d}).sort(function(a,b){return a.created_at<b.created_at?-1:1}),sm=function(f){return rs.reduce(function(n,w){return n+(w[f]||0)},0)};
+          return {date:d,closed:T.kiosk_days[d]||null,groups:rs.length,kids:sm("kids"),adults:sm("volunteers"),
+            signins:rs.filter(function(w){return w.source!=="signup"}).map(function(w){return{name:w.last_name,kids:w.kids,adults:w.volunteers,kid_names:w.kid_names,at:w.created_at,out:w.checked_out_at||null,source:w.source,member:!!w.member_id}}),
+            signups:rs.filter(function(w){return w.source==="signup"}).map(function(w){return{name:w.last_name,email:w.guest_email,kids:w.kids,adults:w.volunteers,at:w.created_at,account:!!w.wants_account}}),
+            notes:rs.filter(function(w){return w.notes||w.review||w.rating}).map(function(w){return{name:w.last_name,note:w.notes||null,review:w.review||null,rating:w.rating||null,at:w.created_at}})}};
+        if(fn==="kiosk_code_lookup"){KFAIL=KFAIL.filter(function(x){return Date.now()-x<12e4});if(KFAIL.length>=5)return R({ok:false,locked:true});var km=kmem(args.p_code);
+          if(!km){KFAIL.push(Date.now());return R({ok:false,locked:KFAIL.length>=5})}
+          var kh=T.workshop_signins.filter(function(w){return w.member_id===km.id&&w.session_date===kd})[0];
+          return R({ok:true,first:km.display_name.split(" ")[0],family:(km.roles||[]).indexOf("family")>=0?km.display_name.split(" ").pop():null,kids:(km.kids||[]).map(function(k){return k.name}).filter(Boolean),
+            here:kh?{id:kh.id,at:kh.created_at,kids:kh.kids,adults:kh.volunteers,kid_names:kh.kid_names||[],out:kh.checked_out_at||null}:null})}
+        if(fn==="kiosk_code_signin"){var cm=kmem(args.p_code);if(!cm)return R(null,"That code didn’t match");var ck=Math.max(0,Math.min(40,args.p_kids|0)),ca=Math.max(0,Math.min(40,args.p_adults|0)),cn=String(args.p_note||"").trim().slice(0,300)||null;
+          if(ck+ca<1)return R(null,"Count at least one person");var ce=T.workshop_signins.filter(function(w){return w.member_id===cm.id&&w.session_date===kd})[0];
+          if(ce){ce.kids=ck;ce.volunteers=ca;if((args.p_kid_names||[]).length)ce.kid_names=args.p_kid_names;if(cn)ce.notes=ce.notes?(ce.notes+" · "+cn).slice(0,300):cn;ce.checked_out_at=null}
+          else{ce={id:"wsk"+Date.now(),created_at:new Date().toISOString(),session_date:kd,event_id:args.p_event||null,team:null,last_name:cm.display_name,kids:ck,volunteers:ca,notes:cn,member_id:cm.id,kid_names:(args.p_kid_names||[]).length?args.p_kid_names:null,source:"kiosk",guest_email:cm.email};T.workshop_signins.push(ce);ce=null}
+          if(!T.member_hours.some(function(h){return h.member_id===cm.id&&!h.ended_at}))T.member_hours.push({id:"h"+Date.now(),member_id:cm.id,kind:"workshop",started_at:new Date(Date.now()-90*6e4).toISOString(),ended_at:null,note:"Workshop · kiosk",added_by:"kiosk"});
+          save();return R({ok:true,first:cm.display_name.split(" ")[0],updated:!!ce,council:(cm.roles||[]).indexOf("council")>=0,clock:true})}
+        if(fn==="kiosk_signup"){var ue=String(args.p_email||"").trim().toLowerCase(),un=String(args.p_name||"").trim().replace(/\s+/g," ").slice(0,60),uk=Math.max(0,Math.min(40,args.p_kids|0)),ua=Math.max(0,Math.min(40,args.p_adults|0));
+          if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ue))return R(null,"That email doesn’t look right");if(un.length<2)return R(null,"Add your name");if(uk+ua<1)return R(null,"Count at least one person");
+          var um=T.members.filter(function(m){return m.status==="approved"&&String(m.email||"").toLowerCase()===ue})[0],ul=["workshops"].concat((args.p_lists||[]).filter(function(x){return x!=="workshops"&&x!=="account"}));
+          var lname={workshops:"Seasonal workshops",building:"Building workshops",volunteers:"Volunteers",council:"Leadership Council"};
+          T.workshop_signins.push({id:"wsu"+Date.now(),created_at:new Date().toISOString(),session_date:kd,event_id:args.p_event||null,team:null,last_name:un,kids:uk,volunteers:ua,notes:String(args.p_note||"").trim().slice(0,300)||null,member_id:null,kid_names:null,source:"signup",guest_email:ue,guest_phone:null,wants_account:!!args.p_invite&&!um});
+          var usp=un.lastIndexOf(" ");(T.inquiries=T.inquiries||[]).push({id:"iq"+Date.now(),created_at:new Date().toISOString(),first_name:usp>0?un.slice(0,usp):un,last_name:usp>0?un.slice(usp+1):"",role:"Workshop guest",interests:"Email updates: "+ul.map(function(x){return lname[x]||x}).join(", "),youth_count:uk,message:"Signed up at the workshop kiosk."+(args.p_invite?" Asked for the link to create an account.":""),email:ue,phone:null,contact_by:"Email",best_time:"Any time",email_updates:true,status:"new"});
+          save();return R({ok:true,first:un.split(" ")[0],member:!!um,invited:!!args.p_invite&&!um,lists:ul.map(function(x){return lname[x]||x}).join(", ")})}
+        if(fn==="kiosk_staff_unlock"){var se2=String(args.p_email||"").trim().toLowerCase();KFAIL=KFAIL.filter(function(x){return Date.now()-x<12e4});if(KFAIL.length>=5)return R({ok:false,locked:true});
+          var tch=T.members.filter(function(m){return String(m.email||"").toLowerCase()===se2&&(m.roles||[]).indexOf("teacher")>=0})[0];
+          if((se2==="test-admin@flintracing.org"&&args.p_pass)||(tch&&args.p_pass))return R({ok:true,who:tch?tch.display_name:"Test Admin",token:"tok"+Date.now()});KFAIL.push(Date.now());return R({ok:false,locked:KFAIL.length>=5})}
+        if(fn==="kiosk_day_summary")return R(ksum(args.p_date||kd));
+        if(!args.p_token)return R(null,"Staff sign-in expired. Sign in again to close out");
+        T.workshop_signins.forEach(function(w){if(w.session_date===kd&&!w.checked_out_at&&w.source!=="desk"){w.checked_out_at=new Date().toISOString();if(w.member_id)T.member_hours.forEach(function(h){if(h.member_id===w.member_id&&!h.ended_at)h.ended_at=w.checked_out_at})}});
+        T.kiosk_days[kd]={at:new Date().toISOString(),by:"Test Admin"};save();return R(ksum(kd))}
       /* Seasonal Workshop kiosk (Dec 9). Demo member code: 2468 = Ava Johnson (council), or any member's own code */
       if(fn==="kiosk_seasonal_signin"||fn==="kiosk_seasonal_today"||fn==="kiosk_seasonal_checkout"){var sd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);T.workshop_signins=T.workshop_signins||[];T.member_hours=T.member_hours||[];
         if(fn==="kiosk_seasonal_signin"){var sn=String(args.p_name||"").trim().replace(/\s+/g," "),se=String(args.p_email||"").trim().toLowerCase(),sc=String(args.p_code||"").trim(),sm=null;
@@ -10558,7 +10681,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(sm&&!T.member_hours.some(function(h){return h.member_id===sm.id&&!h.ended_at}))T.member_hours.push({id:"h"+Date.now(),member_id:sm.id,kind:"workshop",started_at:new Date(Date.now()-90*6e4).toISOString(),ended_at:null,note:"Seasonal Workshop · kiosk",added_by:"kiosk"});
           save();return R({ok:true,id:sid,member:!!sm,first:sm?sm.display_name.split(" ")[0]:null,council:!!(sm&&(sm.roles||[]).indexOf("council")>=0),clock:!!sm})}
         if(fn==="kiosk_seasonal_today")return R(T.workshop_signins.filter(function(w){return w.session_date===sd&&w.source==="seasonal"&&!w.checked_out_at}).map(function(w){var p=w.last_name.split(" ");return{id:w.id,name:p.length>1?p[0]+" "+p[p.length-1][0]+".":w.last_name,kids:w.kids,adults:w.volunteers,member:!!w.member_id}}));
-        var srow=T.workshop_signins.filter(function(w){return w.id===args.p_id&&w.session_date===sd&&w.source==="seasonal"})[0];if(!srow)return R(null,"We couldn’t find today’s sign-in");
+        var srow=T.workshop_signins.filter(function(w){return w.id===args.p_id&&w.session_date===sd&&(w.source==="seasonal"||w.source==="kiosk")})[0];if(!srow)return R(null,"We couldn’t find today’s sign-in");
         var hrs=null,svc=false;if(srow.member_id&&!srow.checked_out_at){var oh=T.member_hours.filter(function(h){return h.member_id===srow.member_id&&!h.ended_at})[0];
           if(oh){oh.ended_at=new Date().toISOString();hrs=Math.round((Date.parse(oh.ended_at)-Date.parse(oh.started_at))/36e3)/100}
           var smm=T.members.filter(function(m){return m.id===srow.member_id})[0];svc=!!(smm&&(smm.roles||[]).indexOf("council")>=0&&srow.event_id&&hrs>=0.25)}
@@ -11432,9 +11555,9 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   var RLINKS=[["#race-control","Race control","live"],["#track-manager","Track operations","star","so"],["#volunteers","Volunteer lists","users","vol"],["#race-watch","Spectator view","ext"],["rehearsal.html?sample=1#race-control","Practice race (sample racers)","flag"]];
   var BLINKS=[["#workshop-signin","Workshop sign-in","check"],["#kiosk/building","Kiosk: Building Workshop check-in","grid"]];
   /* Admin bar "Kiosk" dropdown (Dec 9) */
-  var KLINKS=[["#kiosk/seasonal","Public event sign-in","users","Seasonal Workshops and open events: name, email and headcount. Members add their code to log hours"],
-    ["#kiosk/building","Private event attendance","check","Building Workshops: registered families check in with their 4-digit code"],
-    ["#workshop-signin","Sign-ins & headcounts","note","Who came each day, ratings and downloads"]];
+  var KLINKS=[["#kiosk","Open the kiosk","users","Sign in and Sign up on one screen. Locks this device until an admin or teacher signs in"],
+    ["#workshop-signin","Sign-ins & headcounts","note","Each day’s headcount, attendance, sign-ups and notes. Download the sheets"]];
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-klists]");if(!b)return;EMSUB="lists";TAB="email";ADMNAV=false;if(location.hash==="#admin")renderAdmin(true);else location.hash="#admin"});
   function sectOf(k){var o=null;SECT.forEach(function(g){g[1].forEach(function(s){if(s[0]===k)o={g:g[0],k:s[0],t:s[1],d:s[2],i:s[3],b:s[4]}})});return o}
   function admCounts(){return Promise.all([db.from("members").select("id",{count:"exact",head:true}).eq("status","pending"),db.from("inquiries").select("id",{count:"exact",head:true}).eq("status","new"),
       db.from("albums").select("id",{count:"exact",head:true}).eq("status","submitted"),db.from("teacher_plans").select("id",{count:"exact",head:true}).eq("status","submitted"),
@@ -11483,7 +11606,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         return '<div class="adm-item"><button type="button" class="adm-top'+(curIn?' is-cur':'')+'" aria-expanded="false" aria-controls="admMega'+gi+'">'+esc(label)+'<i class="adm-dot" aria-hidden="true"></i>'+caret+'</button>'+
           '<div class="adm-mega" id="admMega'+gi+'" hidden><p class="adm-mcat">'+esc(g[0])+'</p><ul class="adm-mlist">'+g[1].map(secBtn).join("")+extra+'</ul></div></div>'}).join("")+
       '<div class="adm-item"><button type="button" class="adm-top" aria-expanded="false" aria-controls="admMegaK">Kiosk'+caret+'</button>'+
-        '<div class="adm-mega" id="admMegaK" hidden><p class="adm-mcat">Workshop kiosk · opens full screen on this device</p><ul class="adm-mlist">'+KLINKS.map(function(l){return lnk(l,esc(l[3]))}).join("")+'</ul></div></div>';
+        '<div class="adm-mega" id="admMegaK" hidden><p class="adm-mcat">Workshop kiosk · opens full screen on this device</p><ul class="adm-mlist">'+KLINKS.map(function(l){return lnk(l,esc(l[3]))}).join("")+
+          '<li><button type="button" data-klists="1">'+ico("mail")+'<span><b>Mailing lists</b><small>Kiosk sign-ups join Seasonal workshops automatically. See, add, download</small></span></button></li></ul></div></div>';
     box.innerHTML='<div class="adm-nv'+(ADMNAV?' open':'')+'">'+
         '<div class="adm-bar"><div class="adm-me"><span class="adm-av" title="'+esc(name)+'" aria-hidden="true">'+esc(first.charAt(0).toUpperCase())+'</span><span class="adm-mn"><b>'+esc(name)+'</b><small>Admin portal</small></span></div>'+
         '<button class="adm-menu" type="button" id="admMenu" aria-expanded="'+ADMNAV+'">'+ico("menu")+'<span>Menu</span></button>'+
@@ -12873,230 +12997,304 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     box.innerHTML=up.map(function(e,n){var name=(String(e.t).split("·")[1]||"Session "+(n+1)).trim(),when=range(e);
       return '<article class="camp-card"><span class="camp-n">'+esc(name)+(e.tbc?' · To be confirmed':'')+'</span><h3>'+esc(when.replace(/, \d{4}$/,""))+'</h3><p>'+esc(days(e))+' · '+esc(String(pdx(e.d).getFullYear()))+'</p>'+
         '<a class="btn deep" href="#participate" data-interest="camps" data-note="'+esc("Interested in: Summer STEM Camp, "+name+" ("+when+")")+'">Sign up for '+esc(name)+'</a></article>'}).join("")}
-  /* ---------- Workshop check-in kiosk (#kiosk) ----------
-     Runs on a tablet signed in as workshop staff. Families type their 4-digit family code, tap the kids who are here,
-     and the screen goes back to the keypad. Each event day starts at zero; headcounts live in Workshop sign-in. */
-  var KI={code:"",step:"pad",fam:null,sel:{},adults:1,busy:false,lockUntil:0,idle:null,back:null,lock:null,count:null,out:null,rate:0,guests:null,g:null,give:null};
-  /* Two kiosk modes (Dec 9): Building Workshop check-in (family codes) and Seasonal Workshop sign-in (name, email, headcount,
-     optional member code for hours). #kiosk/building or #kiosk/seasonal picks one; otherwise the last one used on this tablet;
-     otherwise today's calendar (a "Building Workshop" day → building, anything else → seasonal). Staff switch by holding the footer button. */
-  function kiMode(){var sub=(location.hash.split("/")[1]||"").toLowerCase();
-    if(sub==="seasonal"||sub==="building"){try{localStorage.setItem("fr-kiosk-mode",sub)}catch(e){}return sub}
-    try{var m=localStorage.getItem("fr-kiosk-mode");if(m==="seasonal"||m==="building")return m}catch(e){}
-    var ev=kiEvent();return ev&&/building workshop/i.test(ev.t||"")?"building":"seasonal"}
-  function kiSetMode(m){try{localStorage.setItem("fr-kiosk-mode",m)}catch(e){}if(location.hash.split("/")[1])location.hash="#kiosk/"+m;else{kiReset();kiCount()}}
+  /* ---------- Workshop kiosk (#kiosk) · Dec 15 rebuild ----------
+     One screen that never scrolls: Sign in (left half) and Sign up (right half). Every flow is a click-through pop-up.
+     Sign in  = 4-digit member code → today's headcount → optional note. The same code again = change headcount or check out.
+     Sign up  = email → name → headcount → extra lists (always on Seasonal workshops) → note → create-account prompt.
+     Kiosk mode (localStorage fr-kiosk-lock): full screen, every other page bounces back here, no hold-to-exit.
+     Only an admin (email + password) or a teacher (email + member password) can Exit or Close out the day.
+     Close out checks everyone out (hours end) and shows the day's headcount, attendance, sign-ups and notes as pop-up lists. */
+  var KI={step:"home",modal:null,code:"",m:null,cnt:{kids:0,adults:1},sel:{},note:"",su:null,busy:false,lockUntil:0,idle:null,back:null,lock:null,count:null,out:null,rate:0,give:null,staff:null,sum:null,pop:null,res:null};
+  var KI_LOCK="fr-kiosk-lock";
+  function kiLocked(){try{return localStorage.getItem(KI_LOCK)==="1"}catch(e){return false}}
+  function kiSetLock(on){try{if(on)localStorage.setItem(KI_LOCK,"1");else localStorage.removeItem(KI_LOCK)}catch(e){}document.documentElement.classList.toggle("kiosk-locked",!!on)}
+  function kiFsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+  function kiFs(on){var el=document.documentElement;try{
+    if(on&&!kiFsOn()){if(el.requestFullscreen){var p=el.requestFullscreen({navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}
+    else if(!on&&kiFsOn()){if(document.exitFullscreen){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){})}else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}}catch(e){}}
+  /* the lock: other pages bounce back, reloads ask first, any tap goes back to full screen, no long-press menus */
+  document.documentElement.classList.toggle("kiosk-locked",kiLocked());
+  addEventListener("hashchange",function(){if(kiLocked()&&hashBase()!=="kiosk")location.replace("#kiosk")});
+  addEventListener("beforeunload",function(e){if(kiLocked()&&hashBase()==="kiosk"){e.preventDefault();e.returnValue=""}});
+  document.addEventListener("pointerdown",function(){if(kiLocked()&&hashBase()==="kiosk"&&!kiFsOn())kiFs(true)},true);
+  document.addEventListener("contextmenu",function(e){if(hashBase()==="kiosk"&&kiLocked())e.preventDefault()});
+  document.addEventListener("click",function(e){if(!kiLocked()||hashBase()!=="kiosk")return;var a=e.target.closest&&e.target.closest("a[href]");
+    if(a&&!/^#kiosk/.test(a.getAttribute("href")||"")){e.preventDefault();e.stopPropagation()}},true);
   function kiEvent(){var d=todayISO(),ev=FR.EVENTS.filter(function(e){return e.d<=d&&(e.e||e.d)>=d});
     return ev.filter(function(e){return e.k==="workshop"})[0]||ev[0]||null}
-  function kiReset(){clearTimeout(KI.idle);clearTimeout(KI.back);KI.code="";KI.step="pad";KI.fam=null;KI.sel={};KI.adults=1;KI.busy=false;KI.out=null;KI.rate=0;KI.guests=null;KI.g=null;KI.give=null;kiDraw()}
-  /* idle: back to the keypad after a minute. Someone who walked away from the rating screen is still checked out. */
-  function kiIdle(){clearTimeout(KI.idle);KI.idle=setTimeout(function(){if(hashBase()!=="kiosk"||KI.step==="pad")return;if(KI.step==="rate"&&!KI.busy)kiCheckout(true);else kiReset()},KI.step==="guest"||KI.step==="account"||KI.step==="sform"||KI.step==="givepay"||KI.step==="givepledge"?120000:60000)}
+  function kiEvId(){var ev=kiEvent();return ev&&ev.id&&/^[0-9a-f-]{36}$/.test(ev.id)?ev.id:null}
+  function kiReset(){clearTimeout(KI.idle);clearTimeout(KI.back);KI.modal=null;KI.code="";KI.m=null;KI.cnt={kids:0,adults:1};KI.sel={};KI.note="";KI.su=null;
+    KI.busy=false;KI.out=null;KI.rate=0;KI.give=null;KI.res=null;KI.pop=null;if(KI.step!=="summary")KI.staff=null;kiDraw()}
+  function kiOpen(m){KI.modal=m;kiIdle();kiDraw()}
+  var KI_FORMS=["su_email","su_name","su_note","note","staff","givepledge","givepay","rate"];
+  function kiIdle(){clearTimeout(KI.idle);if(!KI.modal||KI.step==="summary")return;
+    KI.idle=setTimeout(function(){if(hashBase()!=="kiosk"||!KI.modal)return;if(KI.modal==="rate"&&!KI.busy)kiCheckout(true);else kiReset()},KI_FORMS.indexOf(KI.modal)>=0?120000:60000)}
   function kiWake(){try{if(navigator.wakeLock&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(function(l){KI.lock=l},function(){})}catch(e){}}
   function kiCount(){db.from("workshop_signins").select("kids,volunteers").eq("session_date",todayISO()).then(function(r){if(r.error)return;
     var k=0,a=0;(r.data||[]).forEach(function(x){k+=x.kids;a+=x.volunteers});KI.count={f:(r.data||[]).length,k:k,a:a};var el=$("#kiCount");if(el)el.innerHTML=kiCountHTML()})}
-  function kiCountHTML(){var c=KI.count;if(c&&kiMode()==="seasonal")return 'Signed in today: <b>'+(c.k+c.a)+'</b> '+((c.k+c.a)===1?'person':'people')+' · <b>'+c.f+'</b> group'+(c.f===1?'':'s');return c?'Here today: <b>'+c.k+'</b> kid'+(c.k===1?'':'s')+' · <b>'+c.f+'</b> famil'+(c.f===1?'y':'ies'):'Here today: …'}
+  function kiCountHTML(){var c=KI.count;if(!c)return 'Here today: …';var n=c.k+c.a;return 'Here today: <b>'+n+'</b> '+(n===1?'person':'people')+' · <b>'+c.f+'</b> group'+(c.f===1?'':'s')}
   function kiNames(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
-  /* Photo and video notice: shown on every kiosk screen */
-  var KI_PHOTO='<aside class="ki-photo" aria-label="Photo and video notice"><span class="ki-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span>'+
-    '<p><b>Photo &amp; video notice</b>Photos and videos taken at workshops may be used on Flint Racing’s social media and in promotional materials. If photos are a concern for you or your family, please let a Flint Racing staff member know.</p></aside>';
+  function kiPeople(k,a){var n=k+a;return n+' '+(n===1?'person':'people')}
   var KI_PHOTO_SHORT='<p class="ki-photo-s"><span aria-hidden="true">📷</span> Workshop photos and videos may be used on our social media and promotional materials. Concerned? Let a staff member know.</p>';
+  var KI_SVG={keys:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><rect x="19" y="6" width="10" height="10" rx="2"/><rect x="32" y="6" width="10" height="10" rx="2"/><rect x="6" y="19" width="10" height="10" rx="2"/><rect x="19" y="19" width="10" height="10" rx="2"/><rect x="32" y="19" width="10" height="10" rx="2"/><rect x="6" y="32" width="10" height="10" rx="2"/><rect x="19" y="32" width="10" height="10" rx="2"/><rect x="32" y="32" width="10" height="10" rx="2"/></svg>',
+    mail:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M7 13l17 13 17-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>'};
   function renderKiosk(){var box=$("#kioskBox"),on=hashBase()==="kiosk";
     if(!on){document.documentElement.classList.remove("kiosk-on");clearTimeout(KI.idle);clearTimeout(KI.back);if(KI.lock){try{KI.lock.release()}catch(e){}KI.lock=null}return}
     if(!box)return;
-    if(!gate(box,"kis","Workshop sign-in",IS_ADMIN||STAFF.workshop)){document.documentElement.classList.remove("kiosk-on");return}
-    document.documentElement.classList.add("kiosk-on");kiWake();kiReset();kiSquareBack();kiCount()}
-  function kiDraw(){var box=$("#kioskBox");if(!box||hashBase()!=="kiosk")return;var ev=kiEvent(),f=KI.fam,body="";
-    var sea=kiMode()==="seasonal";
-    var head='<header class="ki-head"><div><p>Flint Racing &amp; STEM · '+(sea?'Seasonal Workshop sign-in':'Building Workshop check-in')+'</p><h1>'+esc(sea?(ev&&!/building workshop/i.test(ev.t||"")?ev.t:"Seasonal Workshop"):(ev?ev.t:"Workshop day"))+'</h1></div><p class="ki-date">'+esc(fmtDate(todayISO(),{weekday:"long",month:"long",day:"numeric"}))+'</p></header>';
-    if(KI.step==="pad"&&sea){
-      body='<section class="ki-card ki-sea" aria-labelledby="kiH"><h2 id="kiH">Welcome! Sign in for today’s workshop</h2><p>Tell us your name and email, and how many people are with you. Flint Racing members: add your 4-digit code to log your hours.</p>'+
-        '<button type="button" class="ki-go" data-kgo="sform">Sign in</button><button type="button" class="ki-alt" data-kgo="slist">Leaving? Check out</button></section>'+
-        '<button type="button" class="ki-don" data-kgo="give"><i aria-hidden="true">♥</i><span><b>Donate to Flint Racing</b><small>Help keep workshops free for every kid</small></span><em aria-hidden="true">›</em></button>'}
-    else if(KI.step==="sform"){var sg=KI.g||{};
-      body='<section class="ki-card ki-formcard" aria-labelledby="kiH"><h2 id="kiH">Seasonal Workshop sign-in</h2><p>One sign-in per group. Count everyone who’s taking part with you.</p>'+
-        '<form class="ki-form" id="kiSForm" novalidate autocomplete="off">'+
-        '<label class="ki-in full">Your name<input type="text" name="name" maxlength="60" autocomplete="off" value="'+esc(sg.name||"")+'" required></label>'+
-        '<label class="ki-in full">Email<input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off" value="'+esc(sg.email||"")+'" required></label>'+
-        '<p class="ki-k full ki-sq">How many in your group, including you?</p><div class="ki-counts full">'+
-          '<div class="ki-adults"><span id="kiSkL">Kids</span><div class="ki-step" role="group" aria-labelledby="kiSkL"><button type="button" data-ss="kids" data-d="-1" aria-label="One fewer kid">−</button><b data-sv="kids" aria-live="polite">0</b><button type="button" data-ss="kids" data-d="1" aria-label="One more kid">+</button></div></div>'+
-          '<div class="ki-adults"><span id="kiSaL">Grown-ups</span><div class="ki-step" role="group" aria-labelledby="kiSaL"><button type="button" data-ss="adults" data-d="-1" aria-label="One fewer grown-up">−</button><b data-sv="adults" aria-live="polite">1</b><button type="button" data-ss="adults" data-d="1" aria-label="One more grown-up">+</button></div></div></div>'+
-        '<div class="full ki-codebox"><p class="ki-k">Flint Racing member? <small>(optional)</small></p><p class="ki-hint">Add your 4-digit code to log your participation hours. Student Leadership Council members: this logs your service hours too. Check out when you leave so your hours count.</p>'+
-          '<label class="ki-in ki-mcode">Member code<input type="password" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="ki-pin"></label></div>'+
-        '<div class="full ki-prefs"><p class="ki-k">Want emails from us? <small>(optional)</small></p>'+prefsHTML("ki-chk",sg.prefs,["account"])+'</div>'+
-        '<p class="ki-msg full" id="kiMsg" role="alert"></p><div class="full">'+KI_PHOTO_SHORT+'</div><button type="submit" class="ki-go full" id="kiSend">Sign in</button></form>'+
-        '<button type="button" class="ki-back" id="kiBack">Cancel</button></section>'}
-    else if(KI.step==="sdone"){var sd=KI.g||{};
-      body='<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Welcome, '+esc(sd.first||String(sd.name||"").split(" ")[0])+'!</h2>'+
-        '<p class="ki-names">You’re signed in'+(sd.people>1?' with '+(sd.people-1)+' other'+(sd.people===2?'':'s'):'')+'.</p>'+
-        (sd.member?'<p>'+(sd.council?'Your service hours are running.':'Your participation hours are running.')+' When you leave, tap <b>Leaving? Check out</b> so they count'+(sd.council?'. A Co-President or an admin verifies service hours.':'.')+'</p>':'<p>Enjoy the workshop! Tap <b>Leaving? Check out</b> on the start screen when you go.</p>')+
-        (sd.updates?'<p>We’ll email you the updates you picked.</p>':'')+'<button type="button" class="ki-back" id="kiBack">Done · next group</button></section>'}
-    else if(KI.step==="slist"){var SL=KI.guests;
-      body='<section class="ki-card" aria-labelledby="kiH"><h2 id="kiH">Checking out</h2>'+
-        (SL==null?'<p>Loading today’s sign-ins…</p>':SL.length?'<p>Tap your name.</p><div class="ki-kids">'+SL.map(function(x,i){var n=x.kids+x.adults;return '<button type="button" class="ki-kid ki-guest" data-ks="'+i+'"><span>'+esc(x.name)+'<small>'+n+' '+(n===1?'person':'people')+(x.member?' · logging hours':'')+'</small></span></button>'}).join("")+'</div>':'<p>No one is signed in right now.</p>')+
-        '<button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="pad"){var locked=Date.now()<KI.lockUntil;
-      body='<section class="ki-card" aria-labelledby="kiH"><h2 id="kiH">Enter your family code</h2><p>Type the 4-digit code you picked when you registered. Forgot it? A staff member can look it up for you.</p>'+
+    if(!gate(box,"kis","Workshop sign-in",IS_ADMIN||STAFF.workshop)){document.documentElement.classList.remove("kiosk-on");box.className="ki-box";return}
+    document.documentElement.classList.add("kiosk-on");document.documentElement.classList.toggle("kiosk-locked",kiLocked());kiWake();
+    KI.step=KI.step==="summary"?"summary":kiLocked()?"home":"start";kiReset();kiSquareBack();kiCount()}
+  /* ---- drawing ---- */
+  function kiDraw(){var box=$("#kioskBox");if(!box||hashBase()!=="kiosk")return;var ev=kiEvent(),sum=KI.step==="summary";box.className="ki-box kx";
+    var head='<header class="kx-head"><div class="kx-ht"><p>Flint Racing &amp; STEM · Workshop kiosk</p><h1>'+esc(ev?ev.t:"Workshop day")+'</h1></div><div class="kx-hr"><span class="kx-date">'+esc(fmtDate(todayISO(),{weekday:"long",month:"long",day:"numeric"}))+'</span>'+
+      (sum?'':'<button type="button" class="kx-chip kx-give" data-kgo="give"><i aria-hidden="true">♥</i>Donate</button><button type="button" class="kx-chip" data-kgo="staff" title="Staff: sign in to exit the kiosk or close out the day">'+KI_SVG.lock+'Staff</button>')+'</div></header>';
+    var main=sum?kiSumHTML():'<div class="kx-halves">'+
+      '<button type="button" class="kx-half kx-in" data-kgo="code"><span class="kx-k">Already with Flint Racing?</span><span class="kx-ic">'+KI_SVG.keys+'</span><b class="kx-t">Sign in</b><span class="kx-p">Your 4-digit code and how many are with you today. Heading home? Use your code again to check out.</span><span class="kx-btn">Sign in with my code <i aria-hidden="true">›</i></span></button>'+
+      '<button type="button" class="kx-half kx-up" data-kgo="su_email"><span class="kx-k">New here?</span><span class="kx-ic">'+KI_SVG.mail+'</span><b class="kx-t">Sign up</b><span class="kx-p">Join our mailing list for workshop dates and event details, then create your free Flint Racing account.</span><span class="kx-btn">Sign up with my email <i aria-hidden="true">›</i></span></button></div>';
+    var foot='<footer class="kx-foot"><span id="kiCount">'+kiCountHTML()+'</span><span class="kx-photo"><span aria-hidden="true">📷</span> Photos and videos taken at workshops may be used on Flint Racing’s social media and promotional materials. Concerned? Let a staff member know.</span></footer>';
+    var modal=KI.modal?'<div class="kx-scrim"><section class="kx-modal'+(/^(ok|bye|su_done|givedone)$/.test(KI.modal)?' kx-good':'')+(KI.modal==="pop"?' kx-wide':'')+'" role="dialog" aria-modal="true" aria-labelledby="kiH">'+
+      (KI.busy?'':'<button type="button" class="kx-x" data-kx="1" aria-label="Close">×</button>')+kiModalHTML()+'</section></div>':'';
+    box.innerHTML=head+main+foot+modal+(KI.step==="start"?kiStartHTML():'');
+    kiBind(box);
+    var f=$(".kx-modal input:not([type=checkbox]):not(.ki-kbd), .kx-modal textarea",box);if(f&&!("ontouchstart" in window))try{f.focus({preventScroll:true})}catch(e){}}
+  function kiStartHTML(){return '<div class="kx-start"><div class="kx-startc"><p class="ki-who">Staff</p><h2>Start kiosk mode</h2>'+
+    '<p>The screen goes full screen and stays on this page, so guests can only sign in or sign up. To leave, tap <b>Staff</b> in the corner and sign in as an admin or teacher. That’s also where you close out the day.</p>'+
+    '<button type="button" class="ki-go" id="kxStart">Start kiosk mode</button>'+
+    '<p class="ki-fine"><b>For a full iPad lock</b> (no Home swipe or other apps): turn on Settings → Accessibility → Guided Access once, then triple-click the top button while this page is open.</p>'+
+    '<a class="ki-back" href="#workshop-signin">Not now · back to Sign-ins &amp; headcounts</a></div></div>'}
+  function kiStepper(k,label,v){return '<div class="ki-adults"><span id="kiL'+k+'">'+label+'</span><div class="ki-step" role="group" aria-labelledby="kiL'+k+'"><button type="button" data-kc="'+k+'" data-d="-1" aria-label="One fewer">−</button><b data-kv="'+k+'" aria-live="polite">'+v+'</b><button type="button" data-kc="'+k+'" data-d="1" aria-label="One more">+</button></div></div>'}
+  function kiProg(n,of){return '<p class="kx-prog" aria-label="Step '+n+' of '+of+'">'+Array.apply(null,Array(of)).map(function(_,i){return '<span class="'+(i<n?'on':'')+'"></span>'}).join("")+'</p>'}
+  function kiModalHTML(){var M=KI.modal,m=KI.m||{},su=KI.su||{},c=KI.cnt;
+    if(M==="code"){var locked=Date.now()<KI.lockUntil;
+      return '<p class="ki-who">Sign in</p><h2 id="kiH">Type your 4-digit code</h2>'+
         '<div class="ki-dots" id="kiDots" aria-hidden="true">'+[0,1,2,3].map(function(i){return '<span class="'+(i<KI.code.length?'on':'')+'"></span>'}).join("")+'</div>'+
         '<p class="ki-msg'+(KI.busy?' ok':'')+'" id="kiMsg" role="status">'+(locked?'Too many tries. Please wait a couple of minutes or ask a staff member.':KI.busy?'Checking…':'')+'</p>'+
-        '<label class="ki-kbd" for="kiKbd">Family code</label><input class="ki-kbd" id="kiKbd" inputmode="numeric" autocomplete="off" maxlength="4" tabindex="-1">'+
+        '<label class="ki-kbd" for="kiKbd">Code</label><input class="ki-kbd" id="kiKbd" inputmode="numeric" autocomplete="off" maxlength="4" tabindex="-1">'+
         '<div class="ki-pad" role="group" aria-label="Number pad">'+["1","2","3","4","5","6","7","8","9"].map(function(n){return '<button type="button" data-kd="'+n+'"'+(locked||KI.busy?' disabled':'')+'>'+n+'</button>'}).join("")+
-        '<button type="button" class="ki-fn" data-kd="clear"'+(locked||KI.busy?' disabled':'')+'>Clear</button><button type="button" data-kd="0"'+(locked||KI.busy?' disabled':'')+'>0</button><button type="button" class="ki-fn" data-kd="back" aria-label="Delete last digit"'+(locked||KI.busy?' disabled':'')+'>⌫ Back</button></div></section>'+
-        '<section class="ki-new" aria-label="Guests and new families"><p><b>First time here?</b> Create your family account and pick your code, or sign in as a guest.</p><div class="ki-new-b"><button type="button" data-kgo="account" class="main"><span aria-hidden="true">＋</span>Create a family account</button><button type="button" data-kgo="guest"><span aria-hidden="true">👋</span>Guest sign in</button></div>'+
-        '<button type="button" class="ki-back" data-kgo="glist">Guest checking out? Tap here</button></section>'+
-        '<button type="button" class="ki-don" data-kgo="give"><i aria-hidden="true">♥</i><span><b>Donate to Flint Racing</b><small>Help keep workshops free for every kid</small></span><em aria-hidden="true">›</em></button>'}
-    else if(KI.step==="give"){var dc=donateCfg()||{},am=(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250]).slice(0,6),gv=KI.give||{};
-      body='<section class="ki-card ki-give" aria-labelledby="kiH"><div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Support Flint Racing</h2><p>Every gift helps kids build, test and race. Pick an amount.</p>'+
+        '<button type="button" class="ki-fn" data-kd="clear"'+(locked||KI.busy?' disabled':'')+'>Clear</button><button type="button" data-kd="0"'+(locked||KI.busy?' disabled':'')+'>0</button><button type="button" class="ki-fn" data-kd="back" aria-label="Delete last digit"'+(locked||KI.busy?' disabled':'')+'>⌫</button></div>'+
+        '<p class="ki-fine">Forgot your code? A staff member can look it up. New here? Use <b>Sign up</b> instead.</p>'}
+    if(M==="here"){var h=m.here||{},at=h.at?new Date(h.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
+      return '<p class="ki-who">Welcome back</p><h2 id="kiH">Hi, '+esc(m.first||"there")+'!</h2><p>You signed in'+(at?' at '+esc(at):'')+' with '+kiPeople(h.kids||0,h.adults||0)+'.</p>'+
+        '<button type="button" class="ki-go" id="kiOut">Check out · heading home</button><button type="button" class="ki-alt" data-kgo="count">Change our headcount</button>'}
+    if(M==="count"){var kids=m.kids||[];
+      return kiProg(1,2)+'<p class="ki-who">Hi, '+esc(m.first||"there")+'</p><h2 id="kiH">How many are with you today?</h2>'+
+        (kids.length?'<p>Tap the racers who are here.</p><div class="kx-chips">'+kids.map(function(k,i){return '<button type="button" class="kx-kid" data-kk="'+i+'" aria-pressed="'+!!KI.sel[k]+'">'+esc(k)+'</button>'}).join("")+'</div>':'')+
+        '<div class="ki-counts">'+kiStepper("kids","Kids",c.kids)+kiStepper("adults","Grown-ups",c.adults)+'</div><p class="ki-msg" id="kiMsg" role="alert"></p>'+
+        '<button type="button" class="ki-go" id="kiNext">Next</button>'}
+    if(M==="note")return kiProg(2,2)+'<p class="ki-who">'+kiPeople(c.kids,c.adults)+' today</p><h2 id="kiH">Anything we should know?</h2>'+
+        '<label class="ki-note" for="kiNote"><span>Leave a note for our team <small>(optional: allergies, photo concerns, questions)</small></span><textarea id="kiNote" maxlength="300" rows="2">'+esc(KI.note)+'</textarea></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p>'+KI_PHOTO_SHORT+'<button type="button" class="ki-go" id="kiSend">'+(m.here&&!m.here.out?'Save our headcount':'Sign in')+'</button><button type="button" class="ki-back" data-kgo="count">Back</button>'
+    if(M==="ok"){var r=KI.res||{};
+      return '<div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">'+(r.updated?'Updated!':'Welcome, '+esc(r.first||m.first||"")+'!')+'</h2><p class="ki-names">'+(r.updated?'Headcount saved':'You’re signed in')+' · '+kiPeople(c.kids,c.adults)+'</p>'+
+        '<p>Have a great workshop! When you head home, sign in with your code again and tap <b>Check out</b>'+(r.council?' so your service hours count. A Co-President or an admin verifies them.':' so your hours count.')+'</p>'+
+        '<button type="button" class="ki-alt" data-kx="1">Done</button>'}
+    if(M==="rate")return '<p class="ki-who">Checking out · '+esc(KI.out.name)+'</p><h2 id="kiH">How was your experience today?</h2>'+
+        '<div class="ki-stars" role="radiogroup" aria-label="Rating, 1 to 5 stars">'+[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" data-star="'+n+'" aria-checked="'+(KI.rate===n)+'" aria-label="'+n+' star'+(n===1?'':'s')+'" class="'+(n<=KI.rate?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></button>'}).join("")+'</div>'+
+        '<p class="ki-star-lbl" id="kiStarL" aria-live="polite">'+(["Tap a star","Not great","Could be better","Good","Great","Amazing!"][KI.rate])+'</p>'+
+        '<label class="ki-note" for="kiNote"><span>Leave a note <small>(optional)</small></span><textarea id="kiNote" maxlength="600" rows="2" placeholder="What did you enjoy? What could we do better?"></textarea></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kiRate"'+(KI.rate?'':' disabled')+'>'+(KI.rate?'Send and check out':'Tap a star first')+'</button>'+
+        '<button type="button" class="ki-back" id="kiSkip">Skip and check out</button>'
+    if(M==="bye")return '<div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">You’re checked out</h2><p class="ki-names">Have a great day!</p>'+
+        '<p>'+(KI.rate?'Thanks for the feedback. ':'')+'See you next time at Flint Racing.</p>'+
+        (KI.out&&KI.out.res&&KI.out.res.hours!=null?'<p><b>'+esc(String(KI.out.res.hours))+' hour'+(KI.out.res.hours===1?'':'s')+'</b> logged'+(KI.out.res.service?' as service hours, waiting for a Co-President or admin to verify':'')+'.</p>':'')+
+        '<button type="button" class="ki-alt" data-kx="1">Done</button>'
+    /* sign up: six short steps */
+    if(M==="su_email")return kiProg(1,6)+'<p class="ki-who">Sign up</p><h2 id="kiH">What’s your email?</h2><p>We’ll send workshop dates and event details. You can unsubscribe any time.</p>'+
+        '<form class="kx-form" id="kxForm" novalidate autocomplete="off"><label class="ki-in"><span class="sr">Email</span><input type="email" name="v" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+esc(su.email||"")+'" placeholder="you@example.com"></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="submit" class="ki-go">Next</button></form>'
+    if(M==="su_name")return kiProg(2,6)+'<p class="ki-who">Sign up</p><h2 id="kiH">What’s your name?</h2>'+
+        '<form class="kx-form" id="kxForm" novalidate autocomplete="off"><label class="ki-in"><span class="sr">Your name</span><input type="text" name="v" maxlength="60" autocomplete="off" value="'+esc(su.name||"")+'" placeholder="First and last name"></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="submit" class="ki-go">Next</button></form><button type="button" class="ki-back" data-kgo="su_email">Back</button>'
+    if(M==="su_count")return kiProg(3,6)+'<p class="ki-who">Hi, '+esc(String(su.name||"").split(" ")[0])+'</p><h2 id="kiH">How many are with you today?</h2><p>Count everyone in your group, including you.</p>'+
+        '<div class="ki-counts">'+kiStepper("kids","Kids",c.kids)+kiStepper("adults","Grown-ups",c.adults)+'</div><p class="ki-msg" id="kiMsg" role="alert"></p>'+
+        '<button type="button" class="ki-go" id="kiNext">Next</button><button type="button" class="ki-back" data-kgo="su_name">Back</button>'
+    if(M==="su_lists"){var more=PREFS.filter(function(x){return x[0]!=="account"&&x[0]!=="workshops"}),on=su.lists||[];
+      return kiProg(4,6)+'<p class="ki-who">Mailing lists</p><h2 id="kiH">You’re on our Seasonal Workshops list</h2><p>Want news about anything else? Tap any that interest you.</p>'+
+        '<div class="kx-lists1">'+more.map(function(x){return '<button type="button" class="kx-opt" data-kl="'+esc(x[0])+'" aria-pressed="'+(on.indexOf(x[0])>=0)+'"><i aria-hidden="true"></i><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button>'}).join("")+'</div>'+
+        '<button type="button" class="ki-go" id="kiNext">Next</button><button type="button" class="ki-back" data-kgo="su_count">Back</button>'}
+    if(M==="su_note")return kiProg(5,6)+'<p class="ki-who">Almost done</p><h2 id="kiH">Anything we should know?</h2>'+
+        '<label class="ki-note" for="kiNote"><span>Leave a note for our team <small>(optional: allergies, photo concerns, questions)</small></span><textarea id="kiNote" maxlength="300" rows="2">'+esc(su.note||"")+'</textarea></label>'+
+        KI_PHOTO_SHORT+'<button type="button" class="ki-go" id="kiNext">Next</button><button type="button" class="ki-back" data-kgo="su_lists">Back</button>'
+    if(M==="su_acct"){var reg=location.origin+location.pathname+"#new-profile";
+      return kiProg(6,6)+'<p class="ki-who">Keep up with event details</p><h2 id="kiH">Create your free account</h2>'+
+        '<div class="kx-acct"><div class="kx-acct-t"><p>Your account shows workshop dates, times and locations, and gives you a 4-digit code to sign in here next time.</p>'+
+        '<button type="button" class="ki-go" data-inv="1"'+(KI.busy?' disabled':'')+'>'+(KI.busy?'Signing you up…':'Email me the link')+'</button>'+
+        '<button type="button" class="ki-alt" data-inv="0"'+(KI.busy?' disabled':'')+'>Not now · just the emails</button></div>'+
+        '<div class="kx-acct-q"><div class="ki-qr" role="img" aria-label="QR code that opens the Flint Racing account page">'+kiQR(reg)+'</div><small>Or scan to register on your phone now</small></div></div>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p>'}
+    if(M==="su_done"){var sr=KI.res||{};
+      return '<div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Thanks, '+esc(sr.first||"")+'!</h2><p class="ki-names">You’re signed in · '+kiPeople(c.kids,c.adults)+'</p>'+
+        '<p>'+(sr.member?'You already have a Flint Racing account. Next time, tap <b>Sign in</b> and use your 4-digit code.':sr.invited?'Check your email for the link to create your account.':'You’re on our '+esc(sr.lists||"Seasonal workshops")+' email list.')+'</p>'+
+        '<button type="button" class="ki-alt" data-kx="1">Done</button>'}
+    /* staff */
+    if(M==="staff")return '<p class="ki-who">Staff only</p><h2 id="kiH">Sign in to unlock</h2><p>Admins: your email and website password. Teachers: your email and your Flint Racing password.</p>'+
+        '<form class="kx-form" id="kxStaff" novalidate autocomplete="off"><label class="ki-in">Email<input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false"></label>'+
+        '<label class="ki-in">Password<input type="password" name="pass" maxlength="128" autocomplete="off"></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="submit" class="ki-go">'+(KI.busy?'Checking…':'Unlock')+'</button></form>'
+    if(M==="staffmenu")return '<p class="ki-who">Unlocked · '+esc(KI.staff.who)+'</p><h2 id="kiH">What would you like to do?</h2>'+
+        '<button type="button" class="ki-go" data-kgo="closeconfirm">Close out today’s workshop</button>'+
+        '<button type="button" class="ki-alt" id="kxExit">Exit kiosk (keep the day open)</button><button type="button" class="ki-back" data-kx="1">Back to the kiosk</button>'
+    if(M==="closeconfirm")return '<p class="ki-who">Close out</p><h2 id="kiH">End today’s workshop?</h2>'+
+        '<p>Everyone still here is checked out and their hours stop now. You’ll see the full headcount, attendance, sign-ups and notes. The kiosk leaves kiosk mode.</p>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kxClose"'+(KI.busy?' disabled':'')+'>'+(KI.busy?'Closing out…':'Close out the day')+'</button><button type="button" class="ki-back" data-kgo="staffmenu">Back</button>'
+    if(M==="pop")return kiPopHTML();
+    return kiGiveHTML(M)}
+  /* ---- donations (unchanged steps, now inside the pop-up) ---- */
+  function kiGiveHTML(M){
+    if(M==="give"){var dc=donateCfg()||{},am=(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250]).slice(0,6),gv=KI.give||{};
+      return '<div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Support Flint Racing</h2><p>Every gift helps kids build, test and race. Pick an amount.</p>'+
         '<div class="ki-amts" role="radiogroup" aria-label="Donation amount">'+am.map(function(a){return '<button type="button" role="radio" data-amt="'+a+'" aria-checked="'+(gv.amt===a&&!gv.other)+'">$'+a+'</button>'}).join("")+
         '<button type="button" role="radio" data-amt="other" aria-checked="'+!!gv.other+'">Other</button></div>'+
         '<label class="ki-in ki-other" id="kiOther"'+(gv.other?'':' hidden')+'>Your amount<span class="ki-dollar"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" maxlength="7" id="kiAmt" value="'+(gv.other&&gv.amt?gv.amt:'')+'" autocomplete="off" aria-label="Amount in dollars"></span></label>'+
-        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kiGive"'+(gv.amt?'':' disabled')+'>'+(gv.amt?'Continue with $'+gv.amt:'Pick an amount')+'</button>'+
-        '<button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="givetap"){var gt=KI.give;
-      body='<section class="ki-card ki-give" aria-labelledby="kiH"><p class="ki-who">Your gift · $'+esc(String(gt.amt))+'</p><h2 id="kiH">Tap or swipe your card to give</h2>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kiGive"'+(gv.amt?'':' disabled')+'>'+(gv.amt?'Continue with $'+gv.amt:'Pick an amount')+'</button>'}
+    if(M==="givetap"){var gt=KI.give;
+      return '<p class="ki-who">Your gift · $'+esc(String(gt.amt))+'</p><h2 id="kiH">Tap or swipe your card to give</h2>'+
         '<div class="ki-tap" aria-hidden="true"><svg viewBox="0 0 120 90"><rect x="18" y="20" width="62" height="58" rx="10" fill="#2a2c33" stroke="#6b6e77" stroke-width="3"/><rect x="34" y="34" width="30" height="20" rx="3" fill="#6b6e77"/><path d="M88 30c6 6 6 24 0 30M97 22c11 11 11 35 0 46M106 14c15 16 15 46 0 62" fill="none" stroke="#d2141c" stroke-width="5" stroke-linecap="round"/></svg></div>'+
         '<p>Press the button, then tap, insert or swipe your card or phone on the Square reader. You can get a receipt by email or text.</p>'+
         '<p class="ki-msg" id="kiMsg" role="alert">'+(gt.err?esc(gt.err):'')+'</p>'+
-        '<button type="button" class="ki-go" id="kiTap">Pay $'+esc(String(gt.amt))+' with card</button><button type="button" class="ki-back" data-kgo="give">Change the amount</button><button type="button" class="ki-back" id="kiBack">Cancel</button></section>'}
-    else if(KI.step==="givewait"){
-      body='<section class="ki-card ki-give" aria-labelledby="kiH" role="status"><div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Finish on the card reader</h2><p>Square will bring you back here when your $'+esc(String((KI.give||{}).amt||""))+' gift goes through.</p>'+
-        '<button type="button" class="ki-alt" id="kiTap">Open the card reader again</button><button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="givepay"){var gp=KI.give,url=kiGiveUrl(gp.amt);
-      body='<section class="ki-card ki-give" aria-labelledby="kiH"><p class="ki-who">Your gift · $'+esc(String(gp.amt))+'</p><h2 id="kiH">Scan to give with your phone</h2>'+
-        '<p>Point your phone’s camera at the code. Pay with a card on '+kiPayName()+' secure page'+(window.FR_payProv((donateCfg()||{}).link)==="Stripe"?"":", where you’ll enter your amount")+', and get your receipt by email.</p>'+
-        '<div class="ki-qr" role="img" aria-label="QR code that opens the donation page for $'+esc(String(gp.amt))+'">'+kiQR(url)+'</div>'+
-        '<button type="button" class="ki-alt" id="kiTablet">Pay on this tablet instead</button>'+
-        '<p class="ki-fine">On a shared tablet, the checkout page may offer to remember your card. Choose not to save it.</p>'+
-        '<button type="button" class="ki-go" id="kiGiveDone">Done · thank you!</button><button type="button" class="ki-back" data-kgo="give">Change the amount</button></section>'}
-    else if(KI.step==="givepledge"){var gpl=KI.give;
-      body='<section class="ki-card ki-formcard" aria-labelledby="kiH"><p class="ki-who">Your pledge · $'+esc(String(gpl.amt))+'</p><h2 id="kiH">Thank you!</h2><p>Online giving is being set up. Leave your name and email and we’ll send you a simple way to complete your gift.</p>'+
-        '<form class="ki-form" id="kiPledge" novalidate><label class="ki-in full">Your name<input type="text" name="name" maxlength="80" autocomplete="off"></label><label class="ki-in full">Email<input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off"></label>'+
-        '<p class="ki-msg full" id="kiMsg" role="alert"></p><button type="submit" class="ki-go full" id="kiSend">Send my pledge</button></form><button type="button" class="ki-back" data-kgo="give">Change the amount</button><button type="button" class="ki-back" id="kiBack">Cancel</button></section>'}
-    else if(KI.step==="givedone"){
-      body='<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">♥</div><h2 id="kiH">Thank you!</h2><p class="ki-names">Your support keeps kids racing.</p>'+
-        '<p>'+(KI.give&&KI.give.pledge?'We’ll email you about completing your $'+esc(String(KI.give.amt))+' gift.':KI.give&&KI.give.square?'Your $'+esc(String(KI.give.amt||""))+' gift went through. Flint Racing and STEM thanks you!':'Your receipt comes by email from Stripe.')+'</p><button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="back"){var at=f.at?new Date(f.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"";
-      body='<section class="ki-card" aria-labelledby="kiH"><h2 id="kiH">Welcome back, '+esc(f.family)+' family!</h2><p>You checked in'+(at?' at '+esc(at):'')+' with '+esc(kiNames(f.already))+'.</p>'+
-        '<button type="button" class="ki-go" id="kiOut">Check out</button><button type="button" class="ki-alt" id="kiUpd">Change who’s here</button>'+
-        '<button type="button" class="ki-back" id="kiBack">Not the '+esc(f.family)+' family? Start over</button></section>'}
-    else if(KI.step==="rate"){
-      body='<section class="ki-card ki-rate" aria-labelledby="kiH"><p class="ki-who">Checking out · '+esc(KI.out.name)+'</p><h2 id="kiH">How was your experience today?</h2>'+
-        '<div class="ki-stars" role="radiogroup" aria-label="Rating, 1 to 5 stars">'+[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" data-star="'+n+'" aria-checked="'+(KI.rate===n)+'" aria-label="'+n+' star'+(n===1?'':'s')+'" class="'+(n<=KI.rate?'on':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></button>'}).join("")+'</div>'+
-        '<p class="ki-star-lbl" id="kiStarL" aria-live="polite">'+(["Tap a star","Not great","Could be better","Good","Great","Amazing!"][KI.rate])+'</p>'+
-        '<label class="ki-note" for="kiNote"><span>Leave a note <small>(optional)</small></span><textarea id="kiNote" maxlength="600" rows="3" placeholder="What did you enjoy? What could we do better?"></textarea></label>'+
-        '<p class="ki-msg" id="kiMsg" role="alert"></p>'+
-        '<button type="button" class="ki-go" id="kiRate"'+(KI.rate?'':' disabled')+'>'+(KI.rate?'Send and check out':'Tap a star first')+'</button>'+
-        '<div class="ki-rate-foot"><button type="button" class="ki-skip" id="kiSkip">Skip <span aria-hidden="true">›</span></button></div></section>'}
-    else if(KI.step==="bye"){
-      body='<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">You’re checked out</h2><p class="ki-names">Have a great day!</p>'+
-        '<p>'+(KI.rate?'Thanks for the feedback. ':'')+'See you next time at Flint Racing.</p>'+
-        (KI.out&&KI.out.res&&KI.out.res.hours!=null?'<p><b>'+esc(String(KI.out.res.hours))+' hour'+(KI.out.res.hours===1?'':'s')+'</b> logged'+(KI.out.res.service?' as service hours, waiting for a Co-President or admin to verify':'')+'.</p>':'')+
-        '<button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="guest"||KI.step==="account"){var acc=KI.step==="account",g=KI.g||{};
-      body='<section class="ki-card ki-formcard" aria-labelledby="kiH"><h2 id="kiH">'+(acc?'Create a family account':'Guest sign in')+'</h2>'+
-        '<p>'+(acc?'Set it up once and pick a 4-digit code. From then on, that code checks you in and out.':'Visiting today? Leave your name and a way to reach you.')+'</p>'+
-        '<form class="ki-form" id="kiForm" novalidate autocomplete="off">'+
-        '<label class="ki-in full">'+(acc?'Parent or guardian name':'Your name')+'<input type="text" name="name" maxlength="80" autocomplete="off" value="'+esc(g.name||"")+'" required></label>'+
-        '<label class="ki-in"><span>Email'+(acc?'':' <small>(or phone)</small>')+'</span><input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off" value="'+esc(g.email||"")+'"></label>'+
-        '<label class="ki-in"><span>Phone <small>(optional'+(acc?'':' if you gave an email')+')</small></span><input type="tel" name="phone" maxlength="40" inputmode="tel" autocomplete="off" value="'+esc(g.phone||"")+'"></label>'+
-        (acc?'<fieldset class="ki-in full ki-racers"><legend>Your racers</legend><div id="kiRacers">'+kiRacerRow()+'</div><button type="button" class="ki-add" id="kiAddKid">+ Add another racer</button></fieldset>'+
-          '<div class="full ki-codebox"><p class="ki-k">Choose your 4-digit code</p><p class="ki-hint">You’ll type it here to check in and out. Pick 4 digits that aren’t easy to guess. We’ll email you a link to set a password for our website.</p>'+
-          '<div class="ki-code2"><label class="ki-in">Your code<input type="password" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="ki-pin"></label><label class="ki-in">Type it again<input type="password" name="code2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="ki-pin"></label></div></div>':'')+
-        '<div class="ki-counts full">'+(acc?'':'<div class="ki-adults"><span id="kiKdL">Kids with you</span><div class="ki-step" role="group" aria-labelledby="kiKdL"><button type="button" data-gs="kids" data-d="-1" aria-label="One fewer kid">−</button><b data-gv="kids" aria-live="polite">1</b><button type="button" data-gs="kids" data-d="1" aria-label="One more kid">+</button></div></div>')+
-          '<div class="ki-adults"><span id="kiGaL">Grown-ups with you</span><div class="ki-step" role="group" aria-labelledby="kiGaL"><button type="button" data-gs="adults" data-d="-1" aria-label="One fewer grown-up">−</button><b data-gv="adults" aria-live="polite">1</b><button type="button" data-gs="adults" data-d="1" aria-label="One more grown-up">+</button></div></div></div>'+
-        '<div class="full ki-prefs"><p class="ki-k">Want emails from us? <small>(optional, needs an email)</small></p>'+prefsHTML("ki-chk",g.prefs,["account"])+'</div>'+
-        '<p class="ki-msg full" id="kiMsg" role="alert"></p>'+
-        '<div class="full">'+KI_PHOTO_SHORT+'</div><button type="submit" class="ki-go full" id="kiSend">'+(acc?'Create account and check in':'Sign in as a guest')+'</button></form>'+
-        (acc?'<button type="button" class="ki-back" data-kgo="guest">Just visiting today? Sign in as a guest instead</button>':'<button type="button" class="ki-back" data-kgo="account">Coming back? Create a family account instead</button>')+
-        '<button type="button" class="ki-back" id="kiBack">Cancel</button></section>'}
-    else if(KI.step==="gdone"){var gd=KI.g||{};
-      body=gd.account?'<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Welcome to Flint Racing!</h2>'+
-          '<p class="ki-names">'+esc(kiNames(gd.names||[]))+'</p><p>You’re checked in. When you leave, type your 4-digit code to check out.</p>'+
-          '<p>Check your email for a link to set a password for our website. That’s where you’ll find workshop dates, times and your family dashboard.</p>'+
-          (gd.updates?'<p>We’ll email you the updates you picked.</p>':'')+'<button type="button" class="ki-back" id="kiBack">Done · next family</button></section>':
-        '<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">Welcome, '+esc(String(gd.name||"").split(" ")[0])+'!</h2>'+
-        '<p>You’re signed in for today'+(gd.kids?' with '+gd.kids+' kid'+(gd.kids===1?'':'s'):'')+'. When you leave, tap <b>Guest checking out?</b> on the start screen.</p>'+
-        (gd.updates?'<p>We’ll email you the updates you picked.</p>':'')+'<button type="button" class="ki-back" id="kiBack">Done · next family</button></section>'}
-    else if(KI.step==="glist"){var GL=KI.guests;
-      body='<section class="ki-card" aria-labelledby="kiH"><h2 id="kiH">Guest check out</h2>'+
-        (GL==null?'<p>Loading today’s guests…</p>':GL.length?'<p>Tap your name.</p><div class="ki-kids">'+GL.map(function(x,i){return '<button type="button" class="ki-kid ki-guest" data-kg="'+i+'"><span>'+esc(x.name)+'<small>'+x.kids+' kid'+(x.kids===1?'':'s')+' · '+x.adults+' grown-up'+(x.adults===1?'':'s')+'</small></span></button>'}).join("")+'</div>':'<p>No guests are signed in right now. Families with a code can check out by typing it on the start screen.</p>')+
-        '<button type="button" class="ki-back" id="kiBack">Back to the start</button></section>'}
-    else if(KI.step==="pick"){var kids=f.kids||[],n=kids.filter(function(k){return KI.sel[k]}).length,again=(f.already||[]).length>0;
-      body='<section class="ki-card" aria-labelledby="kiH"><h2 id="kiH">Hi, '+esc(f.family)+' family!</h2>'+
-        (kids.length?'<p>'+(again?'You’re checked in today. Change who’s here and tap Update.':'Who’s here today? Tap each racer.')+'</p>'+
-          '<div class="ki-kids">'+kids.map(function(k,i){return '<button type="button" class="ki-kid" data-kk="'+i+'" aria-pressed="'+(!!KI.sel[k])+'"><i aria-hidden="true"></i>'+esc(k)+'</button>'}).join("")+'</div>'+
-          '<div class="ki-adults"><span id="kiAdL">Grown-ups with you</span><div class="ki-step" role="group" aria-labelledby="kiAdL"><button type="button" data-ka="-1" aria-label="One fewer grown-up">−</button><b id="kiAd" aria-live="polite">'+KI.adults+'</b><button type="button" data-ka="1" aria-label="One more grown-up">+</button></div></div>'+
-          KI_PHOTO_SHORT+'<button type="button" class="ki-go" id="kiGo"'+(n&&!KI.busy?'':' disabled')+'>'+(KI.busy?'Checking in…':n?(again?'Update: ':'Check in ')+n+' racer'+(n===1?'':'s'):'Tap a racer first')+'</button>'
-        :'<p>We don’t have any racers on your family profile yet. Please see a staff member and they’ll sign you in.</p>')+
-        '<button type="button" class="ki-back" id="kiBack">Not the '+esc(f.family)+' family? Start over</button></section>'}
-    else if(KI.step==="done"){
-      body='<section class="ki-card ki-done" aria-labelledby="kiH" role="status"><div class="ki-flag" aria-hidden="true">✓</div><h2 id="kiH">You’re checked in!</h2><p class="ki-names">'+esc(kiNames(f.done||[]))+'</p>'+
-        '<p>'+(KI.adults?KI.adults+' grown-up'+(KI.adults===1?'':'s')+' with you. ':'')+'Have a great build day.</p><button type="button" class="ki-back" id="kiBack">Done · next family</button></section>'}
-    box.innerHTML=head+body+KI_PHOTO+'<footer class="ki-foot"><span id="kiCount">'+kiCountHTML()+'</span><span class="ki-staff"><button type="button" class="ki-exit" id="kiSwitch" title="Staff: press and hold to switch the kiosk"><span>Staff: hold for '+(sea?'Building Workshop':'Seasonal Workshop')+'</span></button><button type="button" class="ki-exit" id="kiExit" title="Staff: press and hold to leave the kiosk"><span>Staff: hold to exit</span></button></span></footer>';
+        '<button type="button" class="ki-go" id="kiTap">Pay $'+esc(String(gt.amt))+' with card</button><button type="button" class="ki-back" data-kgo="give">Change the amount</button>'}
+    if(M==="givewait")return '<div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Finish on the card reader</h2><p>Square will bring you back here when your $'+esc(String((KI.give||{}).amt||""))+' gift goes through.</p>'+
+        '<button type="button" class="ki-alt" id="kiTap">Open the card reader again</button>'
+    if(M==="givepay"){var gp=KI.give,url=kiGiveUrl(gp.amt);
+      return '<p class="ki-who">Your gift · $'+esc(String(gp.amt))+'</p><h2 id="kiH">Scan to give with your phone</h2>'+
+        '<p>Point your phone’s camera at the code. Pay with a card on '+kiPayName()+' secure page and get your receipt by email.</p>'+
+        '<div class="ki-qr kx-qrs" role="img" aria-label="QR code that opens the donation page for $'+esc(String(gp.amt))+'">'+kiQR(url)+'</div>'+
+        '<button type="button" class="ki-go" id="kiGiveDone">Done · thank you!</button><button type="button" class="ki-back" data-kgo="give">Change the amount</button>'}
+    if(M==="givepledge"){var gpl=KI.give;
+      return '<p class="ki-who">Your pledge · $'+esc(String(gpl.amt))+'</p><h2 id="kiH">Thank you!</h2><p>Online giving is being set up. Leave your name and email and we’ll send you a simple way to complete your gift.</p>'+
+        '<form class="kx-form" id="kiPledge" novalidate><label class="ki-in">Your name<input type="text" name="name" maxlength="80" autocomplete="off"></label><label class="ki-in">Email<input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off"></label>'+
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="submit" class="ki-go" id="kiSend">Send my pledge</button></form>'}
+    if(M==="givedone")return '<div class="ki-flag" aria-hidden="true">♥</div><h2 id="kiH">Thank you!</h2><p class="ki-names">Your support keeps kids racing.</p>'+
+        '<p>'+(KI.give&&KI.give.pledge?'We’ll email you about completing your $'+esc(String(KI.give.amt))+' gift.':KI.give&&KI.give.square?'Your $'+esc(String(KI.give.amt||""))+' gift went through. Flint Racing and STEM thanks you!':'Your receipt comes by email.')+'</p><button type="button" class="ki-alt" data-kx="1">Done</button>'
+    return ''}
+  /* ---- close-out summary (staff, after unlocking) ---- */
+  function kiSumHTML(){var s=KI.sum||{},cl=s.closed||{},si=s.signins||[],su=s.signups||[],nt=s.notes||[],k=s.kids||0,a=s.adults||0;
+    return '<section class="kx-sum"><div class="kx-sumh"><span class="ki-flag" aria-hidden="true">✓</span><div><h2>Workshop closed out</h2><p>'+(cl.at?'Closed at '+esc(fmtTime(cl.at))+(cl.by?' by '+esc(cl.by):'')+'. ':'')+'Everyone still here was checked out. This is now in Sign-ins &amp; headcounts.</p></div></div>'+
+      '<div class="kx-tiles"><div><b>'+(k+a)+'</b><span>People</span></div><div><b>'+k+'</b><span>Kids</span></div><div><b>'+a+'</b><span>Grown-ups</span></div><div><b>'+(s.groups||0)+'</b><span>Groups</span></div></div>'+
+      '<div class="kx-pops"><button type="button" data-pop="att"><b>'+(si.length+su.length)+'</b><span>Attendance<small>Everyone who signed in today</small></span><i aria-hidden="true">›</i></button>'+
+        '<button type="button" data-pop="signups"><b>'+su.length+'</b><span>New sign-ups<small>Registered today · on the mailing list</small></span><i aria-hidden="true">›</i></button>'+
+        '<button type="button" data-pop="notes"><b>'+nt.length+'</b><span>Notes from guests<small>Notes, ratings and reviews</small></span><i aria-hidden="true">›</i></button></div>'+
+      '<div class="kx-sumf"><button type="button" class="ki-alt" id="kxCsv">Download attendance sheet</button><button type="button" class="ki-alt" id="kxReopen">Reopen the kiosk</button><button type="button" class="ki-go" id="kxLeave">Done · leave the kiosk</button></div></section>'}
+  function kiPopHTML(){var s=KI.sum||{},P=KI.pop,t=function(x){return x?esc(fmtTime(x)):""};
+    var att=(s.signins||[]).map(function(x){return Object.assign({kind:x.member?"Code":"Desk"},x)}).concat((s.signups||[]).map(function(x){return Object.assign({kind:"New sign-up"},x)})).sort(function(a,b){return a.at<b.at?-1:1});
+    var rows=P==="att"?att.map(function(x){return '<li><div><b>'+esc(x.name)+'</b><small>'+esc(x.kind)+' · '+kiPeople(x.kids||0,x.adults||0)+(x.kid_names&&x.kid_names.length?' · '+esc(x.kid_names.join(", ")):'')+'</small></div><span>'+t(x.at)+(x.out?' – '+t(x.out):'')+'</span></li>'}):
+      P==="signups"?(s.signups||[]).map(function(x){return '<li><div><b>'+esc(x.name)+'</b><small>'+esc(x.email||"")+(x.account?' · wants an account (link emailed)':'')+'</small></div><span>'+kiPeople(x.kids||0,x.adults||0)+'</span></li>'}):
+      (s.notes||[]).map(function(x){return '<li><div><b>'+esc(x.name)+(x.rating?' <em class="kx-stars" aria-label="'+x.rating+' out of 5 stars">'+"★★★★★".slice(0,x.rating)+'</em>':'')+'</b>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.review?'<p>“'+esc(x.review)+'”</p>':'')+'</div><span>'+t(x.at)+'</span></li>'});
+    var title={att:"Attendance",signups:"New sign-ups",notes:"Notes from guests"}[P];
+    return '<p class="ki-who">'+esc(fmtDate(s.date||todayISO(),{weekday:"long",month:"long",day:"numeric"}))+'</p><h2 id="kiH">'+title+' <span class="kx-n">'+rows.length+'</span></h2>'+
+      (rows.length?'<ol class="kx-list">'+rows.join("")+'</ol>':'<p>Nothing here today.</p>')+'<button type="button" class="ki-alt" data-kx="1">Close</button>'}
+  function kiCsvRows(){var s=KI.sum||{},t=function(x){return x?fmtTime(x):""},ev=kiEvent();
+    return [["Date","Event","Type","Name","Email","Kids","Racers","Grown-ups","People","In","Out","Wants account"]].concat(
+      (s.signins||[]).map(function(x){return [s.date,ev?ev.t:"",x.member?"Sign in (code)":"Desk",x.name,"",x.kids,(x.kid_names||[]).join(", "),x.adults,x.kids+x.adults,t(x.at),t(x.out),""]}),
+      (s.signups||[]).map(function(x){return [s.date,ev?ev.t:"","New sign-up",x.name,x.email,x.kids,"",x.adults,x.kids+x.adults,t(x.at),"",x.account?"Yes":""]}),
+      [[],["Notes from guests"],["Name","Rating","Note","Review"]],(s.notes||[]).map(function(x){return [x.name,x.rating||"",x.note||"",x.review||""]}))}
+  /* ---- wiring ---- */
+  function kiBind(box){var M=KI.modal;
+    $$("[data-kx]",box).forEach(function(b){b.onclick=function(){if(!KI.busy){if(KI.step==="summary"){KI.modal=null;KI.pop=null;kiDraw()}else kiReset()}}});
+    $$("[data-kgo]",box).forEach(function(b){b.onclick=function(){var to=b.getAttribute("data-kgo");if(KI.busy)return;
+      if(to==="code"&&!KI.modal){KI.code=""}
+      if(to==="su_email"&&!KI.modal){KI.su={lists:[]};KI.cnt={kids:0,adults:1}}
+      if(to==="staff"&&KI.staff&&Date.now()-KI.staff.at<14*60000)to="staffmenu";
+      if(to==="give"&&!KI.modal)KI.give=null;
+      kiOpen(to)}});
+    var st=$("#kxStart",box);if(st)st.onclick=function(){kiSetLock(true);kiFs(true);try{history.pushState(null,"",location.href)}catch(e){}KI.step="home";kiDraw();kiCount()};
+    $$("[data-pop]",box).forEach(function(b){b.onclick=function(){KI.pop=b.getAttribute("data-pop");KI.modal="pop";kiDraw()}});
+    var cs=$("#kxCsv",box);if(cs)cs.onclick=function(){csv(kiCsvRows(),"workshop-attendance-"+((KI.sum||{}).date||todayISO())+".csv")};
+    var ro=$("#kxReopen",box);if(ro)ro.onclick=function(){KI.step="start";KI.sum=null;KI.staff=null;kiReset();kiCount()};
+    var lv=$("#kxLeave",box);if(lv)lv.onclick=function(){kiFs(false);KI.step="home";KI.sum=null;KI.staff=null;location.hash="#workshop-signin"};
+    if(!M)return;
     $$("[data-kd]",box).forEach(function(b){b.onclick=function(){kiKey(b.getAttribute("data-kd"))}});
-    $$("[data-kk]",box).forEach(function(b){b.onclick=function(){var k=f.kids[+b.getAttribute("data-kk")];KI.sel[k]=!KI.sel[k];kiIdle();kiDraw()}});
-    $$("[data-ka]",box).forEach(function(b){b.onclick=function(){KI.adults=Math.max(0,Math.min(10,KI.adults+(+b.getAttribute("data-ka"))));kiIdle();kiDraw()}});
-    var go=$("#kiGo");if(go)go.onclick=kiSubmit;
-    var bk=$("#kiBack");if(bk)bk.onclick=kiReset;
-    $$("[data-kgo]",box).forEach(function(b){b.onclick=function(){var to=b.getAttribute("data-kgo"),fm=$("#kiForm");
-      if(fm)KI.g={name:fm.elements.name.value,email:fm.elements.email.value,phone:fm.elements.phone.value,prefs:prefsOf(fm)};
-      var sfm=$("#kiSForm");if(sfm)KI.g={name:sfm.elements.name.value,email:sfm.elements.email.value,prefs:prefsOf(sfm)};else if(to==="sform"&&!fm)KI.g=null;
-      KI.step=to;if(to==="slist"){KI.guests=null;db.rpc("kiosk_seasonal_today").then(function(r){KI.guests=r.error?[]:(r.data||[]);if(KI.step==="slist")kiDraw()},function(){KI.guests=[];if(KI.step==="slist")kiDraw()})}
-      if(to==="glist"){KI.guests=null;db.rpc("kiosk_guests_today").then(function(r){KI.guests=r.error?[]:(r.data||[]);if(KI.step==="glist")kiDraw()},function(){KI.guests=[];if(KI.step==="glist")kiDraw()})}
-      kiIdle();kiDraw();var first=$("#kiForm input");if(first)first.focus()}});
-    if(KI.step==="back"){$("#kiOut").onclick=function(){KI.out={code:f.code,name:f.family+" family"};KI.rate=0;KI.step="rate";kiIdle();kiDraw()};
-      $("#kiUpd").onclick=function(){KI.step="pick";kiIdle();kiDraw()}}
-    $$("[data-kg]",box).forEach(function(b){b.onclick=function(){var x=KI.guests[+b.getAttribute("data-kg")];KI.out={id:x.id,name:x.name};KI.rate=0;KI.step="rate";kiIdle();kiDraw()}});
-    if(KI.step==="rate"){var stars=$$("[data-star]",box),lbl=$("#kiStarL"),send=$("#kiRate");
+    $$("[data-kc]",box).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-kc");KI.cnt[k]=Math.max(0,Math.min(40,KI.cnt[k]+(+b.getAttribute("data-d"))));$('[data-kv="'+k+'"]',box).textContent=KI.cnt[k];var mg=$("#kiMsg",box);if(mg)mg.textContent="";kiIdle()}});
+    $$("[data-kk]",box).forEach(function(b){b.onclick=function(){var k=KI.m.kids[+b.getAttribute("data-kk")];KI.sel[k]=!KI.sel[k];b.setAttribute("aria-pressed",String(!!KI.sel[k]));
+      KI.cnt.kids=Math.max(Object.keys(KI.sel).filter(function(x){return KI.sel[x]}).length,0);$('[data-kv="kids"]',box).textContent=KI.cnt.kids;kiIdle()}});
+    var nt=$("#kiNote",box);if(nt)nt.oninput=kiIdle;
+    var nx=$("#kiNext",box),msg=$("#kiMsg",box);
+    if(M==="count")nx.onclick=function(){if(KI.cnt.kids+KI.cnt.adults<1){msg.textContent="Count at least one person.";return}kiOpen("note")};
+    if(M==="note")$("#kiSend",box).onclick=function(){KI.note=$("#kiNote",box).value;kiSignin()};
+    if(M==="here")$("#kiOut",box).onclick=function(){KI.out={sid:KI.m.here.id,name:KI.m.first};KI.rate=0;kiOpen("rate")};
+    if(M==="su_count")nx.onclick=function(){if(KI.cnt.kids+KI.cnt.adults<1){msg.textContent="Count at least one person.";return}kiOpen("su_lists")};
+    if(M==="su_lists"){$$("[data-kl]",box).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-kl"),L=KI.su.lists,i=L.indexOf(k);if(i<0)L.push(k);else L.splice(i,1);b.setAttribute("aria-pressed",String(i<0));kiIdle()}});nx.onclick=function(){kiOpen("su_note")}}
+    if(M==="su_note")nx.onclick=function(){KI.su.note=$("#kiNote",box).value;kiOpen("su_acct")};
+    if(M==="su_acct")$$("[data-inv]",box).forEach(function(b){b.onclick=function(){kiSignup(b.getAttribute("data-inv")==="1")}});
+    var fm=$("#kxForm",box);if(fm){fm.addEventListener("input",function(){kiIdle();msg.textContent=""});fm.onsubmit=function(e){e.preventDefault();var v=fm.elements.v.value.trim().replace(/\s+/g," ");
+      if(M==="su_email"){v=v.toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){msg.textContent="That email doesn’t look right. Check it and try again.";return}KI.su.email=v;kiOpen("su_name")}
+      if(M==="su_name"){if(v.length<2){msg.textContent="Add your name.";return}KI.su.name=v;kiOpen("su_count")}}}
+    var sf=$("#kxStaff",box);if(sf)sf.onsubmit=function(e){e.preventDefault();kiUnlock(sf)};
+    var ex=$("#kxExit",box);if(ex)ex.onclick=function(){kiSetLock(false);kiFs(false);KI.staff=null;KI.modal=null;KI.step="home";location.hash="#workshop-signin"};
+    var cl=$("#kxClose",box);if(cl)cl.onclick=kiClose;
+    if(M==="rate"){var stars=$$("[data-star]",box),lbl=$("#kiStarL",box),send=$("#kiRate",box);
       stars.forEach(function(b){b.onclick=function(){KI.rate=+b.getAttribute("data-star");kiIdle();
         stars.forEach(function(x){var n=+x.getAttribute("data-star");x.classList.toggle("on",n<=KI.rate);x.setAttribute("aria-checked",String(n===KI.rate))});
         lbl.textContent=["Tap a star","Not great","Could be better","Good","Great","Amazing!"][KI.rate];send.disabled=false;send.textContent="Send and check out"}});
-      $("#kiNote").oninput=kiIdle;send.onclick=function(){kiCheckout(false)};$("#kiSkip").onclick=function(){kiCheckout(true)}}
-    if(KI.step==="guest"||KI.step==="account")kiBindForm(box);
-    if(KI.step==="sform")kiBindSeason(box);
-    $$("[data-ks]",box).forEach(function(b){b.onclick=function(){var x=KI.guests[+b.getAttribute("data-ks")];KI.out={sid:x.id,name:x.name};KI.rate=0;KI.step="rate";kiIdle();kiDraw()}});
-    if(KI.step==="give"){var gb=$("#kiGive"),oth=$("#kiOther"),ai=$("#kiAmt");KI.give=KI.give||{};
+      send.onclick=function(){kiCheckout(false)};$("#kiSkip",box).onclick=function(){kiCheckout(true)}}
+    kiBindGive(box,M)}
+  function kiBindGive(box,M){
+    if(M==="give"){var gb=$("#kiGive",box),oth=$("#kiOther",box),ai=$("#kiAmt",box);KI.give=KI.give||{};
       var setAmt=function(v,other){KI.give={amt:v,other:other};gb.disabled=!v;gb.textContent=v?"Continue with $"+v:(other?"Type an amount":"Pick an amount")};
       $$("[data-amt]",box).forEach(function(b){b.onclick=function(){var a=b.getAttribute("data-amt");kiIdle();$$("[data-amt]",box).forEach(function(x){x.setAttribute("aria-checked",String(x===b))});
-        if(a==="other"){oth.hidden=false;ai.focus();var v=kiAmt(ai.value);setAmt(v,true)}else{oth.hidden=true;setAmt(+a,false)}}});
+        if(a==="other"){oth.hidden=false;ai.focus();setAmt(kiAmt(ai.value),true)}else{oth.hidden=true;setAmt(+a,false)}}});
       ai.oninput=function(){ai.value=ai.value.replace(/[^0-9.]/g,"");kiIdle();setAmt(kiAmt(ai.value),true)};
-      gb.onclick=function(){var v=KI.give.amt;if(!(v>=1)){$("#kiMsg").textContent="Enter at least $1.";return}if(v>25000){$("#kiMsg").textContent="For gifts over $25,000, please talk with a staff member.";return}
-        KI.step=sqCfg().app_id?"givetap":(donateCfg()||{}).link?"givepay":"givepledge";kiIdle();kiDraw();var f1=$("#kiPledge input");if(f1)f1.focus()}}
-    if(KI.step==="givetap"||KI.step==="givewait"){$("#kiTap").onclick=function(){var m=$("#kiMsg"),u=kiSquareUrl(KI.give.amt);if(!u.ok){if(m)m.textContent=u.err;return}
-        try{sessionStorage.setItem("fr_sq_give",JSON.stringify({amt:KI.give.amt,at:Date.now()}))}catch(x){}KI.give.err="";KI.step="givewait";kiDraw();location.href=u.url}}
-    if(KI.step==="givepay"){$("#kiTablet").onclick=function(){var u=kiGiveUrl(KI.give.amt),w=null;try{w=window.open(u,"_blank","noopener")}catch(x){}if(!w){location.href=u;return}
-        KI.step="givedone";kiDraw();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="givedone")kiReset()},8000)};
-      $("#kiGiveDone").onclick=function(){KI.step="givedone";kiDraw();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="givedone")kiReset()},8000)}}
-    if(KI.step==="givepledge"){var pf2=$("#kiPledge");pf2.addEventListener("input",kiIdle);pf2.onsubmit=function(e){e.preventDefault();if(KI.busy)return;var nm=pf2.elements.name.value.trim().replace(/\s+/g," "),em=pf2.elements.email.value.trim(),msg=$("#kiMsg");
+      gb.onclick=function(){var v=KI.give.amt;if(!(v>=1)){$("#kiMsg",box).textContent="Enter at least $1.";return}if(v>25000){$("#kiMsg",box).textContent="For gifts over $25,000, please talk with a staff member.";return}
+        kiOpen(sqCfg().app_id?"givetap":(donateCfg()||{}).link?"givepay":"givepledge")}}
+    if(M==="givetap"||M==="givewait")$("#kiTap",box).onclick=function(){var m=$("#kiMsg",box),u=kiSquareUrl(KI.give.amt);if(!u.ok){if(m)m.textContent=u.err;return}
+      try{sessionStorage.setItem("fr_sq_give",JSON.stringify({amt:KI.give.amt,at:Date.now()}))}catch(x){}KI.give.err="";KI.modal="givewait";kiDraw();location.href=u.url};
+    var thanks=function(){kiOpen("givedone");clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="givedone")kiReset()},8000)};
+    if(M==="givepay")$("#kiGiveDone",box).onclick=thanks;
+    if(M==="givepledge"){var pf=$("#kiPledge",box);pf.addEventListener("input",kiIdle);pf.onsubmit=function(e){e.preventDefault();if(KI.busy)return;var nm=pf.elements.name.value.trim().replace(/\s+/g," "),em=pf.elements.email.value.trim(),msg=$("#kiMsg",box);
       if(nm.length<2){msg.textContent="Add your name.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="Add an email so we can reach you.";return}
-      KI.busy=true;var sb=$("#kiSend");sb.disabled=true;sb.textContent="Sending…";var sp=nm.lastIndexOf(" ");
+      KI.busy=true;var sb=$("#kiSend",box);sb.disabled=true;sb.textContent="Sending…";var sp=nm.lastIndexOf(" ");
       db.from("inquiries").insert({first_name:sp>0?nm.slice(0,sp):nm,last_name:sp>0?nm.slice(sp+1):"",role:"Donor",organization:null,interests:"Donation pledge",message:"Donation pledge from the workshop kiosk: $"+KI.give.amt+". Please send a way to complete the gift.",email:em,phone:null,contact_by:"Email",best_time:"Any time",email_updates:false}).then(function(r){KI.busy=false;
         if(r.error){sb.disabled=false;sb.textContent="Send my pledge";msg.textContent="Couldn’t send. Please try again or tell a staff member.";return}
-        KI.give.pledge=true;KI.step="givedone";kiDraw();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="givedone")kiReset()},8000)},function(){KI.busy=false;sb.disabled=false;sb.textContent="Send my pledge";msg.textContent="No connection. Check the Wi-Fi and try again."})}}
-    var sw=$("#kiSwitch"),st=null,other=sea?"building":"seasonal";
-    sw.onpointerdown=function(){sw.classList.add("hold");st=setTimeout(function(){kiSetMode(other)},1500)};
-    sw.onpointerup=sw.onpointerleave=sw.onpointercancel=function(){sw.classList.remove("hold");clearTimeout(st)};
-    sw.onclick=function(e){if(e.detail===0)kiSetMode(other)};sw.oncontextmenu=function(e){e.preventDefault()};
-    var ex=$("#kiExit"),ht=null;
-    ex.onpointerdown=function(e){ex.classList.add("hold");ht=setTimeout(function(){location.hash="#workshop-signin"},1500)};
-    ex.onpointerup=ex.onpointerleave=ex.onpointercancel=function(){ex.classList.remove("hold");clearTimeout(ht)};
-    ex.onclick=function(e){if(e.detail===0)location.hash="#workshop-signin"};
-    ex.oncontextmenu=function(e){e.preventDefault()}}
-  function kiKey(k){if(KI.step!=="pad"||kiMode()==="seasonal"||KI.busy||Date.now()<KI.lockUntil)return;
+        KI.give.pledge=true;thanks()},function(){KI.busy=false;sb.disabled=false;sb.textContent="Send my pledge";msg.textContent="No connection. Check the Wi-Fi and try again."})}}}
+  /* ---- sign in with a code ---- */
+  function kiKey(k){if(KI.modal!=="code"||KI.busy||Date.now()<KI.lockUntil)return;
     if(k==="clear")KI.code="";else if(k==="back")KI.code=KI.code.slice(0,-1);else if(/^[0-9]$/.test(k)&&KI.code.length<4)KI.code+=k;
-    kiDraw();if(KI.code.length===4)kiLookup()}
+    kiIdle();kiDraw();if(KI.code.length===4)kiLookup()}
   function kiBad(msg){KI.code="";KI.busy=false;kiDraw();var d=$("#kiDots"),m=$("#kiMsg");if(m)m.textContent=msg;if(d){d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad")}}
   function kiLookup(){KI.busy=true;kiDraw();var code=KI.code;
-    db.rpc("kiosk_lookup",{p_code:code}).then(function(r){
+    db.rpc("kiosk_code_lookup",{p_code:code}).then(function(r){
       if(r.error){kiBad(/staff/i.test(r.error.message)?"This tablet needs a workshop staff sign-in.":"Something went wrong. Try again or ask a staff member.");return}
       var x=r.data||{};
-      if(!x.ok){if(x.locked){KI.lockUntil=Date.now()+120000;setTimeout(function(){if(KI.step==="pad")kiDraw()},120500);kiBad("Too many tries. Please wait a couple of minutes or ask a staff member.")}
+      if(!x.ok){if(x.locked){KI.lockUntil=Date.now()+120000;setTimeout(function(){if(KI.modal==="code")kiDraw()},120500);kiBad("Too many tries. Please wait a couple of minutes or ask a staff member.")}
         else kiBad("That code didn’t match. Try again.");return}
-      KI.busy=false;KI.fam={code:code,family:x.family||"",kids:(x.kids||[]).filter(Boolean),already:x.already||[]};KI.sel={};
-      (x.already||[]).forEach(function(k){KI.sel[k]=true});KI.adults=x.adults==null?1:Math.max(0,Math.min(10,+x.adults));KI.fam.at=x.at;
-      KI.step=(x.already||[]).length&&!x.out?"back":"pick";kiIdle();kiDraw()},function(){kiBad("No connection. Check the Wi-Fi and try again.")})}
-  function kiSubmit(){var f=KI.fam,names=f.kids.filter(function(k){return KI.sel[k]});if(!names.length||KI.busy)return;KI.busy=true;kiDraw();var ev=kiEvent();
-    db.rpc("kiosk_checkin",{p_code:f.code,p_event:ev&&ev.id&&/^[0-9a-f-]{36}$/.test(ev.id)?ev.id:null,p_kids:names,p_adults:KI.adults}).then(function(r){KI.busy=false;
-      if(r.error){toast("Couldn’t check in: "+r.error.message);kiDraw();return}
-      f.done=names;KI.step="done";clearTimeout(KI.idle);kiDraw();kiCount();KI.back=setTimeout(function(){if(KI.step==="done")kiReset()},6000)},function(){KI.busy=false;toast("No connection. Check the Wi-Fi and try again.");kiDraw()})}
+      KI.busy=false;KI.m={code:code,first:x.first||"",family:x.family,kids:(x.kids||[]).filter(Boolean),here:x.here||null};KI.sel={};
+      var h=x.here;if(h){KI.cnt={kids:h.kids|0,adults:h.adults|0};(h.kid_names||[]).forEach(function(k){KI.sel[k]=true})}else KI.cnt={kids:0,adults:1};
+      kiOpen(h&&!h.out?"here":"count")},function(){kiBad("No connection. Check the Wi-Fi and try again.")})}
+  function kiSignin(){if(KI.busy)return;var m=KI.m,msg=$("#kiMsg");KI.busy=true;var b=$("#kiSend");if(b){b.disabled=true;b.textContent="Signing you in…"}
+    var names=m.kids.filter(function(k){return KI.sel[k]});
+    db.rpc("kiosk_code_signin",{p_code:m.code,p_kids:KI.cnt.kids,p_adults:KI.cnt.adults,p_kid_names:names,p_note:KI.note.trim()||null,p_event:kiEvId()}).then(function(r){KI.busy=false;
+      if(r.error){if(b){b.disabled=false;b.textContent="Sign in"}if(msg)msg.textContent=String(r.error.message||"Couldn’t sign in").replace(/^.*?:\s*/,"")+".";return}
+      KI.res=r.data||{};kiOpen("ok");clearTimeout(KI.idle);kiCount();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="ok")kiReset()},8000)},
+      function(){KI.busy=false;if(b){b.disabled=false;b.textContent="Sign in"}if(msg)msg.textContent="No connection. Check the Wi-Fi and try again."})}
+  function kiCheckout(skip){if(KI.busy||!KI.out)return;KI.busy=true;var note=skip?"":(($("#kiNote")||{}).value||"").trim(),rate=skip?0:KI.rate,b=$("#kiRate"),sk=$("#kiSkip");if(b)b.disabled=true;if(sk)sk.disabled=true;
+    db.rpc("kiosk_seasonal_checkout",{p_id:KI.out.sid,p_rating:rate||null,p_note:note||null}).then(function(r){KI.busy=false;
+      if(r.error){var m=$("#kiMsg");if(m)m.textContent="Couldn’t check out: "+r.error.message;if(b)b.disabled=!KI.rate;if(sk)sk.disabled=false;return}
+      KI.out.res=r.data||{};if(skip)KI.rate=0;kiOpen("bye");clearTimeout(KI.idle);kiCount();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="bye")kiReset()},8000)},
+      function(){KI.busy=false;var m=$("#kiMsg");if(m)m.textContent="No connection. Check the Wi-Fi and try again.";if(b)b.disabled=!KI.rate;if(sk)sk.disabled=false})}
+  /* ---- sign up ---- */
+  function kiSignup(invite){if(KI.busy)return;var su=KI.su;KI.busy=true;kiDraw();
+    db.rpc("kiosk_signup",{p_email:su.email,p_name:su.name,p_kids:KI.cnt.kids,p_adults:KI.cnt.adults,p_lists:su.lists||[],p_note:String(su.note||"").trim()||null,p_invite:!!invite,p_event:kiEvId()}).then(function(r){KI.busy=false;
+      if(r.error){kiDraw();var m=$("#kiMsg");if(m)m.textContent=String(r.error.message||"Couldn’t sign you up").replace(/^.*?:\s*/,"")+".";return}
+      KI.res=r.data||{};kiOpen("su_done");clearTimeout(KI.idle);kiCount();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="su_done")kiReset()},10000)},
+      function(){KI.busy=false;kiDraw();var m=$("#kiMsg");if(m)m.textContent="No connection. Check the Wi-Fi and try again."})}
+  /* ---- staff ---- */
+  function kiUnlock(f){if(KI.busy)return;var em=f.elements.email.value.trim(),pw=f.elements.pass.value,msg=$("#kiMsg");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!pw){msg.textContent="Type your email and password.";return}
+    KI.busy=true;var b=$("button[type=submit]",f);b.disabled=true;b.textContent="Checking…";
+    db.rpc("kiosk_staff_unlock",{p_email:em,p_pass:pw}).then(function(r){KI.busy=false;var x=r.data||{};
+      if(r.error||!x.ok){b.disabled=false;b.textContent="Unlock";f.elements.pass.value="";
+        msg.textContent=r.error?(/staff/i.test(r.error.message)?"This tablet needs a workshop staff sign-in.":"Something went wrong. Try again."):x.locked?"Too many tries. Wait a couple of minutes.":"That didn’t match an admin or teacher account.";return}
+      KI.staff={who:x.who||"Staff",token:x.token,at:Date.now()};kiOpen("staffmenu")},
+      function(){KI.busy=false;b.disabled=false;b.textContent="Unlock";msg.textContent="No connection. Check the Wi-Fi and try again."})}
+  function kiClose(){if(KI.busy||!KI.staff)return;KI.busy=true;kiDraw();
+    db.rpc("kiosk_close_day",{p_token:KI.staff.token,p_event:kiEvId()}).then(function(r){KI.busy=false;
+      if(r.error){kiDraw();var m=$("#kiMsg");if(m)m.textContent=String(r.error.message||"Couldn’t close out").replace(/^.*?:\s*/,"")+".";if(/expired/i.test(r.error.message||""))KI.staff=null;return}
+      KI.sum=r.data||{};kiSetLock(false);KI.step="summary";KI.modal=null;kiDraw();kiCount()},
+      function(){KI.busy=false;kiDraw();var m=$("#kiMsg");if(m)m.textContent="No connection. Check the Wi-Fi and try again."})}
+  document.addEventListener("keydown",function(e){if(hashBase()!=="kiosk"||KI.modal!=="code"||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(/^[0-9]$/.test(e.key)){e.preventDefault();kiKey(e.key)}else if(e.key==="Backspace"){e.preventDefault();kiKey("back")}else if(e.key==="Escape"){kiKey("clear")}});
+  document.addEventListener("visibilitychange",function(){if(hashBase()==="kiosk"&&document.visibilityState==="visible"){kiWake();kiCount()}});
   function sqCfg(){try{return JSON.parse((CONTENT["data|square"]||{}).value||"null")||{}}catch(e){return {}}}
   /* Square Point of Sale API (web): opens the Square app on this tablet with the amount filled in; the paired Square reader takes the tap. */
   function kiSquareUrl(amt){var c=sqCfg(),cents=Math.round(amt*100),cb=location.origin+location.pathname,ua=navigator.userAgent||"";
@@ -13116,73 +13314,27 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function kiSquareBack(){var r=null;try{r=JSON.parse(sessionStorage.getItem("fr_sq_result")||"null");sessionStorage.removeItem("fr_sq_result")}catch(e){}if(!r)return false;
     var g=null;try{g=JSON.parse(sessionStorage.getItem("fr_sq_give")||"null");sessionStorage.removeItem("fr_sq_give")}catch(e){}
     var amt=g&&g.amt||+(String(r.state).split(":")[1]||0)||0;
-    if(r.ok){KI.give={amt:amt,square:true};KI.step="givedone";kiDraw();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="givedone")kiReset()},8000);return true}
+    if(r.ok){KI.give={amt:amt,square:true};kiOpen("givedone");clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="givedone")kiReset()},8000);return true}
     var canceled=/cancel/i.test(r.err||"");KI.give={amt:amt,err:canceled?"Payment canceled. Tap the button to try again.":"The card reader couldn’t finish ("+String(r.err||"unknown").replace(/_/g," ").toLowerCase()+"). Try again or ask a staff member."};
-    KI.step=amt?"givetap":"give";kiIdle();kiDraw();return true}
+    kiOpen(amt?"givetap":"give");return true}
   function kiAmt(v){var n=parseFloat(String(v||"").replace(/[^0-9.]/g,""));return n>=1?Math.round(n*100)/100:0}
   function kiGiveUrl(amt){var c=donateCfg()||{},u=c.link||"";if(!u)return "";if(window.FR_payProv(u)!=="Stripe")return u;return u+(u.indexOf("?")<0?"?":"&")+"prefilled_amount="+Math.round(amt*100)+"&client_reference_id=kiosk_donation"}
   function kiPayName(){var p=window.FR_payProv((donateCfg()||{}).link);return p==="our payment partner"?"our payment partner’s":p+"’s"}
   function kiQR(url){try{var m=window.FR_QR(url),n=m.length,q=4,d="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(m[r][c])d+="M"+(c+q)+" "+(r+q)+"h1v1h-1z";
     return '<svg viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}catch(e){return '<p class="ki-fine">Couldn’t draw the code. Use “Pay on this tablet” instead.</p>'}}
-  function kiRacerRow(){return '<div class="ki-racer"><input type="text" maxlength="40" placeholder="First name and last initial (Maya R.)" aria-label="Racer’s first name and last initial" autocomplete="off"><input type="number" min="3" max="25" inputmode="numeric" placeholder="Age" aria-label="Racer’s age"></div>'}
-  function kiCheckout(skip){if(KI.busy||!KI.out)return;KI.busy=true;var note=skip?"":(($("#kiNote")||{}).value||"").trim(),rate=skip?0:KI.rate,b=$("#kiRate"),sk=$("#kiSkip");if(b)b.disabled=true;if(sk)sk.disabled=true;
-    (KI.out.sid?db.rpc("kiosk_seasonal_checkout",{p_id:KI.out.sid,p_rating:rate||null,p_note:note||null}):db.rpc("kiosk_checkout",{p_code:KI.out.code||null,p_id:KI.out.id||null,p_rating:rate||null,p_note:note||null})).then(function(r){KI.busy=false;if(!r.error&&KI.out.sid)KI.out.res=r.data||{};
-      if(r.error){var m=$("#kiMsg");if(m)m.textContent="Couldn’t check out: "+r.error.message;if(b)b.disabled=!KI.rate;if(sk)sk.disabled=false;return}
-      if(skip)KI.rate=0;KI.step="bye";clearTimeout(KI.idle);kiDraw();kiCount();clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="bye")kiReset()},8000)},
-      function(){KI.busy=false;var m=$("#kiMsg");if(m)m.textContent="No connection. Check the Wi-Fi and try again.";if(b)b.disabled=!KI.rate;if(sk)sk.disabled=false})}
-  function kiBindSeason(box){var fm=$("#kiSForm",box),cnt={kids:0,adults:1},msg=$("#kiMsg",box),btn=$("#kiSend",box);
-    fm.addEventListener("input",kiIdle);$$(".ki-pin",fm).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
-    $$("[data-ss]",box).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-ss");cnt[k]=Math.max(0,Math.min(20,cnt[k]+(+b.getAttribute("data-d"))));$('[data-sv="'+k+'"]',box).textContent=cnt[k];kiIdle()}});
-    fm.onsubmit=function(e){e.preventDefault();if(KI.busy)return;var E=fm.elements,name=E.name.value.trim().replace(/\s+/g," "),email=E.email.value.trim(),code=E.code.value.trim(),prefs=prefsOf(fm),err="";
-      if(name.length<2)err="Add your name.";else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))err="Add your email.";
-      else if(cnt.kids+cnt.adults<1)err="Count at least one person.";else if(code&&!/^\d{4}$/.test(code))err="Your member code is 4 digits. Leave it blank if you don’t have one.";
-      if(err){msg.textContent=err;return}
-      msg.textContent="";KI.busy=true;btn.disabled=true;btn.textContent="Signing you in…";
-      var ev=kiEvent(),evId=ev&&ev.id&&/^[0-9a-f-]{36}$/.test(ev.id)?ev.id:null;
-      db.rpc("kiosk_seasonal_signin",{p_name:name,p_email:email,p_kids:cnt.kids,p_adults:cnt.adults,p_code:code||null,p_event:evId,p_prefs:prefs}).then(function(r){KI.busy=false;
-        if(r.error){btn.disabled=false;btn.textContent="Sign in";var m=r.error.message||"";msg.textContent=/staff/i.test(m)&&/kiosk/i.test(m)?"This tablet needs a workshop staff sign-in.":m.replace(/^.*?:\s*/,"")+".";if(/code/i.test(m)){E.code.value="";E.code.focus()}return}
-        var d=r.data||{};KI.g={name:name,first:d.first,member:!!d.member,council:!!d.council,people:cnt.kids+cnt.adults,updates:prefs.length>0};KI.step="sdone";clearTimeout(KI.idle);kiDraw();kiCount();
-        clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="sdone")kiReset()},9000)},
-        function(){KI.busy=false;btn.disabled=false;btn.textContent="Sign in";msg.textContent="No connection. Check the Wi-Fi and try again."})}}
-  function kiBindForm(box){var fm=$("#kiForm",box),acc=KI.step==="account",cnt={kids:1,adults:1},msg=$("#kiMsg",box);
-    fm.addEventListener("input",kiIdle);$$(".ki-pin",fm).forEach(function(i){i.oninput=function(){i.value=i.value.replace(/\D/g,"").slice(0,4)}});
-    $$("[data-gs]",box).forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-gs");cnt[k]=Math.max(k==="adults"?0:0,Math.min(k==="kids"?20:10,cnt[k]+(+b.getAttribute("data-d"))));$('[data-gv="'+k+'"]',box).textContent=cnt[k];kiIdle()}});
-    var add=$("#kiAddKid",box);if(add)add.onclick=function(){var w=$("#kiRacers",box);if(w.children.length>=8)return;w.insertAdjacentHTML("beforeend",kiRacerRow());w.lastChild.querySelector("input").focus();if(w.children.length>=8)add.hidden=true;kiIdle()};
-    fm.onsubmit=function(e){e.preventDefault();if(KI.busy)return;var E=fm.elements,v=function(n){return E[n].value.trim()},name=v("name").replace(/\s+/g," "),email=v("email"),phone=v("phone"),prefs=prefsOf(fm),upd=prefs.length>0,err="";
-      var kids=acc?$$(".ki-racer",fm).map(function(r){var i=$$("input",r);return{name:i[0].value.trim(),age:i[1].value.trim()}}).filter(function(k){return k.name}):[];
-      if(name.length<2)err=acc?"Add the parent or guardian’s name.":"Add your name.";
-      else if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))err="That email doesn’t look right.";
-      else if(acc&&!email)err="Add an email so we can reach you about your account.";
-      else if(!acc&&!email&&phone.replace(/\D/g,"").length<7)err="Add an email or a phone number.";
-      else if(upd&&!email)err="Add your email to get emails from us.";
-      else if(acc&&!kids.length)err="Add at least one racer.";
-      else if(acc)err=codeErr(E.code.value,E.code2.value);
-      if(err){msg.textContent=err;return}
-      msg.textContent="";KI.busy=true;var btn=$("#kiSend",box);btn.disabled=true;btn.textContent=acc?"Creating your account…":"Signing you in…";
-      var ev=kiEvent(),evId=ev&&ev.id&&/^[0-9a-f-]{36}$/.test(ev.id)?ev.id:null;
-      var fail=function(m){KI.busy=false;btn.disabled=false;btn.textContent=acc?"Create account and check in":"Sign in as a guest";msg.textContent=m};
-      var fin=function(r,extra){if(r.error){fail(r.error.message);return}
-        KI.busy=false;KI.g=Object.assign({name:name,kids:acc?kids.length:cnt.kids,account:acc,updates:upd&&!!email},extra||{});KI.step="gdone";clearTimeout(KI.idle);kiDraw();kiCount();
-        clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.step==="gdone")kiReset()},acc?15000:10000)},
-        off=function(){fail("No connection. Check the Wi-Fi and try again.")};
-      if(acc)db.rpc("kiosk_register_family",{p_name:name,p_email:email,p_phone:phone,p_kids:kids,p_code:E.code.value,p_adults:cnt.adults,p_event:evId,p_prefs:prefs}).then(function(r){fin(r,r.data?{family:r.data.family,names:r.data.kids||[]}:{})},off);
-      else db.rpc("kiosk_guest_signin",{p_name:name,p_email:email,p_phone:phone,p_kids:cnt.kids,p_adults:cnt.adults,p_event:evId,p_prefs:prefs}).then(function(r){fin(r)},off)}}
-  document.addEventListener("keydown",function(e){if(hashBase()!=="kiosk"||KI.step!=="pad"||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(/^[0-9]$/.test(e.key)){e.preventDefault();kiKey(e.key)}else if(e.key==="Backspace"){e.preventDefault();kiKey("back")}else if(e.key==="Escape"){kiKey("clear")}});
-  document.addEventListener("visibilitychange",function(){if(hashBase()==="kiosk"&&document.visibilityState==="visible"){kiWake();kiCount()}});
   /* ---------- Workshop sign-in (#workshop-signin) ---------- */
   var WS={date:null,edit:null};
   function renderWS(){var box=$("#wsBox");if(!box||hashBase()!=="workshop-signin")return;
     if(!gate(box,"wss","Workshop sign-in",IS_ADMIN||STAFF.workshop))return;
     var d=WS.date||todayISO();WS.date=d;
-    Promise.all([db.from("workshop_signins").select("*").eq("session_date",d).order("created_at",{ascending:false}),db.rpc("public_stats",{p_year:+d.slice(0,4)}),db.from("workshop_signins").select("session_date,kids,volunteers").gte("session_date",d.slice(0,4)+"-01-01").lte("session_date",d.slice(0,4)+"-12-31")]).then(function(r){
+    Promise.all([db.from("workshop_signins").select("*").eq("session_date",d).order("created_at",{ascending:false}),db.rpc("public_stats",{p_year:+d.slice(0,4)}),db.from("workshop_signins").select("session_date,kids,volunteers").gte("session_date",d.slice(0,4)+"-01-01").lte("session_date",d.slice(0,4)+"-12-31"),db.rpc("kiosk_day_summary",{p_date:d}).then(function(x){return x},function(){return {}})]).then(function(r){
       if(r[0].error){box.innerHTML='<div class="rk-card"><p>Couldn’t load sign-ins: '+esc(r[0].error.message)+'</p></div>';return}
-      var rows=r[0].data||[],st=r[1].data||{},kids=0,vols=0;rows.forEach(function(x){kids+=x.kids;vols+=x.volunteers});
+      var rows=r[0].data||[],st=r[1].data||{},kids=0,vols=0,closed=((r[3]&&r[3].data)||{}).closed;rows.forEach(function(x){kids+=x.kids;vols+=x.volunteers});
       var wk=FR.EVENTS.filter(function(e){return e.k==="workshop"&&e.d<=d&&(e.e||e.d)>=d})[0];
       var HC={};((r[2]&&r[2].data)||[]).forEach(function(x){var h=HC[x.session_date]=HC[x.session_date]||{f:0,k:0,a:0};h.f++;h.k+=x.kids;h.a+=x.volunteers});
       var hcDays=Object.keys(HC).sort().reverse(),evOn=function(day){var e=FR.EVENTS.filter(function(e){return e.d<=day&&(e.e||e.d)>=day});return (e.filter(function(x){return x.k==="workshop"})[0]||e[0]||{}).t||"—"};
       box.innerHTML=portalTop("Workshop sign-in","Building Workshops","Workshop staff")+
-        '<div class="ws-kiosk"><p><b>Check-in kiosk.</b> Set a tablet out by the door: new families create their account and pick a 4-digit code on day one, then use that code to check in and out. Guests sign in with their name, and everyone can rate the day on the way out. Seasonal Workshops use their own sign-in: name, email and headcount, and members add their code to log hours. It all counts into this page.</p><span class="ov-kiosk-b"><a href="#kiosk/seasonal">Seasonal sign-in</a><a href="#kiosk/building">Building check-in</a></span></div>'+
+        '<div class="ws-kiosk"><p><b>Check-in kiosk.</b> Set a tablet out by the door. Members sign in with their 4-digit code and today’s headcount (and check out with it). New people sign up with their email: they join the Seasonal workshops list and can get the link to create an account. When the day ends, tap <b>Staff</b> on the kiosk and close out. It all counts into this page.</p><span class="ov-kiosk-b"><a href="#kiosk">Open the kiosk</a></span></div>'+
         '<div class="ws-grid"><section class="rk-card ws-form"><div class="ws-day"><label class="f" for="ws-date">Workshop day<input type="date" id="ws-date" value="'+d+'"></label><p>'+(wk?esc(wk.t):'No workshop on the calendar this day. Sign-ins still count.')+'</p></div>'+
           '<form id="wsForm" novalidate><div class="rk-form"><label class="f" for="ws-last">Family last name<input type="text" id="ws-last" maxlength="60" autocomplete="off" required></label><label class="f" for="ws-team">Team or car name<input type="text" id="ws-team" maxlength="80" list="wsTeams" autocomplete="off"></label></div>'+
           '<datalist id="wsTeams">'+rows.map(function(x){return x.team}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).map(function(v){return '<option value="'+esc(v)+'">'}).join("")+'</datalist>'+
@@ -13192,8 +13344,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           '<button class="rk-go" type="submit">Sign them in</button></form></section>'+
         '<section class="rk-card"><div class="ws-totals"><div><b>'+rows.length+'</b><span>Families</span></div><div><b>'+kids+'</b><span>Kids</span></div><div><b>'+vols+'</b><span>Adults</span></div><div><b>'+(kids+vols)+'</b><span>Meals</span></div></div>'+
           (function(){var rv=rows.filter(function(x){return x.rating}),here=rows.filter(function(x){return !x.checked_out_at}).length,avg=rv.length?rv.reduce(function(n,x){return n+x.rating},0)/rv.length:0;
-            return '<p class="ws-sum">'+here+' still here · '+(rows.length-here)+' checked out'+(rv.length?' · <b>★ '+avg.toFixed(1)+'</b> average from '+rv.length+' review'+(rv.length===1?'':'s'):'')+'</p>'})()+
-          '<h3>Signed in on '+fmtDate(d)+'</h3>'+(rows.length?'<ol class="rk-list">'+rows.map(function(x){return '<li><div><b>'+esc(x.last_name)+'</b>'+(x.team?' <small>'+esc(x.team)+'</small>':'')+(x.source==="kiosk"?'<span class="ws-tag">Kiosk</span>':x.source==="guest"?'<span class="ws-tag guest">Guest</span>':x.source==="seasonal"?'<span class="ws-tag guest">Seasonal</span>'+(x.member_id?'<span class="ws-tag">Member · hours</span>':''):'')+(x.wants_account?'<span class="ws-tag">New account</span>':'')+(x.checked_out_at?'<span class="ws-tag out">Out '+esc(fmtTime(x.checked_out_at))+'</span>':'')+'<br><small>'+(x.kid_names&&x.kid_names.length?esc(x.kid_names.join(", "))+' · ':x.kids+' kid'+(x.kids===1?'':'s')+' · ')+x.volunteers+' adult'+(x.volunteers===1?'':'s')+(x.notes?' · '+esc(x.notes):'')+'</small>'+
+            return '<p class="ws-sum">'+(closed?'<b>Closed out at '+esc(fmtTime(closed.at))+(closed.by?' by '+esc(closed.by):'')+'</b> · ':'')+here+' still here · '+(rows.length-here)+' checked out · '+rows.filter(function(x){return x.source==="signup"}).length+' new sign-ups'+(rv.length?' · <b>★ '+avg.toFixed(1)+'</b> average from '+rv.length+' review'+(rv.length===1?'':'s'):'')+'</p>'})()+
+          '<h3>Signed in on '+fmtDate(d)+'</h3>'+(rows.length?'<ol class="rk-list">'+rows.map(function(x){return '<li><div><b>'+esc(x.last_name)+'</b>'+(x.team?' <small>'+esc(x.team)+'</small>':'')+(x.source==="kiosk"?'<span class="ws-tag">Kiosk</span>':x.source==="guest"?'<span class="ws-tag guest">Guest</span>':x.source==="seasonal"?'<span class="ws-tag guest">Seasonal</span>'+(x.member_id?'<span class="ws-tag">Member · hours</span>':''):x.source==="signup"?'<span class="ws-tag guest">New sign-up</span>':'')+(x.source==="kiosk"&&x.member_id&&!(x.kid_names&&x.kid_names.length)?'<span class="ws-tag">Member · hours</span>':'')+(x.wants_account?'<span class="ws-tag">New account</span>':'')+(x.checked_out_at?'<span class="ws-tag out">Out '+esc(fmtTime(x.checked_out_at))+'</span>':'')+'<br><small>'+(x.kid_names&&x.kid_names.length?esc(x.kid_names.join(", "))+' · ':x.kids+' kid'+(x.kids===1?'':'s')+' · ')+x.volunteers+' adult'+(x.volunteers===1?'':'s')+(x.notes?' · '+esc(x.notes):'')+'</small>'+
             (x.guest_email||x.guest_phone?'<small class="ws-contact">'+[x.guest_email?'<a href="mailto:'+esc(x.guest_email)+'">'+esc(x.guest_email)+'</a>':'',x.guest_phone?esc(x.guest_phone):''].filter(Boolean).join(" · ")+'</small>':'')+
             (x.rating||x.review?'<span class="ws-rev"><b aria-label="'+(x.rating||0)+' out of 5 stars">'+(x.rating?"★★★★★".slice(0,x.rating)+'<i>'+"★★★★★".slice(x.rating)+'</i>':'')+'</b>'+(x.review?' “'+esc(x.review)+'”':'')+'</span>':'')+'</div><button class="mini red" type="button" data-wdel="'+x.id+'">Remove</button></li>'}).join("")+'</ol>':'<p class="rk-fine">No one signed in yet for this day.</p>')+
           '<div class="row"><button class="mini" type="button" id="wsCsv">Download this day</button><button class="mini" type="button" id="wsCsvAll">Download the season</button></div>'+
@@ -13211,7 +13363,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         if(!rec.last_name){toast("Add the family’s last name.");$("#ws-last").focus();return}
         db.from("workshop_signins").insert(rec).then(function(x){if(okToast(x,rec.last_name+" signed in · "+(rec.kids+rec.volunteers)+" meals")){renderWS();setTimeout(function(){var l=$("#ws-last");if(l)l.focus()},150)}})};
       $$("[data-wdel]",box).forEach(function(b){b.onclick=function(){if(b.textContent!=="Confirm"){b.textContent="Confirm";return}db.from("workshop_signins").delete().eq("id",b.getAttribute("data-wdel")).then(function(x){if(okToast(x,"Removed"))renderWS()})}});
-      var head=["Date","Event","Last name","Team","Kids","Racers","Adults","Meals","Checked in at","Checked out","Rating","Review","Guest email","Guest phone","Wants account","Notes"],row=function(x){return [x.session_date,evOn(x.session_date),x.last_name,x.team,x.kids,(x.kid_names||[]).join(", "),x.volunteers,x.kids+x.volunteers,x.source==="kiosk"?"Kiosk":x.source==="guest"?"Kiosk (guest)":x.source==="seasonal"?(x.member_id?"Kiosk (seasonal, member)":"Kiosk (seasonal)"):"Desk",x.checked_out_at?fmtTime(x.checked_out_at):"",x.rating||"",x.review||"",x.guest_email||"",x.guest_phone||"",x.wants_account?"Yes":"",x.notes]};
+      var head=["Date","Event","Last name","Team","Kids","Racers","Adults","Meals","Checked in at","Checked out","Rating","Review","Guest email","Guest phone","Wants account","Notes"],row=function(x){return [x.session_date,evOn(x.session_date),x.last_name,x.team,x.kids,(x.kid_names||[]).join(", "),x.volunteers,x.kids+x.volunteers,x.source==="kiosk"?"Kiosk (code)":x.source==="signup"?"Kiosk (new sign-up)":x.source==="guest"?"Kiosk (guest)":x.source==="seasonal"?(x.member_id?"Kiosk (seasonal, member)":"Kiosk (seasonal)"):"Desk",x.checked_out_at?fmtTime(x.checked_out_at):"",x.rating||"",x.review||"",x.guest_email||"",x.guest_phone||"",x.wants_account?"Yes":"",x.notes]};
       $("#wsCsv").onclick=function(){csv([head].concat(rows.map(row)),"workshop-signins-"+d+".csv")};
       $("#wsCsvAll").onclick=function(){db.from("workshop_signins").select("*").order("session_date").then(function(x){if(okToast(x))csv([head].concat((x.data||[]).filter(function(y){return y.session_date.slice(0,4)===d.slice(0,4)}).map(row)),"workshop-signins-"+d.slice(0,4)+".csv")})};
     });
@@ -16418,7 +16570,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
               return '<li><button type="button" data-go="'+a.go+'"><span class="ov-agd"><small>'+dt.toLocaleDateString([],{weekday:"short"})+'</small><b>'+dt.getDate()+'</b><small>'+dt.toLocaleDateString([],{month:"short"})+'</small></span><span class="ov-agb"><em>'+esc(a.type)+'</em><b>'+esc(a.title)+'</b>'+
                 (a.miss?'<span class="ov-warn">No time or place yet</span>':'<span>'+esc([a.when,a.where].filter(Boolean).join(" · "))+'</span>')+(a.tbc?'<span class="ov-warn">Date not final</span>':'')+(a.hidden?'<span class="ov-muted">Hidden from the calendar</span>':'')+'</span><i aria-hidden="true">›</i></button></li>'}).join("")+'</ul>':'<p class="rk-fine">Nothing on the schedule in the next two weeks.</p>')+
           '<div class="ov-add"><button class="mini" type="button" data-new="events">+ Program event</button><button class="mini" type="button" data-new="racingev">+ Racing event</button><button class="mini" type="button" data-new="leadership">+ Council meeting</button></div></section></div>'+
-        '<div class="ws-kiosk ov-kiosk"><p><b>Workshop kiosk.</b> Set a tablet by the door. Public event sign-in (Seasonal Workshops): name, email and headcount, and members add their code to log hours. Private event attendance (Building Workshops): families check in with their code. Staff hold the footer button to switch or exit.</p><span class="ov-kiosk-b"><a href="#kiosk/seasonal">Public event sign-in</a><a href="#kiosk/building">Private event attendance</a></span></div>'+
+        '<div class="ws-kiosk ov-kiosk"><p><b>Workshop kiosk.</b> Set a tablet by the door. One screen: <b>Sign in</b> (members’ 4-digit code + headcount) and <b>Sign up</b> (email, joins the Seasonal workshops list, link to create an account). It locks the tablet until an admin or teacher taps Staff, where you exit or close out the day.</p><span class="ov-kiosk-b"><a href="#kiosk">Open the kiosk</a><a href="#workshop-signin">Sign-ins &amp; headcounts</a></span></div>'+
         quHTML()+bwQuHTML("bwQuOv")+
         '<details class="ov-dl"><summary>Download rosters (.csv)</summary><div class="ov-csv">'+[["members","Member profiles"],["workshop","Workshop sign-ins"],["volunteers","Race-day volunteers"],["racers","Racers"],["inquiries","Inquiries"],["registrations","Race registrations"],["accounts","Admin accounts"]].map(function(x){return '<button class="mini" type="button" data-csv="'+x[0]+'">'+x[1]+' <small>.csv</small></button>'}).join("")+'</div></details>';
       $$("[data-go]",P).forEach(function(b){b.onclick=function(){var g=b.getAttribute("data-go");
