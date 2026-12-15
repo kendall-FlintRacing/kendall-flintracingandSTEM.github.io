@@ -1,5 +1,5 @@
 -- Kiosk: one screen, two halves (Dec 15, 2026)
--- Sign in  = 4-digit member code + today's headcount (+ optional note). Same code again = update or check out.
+-- Sign in  = 4-digit member code OR email/username + password, then today's headcount (+ optional note). Same code again = update or check out.
 -- Sign up  = email, name, headcount; always joins the Seasonal workshops list; optional extra lists; optional
 --            "email me the link to create my account" (the account_invite pre-approved message).
 -- Staff unlock = an admin (email + website password) or a teacher (email + their member password/code).
@@ -14,30 +14,50 @@ create table if not exists private.kiosk_days(
   session_date date primary key, event_id uuid, closed_at timestamptz not null default now(), closed_by text);
 alter table private.kiosk_days enable row level security;
 
--- 1) Look up a member code (any approved member). Wrong tries count toward the 5-in-2-minutes lockout.
-create or replace function public.kiosk_code_lookup(p_code text)
+-- 1) Look up a member: 4-digit code, OR email/username + their Flint Racing password (gives a 10-minute key for step 2).
+--    Wrong codes and wrong passwords count toward the same 5-in-2-minutes lockout.
+create table if not exists private.kiosk_member_keys(token text primary key, member_id uuid not null, expires_at timestamptz not null);
+alter table private.kiosk_member_keys enable row level security;
+
+create or replace function public.kiosk_code_lookup(p_code text, p_email text default null, p_pass text default null)
 returns jsonb language plpgsql security definer set search_path to '' as $$
 declare m public.members; fails int; s public.workshop_signins; d date := (now() at time zone 'America/Detroit')::date;
+  u text := lower(trim(coalesce(p_email,''))); sec private.member_secrets; k text;
 begin
   if not private.has_staff('workshop') then raise exception 'The kiosk needs a workshop staff sign-in'; end if;
   delete from public.kiosk_attempts where at < now() - interval '1 day';
+  delete from private.kiosk_member_keys where expires_at < now();
   select count(*) into fails from public.kiosk_attempts where user_id = auth.uid() and not ok and at > now() - interval '2 minutes';
   if fails >= 5 then return jsonb_build_object('ok', false, 'locked', true); end if;
-  if coalesce(p_code,'') !~ '^\d{4}$' then return jsonb_build_object('ok', false); end if;
-  select * into m from public.members where family_code = p_code and status = 'approved';
+  if u <> '' then
+    if position('@' in u) > 0 then select * into m from public.members where lower(email) = u and status = 'approved' limit 1;
+    else select * into m from public.members where username = u and status = 'approved'; end if;
+    if m.id is not null then
+      select * into sec from private.member_secrets where member_id = m.id;
+      if not (sec.pass_hash is not null and (sec.locked_until is null or sec.locked_until < now())
+              and extensions.crypt(coalesce(p_pass,''), sec.pass_hash) = sec.pass_hash) then m := null; end if;
+    end if;
+  else
+    if coalesce(p_code,'') !~ '^\d{4}$' then return jsonb_build_object('ok', false); end if;
+    select * into m from public.members where family_code = p_code and status = 'approved';
+  end if;
   insert into public.kiosk_attempts(user_id, ok) values (auth.uid(), m.id is not null);
-  if m.id is null then return jsonb_build_object('ok', false, 'locked', fails + 1 >= 5); end if;
+  if m.id is null then if u <> '' then perform pg_sleep(0.4); end if; return jsonb_build_object('ok', false, 'locked', fails + 1 >= 5); end if;
+  if u <> '' then
+    k := encode(extensions.gen_random_bytes(18), 'hex');
+    insert into private.kiosk_member_keys(token, member_id, expires_at) values (k, m.id, now() + interval '10 minutes');
+  end if;
   select * into s from public.workshop_signins where member_id = m.id and session_date = d order by created_at desc limit 1;
-  return jsonb_build_object('ok', true,
+  return jsonb_build_object('ok', true, 'key', k,
     'first', split_part(trim(m.display_name), ' ', 1),
     'family', case when 'family' = any(m.roles) then regexp_replace(trim(m.display_name), '^.*\s', '') end,
-    'kids', (select coalesce(jsonb_agg(k->>'name'), '[]'::jsonb) from jsonb_array_elements(coalesce(m.kids,'[]'::jsonb)) k where coalesce(k->>'name','') <> ''),
+    'kids', (select coalesce(jsonb_agg(x->>'name'), '[]'::jsonb) from jsonb_array_elements(coalesce(m.kids,'[]'::jsonb)) x where coalesce(x->>'name','') <> ''),
     'here', case when s.id is null then null else jsonb_build_object('id', s.id, 'at', s.created_at, 'kids', s.kids, 'adults', s.volunteers,
       'kid_names', coalesce(s.kid_names,'[]'::jsonb), 'out', s.checked_out_at) end);
 end $$;
 
--- 2) Sign in (or update today's headcount) with a member code. Starts the participation-hours clock.
-create or replace function public.kiosk_code_signin(p_code text, p_kids integer, p_adults integer, p_kid_names text[], p_note text, p_event uuid)
+-- 2) Sign in (or update today's headcount) with a code or the key from a password sign-in. Starts the participation-hours clock.
+create or replace function public.kiosk_code_signin(p_code text, p_kids integer, p_adults integer, p_kid_names text[], p_note text, p_event uuid, p_key text default null)
 returns jsonb language plpgsql security definer set search_path to '' as $$
 declare d date := (now() at time zone 'America/Detroit')::date; m public.members; s public.workshop_signins; v_id uuid; clock boolean := false;
   k int := least(greatest(coalesce(p_kids,0),0),40); a int := least(greatest(coalesce(p_adults,0),0),40);
@@ -45,9 +65,15 @@ declare d date := (now() at time zone 'America/Detroit')::date; m public.members
   kn jsonb := (select coalesce(jsonb_agg(left(trim(x),40)), '[]'::jsonb) from unnest(coalesce(p_kid_names,'{}')) x where trim(x) <> '');
 begin
   if not private.has_staff('workshop') then raise exception 'The kiosk needs a workshop staff sign-in'; end if;
-  if coalesce(p_code,'') !~ '^\d{4}$' then raise exception 'That code didn’t match'; end if;
-  select * into m from public.members where family_code = p_code and status = 'approved';
-  if m.id is null then raise exception 'That code didn’t match'; end if;
+  if nullif(p_key,'') is not null then
+    select mm.* into m from private.kiosk_member_keys km join public.members mm on mm.id = km.member_id
+      where km.token = p_key and km.expires_at > now() and mm.status = 'approved';
+    if m.id is null then raise exception 'That took too long. Please sign in again'; end if;
+  else
+    if coalesce(p_code,'') !~ '^\d{4}$' then raise exception 'That code didn’t match'; end if;
+    select * into m from public.members where family_code = p_code and status = 'approved';
+    if m.id is null then raise exception 'That code didn’t match'; end if;
+  end if;
   if k + a < 1 then raise exception 'Count at least one person'; end if;
   select * into s from public.workshop_signins where member_id = m.id and session_date = d order by created_at desc limit 1;
   if s.id is not null then
@@ -60,6 +86,7 @@ begin
       values (d, p_event, left(trim(m.display_name),60), k, a, auth.uid(), 'kiosk', lower(m.email), m.id, case when jsonb_array_length(kn) > 0 then kn end, n)
       returning id into v_id;
   end if;
+  if nullif(p_key,'') is not null then delete from private.kiosk_member_keys where token = p_key; end if;
   update public.member_hours set ended_at = started_at, note = coalesce(note || ' · ', '') || 'No clock-out recorded. Ask an admin to fix these hours.'
     where member_id = m.id and ended_at is null and started_at <= now() - interval '16 hours';
   if not exists (select 1 from public.member_hours where member_id = m.id and ended_at is null) then
@@ -222,9 +249,9 @@ begin
   return jsonb_build_object('ok',true,'hours',h,'service',svc);
 end $$;
 
-revoke all on function public.kiosk_code_lookup(text), public.kiosk_code_signin(text,integer,integer,text[],text,uuid),
+revoke all on function public.kiosk_code_lookup(text,text,text), public.kiosk_code_signin(text,integer,integer,text[],text,uuid,text),
   public.kiosk_signup(text,text,integer,integer,text[],text,boolean,uuid), public.kiosk_staff_unlock(text,text),
   public.kiosk_day_summary(date), public.kiosk_close_day(text,uuid) from public, anon;
-grant execute on function public.kiosk_code_lookup(text), public.kiosk_code_signin(text,integer,integer,text[],text,uuid),
+grant execute on function public.kiosk_code_lookup(text,text,text), public.kiosk_code_signin(text,integer,integer,text[],text,uuid,text),
   public.kiosk_signup(text,text,integer,integer,text[],text,boolean,uuid), public.kiosk_staff_unlock(text,text),
   public.kiosk_day_summary(date), public.kiosk_close_day(text,uuid) to authenticated;
