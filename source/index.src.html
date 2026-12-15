@@ -10914,8 +10914,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       '<div class="dn-grid"><form class="dn-form" id="dnForm" novalidate>'+
         '<label class="f">Square donation link <small>Your Square payment link. It starts with https://square.link/</small><input type="url" id="dn-link" value="'+esc(c.link||"")+'" placeholder="https://square.link/u/…" autocomplete="off" spellcheck="false"></label>'+
         '<label class="f">Suggested amounts <small>For the kiosk’s Donate button. Dollars, separated by commas</small><input type="text" id="dn-amts" value="'+esc((c.amounts||[25,50,100,250]).join(", "))+'" inputmode="numeric"></label>'+
-        '<label class="f">Monthly workshop giving link <small>(optional) A Square subscription link. When it’s here, the kiosk shows a QR code for monthly gifts and the Donate page offers “Monthly”. Empty: the kiosk collects monthly pledges and sends them to Inquiries.</small><input type="url" id="dn-mon" value="'+esc(c.monthly||"")+'" placeholder="https://square.link/u/…" autocomplete="off" spellcheck="false"></label>'+
-        '<label class="f">Suggested monthly amounts <small>For monthly pledges on the kiosk. Dollars, separated by commas</small><input type="text" id="dn-mamts" value="'+esc((c.mamounts||[10,25,50,100]).join(", "))+'" inputmode="numeric"></label>'+
+        '<label class="f">Monthly workshop giving link <small>(optional) A Square subscription link. When it’s here, the kiosk’s Donate pop-up shows a “Monthly for workshops” option with a QR code to this link, and the Donate page offers “Monthly”. Leave it empty to keep the Monthly option hidden.</small><input type="url" id="dn-mon" value="'+esc(c.monthly||"")+'" placeholder="https://square.link/u/…" autocomplete="off" spellcheck="false"></label>'+
         '<div class="row"><button class="mini solid" type="submit">Save</button>'+(live?'<button class="mini" type="button" id="dnTry">Open my link</button><button class="mini red" type="button" id="dnOff">Disconnect</button>':'')+'</div></form>'+
       '<aside class="dn-how"><p class="me-k">One-time setup in Square</p><ol>'+
         '<li>In your Square Dashboard, open <b>Payment Links</b>.</li>'+
@@ -10929,8 +10928,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       if(!ok(link)){toast("The link needs to start with https://");return}
       if(window.FR_payProv(link)==="our payment partner"&&!confirm("That isn’t a Square link. Save it anyway?"))return;
       var amts=$("#dn-amts").value.split(/[,\s]+/).map(function(x){return Math.round(+x.replace(/[^0-9.]/g,""))}).filter(function(x){return x>0&&x<100000}).slice(0,6);
-      var mam=$("#dn-mamts").value.split(/[,\s]+/).map(function(x){return Math.round(+x.replace(/[^0-9.]/g,""))}).filter(function(x){return x>0&&x<100000}).slice(0,6);
-      var val=JSON.stringify({link:link,monthly:mon||null,amounts:amts.length?amts:[25,50,100,250],mamounts:mam.length?mam:[10,25,50,100]});
+      var val=JSON.stringify({link:link,monthly:mon||null,amounts:amts.length?amts:[25,50,100,250]});
       db.from("site_content").upsert({key:"data|donate",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){if(okToast(x,"Saved. The Donate page now opens "+(window.FR_payProv(link)==="our payment partner"?"your payment link":window.FR_payProv(link)+" checkout")+".")){CONTENT["data|donate"]={key:"data|donate",kind:"text",value:val};applyDonate();tabDonate()}})};
     var sq=sqCfg(),cbu=location.origin+location.pathname;
     P.insertAdjacentHTML("beforeend",'<div class="dn-status '+(sq.app_id?"on":"off")+'" style="margin-top:22px">'+ico(sq.app_id?"check":"heart")+'<div><b>'+(sq.app_id?"Kiosk tap to pay is on":"Kiosk tap to pay: not set up")+'</b><span>'+(sq.app_id?"The kiosk’s Donate button opens Square on the tablet so donors tap their card on your Square reader.":"Add your Square application ID so donors can tap their card on your Square reader at the check-in kiosk.")+'</span></div></div>'+
@@ -12383,8 +12381,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     return kiGiveHTML(M)}
   /* ---- donations (unchanged steps, now inside the pop-up) ---- */
   function kiGiveHTML(M){
-    if(M==="give"){var dc=donateCfg()||{},gv=KI.give||{},mo=!!gv.monthly,am=(mo?(dc.mamounts&&dc.mamounts.length?dc.mamounts:[10,25,50,100]):(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250])).slice(0,6);
-      var seg='<div class="kx-seg" role="tablist" aria-label="How often"><button type="button" role="tab" data-gm="0" aria-selected="'+!mo+'">One time</button><button type="button" role="tab" data-gm="1" aria-selected="'+mo+'">Monthly for workshops</button></div>';
+    if(M==="give"){var dc=donateCfg()||{},gv=KI.give||{},mo=!!(gv.monthly&&dc.monthly),am=(mo?(dc.mamounts&&dc.mamounts.length?dc.mamounts:[10,25,50,100]):(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250])).slice(0,6);
+      var seg=!dc.monthly?'':'<div class="kx-seg" role="tablist" aria-label="How often"><button type="button" role="tab" data-gm="0" aria-selected="'+!mo+'">One time</button><button type="button" role="tab" data-gm="1" aria-selected="'+mo+'">Monthly for workshops</button></div>';
       if(mo&&dc.monthly)return seg+'<h2 id="kiH">Sponsor our workshops every month</h2><p>A monthly gift keeps tools, materials and snacks ready for every kid at every workshop. Scan to set it up on your phone. You can change or cancel any time.</p>'+
         '<div class="ki-qr kx-qrs" role="img" aria-label="QR code that opens the monthly giving page">'+kiQR(dc.monthly)+'</div>'+
         '<button type="button" class="ki-go" id="kiGiveDone">Done · thank you!</button><button type="button" class="ki-back" data-kgo="givepledge">Leave my email instead and we’ll send the link</button>';
