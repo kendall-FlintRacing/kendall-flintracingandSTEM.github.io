@@ -391,6 +391,39 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         var nb={id:rid(),created_at:new Date().toISOString(),season:ss2,kind:args.p_kind,via:"portal",team_id:args.p_team_id||null,person_id:null,member_id:cs.id,submitted_by:cs.display_name,team_name:args.p_team_name||null,note:args.p_note||null,file_path:args.p_path||null,file_name:args.p_name||null,mime:args.p_mime||null,size:args.p_size||null,status:"new",admin_note:null};
         T.bw_submissions.push(nb);save();return R(nb.id)}
       if(fn==="my_member"){var c1=curM();return R(c1?{id:c1.id,username:c1.username,display_name:c1.display_name,kind:c1.kind,roles:c1.roles,first_year:c1.first_year,family_code:c1.family_code||null}:null)}
+      /* Kiosk, Dec 15: code sign-in, sign-up, staff unlock, close-out. Demo codes: 4821 Taylor family, 2468 Ava Johnson. Staff: test-admin@flintracing.org + any password */
+      if(/^kiosk_(code_lookup|code_signin|signup|staff_unlock|close_day|day_summary)$/.test(fn)){var kd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);T.workshop_signins=T.workshop_signins||[];T.member_hours=T.member_hours||[];T.kiosk_days=T.kiosk_days||{};
+        var kmem=function(c){return T.members.filter(function(m){return m.status==="approved"&&(m.family_code===c||(c==="2468"&&m.username==="avaj"))})[0]};
+        var ksum=function(d){var rs=T.workshop_signins.filter(function(w){return w.session_date===d}).sort(function(a,b){return a.created_at<b.created_at?-1:1}),sm=function(f){return rs.reduce(function(n,w){return n+(w[f]||0)},0)};
+          return {date:d,closed:T.kiosk_days[d]||null,groups:rs.length,kids:sm("kids"),adults:sm("volunteers"),
+            signins:rs.filter(function(w){return w.source!=="signup"}).map(function(w){return{name:w.last_name,kids:w.kids,adults:w.volunteers,kid_names:w.kid_names,at:w.created_at,out:w.checked_out_at||null,source:w.source,member:!!w.member_id}}),
+            signups:rs.filter(function(w){return w.source==="signup"}).map(function(w){return{name:w.last_name,email:w.guest_email,kids:w.kids,adults:w.volunteers,at:w.created_at,account:!!w.wants_account}}),
+            notes:rs.filter(function(w){return w.notes||w.review||w.rating}).map(function(w){return{name:w.last_name,note:w.notes||null,review:w.review||null,rating:w.rating||null,at:w.created_at}})}};
+        if(fn==="kiosk_code_lookup"){KFAIL=KFAIL.filter(function(x){return Date.now()-x<12e4});if(KFAIL.length>=5)return R({ok:false,locked:true});var km=kmem(args.p_code);
+          if(!km){KFAIL.push(Date.now());return R({ok:false,locked:KFAIL.length>=5})}
+          var kh=T.workshop_signins.filter(function(w){return w.member_id===km.id&&w.session_date===kd})[0];
+          return R({ok:true,first:km.display_name.split(" ")[0],family:(km.roles||[]).indexOf("family")>=0?km.display_name.split(" ").pop():null,kids:(km.kids||[]).map(function(k){return k.name}).filter(Boolean),
+            here:kh?{id:kh.id,at:kh.created_at,kids:kh.kids,adults:kh.volunteers,kid_names:kh.kid_names||[],out:kh.checked_out_at||null}:null})}
+        if(fn==="kiosk_code_signin"){var cm=kmem(args.p_code);if(!cm)return R(null,"That code didn’t match");var ck=Math.max(0,Math.min(40,args.p_kids|0)),ca=Math.max(0,Math.min(40,args.p_adults|0)),cn=String(args.p_note||"").trim().slice(0,300)||null;
+          if(ck+ca<1)return R(null,"Count at least one person");var ce=T.workshop_signins.filter(function(w){return w.member_id===cm.id&&w.session_date===kd})[0];
+          if(ce){ce.kids=ck;ce.volunteers=ca;if((args.p_kid_names||[]).length)ce.kid_names=args.p_kid_names;if(cn)ce.notes=ce.notes?(ce.notes+" · "+cn).slice(0,300):cn;ce.checked_out_at=null}
+          else{ce={id:"wsk"+Date.now(),created_at:new Date().toISOString(),session_date:kd,event_id:args.p_event||null,team:null,last_name:cm.display_name,kids:ck,volunteers:ca,notes:cn,member_id:cm.id,kid_names:(args.p_kid_names||[]).length?args.p_kid_names:null,source:"kiosk",guest_email:cm.email};T.workshop_signins.push(ce);ce=null}
+          if(!T.member_hours.some(function(h){return h.member_id===cm.id&&!h.ended_at}))T.member_hours.push({id:"h"+Date.now(),member_id:cm.id,kind:"workshop",started_at:new Date(Date.now()-90*6e4).toISOString(),ended_at:null,note:"Workshop · kiosk",added_by:"kiosk"});
+          save();return R({ok:true,first:cm.display_name.split(" ")[0],updated:!!ce,council:(cm.roles||[]).indexOf("council")>=0,clock:true})}
+        if(fn==="kiosk_signup"){var ue=String(args.p_email||"").trim().toLowerCase(),un=String(args.p_name||"").trim().replace(/\s+/g," ").slice(0,60),uk=Math.max(0,Math.min(40,args.p_kids|0)),ua=Math.max(0,Math.min(40,args.p_adults|0));
+          if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ue))return R(null,"That email doesn’t look right");if(un.length<2)return R(null,"Add your name");if(uk+ua<1)return R(null,"Count at least one person");
+          var um=T.members.filter(function(m){return m.status==="approved"&&String(m.email||"").toLowerCase()===ue})[0],ul=["workshops"].concat((args.p_lists||[]).filter(function(x){return x!=="workshops"&&x!=="account"}));
+          var lname={workshops:"Seasonal workshops",building:"Building workshops",volunteers:"Volunteers",council:"Leadership Council"};
+          T.workshop_signins.push({id:"wsu"+Date.now(),created_at:new Date().toISOString(),session_date:kd,event_id:args.p_event||null,team:null,last_name:un,kids:uk,volunteers:ua,notes:String(args.p_note||"").trim().slice(0,300)||null,member_id:null,kid_names:null,source:"signup",guest_email:ue,guest_phone:null,wants_account:!!args.p_invite&&!um});
+          var usp=un.lastIndexOf(" ");(T.inquiries=T.inquiries||[]).push({id:"iq"+Date.now(),created_at:new Date().toISOString(),first_name:usp>0?un.slice(0,usp):un,last_name:usp>0?un.slice(usp+1):"",role:"Workshop guest",interests:"Email updates: "+ul.map(function(x){return lname[x]||x}).join(", "),youth_count:uk,message:"Signed up at the workshop kiosk."+(args.p_invite?" Asked for the link to create an account.":""),email:ue,phone:null,contact_by:"Email",best_time:"Any time",email_updates:true,status:"new"});
+          save();return R({ok:true,first:un.split(" ")[0],member:!!um,invited:!!args.p_invite&&!um,lists:ul.map(function(x){return lname[x]||x}).join(", ")})}
+        if(fn==="kiosk_staff_unlock"){var se2=String(args.p_email||"").trim().toLowerCase();KFAIL=KFAIL.filter(function(x){return Date.now()-x<12e4});if(KFAIL.length>=5)return R({ok:false,locked:true});
+          var tch=T.members.filter(function(m){return String(m.email||"").toLowerCase()===se2&&(m.roles||[]).indexOf("teacher")>=0})[0];
+          if((se2==="test-admin@flintracing.org"&&args.p_pass)||(tch&&args.p_pass))return R({ok:true,who:tch?tch.display_name:"Test Admin",token:"tok"+Date.now()});KFAIL.push(Date.now());return R({ok:false,locked:KFAIL.length>=5})}
+        if(fn==="kiosk_day_summary")return R(ksum(args.p_date||kd));
+        if(!args.p_token)return R(null,"Staff sign-in expired. Sign in again to close out");
+        T.workshop_signins.forEach(function(w){if(w.session_date===kd&&!w.checked_out_at&&w.source!=="desk"){w.checked_out_at=new Date().toISOString();if(w.member_id)T.member_hours.forEach(function(h){if(h.member_id===w.member_id&&!h.ended_at)h.ended_at=w.checked_out_at})}});
+        T.kiosk_days[kd]={at:new Date().toISOString(),by:"Test Admin"};save();return R(ksum(kd))}
       /* Seasonal Workshop kiosk (Dec 9). Demo member code: 2468 = Ava Johnson (council), or any member's own code */
       if(fn==="kiosk_seasonal_signin"||fn==="kiosk_seasonal_today"||fn==="kiosk_seasonal_checkout"){var sd=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);T.workshop_signins=T.workshop_signins||[];T.member_hours=T.member_hours||[];
         if(fn==="kiosk_seasonal_signin"){var sn=String(args.p_name||"").trim().replace(/\s+/g," "),se=String(args.p_email||"").trim().toLowerCase(),sc=String(args.p_code||"").trim(),sm=null;
@@ -401,7 +434,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(sm&&!T.member_hours.some(function(h){return h.member_id===sm.id&&!h.ended_at}))T.member_hours.push({id:"h"+Date.now(),member_id:sm.id,kind:"workshop",started_at:new Date(Date.now()-90*6e4).toISOString(),ended_at:null,note:"Seasonal Workshop · kiosk",added_by:"kiosk"});
           save();return R({ok:true,id:sid,member:!!sm,first:sm?sm.display_name.split(" ")[0]:null,council:!!(sm&&(sm.roles||[]).indexOf("council")>=0),clock:!!sm})}
         if(fn==="kiosk_seasonal_today")return R(T.workshop_signins.filter(function(w){return w.session_date===sd&&w.source==="seasonal"&&!w.checked_out_at}).map(function(w){var p=w.last_name.split(" ");return{id:w.id,name:p.length>1?p[0]+" "+p[p.length-1][0]+".":w.last_name,kids:w.kids,adults:w.volunteers,member:!!w.member_id}}));
-        var srow=T.workshop_signins.filter(function(w){return w.id===args.p_id&&w.session_date===sd&&w.source==="seasonal"})[0];if(!srow)return R(null,"We couldn’t find today’s sign-in");
+        var srow=T.workshop_signins.filter(function(w){return w.id===args.p_id&&w.session_date===sd&&(w.source==="seasonal"||w.source==="kiosk")})[0];if(!srow)return R(null,"We couldn’t find today’s sign-in");
         var hrs=null,svc=false;if(srow.member_id&&!srow.checked_out_at){var oh=T.member_hours.filter(function(h){return h.member_id===srow.member_id&&!h.ended_at})[0];
           if(oh){oh.ended_at=new Date().toISOString();hrs=Math.round((Date.parse(oh.ended_at)-Date.parse(oh.started_at))/36e3)/100}
           var smm=T.members.filter(function(m){return m.id===srow.member_id})[0];svc=!!(smm&&(smm.roles||[]).indexOf("council")>=0&&srow.event_id&&hrs>=0.25)}
