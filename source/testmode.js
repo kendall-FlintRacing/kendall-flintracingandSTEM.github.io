@@ -164,6 +164,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   if(!Q.prototype.lt)Q.prototype.lt=function(k,v){this.f.push([k,v,"lt"]);return this};
   Q.prototype.lte=function(k,v){this.f.push([k,v,"lte"]);return this};
   Q.prototype.in=function(k,v){this.f.push([k,v,"in"]);return this};
+  if(!Q.prototype.is)Q.prototype.is=function(k,v){this.f.push([k,v,"is"]);return this};
   Q.prototype.maybeSingle=function(){this._one=true;return this};
   Q.prototype.single=function(){this._one=true;return this};
   Q.prototype.insert=function(r){this.op="insert";this.row=r;return this};
@@ -172,7 +173,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   Q.prototype.delete=function(){this.op="delete";return this};
   Q.prototype.then=function(ok,bad){
     if(!T) seed();
-    var s=this, rows=T[s.t]||(T[s.t]=[]), m=function(r){return s.f.every(function(f){return f[2]==="in"?(f[1]||[]).indexOf(r[f[0]])>=0:f[2]==="gte"?r[f[0]]>=f[1]:f[2]==="lte"?r[f[0]]<=f[1]:f[2]==="lt"?r[f[0]]<f[1]:f[2]==="not"?(r[f[0]]==null?null:r[f[0]])!==f[1]:r[f[0]]===f[1]})}, res;
+    var s=this, rows=T[s.t]||(T[s.t]=[]), m=function(r){return s.f.every(function(f){return f[2]==="is"?((r[f[0]]==null)===(f[1]==null)):f[2]==="in"?(f[1]||[]).indexOf(r[f[0]])>=0:f[2]==="gte"?r[f[0]]>=f[1]:f[2]==="lte"?r[f[0]]<=f[1]:f[2]==="lt"?r[f[0]]<f[1]:f[2]==="not"?(r[f[0]]==null?null:r[f[0]])!==f[1]:r[f[0]]===f[1]})}, res;
     if(s.op==="select"){var d=rows.filter(m).slice();
       if(s.ord){var c=s.ord[0],asc=s.ord[1];d.sort(function(a,b){return (a[c]>b[c]?1:a[c]<b[c]?-1:0)*(asc?1:-1)})}
       res=s.head?{data:null,count:d.length,error:null}:{data:s._one?(d[0]||null):JSON.parse(JSON.stringify(d)),error:null}}
