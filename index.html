@@ -2898,6 +2898,10 @@ html.kiosk-locked .kiosk-page input,html.kiosk-locked .kiosk-page textarea{-webk
 .kx-acct-q{display:grid;gap:6px;justify-items:center;color:var(--ki-dim);font-size:.85rem;text-align:center}
 .kx-acct-q .ki-qr{width:min(170px,30vw);padding:8px}
 .kx-qrs{width:min(230px,50vw)}
+.kx-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(440px,100%);padding:4px;border-radius:999px;background:#0f1013;border:1px solid var(--ki-line)}
+.kx-seg button{min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ki-dim);font:800 1rem/1.1 var(--display);text-transform:uppercase;cursor:pointer;padding:6px 10px}
+.kx-seg button[aria-selected="true"]{background:var(--red);color:#fff}
+.ki-amts button small{font-size:.55em;opacity:.8;margin-left:2px}
 .kx-start{position:absolute;inset:-14px -16px;z-index:45;background:rgba(5,6,8,.86);display:grid;place-items:center;padding:16px}
 .kx-startc{width:min(560px,100%);background:var(--ki-panel);border:2px solid var(--red);border-radius:22px;padding:clamp(22px,4vh,34px);display:grid;gap:14px;text-align:center;justify-items:center}
 .kx-startc h2{margin:0;font:800 clamp(1.8rem,4vw,2.5rem)/1 var(--display);text-transform:uppercase}
@@ -10916,19 +10920,23 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       '<div class="dn-grid"><form class="dn-form" id="dnForm" novalidate>'+
         '<label class="f">Square donation link <small>Your Square payment link. It starts with https://square.link/</small><input type="url" id="dn-link" value="'+esc(c.link||"")+'" placeholder="https://square.link/u/…" autocomplete="off" spellcheck="false"></label>'+
         '<label class="f">Suggested amounts <small>For the kiosk’s Donate button. Dollars, separated by commas</small><input type="text" id="dn-amts" value="'+esc((c.amounts||[25,50,100,250]).join(", "))+'" inputmode="numeric"></label>'+
+        '<label class="f">Monthly workshop giving link <small>(optional) A Square subscription link. When it’s here, the kiosk shows a QR code for monthly gifts and the Donate page offers “Monthly”. Empty: the kiosk collects monthly pledges and sends them to Inquiries.</small><input type="url" id="dn-mon" value="'+esc(c.monthly||"")+'" placeholder="https://square.link/u/…" autocomplete="off" spellcheck="false"></label>'+
+        '<label class="f">Suggested monthly amounts <small>For monthly pledges on the kiosk. Dollars, separated by commas</small><input type="text" id="dn-mamts" value="'+esc((c.mamounts||[10,25,50,100]).join(", "))+'" inputmode="numeric"></label>'+
         '<div class="row"><button class="mini solid" type="submit">Save</button>'+(live?'<button class="mini" type="button" id="dnTry">Open my link</button><button class="mini red" type="button" id="dnOff">Disconnect</button>':'')+'</div></form>'+
       '<aside class="dn-how"><p class="me-k">One-time setup in Square</p><ol>'+
         '<li>In your Square Dashboard, open <b>Payment Links</b>.</li>'+
         '<li>Create a link for donations to Flint Racing and STEM. Choose the option that lets donors enter their own amount.</li>'+
         '<li><b>Copy</b> the link (it starts with https://square.link/) and paste it here.</li></ol>'+
+        '<p class="me-k" style="margin-top:14px">Monthly giving (optional)</p><ol><li>In your Square Dashboard, go to <b>Payments → Subscriptions → Plans</b> and choose <b>Create a plan</b>, for example “Monthly Workshop Sponsor”.</li><li>Set the price and choose <b>monthly</b>. Each plan has one price, so the link gives donors that amount.</li><li>Turn on <b>Checkout Link</b>, copy the link, and paste it in “Monthly workshop giving link”.</li></ol>'+
         '<p class="me-fine">Donors enter their amount and card on Square’s page. Your site never sees card numbers and no secret keys are stored here. Gifts and receipts show up in Square.</p></aside></div>';
     function ok(u){return !u||/^https:\/\/[^\s]+$/.test(u)}
-    $("#dnForm").onsubmit=function(e){e.preventDefault();var link=$("#dn-link").value.trim(),mon=(c.monthly&&window.FR_payProv(link)==="Stripe")?c.monthly:"";
+    $("#dnForm").onsubmit=function(e){e.preventDefault();var link=$("#dn-link").value.trim(),mon=$("#dn-mon").value.trim();if(!ok(mon)){toast("The monthly link needs to start with https://");return}
       if(!link){toast("Paste your donation link first.");return}
       if(!ok(link)){toast("The link needs to start with https://");return}
       if(window.FR_payProv(link)==="our payment partner"&&!confirm("That isn’t a Square link. Save it anyway?"))return;
       var amts=$("#dn-amts").value.split(/[,\s]+/).map(function(x){return Math.round(+x.replace(/[^0-9.]/g,""))}).filter(function(x){return x>0&&x<100000}).slice(0,6);
-      var val=JSON.stringify({link:link,monthly:mon||null,amounts:amts.length?amts:[25,50,100,250]});
+      var mam=$("#dn-mamts").value.split(/[,\s]+/).map(function(x){return Math.round(+x.replace(/[^0-9.]/g,""))}).filter(function(x){return x>0&&x<100000}).slice(0,6);
+      var val=JSON.stringify({link:link,monthly:mon||null,amounts:amts.length?amts:[25,50,100,250],mamounts:mam.length?mam:[10,25,50,100]});
       db.from("site_content").upsert({key:"data|donate",kind:"text",value:val,updated_at:new Date().toISOString(),updated_by:USER.id}).then(function(x){if(okToast(x,"Saved. The Donate page now opens "+(window.FR_payProv(link)==="our payment partner"?"your payment link":window.FR_payProv(link)+" checkout")+".")){CONTENT["data|donate"]={key:"data|donate",kind:"text",value:val};applyDonate();tabDonate()}})};
     var sq=sqCfg(),cbu=location.origin+location.pathname;
     P.insertAdjacentHTML("beforeend",'<div class="dn-status '+(sq.app_id?"on":"off")+'" style="margin-top:22px">'+ico(sq.app_id?"check":"heart")+'<div><b>'+(sq.app_id?"Kiosk tap to pay is on":"Kiosk tap to pay: not set up")+'</b><span>'+(sq.app_id?"The kiosk’s Donate button opens Square on the tablet so donors tap their card on your Square reader.":"Add your Square application ID so donors can tap their card on your Square reader at the check-in kiosk.")+'</span></div></div>'+
@@ -12381,12 +12389,17 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     return kiGiveHTML(M)}
   /* ---- donations (unchanged steps, now inside the pop-up) ---- */
   function kiGiveHTML(M){
-    if(M==="give"){var dc=donateCfg()||{},am=(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250]).slice(0,6),gv=KI.give||{};
-      return '<div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Support Flint Racing</h2><p>Every gift helps kids build, test and race. Pick an amount.</p>'+
-        '<div class="ki-amts" role="radiogroup" aria-label="Donation amount">'+am.map(function(a){return '<button type="button" role="radio" data-amt="'+a+'" aria-checked="'+(gv.amt===a&&!gv.other)+'">$'+a+'</button>'}).join("")+
+    if(M==="give"){var dc=donateCfg()||{},gv=KI.give||{},mo=!!gv.monthly,am=(mo?(dc.mamounts&&dc.mamounts.length?dc.mamounts:[10,25,50,100]):(dc.amounts&&dc.amounts.length?dc.amounts:[25,50,100,250])).slice(0,6);
+      var seg='<div class="kx-seg" role="tablist" aria-label="How often"><button type="button" role="tab" data-gm="0" aria-selected="'+!mo+'">One time</button><button type="button" role="tab" data-gm="1" aria-selected="'+mo+'">Monthly for workshops</button></div>';
+      if(mo&&dc.monthly)return seg+'<h2 id="kiH">Sponsor our workshops every month</h2><p>A monthly gift keeps tools, materials and snacks ready for every kid at every workshop. Scan to set it up on your phone. You can change or cancel any time.</p>'+
+        '<div class="ki-qr kx-qrs" role="img" aria-label="QR code that opens the monthly giving page">'+kiQR(dc.monthly)+'</div>'+
+        '<button type="button" class="ki-go" id="kiGiveDone">Done · thank you!</button><button type="button" class="ki-back" data-kgo="givepledge">Leave my email instead and we’ll send the link</button>';
+      return seg+(mo?'<h2 id="kiH">Sponsor our workshops every month</h2><p>A monthly gift keeps tools, materials and snacks ready for every kid at every workshop. Pick an amount per month.</p>':
+        '<div class="ki-heart" aria-hidden="true">♥</div><h2 id="kiH">Support Flint Racing</h2><p>Every gift helps kids build, test and race. Pick an amount.</p>')+
+        '<div class="ki-amts" role="radiogroup" aria-label="Donation amount">'+am.map(function(a){return '<button type="button" role="radio" data-amt="'+a+'" aria-checked="'+(gv.amt===a&&!gv.other)+'">$'+a+(mo?'<small>/mo</small>':'')+'</button>'}).join("")+
         '<button type="button" role="radio" data-amt="other" aria-checked="'+!!gv.other+'">Other</button></div>'+
         '<label class="ki-in ki-other" id="kiOther"'+(gv.other?'':' hidden')+'>Your amount<span class="ki-dollar"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" maxlength="7" id="kiAmt" value="'+(gv.other&&gv.amt?gv.amt:'')+'" autocomplete="off" aria-label="Amount in dollars"></span></label>'+
-        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kiGive"'+(gv.amt?'':' disabled')+'>'+(gv.amt?'Continue with $'+gv.amt:'Pick an amount')+'</button>'}
+        '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="button" class="ki-go" id="kiGive"'+(gv.amt?'':' disabled')+'>'+(gv.amt?'Continue with $'+gv.amt+(mo?' a month':''):'Pick an amount')+'</button>'}
     if(M==="givetap"){var gt=KI.give;
       return '<p class="ki-who">Your gift · $'+esc(String(gt.amt))+'</p><h2 id="kiH">Tap or swipe your card to give</h2>'+
         '<div class="ki-tap" aria-hidden="true"><svg viewBox="0 0 120 90"><rect x="18" y="20" width="62" height="58" rx="10" fill="#2a2c33" stroke="#6b6e77" stroke-width="3"/><rect x="34" y="34" width="30" height="20" rx="3" fill="#6b6e77"/><path d="M88 30c6 6 6 24 0 30M97 22c11 11 11 35 0 46M106 14c15 16 15 46 0 62" fill="none" stroke="#d2141c" stroke-width="5" stroke-linecap="round"/></svg></div>'+
@@ -12400,12 +12413,13 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<p>Point your phone’s camera at the code. Pay with a card on '+kiPayName()+' secure page and get your receipt by email.</p>'+
         '<div class="ki-qr kx-qrs" role="img" aria-label="QR code that opens the donation page for $'+esc(String(gp.amt))+'">'+kiQR(url)+'</div>'+
         '<button type="button" class="ki-go" id="kiGiveDone">Done · thank you!</button><button type="button" class="ki-back" data-kgo="give">Change the amount</button>'}
-    if(M==="givepledge"){var gpl=KI.give;
-      return '<p class="ki-who">Your pledge · $'+esc(String(gpl.amt))+'</p><h2 id="kiH">Thank you!</h2><p>Online giving is being set up. Leave your name and email and we’ll send you a simple way to complete your gift.</p>'+
+    if(M==="givepledge"){var gpl=KI.give||{};
+      return '<p class="ki-who">'+(gpl.monthly?'Monthly workshop pledge'+(gpl.amt?' · $'+esc(String(gpl.amt))+' a month':''):'Your pledge · $'+esc(String(gpl.amt)))+'</p><h2 id="kiH">Thank you!</h2>'+
+        '<p>'+(gpl.monthly?'Leave your name and email and we’ll send you a simple way to set up your monthly gift. Nothing is charged today.':'Online giving is being set up. Leave your name and email and we’ll send you a simple way to complete your gift.')+'</p>'+
         '<form class="kx-form" id="kiPledge" novalidate><label class="ki-in">Your name<input type="text" name="name" maxlength="80" autocomplete="off"></label><label class="ki-in">Email<input type="email" name="email" maxlength="160" inputmode="email" autocapitalize="none" autocomplete="off"></label>'+
         '<p class="ki-msg" id="kiMsg" role="alert"></p><button type="submit" class="ki-go" id="kiSend">Send my pledge</button></form>'}
     if(M==="givedone")return '<div class="ki-flag" aria-hidden="true">♥</div><h2 id="kiH">Thank you!</h2><p class="ki-names">Your support keeps kids racing.</p>'+
-        '<p>'+(KI.give&&KI.give.pledge?'We’ll email you about completing your $'+esc(String(KI.give.amt))+' gift.':KI.give&&KI.give.square?'Your $'+esc(String(KI.give.amt||""))+' gift went through. Flint Racing and STEM thanks you!':'Your receipt comes by email.')+'</p><button type="button" class="ki-alt" data-kx="1">Done</button>'
+        '<p>'+(KI.give&&KI.give.monthly?(KI.give.pledge?'We’ll email you to set up your monthly gift'+(KI.give.amt?' of $'+esc(String(KI.give.amt))+' a month':'')+'.':'Your monthly gift keeps our workshops running. Thank you for sponsoring them!'):KI.give&&KI.give.pledge?'We’ll email you about completing your $'+esc(String(KI.give.amt))+' gift.':KI.give&&KI.give.square?'Your $'+esc(String(KI.give.amt||""))+' gift went through. Flint Racing and STEM thanks you!':'Your receipt comes by email.')+'</p><button type="button" class="ki-alt" data-kx="1">Done</button>'
     return ''}
   /* ---- close-out summary (staff, after unlocking) ---- */
   function kiSumHTML(){var s=KI.sum||{},cl=s.closed||{},si=s.signins||[],su=s.signups||[],nt=s.notes||[],k=s.kids||0,a=s.adults||0;
@@ -12470,13 +12484,15 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
       send.onclick=function(){kiCheckout(false)};$("#kiSkip",box).onclick=function(){kiCheckout(true)}}
     kiBindGive(box,M)}
   function kiBindGive(box,M){
-    if(M==="give"){var gb=$("#kiGive",box),oth=$("#kiOther",box),ai=$("#kiAmt",box);KI.give=KI.give||{};
-      var setAmt=function(v,other){KI.give={amt:v,other:other};gb.disabled=!v;gb.textContent=v?"Continue with $"+v:(other?"Type an amount":"Pick an amount")};
+    $$("[data-gm]",box).forEach(function(b){b.onclick=function(){KI.give={monthly:b.getAttribute("data-gm")==="1"};kiIdle();kiDraw()}});
+    if(M==="give"&&KI.give&&KI.give.monthly&&(donateCfg()||{}).monthly){var gd=$("#kiGiveDone",box);if(gd)gd.onclick=function(){kiOpen("givedone");clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="givedone")kiReset()},8000)};return}
+    if(M==="give"){var gb=$("#kiGive",box),oth=$("#kiOther",box),ai=$("#kiAmt",box);KI.give=KI.give||{};var mo=!!KI.give.monthly;
+      var setAmt=function(v,other){KI.give={amt:v,other:other,monthly:mo};gb.disabled=!v;gb.textContent=v?"Continue with $"+v+(mo?" a month":""):(other?"Type an amount":"Pick an amount")};
       $$("[data-amt]",box).forEach(function(b){b.onclick=function(){var a=b.getAttribute("data-amt");kiIdle();$$("[data-amt]",box).forEach(function(x){x.setAttribute("aria-checked",String(x===b))});
         if(a==="other"){oth.hidden=false;ai.focus();setAmt(kiAmt(ai.value),true)}else{oth.hidden=true;setAmt(+a,false)}}});
       ai.oninput=function(){ai.value=ai.value.replace(/[^0-9.]/g,"");kiIdle();setAmt(kiAmt(ai.value),true)};
       gb.onclick=function(){var v=KI.give.amt;if(!(v>=1)){$("#kiMsg",box).textContent="Enter at least $1.";return}if(v>25000){$("#kiMsg",box).textContent="For gifts over $25,000, please talk with a staff member.";return}
-        kiOpen(sqCfg().app_id?"givetap":(donateCfg()||{}).link?"givepay":"givepledge")}}
+        kiOpen(mo?"givepledge":sqCfg().app_id?"givetap":(donateCfg()||{}).link?"givepay":"givepledge")}}
     if(M==="givetap"||M==="givewait")$("#kiTap",box).onclick=function(){var m=$("#kiMsg",box),u=kiSquareUrl(KI.give.amt);if(!u.ok){if(m)m.textContent=u.err;return}
       try{sessionStorage.setItem("fr_sq_give",JSON.stringify({amt:KI.give.amt,at:Date.now()}))}catch(x){}KI.give.err="";KI.modal="givewait";kiDraw();location.href=u.url};
     var thanks=function(){kiOpen("givedone");clearTimeout(KI.back);KI.back=setTimeout(function(){if(KI.modal==="givedone")kiReset()},8000)};
@@ -12484,7 +12500,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     if(M==="givepledge"){var pf=$("#kiPledge",box);pf.addEventListener("input",kiIdle);pf.onsubmit=function(e){e.preventDefault();if(KI.busy)return;var nm=pf.elements.name.value.trim().replace(/\s+/g," "),em=pf.elements.email.value.trim(),msg=$("#kiMsg",box);
       if(nm.length<2){msg.textContent="Add your name.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="Add an email so we can reach you.";return}
       KI.busy=true;var sb=$("#kiSend",box);sb.disabled=true;sb.textContent="Sending…";var sp=nm.lastIndexOf(" ");
-      db.from("inquiries").insert({first_name:sp>0?nm.slice(0,sp):nm,last_name:sp>0?nm.slice(sp+1):"",role:"Donor",organization:null,interests:"Donation pledge",message:"Donation pledge from the workshop kiosk: $"+KI.give.amt+". Please send a way to complete the gift.",email:em,phone:null,contact_by:"Email",best_time:"Any time",email_updates:false}).then(function(r){KI.busy=false;
+      db.from("inquiries").insert({first_name:sp>0?nm.slice(0,sp):nm,last_name:sp>0?nm.slice(sp+1):"",role:"Donor",organization:null,interests:KI.give.monthly?"Monthly workshop pledge":"Donation pledge",message:KI.give.monthly?"Monthly workshop pledge from the workshop kiosk"+(KI.give.amt?": $"+KI.give.amt+" a month":"")+". Please send a way to set up the monthly gift.":"Donation pledge from the workshop kiosk: $"+KI.give.amt+". Please send a way to complete the gift.",email:em,phone:null,contact_by:"Email",best_time:"Any time",email_updates:false}).then(function(r){KI.busy=false;
         if(r.error){sb.disabled=false;sb.textContent="Send my pledge";msg.textContent="Couldn’t send. Please try again or tell a staff member.";return}
         KI.give.pledge=true;thanks()},function(){KI.busy=false;sb.disabled=false;sb.textContent="Send my pledge";msg.textContent="No connection. Check the Wi-Fi and try again."})}}}
   /* ---- sign in with a code ---- */
