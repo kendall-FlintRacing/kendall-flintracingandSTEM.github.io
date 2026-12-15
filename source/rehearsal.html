@@ -7920,12 +7920,12 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
       '<div class="rg-pick3">'+tf("ename","Name","text","",' maxlength="80" required')+tf("erel","Relationship","text","",' maxlength="40" required')+tf("ephone","Phone","tel","",' maxlength="30" required')+'</div>'+
       '<label class="rf" for="rgw-medical"><span>Allergies, medical needs or anything staff should know <span class="opt">(optional)</span></span><textarea id="rgw-medical" name="w_medical" maxlength="800"></textarea></label></section>'}
   /* Race picker (race + rally modes): families pick the race date; the choice is saved with the event's id so Admin can list who's signed up for each race. */
-  function rgIsRally(e){return /rally/i.test(e.t||"")}
-  function rgIsRace(e){if(rgIsRally(e))return true;if(e.et)return /^(raceday|sanctioned|racing_other)$/.test(e.et);return e.k==="racing"&&!/practice|fun run|shuffle/i.test(e.t||"")}
+  function rgIsRally(e){return e.et==="rally"||/rally/i.test(e.t||"")}
+  function rgIsRace(e){if(rgIsRally(e))return true;if(e.et)return /^(raceday|sanctioned|rally|racing_other)$/.test(e.et);return e.k==="racing"&&!/practice|fun run|shuffle/i.test(e.t||"")}
   function rgRaces(){var t=todayKey();return EVENTS.filter(function(e){return (e.e||e.d)>=t&&rgIsRace(e)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0})}
   function rgLongDate(iso){var d=new Date(iso+"T12:00:00");return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
   function rgRaceHTML(){var all=rgRaces(),RL=RGMODE==="rally",rallies=all.filter(rgIsRally),races=all.filter(function(e){return !rgIsRally(e)});
-    var opt=function(e){var x=fmtShort(e.d);return '<option value="'+rgEsc(e.id||("d:"+e.d))+'" data-date="'+rgEsc(e.d)+'" data-title="'+rgEsc(e.t)+'">'+x.w+', '+x.m+' '+x.d+', '+e.d.slice(0,4)+' · '+rgEsc(e.t)+(e.tbc?' (date not final)':'')+'</option>'};
+    var opt=function(e){var x=fmtShort(e.d);return '<option value="'+rgEsc(e.id||("d:"+e.d))+'" data-date="'+rgEsc(e.d)+'" data-title="'+rgEsc(e.t)+'" data-et="'+rgEsc(e.et||"")+'">'+x.w+', '+x.m+' '+x.d+', '+e.d.slice(0,4)+' · '+rgEsc(e.t)+(e.tbc?' (date not final)':'')+'</option>'};
     var grp=function(lab,L){return L.length?'<optgroup label="'+lab+'">'+L.map(opt).join("")+'</optgroup>':''};
     var groups=RL?grp("Rallies",rallies)+grp("Races",races):grp("Races",races)+grp("Rallies",rallies);
     return '<section class="rg-sec" aria-labelledby="rgS0"><h3 id="rgS0">'+(RL?"Which rally?":"Which race?")+'</h3><div class="rg-grid"><label class="rf c12" for="rg-race"><span>Race date</span><select id="rg-race" required><option value="">Choose the date you’re racing…</option>'+groups+
@@ -8022,7 +8022,7 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
       if(!rs||!rs.value){miss.unshift("the race date you’re registering for");if(rs)rs.closest(".rf").classList.add("bad")}
       else if(rs.value==="tbd"){ev.event_title="Race date not listed yet"}
       else{var ro=rs.options[rs.selectedIndex];ev.event_id=(/^[0-9a-f-]{36}$/i.test(rs.value)||window.FR_TEST)&&rs.value.indexOf("d:")!==0?rs.value:null;ev.event_date=ro.getAttribute("data-date");ev.event_title=ro.getAttribute("data-title");
-        if(rgIsRally({t:ev.event_title}))wk={rally:ev.event_title,rally_event:rs.value}}}
+        if(rgIsRally({t:ev.event_title,et:ro.getAttribute("data-et")}))wk={rally:ev.event_title,rally_event:rs.value}}}
     if(RGMODE==="building_workshop"){var wv=function(n){var el=E["w_"+n];return el?(el.value||"").trim():""},wbad=function(n){var el=E["w_"+n];var l=el&&el.closest(".rf");if(l)l.classList.add("bad")};
       var ph=function(x){return x.replace(/\D/g,"").length>=10};
       if(!wv("school")){miss.push("the school or group");wbad("school")}
@@ -11853,12 +11853,12 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     })}
   /* ---------- Admin → Events: Program events, Racing events, Leadership meetings (cards + carousel; past ones archived) ---------- */
   var ETYPES={programs:[["monthly","Monthly STEAM workshop","workshop","Monthly STEAM Workshop"],["funrun","Fun run","racing","Fun Run"],["camp","Camp","camp","Summer Camp"],["program_other","Other program event","workshop",""]],
-    racing:[["building","Building workshop","workshop","Building Workshop · Week 1 of 5"],["practice","Practice runs","racing","Practice Runs"],["raceday","Soap Box Derby race day","racing","Flint Soap Box Derby · Race Day"],["sanctioned","Sanctioned race","racing",""],["racing_other","Other racing event","racing",""]]};
+    racing:[["building","Building workshop","workshop","Building Workshop · Week 1 of 5"],["practice","Practice runs","racing","Practice Runs"],["raceday","Soap Box Derby race day","racing","Flint Soap Box Derby · Race Day"],["sanctioned","Sanctioned race","racing",""],["rally","Rally","racing","Rally"],["racing_other","Other racing event","racing",""]]};
   var EVUI={page:{},open:null};
   function evGuess(e){var t=(e.title||"").toLowerCase();
     if(e.program&&e.etype)return [e.program,e.etype];
     if(/^building workshop/.test(t))return ["racing","building"];if(e.kind==="camp")return ["programs","camp"];if(e.kind==="workshop")return ["programs","monthly"];
-    if(/fun run/.test(t))return ["programs","funrun"];if(/race day/.test(t))return ["racing","raceday"];if(/practice/.test(t))return ["racing","practice"];return ["racing","sanctioned"]}
+    if(/fun run/.test(t))return ["programs","funrun"];if(/rally/.test(t))return ["racing","rally"];if(/race day/.test(t))return ["racing","raceday"];if(/practice/.test(t))return ["racing","practice"];return ["racing","sanctioned"]}
   function evTypeOf(prog,k){return (ETYPES[prog]||[]).filter(function(t){return t[0]===k})[0]}
   function evDateBlock(d,e2){var dt=new Date(d+"T12:00:00");return '<div class="evc-date"><span>'+dt.toLocaleDateString([],{month:"short"})+'</span><b>'+dt.getDate()+'</b><small>'+dt.toLocaleDateString([],{weekday:"short"})+'</small></div>'}
   function evPer(box){var w=(box&&box.clientWidth)||innerWidth;return w<480?1:w<640?2:3}
@@ -11873,7 +11873,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       var D={},UP=(r[2]&&r[2].data)||[],filesOf=function(id){return UP.filter(function(u){return u.event_id===id})};(r[1].data||[]).forEach(function(x){D[x.event_id]=x});
       var all=(r[0].data||[]).map(function(e){var g=evGuess(e);e.program=g[0];e.etype=g[1];return e}).filter(function(e){return e.program===prog}),t=todayISO();
       var up=all.filter(function(e){return (e.end_date||e.start_date)>=t}),past=all.filter(function(e){return (e.end_date||e.start_date)<t}).reverse();
-      var intro=prog==="racing"?"Building workshops, practice runs, race day and sanctioned races.":"Monthly STEAM workshops, fun runs and camps.";
+      var intro=prog==="racing"?"Building workshops, practice runs, race day, sanctioned races and rallies.":"Monthly STEAM workshops, fun runs and camps.";
       P.innerHTML='<div class="evp-head"><p>'+intro+' Dates show on the public calendar; times and places only show to signed-in families and crew on their Program Dashboard.</p><button class="btn deep" type="button" id="evNew">+ New event</button></div>'+
         '<div id="evForm"></div><h3 class="ov-h">Coming up</h3><div id="evCar"></div>'+
         (prog==="racing"?'<p class="rk-fine">Racers, brackets, sponsors and the race-day team are in <button class="linkbtn" type="button" id="evRace">Race day setup</button>.</p>':'')+
@@ -11973,7 +11973,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   var ARC_MODES=[["open","Open"],["archive","Archive"],["all","Everything"]];
   var REG_FILTER="open",REG_PROG="",REG_EVENT="";
   /* Races that families can register for: race day, sanctioned races, other racing events and rallies (not practice, fun runs or workshops) */
-  function regRaceEv(e){if(/rally/i.test(e.title||""))return true;if(e.etype)return /^(raceday|sanctioned|racing_other)$/.test(e.etype);return e.kind==="racing"&&!/practice|fun run|shuffle/i.test(e.title||"")}
+  function regRaceEv(e){if(/rally/i.test(e.title||""))return true;if(e.etype)return /^(raceday|sanctioned|rally|racing_other)$/.test(e.etype);return e.kind==="racing"&&!/practice|fun run|shuffle/i.test(e.title||"")}
   function regEvLabel(x){return x.event_title?esc(x.event_title)+(x.event_date?' · '+esc(fmtDate(x.event_date,{weekday:"short",month:"short",day:"numeric",year:"numeric"})):''):'<span class="evc-miss">No race picked</span>'}
   window.FR_ADM_REGS=function(id){REG_EVENT=id;REG_FILTER="all";REG_PROG="";goTab("regs")};
   function siteLink(h){return location.origin+location.pathname.replace(/flint-racing-site\.html$/,"")+h}
@@ -15688,7 +15688,7 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       var d=new Date(e.start_date+"T00:00:00"),last=new Date((e.end_date||e.start_date)+"T00:00:00");
       for(var i=0;d<=last&&i<31;i++){var b=new Date(d);out.push({e:e,open:new Date(b.getTime()+(st-120)*6e4),start:new Date(b.getTime()+st*6e4),close:new Date(b.getTime()+(en+120)*6e4)});d.setDate(d.getDate()+1)}});
     return out.sort(function(a,b){return a.open-b.open})}
-  function ckKind(e){try{var g=evGuess(e);return g[1]==="raceday"||g[1]==="practice"||g[1]==="sanctioned"?"race_day":/workshop|building|monthly/.test(g[1]+" "+(e.title||"").toLowerCase())?"workshop":"event"}catch(x){return "event"}}
+  function ckKind(e){try{var g=evGuess(e);return g[1]==="raceday"||g[1]==="practice"||g[1]==="sanctioned"||g[1]==="rally"?"race_day":/workshop|building|monthly/.test(g[1]+" "+(e.title||"").toLowerCase())?"workshop":"event"}catch(x){return "event"}}
   function ckFill(box,P,preview){var el=$("#ckIn",box);if(!el)return;
     gsLoad().then(function(){if(!el.isConnected)return;var now=new Date(),W=ckWins((PD.data||{}).events),cur=W.filter(function(w){return now>=w.open&&now<=w.close})[0],nxt=W.filter(function(w){return w.open>now})[0];
       if(cur){el.className="ck-in";el.innerHTML='<span class="ck-msg"><b>'+esc(cur.e.title)+'</b><small>Open until '+fmtTime(cur.close.toISOString())+'</small></span><button class="ck-go" type="button" id="meClock" data-kind="'+ckKind(cur.e)+'"'+(preview?' disabled':'')+'>Check in</button>';
