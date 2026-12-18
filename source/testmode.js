@@ -207,8 +207,10 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     (T.members||[]).forEach(function(m){if(m.status!=="approved"||(m.roles||[]).indexOf("teacher")<0||m.id===actorId||!m.email)return;
       var tok="";for(var i=0;i<48;i++)tok+="0123456789abcdef"[Math.floor(Math.random()*16)];T.plan_links.push({token:tok,plan_id:p.id,member_id:m.id});
       eOut({kind:"auto",to:m.email,subject:subj,template:"teacher_plan_team",ref_table:"teacher_plans",ref:p.id,body:(kind==="new"||kind==="update"?"[[Approve this plan|"+site+"/#plan-review/"+tok+"]]\n[[Open and edit|"+site+"/#teacher/plan/"+p.id+"]]":"[[See the plan|"+site+"/#plan-review/"+tok+"]]"),link:"#plan-review/"+tok});n++});
-    if(kind==="new"||kind==="update")eAlert("teacher_plan",(kind==="new"?"New workshop plan: ":"Workshop plan updated: ")+(p.title||"Untitled")+" · "+tpActor());
+    if(kind==="approved")eAlert("teacher_plan","Approved workshop plan, ready to buy materials: "+(p.title||"Untitled"));
     return n}
+  function tpWaiting(p){var cur=(T.teacher_plan_reviews||[]).filter(function(r){return r.plan_id===p.id&&r.version===(p.version||1)}).map(function(r){return r.member_id});
+    return (T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0&&m.id!==p.member_id&&cur.indexOf(m.id)<0})}
   function tpHook(olds,rows){var me=tpMe(),O={};olds.forEach(function(r){O[r.id]=r});
     rows.forEach(function(p){var o=O[p.id],kind=null;
       if(!o){p.version=1;p.member_id=me?me.id:null;if(me)p.author_name=me.display_name}
@@ -219,15 +221,19 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       else if(o&&p.status==="submitted"&&o.status==="submitted"&&p.version>(o.version||1))kind="update";
       else if(o&&p.status==="approved"&&o.status!=="approved")kind="approved";
       else if(o&&p.status==="returned"&&o.status!=="returned")kind="returned";
+      if(kind&&(kind==="new"||kind==="update")&&!tpWaiting(p).length){p.status="approved";kind="approved"}
+      if(kind==="approved")p.approved_at=new Date().toISOString();
       if(kind){if(kind==="new")p.submitted_at=new Date().toISOString();tpShare(p,kind,kind==="new"||kind==="update"?(me&&me.id):null)}})}
   function tpView(planId,memberId){var p=(T.teacher_plans||[]).filter(function(x){return x.id===planId})[0];if(!p)return null;var e=(T.events||[]).filter(function(x){return x.id===p.event_id})[0],d=(T.event_details||[]).filter(function(x){return x.event_id===p.event_id})[0]||{},R=(T.teacher_plan_reviews||[]).filter(function(r){return r.plan_id===p.id}),m=(T.members||[]).filter(function(x){return x.id===memberId})[0],mine=R.filter(function(r){return r.member_id===memberId})[0];
     return {id:p.id,title:p.title,description:p.description,status:p.status,version:p.version||1,author_name:p.author_name,edited_by:p.edited_by,edited_at:p.edited_at,kids_expected:p.kids_expected,meeting_dates:p.meeting_dates,stations:p.stations,admin_note:p.admin_note,
-      event:e?{title:e.title,start_date:e.start_date,start_time:d.start_time,end_time:d.end_time,location:d.location}:null,signoffs:R.map(function(r){return {name:r.name,version:r.version,at:r.approved_at}}),me:m?{name:m.display_name,approved_version:mine?mine.version:null}:null}}
+      waiting:tpWaiting(p).map(function(m){return m.display_name}),event:e?{title:e.title,start_date:e.start_date,start_time:d.start_time,end_time:d.end_time,location:d.location}:null,signoffs:R.map(function(r){return {name:r.name,version:r.version,at:r.approved_at}}),me:m?{name:m.display_name,approved_version:mine?mine.version:null}:null}}
   function tpSign(planId,memberId,ver){var p=(T.teacher_plans||[]).filter(function(x){return x.id===planId})[0];if(!p)return {e:"That plan isn’t there anymore."};
     if(p.status!=="submitted")return {e:"This plan isn’t waiting for review right now."};if(ver!==(p.version||1))return {e:"This plan changed since you opened it. Take another look at the newest version."};
     if(p.member_id===memberId)return {e:"You wrote this plan, so there’s nothing to approve. The rest of the team will review it."};
     var m=(T.members||[]).filter(function(x){return x.id===memberId&&x.status==="approved"&&(x.roles||[]).indexOf("teacher")>=0})[0];if(!m)return {e:"Only teachers can approve plans."};
-    T.teacher_plan_reviews=(T.teacher_plan_reviews||[]).filter(function(r){return !(r.plan_id===planId&&r.member_id===memberId)});T.teacher_plan_reviews.push({plan_id:planId,member_id:memberId,name:m.display_name,version:p.version||1,approved_at:new Date().toISOString()});save();return {v:tpView(planId,memberId)}}
+    T.teacher_plan_reviews=(T.teacher_plan_reviews||[]).filter(function(r){return !(r.plan_id===planId&&r.member_id===memberId)});T.teacher_plan_reviews.push({plan_id:planId,member_id:memberId,name:m.display_name,version:p.version||1,approved_at:new Date().toISOString()});
+    if(!tpWaiting(p).length){p.status="approved";p.approved_at=new Date().toISOString();tpShare(p,"approved",null)}
+    save();return {v:tpView(planId,memberId)}}
   var files={};
   function famCodes(){var used={};(T.members||[]).forEach(function(m){if(m.family_code)used[m.family_code]=1});
     (T.members||[]).forEach(function(m){if(!m.family_code&&m.status==="approved"&&(m.roles||[]).indexOf("family")>=0){var c=m.username==="taylorfamily"?"4821":m.username==="morganfam"?"3057":null;
@@ -612,6 +618,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(args.p_go){t6.forEach(function(k){T.members.forEach(function(m){if((m.email||"").toLowerCase()===em6)m.email_prefs=(m.email_prefs||[]).filter(function(x){return x!==k})});var r6=LR(em6,k);if(r6){r6.status="off";r6.source="unsubscribed"}else E.lists.push({email:em6,topic:k,status:"off",source:"unsubscribed",at:new Date().toISOString()})});
             (T.inquiries||[]).forEach(function(i){if((i.email||"").toLowerCase()===em6)i.email_updates=false});save()}
           return R({email:em6,topic:args.p_topic,names:t6.map(function(k){return DEF(k).name}),done:!!args.p_go})}}
+      if(fn==="teacher_team")return R((T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0}).map(function(m){return {id:m.id,name:m.display_name}}));
       if(fn==="teacher_plan_approve"){var mT=tpMe();if(!mT)return R(null,"Sign in with your teacher account to approve plans.");var sT=tpSign(args.p_plan,mT.id,args.p_version);return sT.e?R(null,sT.e):R(sT.v)}
       if(fn==="plan_review_get"||fn==="plan_review_approve"){var lk=(T.plan_links||[]).filter(function(l){return l.token===args.p_token})[0];if(!lk)return fn==="plan_review_get"?R(null):R(null,"That link has expired. Sign in to the Teacher portal to approve the plan.");
         if(fn==="plan_review_get")return R(tpView(lk.plan_id,lk.member_id));var sR=tpSign(lk.plan_id,lk.member_id,args.p_version);return sR.e?R(null,sR.e):R(sR.v)}

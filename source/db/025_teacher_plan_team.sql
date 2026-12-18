@@ -3,13 +3,18 @@
 --   "Approve this plan" (a personal link, #plan-review/<token>: no sign-in needed) and "Open and edit" (#teacher/plan/<id>).
 -- Any teacher can edit a sent plan. Saving it is a "resubmit": the version goes up and the whole team
 -- (other teachers + admins with the Teacher workshop plans alert) is emailed the update.
--- Teacher approvals are sign-offs. Kendall's Approve in Admin → Reviews is still the final say.
+-- The TEACHERS approve plans (Kendall, Dec 18): a plan is approved once every other approved teacher has approved
+-- its current version (right away if the writer is the only teacher). Then Kendall gets the "ready to buy
+-- materials" email, buys them and marks "Materials bought" in Admin → Reviews. Admins can still send a plan back.
 -- Email buttons: a line written as [[Label|https://flintracing.org/...]] becomes a button (send-email function).
 
 alter table public.teacher_plans
   add column if not exists version integer not null default 1,
   add column if not exists edited_by text,
-  add column if not exists edited_at timestamptz;
+  add column if not exists edited_at timestamptz,
+  add column if not exists approved_at timestamptz,
+  add column if not exists materials_bought_at timestamptz,
+  add column if not exists materials_bought_by text;
 
 create table if not exists public.teacher_plan_reviews (
   plan_id uuid not null references public.teacher_plans(id) on delete cascade,
@@ -69,16 +74,16 @@ begin
     ' · ' || vols || ' volunteer' || case when vols = 1 then '' else 's' end || ' needed';
   if p_kind = 'new' then
     subj := 'Workshop plan to review: ' || coalesce(p.title, 'Untitled');
-    what := coalesce(p_actor_name, 'A teacher') || ' sent a workshop plan to Flint Racing and shared it with the teaching team.';
+    what := coalesce(p_actor_name, 'A teacher') || ' sent a workshop plan to the teaching team. Once every teacher approves it, it goes to Flint Racing to buy the materials.';
   elsif p_kind = 'update' then
     subj := 'Workshop plan updated: ' || coalesce(p.title, 'Untitled');
     what := coalesce(p_actor_name, 'A teacher') || ' made changes and resubmitted this plan (version ' || p.version || ').';
   elsif p_kind = 'approved' then
     subj := 'Workshop plan approved: ' || coalesce(p.title, 'Untitled');
-    what := 'Flint Racing approved this plan. Thank you!';
+    what := 'Every teacher approved this plan, so it went to Flint Racing to buy the materials. Thank you!';
   else
     subj := 'Workshop plan sent back: ' || coalesce(p.title, 'Untitled');
-    what := 'Flint Racing sent this plan back for changes.' || coalesce(E'\n\nNote: ' || nullif(p.admin_note, ''), '');
+    what := 'Flint Racing sent this plan back with a question or change.' || coalesce(E'\n\nNote: ' || nullif(p.admin_note, ''), '');
   end if;
   for m in select id, email, coalesce(display_name, username) nm from public.members
      where status = 'approved' and 'teacher' = any(roles) and private.email_ok(lower(trim(coalesce(email, ''))))
@@ -98,16 +103,26 @@ begin
       null, 'teacher_plans', p.id, 'teacher_plan_team', null, null, null);
     n := n + 1;
   end loop;
-  -- admins (Teacher workshop plans alert) hear about new plans and resubmits
-  if p_kind in ('new','update') then
+  -- admins (Teacher workshop plans alert) hear only when the teachers have approved a plan: time to buy materials
+  if p_kind = 'approved' then
     perform private.email_alert('teacher_plan',
-      case when p_kind = 'new' then 'New workshop plan: ' else 'Workshop plan updated: ' end || coalesce(p.title, 'Untitled') || ' · ' || coalesce(p_actor_name, 'a teacher'),
-      what || E'\n\n' || summ || E'\n\n' || 'Print the station sheets and the shopping list in Admin → Reviews.' || E'\n\n' ||
-      '[[Review in Admin|' || site || '/#admin]]', null, 'teacher_plans', p.id);
+      'Approved workshop plan, ready to buy materials: ' || coalesce(p.title, 'Untitled'),
+      'The teachers approved this plan' || coalesce(' (written by ' || p.author_name || ')', '') || '.' || E'\n\n' || summ || E'\n\n' ||
+      'Print the shopping list and the station sheets in Admin → Reviews, then mark the materials bought.' || E'\n\n' ||
+      '[[Open in Admin|' || site || '/#admin]]', null, 'teacher_plans', p.id);
   end if;
   delete from private.plan_links where expires_at < now();
   return n;
 end $$;
+
+-- approved = every other approved teacher has signed off on the current version
+create or replace function private.teacher_plan_ready(p public.teacher_plans)
+returns boolean language sql stable security definer set search_path to '' as $$
+  select not exists (
+    select 1 from public.members m
+     where m.status = 'approved' and 'teacher' = any(m.roles) and m.id is distinct from p.member_id
+       and not exists (select 1 from public.teacher_plan_reviews r where r.plan_id = p.id and r.member_id = m.id and r.version = p.version));
+$$;
 
 -- replaces 024's trigger function: owner details, versions, and who gets told
 create or replace function private.tg_teacher_plan()
@@ -128,6 +143,7 @@ begin
     end if;
   end if;
   if new.status = 'submitted' and (tg_op = 'INSERT' or old.status in ('draft','returned')) then new.submitted_at := now(); end if;
+  if new.status = 'approved' and (tg_op = 'INSERT' or old.status is distinct from 'approved') then new.approved_at := now(); end if;
   new.updated_at := now();
   -- who gets told happens in the AFTER step below, so the email carries the saved version
   return new;
@@ -144,6 +160,11 @@ begin
   end if;
   if kind is not null then
     begin
+      -- no other teachers to approve it: it's approved as soon as it's sent
+      if kind in ('new','update') and private.teacher_plan_ready(new) then
+        update public.teacher_plans set status = 'approved', approved_at = now() where id = new.id;
+        new.status := 'approved'; kind := 'approved';
+      end if;
       -- approved / sent back: everyone on the team hears it, the writer included
       perform private.teacher_plan_share(new, kind, case when kind in ('new','update') then m end, private.teacher_actor());
     exception when others then raise warning 'teacher plan email: %', sqlerrm; end;
@@ -166,6 +187,9 @@ returns jsonb language sql stable security definer set search_path to '' as $$
     'meeting_dates', p.meeting_dates, 'stations', p.stations, 'admin_note', p.admin_note,
     'event', (select jsonb_build_object('title', e.title, 'start_date', e.start_date, 'start_time', d.start_time, 'end_time', d.end_time, 'location', d.location)
               from public.events e left join public.event_details d on d.event_id = e.id where e.id = p.event_id),
+    'waiting', coalesce((select jsonb_agg(coalesce(m.display_name, m.username) order by m.display_name) from public.members m
+              where m.status = 'approved' and 'teacher' = any(m.roles) and m.id is distinct from p.member_id
+                and not exists (select 1 from public.teacher_plan_reviews r where r.plan_id = p.id and r.member_id = m.id and r.version = p.version)), '[]'::jsonb),
     'signoffs', coalesce((select jsonb_agg(jsonb_build_object('name', r.name, 'version', r.version, 'at', r.approved_at) order by r.approved_at)
               from public.teacher_plan_reviews r where r.plan_id = p.id), '[]'::jsonb),
     'me', (select jsonb_build_object('name', coalesce(m.display_name, m.username), 'approved_version',
@@ -187,6 +211,8 @@ begin
   if nm is null then raise exception 'Only teachers can approve plans.'; end if;
   insert into public.teacher_plan_reviews(plan_id, member_id, name, version) values (p.id, p_member, nm, p.version)
     on conflict (plan_id, member_id) do update set version = excluded.version, name = excluded.name, approved_at = now();
+  -- the last teacher to approve makes it approved (the trigger emails the team and Flint Racing)
+  if private.teacher_plan_ready(p) then update public.teacher_plans set status = 'approved' where id = p.id; end if;
   return private.teacher_plan_view(p.id, p_member);
 end $$;
 
@@ -224,3 +250,14 @@ revoke all on function public.teacher_plan_approve(uuid, integer) from public, a
 grant execute on function public.plan_review_get(text) to anon, authenticated;
 grant execute on function public.plan_review_approve(text, integer) to anon, authenticated;
 grant execute on function public.teacher_plan_approve(uuid, integer) to authenticated;
+
+-- the teaching team (names only), so pages can show who still needs to approve
+create or replace function public.teacher_team()
+returns jsonb language plpgsql stable security definer set search_path to '' as $$
+begin
+  if not private.has_staff('teacher') then raise exception 'Teachers only'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', m.id, 'name', coalesce(m.display_name, m.username)) order by m.display_name)
+    from public.members m where m.status = 'approved' and 'teacher' = any(m.roles)), '[]'::jsonb);
+end $$;
+revoke all on function public.teacher_team() from public, anon;
+grant execute on function public.teacher_team() to authenticated;
