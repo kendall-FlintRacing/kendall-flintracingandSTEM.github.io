@@ -10450,7 +10450,14 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   /* Dec 18: two demo teachers (sign in with their email + racing26) so plan sharing can be tried */
   function teTeam(){if(!T||!T.members||T.te_team_seed)return;T.te_team_seed=1;T.teacher_plan_reviews=T.teacher_plan_reviews||[];
     var d4=T.members.filter(function(m){return m.id==="m4"})[0];if(d4){d4.status="approved";d4.roles=["teacher","volunteer"];d4.approved_at=new Date().toISOString()}
-    if(!T.members.some(function(m){return m.id==="m9"})){T.members.push({id:"m9",username:"rosad",display_name:"Rosa Diaz",kind:"crew",email:"rosa@example.com",phone:null,kids:[],requested:["teacher"],roles:["teacher"],status:"approved",about:"Art teacher at Southwestern.",admin_note:null,first_year:2026,created_at:new Date().toISOString(),approved_at:new Date().toISOString(),last_seen_at:null});T.mpass=T.mpass||{};T.mpass.m9="racing26"}}
+    if(!T.members.some(function(m){return m.id==="m9"})){T.members.push({id:"m9",username:"rosad",display_name:"Rosa Diaz",kind:"crew",email:"rosa@example.com",phone:null,kids:[],requested:["teacher"],roles:["teacher"],status:"approved",about:"Art teacher at Southwestern.",admin_note:null,first_year:2026,created_at:new Date().toISOString(),approved_at:new Date().toISOString(),last_seen_at:null});T.mpass=T.mpass||{};T.mpass.m9="racing26"}
+    /* a sample plan from Rosa, already sent, so the Team plans list has something to approve or edit */
+    var td=new Date().toISOString().slice(0,10),ev=(T.events||[]).filter(function(e){return /STEAM/.test(e.title)&&e.start_date>=td}).sort(function(a,b){return a.start_date>b.start_date?1:-1})[1];
+    T.teacher_plans=T.teacher_plans||[];if(ev&&!T.teacher_plans.some(function(x){return x.id==="tp-demo"}))T.teacher_plans.push({id:"tp-demo",created_at:new Date().toISOString(),updated_at:new Date().toISOString(),submitted_at:new Date().toISOString(),status:"submitted",version:1,
+      event_id:ev.id,month:ev.start_date.slice(0,7),title:"Valentine Circuits",description:"Kids make light-up cards and paper roller coasters for a heart-shaped marble run.",kids_expected:30,meeting_dates:"Tue Feb 2 after 4pm",
+      stations:[{name:"Light-up cards",activity:"Build a simple LED circuit into a folded card.",link:"",materials:[{item:"Coin cell batteries (CR2032)",qty:"35"},{item:"Red LEDs",qty:"40"},{item:"Copper tape",qty:"3 rolls"},{item:"Card stock",qty:"40 sheets"}],roles:[{role:"Station leader",count:1,notes:"Runs the station and keeps kids on task"},{role:"Circuit helper",count:2,notes:"Helps kids press the copper tape and test the LED"}]},
+        {name:"Marble run",activity:"Teams tape paper ramps to a board and race marbles to the heart.",link:"",materials:[{item:"Poster board",qty:"10"},{item:"Masking tape",qty:"8 rolls"},{item:"Marbles",qty:"1 bag of 100"}],roles:[{role:"Station leader",count:1,notes:"Times the runs"}]}],
+      member_id:"m9",created_by:"anon-m9",author_name:"Rosa Diaz",author_email:"rosa@example.com",materials:null,link_url:null,admin_note:null})}
   if(T){teTeam();save()}
   addEventListener("storage",function(e){if(e.key===KEY)load()});
 
