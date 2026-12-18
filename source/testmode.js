@@ -195,7 +195,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
       if(fn==="set_race_role"){T.race_roles=T.race_roles.filter(function(x){return x.role!==args.p_role});T.race_roles.push({role:args.p_role,user_id:"u-"+args.p_email,email:args.p_email});save();return Promise.resolve({data:args.p_email,error:null})}
       if(fn==="clear_race_role"){T.race_roles=T.race_roles.filter(function(x){return x.role!==args.p_role});save();return Promise.resolve({data:null,error:null})}
       var R=function(d,e){return Promise.resolve({data:d===undefined?null:d,error:e?{message:e}:null})};
-      ["staff","event_details","race_volunteers","workshop_signins","albums","album_photos","teacher_plans","news_posts","resources"].forEach(function(k){T[k]=T[k]||[]});
+      ["staff","event_details","race_volunteers","workshop_signins","albums","album_photos","teacher_plans","teacher_files","news_posts","resources"].forEach(function(k){T[k]=T[k]||[]});
       if(fn==="program_dashboard"){if(!args.p_code||args.p_code.toLowerCase()!==(T.family_code||"flintfamily").toLowerCase())return R(null);
         var t=new Date().toISOString().slice(0,10),D={};T.event_details.forEach(function(x){D[x.event_id]=x});
         return R({events:T.events.filter(function(e){return e.published&&(e.end_date||e.start_date)>=t}).sort(function(a,b){return a.start_date>b.start_date?1:-1}).map(function(e){var d=D[e.id]||{};return{id:e.id,start_date:e.start_date,end_date:e.end_date,title:e.title,kind:e.kind,tbc:e.to_be_confirmed,description:e.description,start_time:d.start_time,end_time:d.end_time,location:d.location,notes:d.notes}})})}
@@ -568,6 +568,24 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(args.p_go){t6.forEach(function(k){T.members.forEach(function(m){if((m.email||"").toLowerCase()===em6)m.email_prefs=(m.email_prefs||[]).filter(function(x){return x!==k})});var r6=LR(em6,k);if(r6){r6.status="off";r6.source="unsubscribed"}else E.lists.push({email:em6,topic:k,status:"off",source:"unsubscribed",at:new Date().toISOString()})});
             (T.inquiries||[]).forEach(function(i){if((i.email||"").toLowerCase()===em6)i.email_updates=false});save()}
           return R({email:em6,topic:args.p_topic,names:t6.map(function(k){return DEF(k).name}),done:!!args.p_go})}}
+      /* Teacher portal (Dec 18): upcoming calendar with RSVP guests and volunteers. Demo RSVPs are added once. */
+      if(fn==="teacher_events"){T.event_rsvps=T.event_rsvps||[];T.council_rsvps=T.council_rsvps||[];T.teacher_files=T.teacher_files||[];
+        var td9=new Date().toISOString().slice(0,10),lim9=new Date();lim9.setMonth(lim9.getMonth()+(args.p_months||6));var lim9s=lim9.toISOString().slice(0,10);
+        var plan9=function(e){return e.program?e.program==="programs":/STEAM|Camp|Fun Run|Seasonal/i.test(e.title)};
+        var up9=(T.events||[]).filter(function(e){return e.published&&(e.end_date||e.start_date)>=td9&&e.start_date<=lim9s}).sort(function(a,b){return a.start_date>b.start_date?1:-1});
+        if(!T.te_demo){T.te_demo=1;var f9=up9.filter(plan9);
+          if(f9[0]){T.event_rsvps.push({event_id:f9[0].id,member_id:"m1",kids:["Maya T.","Eli T."],adults:1,updated_at:new Date().toISOString()});
+            ["m5","m6"].forEach(function(mid){T.council_rsvps.push({key:mid+"|site_event|"+f9[0].id,member_id:mid,source:"site_event",ref_id:f9[0].id,answer:"going",updated_at:new Date().toISOString()})});
+            T.event_rsvps.push({event_id:f9[0].id,member_id:"m2",kids:[],adults:1,updated_at:new Date().toISOString()})}
+          if(f9[1])T.event_rsvps.push({event_id:f9[1].id,member_id:"m1",kids:["Maya T."],adults:1,updated_at:new Date().toISOString()});
+          T.teacher_files.push({id:"tf1",title:"Snowflake glider template.pdf",notes:"Print on card stock",path:null,url:"https://example.com/glider-template.pdf",mime:"application/pdf",size:182000,member_id:null,created_by:"test-admin",author_name:"Flint Racing",created_at:new Date(Date.now()-5*864e5).toISOString()});save()}
+        var D9={};(T.event_details||[]).forEach(function(x){D9[x.event_id]=x});var M9=function(id){return T.members.filter(function(m){return m.id===id})[0]};
+        return R(up9.map(function(e){var d=D9[e.id]||{},fam=T.event_rsvps.filter(function(r){var m=M9(r.member_id);return r.event_id===e.id&&m&&(m.roles||[]).indexOf("family")>=0}),vol={};
+          T.council_rsvps.filter(function(c){return c.source==="site_event"&&c.ref_id===e.id&&c.answer==="going"}).forEach(function(c){vol[c.member_id]=1});
+          T.event_rsvps.forEach(function(r){var m=M9(r.member_id);if(r.event_id===e.id&&m&&(m.roles||[]).indexOf("family")<0)vol[r.member_id]=1});
+          return {id:e.id,start_date:e.start_date,end_date:e.end_date,title:e.title,program:e.program||null,etype:e.etype||null,tbc:!!e.to_be_confirmed,description:e.description,start_time:d.start_time||null,end_time:d.end_time||null,location:d.location||null,notes:d.notes||null,plannable:plan9(e),
+            families:fam.length,kids:fam.reduce(function(a,r){return a+(r.kids||[]).length},0),adults:fam.reduce(function(a,r){return a+(+r.adults||0)},0),
+            volunteers:Object.keys(vol).map(function(id){var m=M9(id);return m&&m.status==="approved"?{name:m.display_name,kind:(m.roles||[]).indexOf("council")>=0?"Student leader":"Volunteer"}:null}).filter(Boolean).sort(function(a,b){return a.name<b.name?-1:1})}}))}
       return Promise.resolve({data:null,error:{message:"Unknown function"}})},
     auth:{getSession:function(){return Promise.resolve({data:{session:user?{user:user}:null}})},
       onAuthStateChange:function(cb){listeners.push(cb);setTimeout(function(){cb("INITIAL_SESSION",user?{user:JSON.parse(JSON.stringify(user))}:null)},0)},
