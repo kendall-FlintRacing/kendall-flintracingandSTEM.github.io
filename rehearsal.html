@@ -11698,6 +11698,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
     var secBtn=function(s){return '<li><button type="button" data-tab="'+s[0]+'"'+(TAB===s[0]?' aria-current="page"':'')+'>'+ico(s[3])+'<span><b>'+esc(s[1])+'</b><small>'+esc(s[2])+'</small></span>'+(s[4]?'<em data-badge="'+s[4]+'" hidden></em>':'')+'</button></li>'};
     var lnk=function(l,d){return '<li><a href="'+l[0]+'"'+(/^rehearsal/.test(l[0])?' target="_blank" rel="noopener"':'')+'>'+ico(l[2])+'<span><b>'+esc(l[1])+'</b><small>'+d+'</small></span>'+(l[3]?'<em data-badge="'+l[3]+'" hidden></em>':'')+'</a></li>'};
     var tops=SECT.map(function(g,gi){var label=g[0]==="Home"?"Overview":g[0]==="Building Workshop"?"Workshop":g[0]==="Race day"?"Race Day":g[0],extra="";
+        if(g[0]==="Programs")extra=lnk(["#teacher","Teacher planning","note"],"The teachers’ dashboard: calendar, workshop plans and files");
         if(g[0]==="Building Workshop")extra=BLINKS.map(function(l){return lnk(l,"Opens the workshop control screen")}).join("");
         if(g[0]==="Race day")extra=RLINKS.map(function(l){return lnk(l,l[0]==="#race-watch"?"What fans see, in a new view":/^rehearsal/.test(l[0])?"Run a whole race with made-up racers. Only you can see it. Opens in a new tab":"Opens the race-day control screen")}).join("");
         var curIn=g[1].some(function(x){return x[0]===TAB});
