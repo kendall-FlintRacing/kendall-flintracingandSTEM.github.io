@@ -44,9 +44,21 @@ function toHtml(text: string, site: string, ownLinksOnly: boolean) {
       if (ownLinksOnly && !(url === site || url.startsWith(site + "/"))) return esc(part);
       return `<a href="${esc(url)}" style="color:#b01218">${esc(url)}</a>${esc(tail)}`;
     }).join("");
-  return text.replace(/\r/g, "").split(/\n{2,}/).map((p) =>
-    `<p style="margin:0 0 16px">${p.split("\n").map(link).join("<br>")}</p>`).join("");
+  // A line written as [[Label|https://our-site/...]] becomes a button (only for links to our own site).
+  const BTN = /^\[\[([^|\]\n]{1,60})\|(https:\/\/[^\s\]]+)\]\]$/;
+  const button = (line: string) => {
+    const m = line.trim().match(BTN);
+    if (!m || !(m[2] === site || m[2].startsWith(site + "/"))) return null;
+    return `<a href="${esc(m[2])}" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:8px;background:#d2141c;color:#ffffff;font-weight:700;text-decoration:none">${esc(m[1])}</a>`;
+  };
+  return text.replace(/\r/g, "").split(/\n{2,}/).map((p) => {
+    const lines = p.split("\n"), btns = lines.map(button);
+    if (btns.every(Boolean)) return `<p style="margin:0 0 6px">${btns.join("")}</p>`;
+    return `<p style="margin:0 0 16px">${lines.map((l) => { const m = l.trim().match(BTN); return m ? `${esc(m[1])}: ` + link(m[2]) : link(l); }).join("<br>")}</p>`;
+  }).join("");
 }
+// The plain-text copy shows buttons as "Label: link".
+const plainButtons = (t: string) => t.replace(/^\[\[([^|\]\n]{1,60})\|(https:\/\/[^\s\]]+)\]\]$/gm, "$1: $2");
 
 // "update:building.workshops" -> "Building workshops and Seasonal workshops"
 function listNames(key: string | null, lists: Record<string, string> = {}) {
@@ -75,7 +87,7 @@ function build(row: Row, b: Batch) {
     `<div style="padding:24px 24px 8px;font-size:16px;line-height:1.55">${toHtml(row.body, site, row.kind === "admin_alert")}</div></div>` +
     notesHtml.map((n) => `<p style="margin:14px 10px 0;font-size:12px;line-height:1.5;color:#6d7077">${n}</p>`).join("") +
     `</div></body></html>`;
-  const text = row.body.replace(/\r/g, "") + (notes.length ? "\n\n-- \n" + notes.join("\n") : "");
+  const text = plainButtons(row.body.replace(/\r/g, "")) + (notes.length ? "\n\n-- \n" + notes.join("\n") : "");
   const msg: Record<string, unknown> = {
     from: `${fromName} <${fromAddr}>`, to: [row.to_email], subject: row.subject.replace(/[\r\n]+/g, " ").slice(0, 200), html, text,
   };

@@ -2740,6 +2740,11 @@ dialog.te-dlg{width:min(760px,calc(100vw - 24px))}
   .te-rh.r{display:none}.te-row.r{grid-template-columns:minmax(0,1fr) 64px 36px;padding-bottom:8px;border-bottom:1px dashed #e1e3e6}.te-row.r [data-tf="notes"]{grid-column:1/3;grid-row:2}
   .te-row.m{grid-template-columns:minmax(0,1fr) 100px 36px}.te-rh.m{grid-template-columns:minmax(0,1fr) 100px 36px}
   .te-prog,.te-foot{padding-left:14px;padding-right:14px}.te-foot .btn{width:100%}.te-plans li,.te-ev,.te-fl li{grid-template-columns:auto minmax(0,1fr)}.te-plans li>.mini,.te-ev>.mini,.te-fl .te-fa{grid-column:2;justify-self:start}}
+.te-sub{margin:18px 0 2px;font:800 .95rem/1.2 var(--body);color:var(--ink);text-transform:none;letter-spacing:0}.te-sub small{display:block;font:400 .82rem/1.3 var(--body);color:#5a5d64;margin-top:3px}
+.te-sign{color:#1d6b3a!important}
+.te-team{padding:10px 12px;border-radius:6px;background:#eef6f1;border:1px solid #cfe7d8}.te-team p{margin:0}.te-team p+p{margin-top:3px;color:#1d6b3a}
+.te-done{padding:12px 14px;border-radius:6px;background:#e6f6ec;color:#0f6b33}
+.te-ok{margin-left:auto;font-weight:800;color:#1d6b3a}
 #tePrint{display:none}
 @media print{body.te-printing>*:not(#tePrint){display:none!important}body.te-printing{background:#fff!important}
   body.te-printing #tePrint{display:block;color:#000;font:11pt/1.4 Arial,Helvetica,sans-serif}
@@ -7813,7 +7818,7 @@ span.co-tkck{cursor:default;opacity:.35}span.co-tkck.y{opacity:.6}
   var pendingNote=null;
   document.addEventListener("click",function(e){var a=e.target.closest("a[data-interest]");if(a){pendingInterest=a.getAttribute("data-interest");pendingNote=a.getAttribute("data-note")}});
   function route(){
-    var h=(location.hash||"#home").slice(1); if(h.indexOf("crew/")===0) h="crew"; if(h.indexOf("my-dashboard/")===0) h="my-dashboard"; if(h.indexOf("council/")===0) h="council"; if(h.indexOf("printables/")===0) h="printables"; if(h.indexOf("unsubscribe/")===0) h="unsubscribe"; if(h.indexOf("kiosk/")===0) h="kiosk";
+    var h=(location.hash||"#home").slice(1); if(h.indexOf("crew/")===0) h="crew"; if(h.indexOf("my-dashboard/")===0) h="my-dashboard"; if(h.indexOf("council/")===0) h="council"; if(h.indexOf("teacher/")===0) h="teacher"; if(h.indexOf("plan-review/")===0) h="home"; if(h.indexOf("printables/")===0) h="printables"; if(h.indexOf("unsubscribe/")===0) h="unsubscribe"; if(h.indexOf("kiosk/")===0) h="kiosk";
     try{if(localStorage.getItem("fr-kiosk-lock")==="1"&&h!=="kiosk"){location.replace("#kiosk");return}}catch(e){}
     if(ALIAS[h]){pendingInterest=pendingInterest||ALIAS[h];h="participate"}
     var anchor=null; if(PAGE_ANCHORS[h]){anchor=h;h=PAGE_ANCHORS[h]}
@@ -10536,7 +10541,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   /* While closed, signed-in Student Leadership Council members (approved, with the council role) get the council portal only: no menu,
      no footer, every other page sends them back to #council. Turning the site back on removes all of this; nothing here runs when it's open. */
   function gateCouncil(){return !!($("#gateCo")&&!ADMIN_REAL&&ME&&(ME.roles||[]).indexOf("council")>=0)}
-  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe"||hashBase()==="parent"||hashBase()==="reset",co=!open&&gateCouncil(),H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
+  function applyGate(){var on=gateOn(),open=!on||ADMIN_REAL||hashBase()==="unsubscribe"||hashBase()==="parent"||hashBase()==="reset"||hashBase()==="plan-review",co=!open&&gateCouncil(),H=document.documentElement,mt=$('meta[name="robots"][data-gate]');
     try{localStorage.setItem("fr-gate",on?"on":"off");if(ADMIN_REAL)localStorage.setItem("fr-gate-adm","1");else localStorage.removeItem("fr-gate-adm");if(gateCouncil())localStorage.setItem("fr-gate-cou","1");else localStorage.removeItem("fr-gate-cou")}catch(e){}
     H.classList.remove("fr-gate-wait");H.classList.toggle("fr-gated",!open&&!co);H.classList.toggle("fr-gate-co",co);
     if(on&&!mt){mt=document.createElement("meta");mt.name="robots";mt.content="noindex";mt.setAttribute("data-gate","1");document.head.appendChild(mt)}else if(!on&&mt)mt.remove();
@@ -12799,7 +12804,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
      and volunteers who signed up), and a shared files library. A plan = a calendar workshop + theme + stations;
      each station has its activity, materials and volunteer roles. Sent plans go to Admin → Reviews, where admins
      print station sheets and the shopping list. Permissions live in the database (024_teacher_portal.sql). */
-  var TE={ev:null,plans:[],files:[],all:false,W:null,busy:false};
+  var TE={ev:null,plans:[],team:[],rev:[],files:[],all:false,W:null,busy:false};
   var TE_LBL={draft:"Draft",submitted:"Sent · waiting for review",approved:"Approved",returned:"Needs changes"};
   function teMine(p){return ME?p.member_id===ME.id:(!p.member_id&&USER&&p.created_by===USER.id)}
   function teEv(id){return (TE.ev||[]).filter(function(e){return e.id===id})[0]||null}
@@ -12821,14 +12826,20 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     st.forEach(function(s,i){var n=s.name?"“"+s.name+"”":"Station "+(i+1);if(!s.name)m.push("Station "+(i+1)+" needs a name.");if(!s.activity)m.push(n+" needs a description of the activity.");
       if(!s.materials.length)m.push(n+" needs at least one material.");if(!s.roles.length)m.push(n+" needs at least one volunteer role.");if(s.link&&!/^https:\/\//i.test(s.link))m.push(n+": links need to start with https://")});
     return m}
+  function teSigns(p){return TE.rev.filter(function(r){return r.plan_id===p.id})}
+  function teSignTxt(p){var L=teSigns(p),cur=L.filter(function(r){return r.version===(p.version||1)}),old=L.length-cur.length;
+    return L.length?'Approved by '+(cur.length?cur.map(function(r){return esc(r.name)}).join(", "):'no one yet on this version')+(old?' · '+old+' approved an earlier version':''):'No teacher sign-offs yet'}
+  function teIApproved(p){return ME&&TE.rev.some(function(r){return r.plan_id===p.id&&r.member_id===ME.id&&r.version===(p.version||1)})}
   function teNewStation(){return {name:"",activity:"",link:"",materials:[{item:"",qty:""}],roles:[{role:"Station leader",count:1,notes:"Runs the station and keeps kids on task"}]}}
 
   function renderTE(){var box=$("#teBox");if(!box||hashBase()!=="teacher")return;
     if(!gate(box,"tes","Teacher",IS_ADMIN||STAFF.teacher))return;
     if(!$(".te-dash",box))box.innerHTML=portalTop("Teacher planning","Seasonal workshops","Teacher")+'<div class="rk-card"><p>Loading…</p></div>';
-    Promise.all([db.rpc("teacher_events",{p_months:6}),db.from("teacher_plans").select("*").order("updated_at",{ascending:false}),db.from("teacher_files").select("*").order("created_at",{ascending:false})]).then(function(r){
+    Promise.all([db.rpc("teacher_events",{p_months:6}),db.from("teacher_plans").select("*").order("updated_at",{ascending:false}),db.from("teacher_files").select("*").order("created_at",{ascending:false}),db.from("teacher_plan_reviews").select("*")]).then(function(r){
       TE.evErr=r[0].error?r[0].error.message:null;TE.ev=r[0].error?[]:(r[0].data||[]);
-      TE.plans=(r[1].data||[]).filter(teMine);TE.files=r[2].error?[]:(r[2].data||[]);teDraw(box)},
+      var all=r[1].data||[];TE.plans=all.filter(teMine);TE.team=all.filter(function(p){return !teMine(p)&&p.status!=="draft"});
+      TE.files=r[2].error?[]:(r[2].data||[]);TE.rev=r[3]&&!r[3].error?(r[3].data||[]):[];teDraw(box);
+      var dl=(location.hash||"").match(/^#teacher\/plan\/([0-9a-z-]{6,})/i);if(dl){history.replaceState(null,"","#teacher");if(TE.plans.concat(TE.team).some(function(p){return p.id===dl[1]}))teOpen(dl[1],null,true);else toast("That plan isn’t open for editing anymore.")}},
       function(){box.innerHTML='<div class="rk-card"><p>Couldn’t load the teacher portal. Check your connection and refresh.</p></div>'})}
 
   function teDraw(box){var today=new Date().toISOString().slice(0,10);
@@ -12838,12 +12849,17 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
           '<small><span class="st-'+p.status+'">'+TE_LBL[p.status]+'</span> · '+teN(st.length,"station")+' · '+teN(teMatN(st),"material")+' · '+teN(teNeed(st),"volunteer")+' needed</small>'+(p.admin_note&&p.status==="returned"?'<small class="te-note">Note from Flint Racing: '+esc(p.admin_note)+'</small>':'')+'</div>'+
           '<button class="mini'+(p.status==="draft"||p.status==="returned"?' solid':'')+'" type="button" data-teopen="'+p.id+'">'+(p.status==="draft"||p.status==="returned"?"Keep planning":"View")+'</button></li>'}).join("")+'</ul>'
       :'<p class="rk-fine">No plans yet. Tap <b>Plan a workshop</b> to start your first one.</p>';
+    var team=TE.team.slice().sort(function(a,b){return (a.status==="submitted"?0:1)-(b.status==="submitted"?0:1)||((teEv(a.event_id)||{}).start_date||"9").localeCompare((teEv(b.event_id)||{}).start_date||"9")});
+    var teamList=team.length?'<h4 class="te-sub">Team plans <small>Plans other teachers sent. Approve them, or open one to make changes and resubmit.</small></h4><ul class="te-plans">'+team.map(function(p){var e=teEv(p.event_id),st=p.stations||[],can=p.status==="submitted"&&ME&&!teIApproved(p);
+        return '<li>'+teTile(e&&e.start_date)+'<div><b>'+esc(p.title||"Untitled plan")+'</b><small>By '+esc(p.author_name||"a teacher")+(e?' · '+esc(e.title)+' · '+fmtDate(e.start_date,{month:"short",day:"numeric"}):'')+'</small>'+
+          '<small><span class="st-'+p.status+'">'+TE_LBL[p.status]+'</span> · '+teN(st.length,"station")+(p.version>1?' · version '+p.version+(p.edited_by?' (changed by '+esc(p.edited_by)+')':''):'')+'</small><small class="te-sign">'+teSignTxt(p)+'</small></div>'+
+          '<span class="te-fa">'+(can?'<button class="mini solid" type="button" data-teok="'+p.id+'">Approve</button>':'')+'<button class="mini" type="button" data-teopen="'+p.id+'">Open</button></span></li>'}).join("")+'</ul>':'';
     var evs=(TE.ev||[]).filter(function(e){return TE.all||e.plannable}),mon="",cal="";
     evs.forEach(function(e){var m=fmtDate(e.start_date,{month:"long",year:"numeric"});if(m!==mon){cal+=(mon?'</ul>':'')+'<p class="te-mon">'+esc(m)+'</p><ul class="te-evs">';mon=m}
-      var mine=TE.plans.filter(function(p){return p.event_id===e.id})[0];
+      var mine=TE.plans.filter(function(p){return p.event_id===e.id})[0]||TE.team.filter(function(p){return p.event_id===e.id})[0];
       cal+='<li class="te-ev'+(e.plannable?'':' other')+'">'+teTile(e.start_date)+'<div class="te-evb"><b>'+esc(e.title)+(e.tbc?' <small class="te-tbc">To be confirmed</small>':'')+'</b><small>'+esc(teWhen(e))+'</small>'+
         (e.plannable?'<div class="te-chips">'+teCounts(e)+'</div>'+teVols(e):'')+'</div>'+
-        (e.plannable?(mine?'<button class="mini" type="button" data-teopen="'+mine.id+'">My plan</button>':'<button class="mini solid" type="button" data-teplan="'+e.id+'">Plan this</button>'):'')+'</li>'});
+        (e.plannable?(mine?'<button class="mini" type="button" data-teopen="'+mine.id+'">'+(teMine(mine)?"My plan":"Team plan")+'</button>':'<button class="mini solid" type="button" data-teplan="'+e.id+'">Plan this</button>'):'')+'</li>'});
     if(mon)cal+='</ul>';
     if(!cal)cal='<p class="rk-fine">'+(TE.evErr?'Couldn’t load the calendar: '+esc(TE.evErr):TE.all?'Nothing on the calendar in the next six months.':'No workshops on the calendar in the next six months. Tap <b>Everything</b> to see other events.')+'</p>';
     var files=TE.files.length?'<ul class="te-fl">'+TE.files.map(function(f){var ext=f.url&&!f.path?"Link":((f.title||"").match(/\.([a-z0-9]{2,4})$/i)||(f.path||"").match(/\.([a-z0-9]{2,4})$/i)||["","File"])[1].toUpperCase(),own=IS_ADMIN||teMine(f);
@@ -12851,7 +12867,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
           '<span class="te-fa"><button class="mini" type="button" data-tefile="'+f.id+'">Open</button>'+(own?'<button class="mini red" type="button" data-tefdel="'+f.id+'">Remove</button>':'')+'</span></li>'}).join("")+'</ul>'
       :'<p class="rk-fine">No files yet. Share activity sheets, templates, photos of a finished craft or anything another teacher could use.</p>';
     box.innerHTML=portalTop("Teacher planning","Seasonal workshops","Teacher")+'<div class="te-dash">'+
-      '<section class="rk-card te-plan"><div class="te-hero"><div><h3>My planning</h3><p>Pick a workshop, name your stations, and list each station’s activity, materials and volunteer jobs. Send it to Flint Racing and we’ll buy the materials and line up the volunteers.</p></div><button class="btn red te-go" type="button" id="teNew">+ Plan a workshop</button></div>'+planList+'</section>'+
+      '<section class="rk-card te-plan"><div class="te-hero"><div><h3>My planning</h3><p>Pick a workshop, name your stations, and list each station’s activity, materials and volunteer jobs. Send it to Flint Racing and we’ll buy the materials and line up the volunteers.</p></div><button class="btn red te-go" type="button" id="teNew">+ Plan a workshop</button></div>'+planList+teamList+'</section>'+
       '<div class="ws-grid">'+
         '<section class="rk-card te-cal"><div class="rk-ordhead"><h3>Calendar</h3><div class="te-seg" role="group" aria-label="Show"><button type="button" data-teall="0" aria-pressed="'+!TE.all+'">Workshops</button><button type="button" data-teall="1" aria-pressed="'+TE.all+'">Everything</button></div></div>'+cal+'</section>'+
         '<section class="rk-card te-files"><div class="rk-ordhead"><h3>Files library</h3><div class="row"><button class="mini solid" type="button" id="teUp">Upload files</button><button class="mini" type="button" id="teLinkB">Add a link</button></div></div>'+
@@ -12862,6 +12878,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     $("#teNew").onclick=function(){teOpen(null,null)};
     $$("[data-teopen]",box).forEach(function(b){b.onclick=function(){teOpen(b.getAttribute("data-teopen"))}});
     $$("[data-teplan]",box).forEach(function(b){b.onclick=function(){teOpen(null,b.getAttribute("data-teplan"))}});
+    $$("[data-teok]",box).forEach(function(b){b.onclick=function(){var p=TE.team.filter(function(x){return x.id===b.getAttribute("data-teok")})[0];if(!p)return;b.disabled=true;teApprove(p)}});
     $$("[data-teall]",box).forEach(function(b){b.onclick=function(){TE.all=b.getAttribute("data-teall")==="1";teDraw(box)}});
     var lf=$("#teLinkF");$("#teLinkB").onclick=function(){lf.hidden=!lf.hidden;if(!lf.hidden)$("#teLT").focus()};$("#teLX").onclick=function(){lf.hidden=true};
     lf.onsubmit=function(ev){ev.preventDefault();var t=$("#teLT").value.trim(),u=$("#teLU").value.trim();if(!t){toast("Give the link a name.");return}if(!/^https:\/\/\S+$/i.test(u)){toast("Links need to start with https://");return}
@@ -12882,12 +12899,15 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function teDlg(){var d=$("#teDlg");if(d)return d;d=document.createElement("dialog");d.className="sbd-dlg te-dlg";d.id="teDlg";d.setAttribute("aria-labelledby","teH");document.body.appendChild(d);
     d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-tex]")){e.preventDefault();teClose()}});
     d.addEventListener("cancel",function(e){e.preventDefault();teClose()});return d}
-  function teOpen(id,evId){var p=id?TE.plans.filter(function(x){return x.id===id})[0]:null;if(id&&!p)return;
+  function teApprove(p){db.rpc("teacher_plan_approve",{p_plan:p.id,p_version:p.version||1}).then(function(x){if(x.error){toast(x.error.message);renderTE();return}toast("Approved. Thanks!");
+      if(TE.W&&TE.W.id===p.id){TE.rev=TE.rev.filter(function(r){return !(r.plan_id===p.id&&ME&&r.member_id===ME.id)}).concat([{plan_id:p.id,member_id:ME&&ME.id,name:ME?ME.display_name:"",version:p.version||1}]);teWiz()}renderTE()})}
+  function teOpen(id,evId,edit){var p=id?TE.plans.concat(TE.team).filter(function(x){return x.id===id})[0]:null;if(id&&!p)return;
     var e=evId?teEv(evId):null;
-    TE.W=p?{id:p.id,status:p.status,admin_note:p.admin_note,event_id:p.event_id,title:p.title||"",description:p.description||"",kids_expected:p.kids_expected,meeting_dates:p.meeting_dates||"",stations:JSON.parse(JSON.stringify(p.stations&&p.stations.length?p.stations:[teNewStation()])),step:"r",dirty:false}
-      :{id:null,status:"draft",event_id:e?e.id:null,title:"",description:"",kids_expected:e&&+e.kids?+e.kids:null,meeting_dates:"",stations:[teNewStation()],step:"w",dirty:false};
+    TE.W=p?{id:p.id,mine:teMine(p),version:p.version||1,edited_by:p.edited_by,edited_at:p.edited_at,author_name:p.author_name,editing:!!edit&&(p.status==="submitted"||p.status==="returned"),status:p.status,admin_note:p.admin_note,event_id:p.event_id,title:p.title||"",description:p.description||"",kids_expected:p.kids_expected,meeting_dates:p.meeting_dates||"",stations:JSON.parse(JSON.stringify(p.stations&&p.stations.length?p.stations:[teNewStation()])),step:"r",dirty:false}
+      :{id:null,mine:true,version:1,editing:false,status:"draft",event_id:e?e.id:null,title:"",description:"",kids_expected:e&&+e.kids?+e.kids:null,meeting_dates:"",stations:[teNewStation()],step:"w",dirty:false};
     var d=teDlg();teWiz();if(!d.open)d.showModal();d.scrollTop=0}
-  function teRO(){var W=TE.W;return W&&(W.status==="submitted"||W.status==="approved")}
+  function teRO(){var W=TE.W;return !!W&&(W.status==="approved"||((W.status==="submitted"||(W.status==="returned"&&!W.mine))&&!W.editing))}
+  function teTeamEdit(){var W=TE.W;return !!W&&W.editing&&(W.status==="submitted"||(W.status==="returned"&&!W.mine))}
   function teGrab(){var d=$("#teDlg"),W=TE.W;if(!d||!W||teRO())return;var v=function(k){var el=$('[data-tk="'+k+'"]',d);return el?el.value:null};
     if(W.step==="w"){var ev=v("event");if(ev!==null)W.event_id=ev||null;W.title=v("title");W.description=v("desc");var k=v("kids");W.kids_expected=k===""||k==null?null:Math.max(0,Math.min(2000,parseInt(k,10)||0));W.meeting_dates=v("meet")}
     if(typeof W.step==="number"){var s=W.stations[W.step];if(!s)return;s.name=v("sname");s.activity=v("sact");s.link=v("slink");
@@ -12902,8 +12922,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   function teWiz(){var d=$("#teDlg"),W=TE.W;if(!d||!W)return;var ro=teRO(),e=teEv(W.event_id),n=W.stations.length,step=ro?"r":W.step;
     var prog=ro?'':'<ol class="te-prog">'+'<li><button type="button" data-tstep="w"'+(step==="w"?' aria-current="step"':'')+'>Workshop</button></li>'+
       W.stations.map(function(s,i){return '<li><button type="button" data-tstep="'+i+'"'+(step===i?' aria-current="step"':'')+'>'+esc(String(s.name||"").trim()||"Station "+(i+1))+'</button></li>'}).join("")+
-      '<li><button type="button" data-tstep="add" class="te-addst" aria-label="Add a station">+ Station</button></li><li><button type="button" data-tstep="r"'+(step==="r"?' aria-current="step"':'')+'>Review &amp; send</button></li></ol>';
-    var top='<div class="sbd-top">'+teTile(e&&e.start_date)+'<div><p class="rk-k">'+(W.id?(ro?TE_LBL[W.status]:"Your plan · "+TE_LBL[W.status]):"Plan a workshop")+'</p><h2 id="teH">'+esc(String(W.title||"").trim()||"New workshop plan")+'</h2><p>'+(e?esc(e.title):"No workshop picked yet")+'</p></div><button class="sbd-x" type="button" data-tex aria-label="Close">×</button></div>';
+      '<li><button type="button" data-tstep="add" class="te-addst" aria-label="Add a station">+ Station</button></li><li><button type="button" data-tstep="r"'+(step==="r"?' aria-current="step"':'')+'>'+(teTeamEdit()?'Review &amp; resubmit':'Review &amp; send')+'</button></li></ol>';
+    var top='<div class="sbd-top">'+teTile(e&&e.start_date)+'<div><p class="rk-k">'+(W.id?(ro?TE_LBL[W.status]+(W.mine?'':' · by '+esc(W.author_name||"a teacher")):teTeamEdit()?"Editing · version "+W.version:"Your plan · "+TE_LBL[W.status]):"Plan a workshop")+'</p><h2 id="teH">'+esc(String(W.title||"").trim()||"New workshop plan")+'</h2><p>'+(e?esc(e.title):"No workshop picked yet")+'</p></div><button class="sbd-x" type="button" data-tex aria-label="Close">×</button></div>';
     var body="",foot="";
     if(step==="w"){
       body='<p class="te-q">Which workshop are you planning?</p><label class="f">Workshop<select data-tk="event" required>'+teEvOpts(W.event_id)+'</select></label><div id="teEvBox">'+teEvBox(e)+'</div>'+
@@ -12911,7 +12931,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<label class="f">Short description <small>(optional)</small><textarea data-tk="desc" rows="3" maxlength="1500" placeholder="What kids will make and learn.">'+esc(W.description||"")+'</textarea></label>'+
         '<div class="te-two"><label class="f">Kids you expect<input type="number" data-tk="kids" min="0" max="2000" inputmode="numeric" value="'+(W.kids_expected==null?"":W.kids_expected)+'" placeholder="'+(e&&+e.kids?+e.kids:"30")+'"><small class="te-hint">'+(e?teN(e.kids,"kid")+" RSVP’d so far":"Helps us buy enough materials")+'</small></label>'+
         '<label class="f">Dates you’re free for a planning meeting <small>(optional)</small><input type="text" data-tk="meet" maxlength="200" value="'+esc(W.meeting_dates||"")+'" placeholder="Tue Jan 5 after 4pm, Thu Jan 7 anytime"></label></div>';
-      foot='<button class="mini" type="button" data-tsave>Save draft</button><span></span><button class="btn red" type="button" data-tstep="0">Next: stations →</button>'}
+      foot=(teTeamEdit()?'<button class="mini" type="button" data-tstep="r">Back to the review</button>':'<button class="mini" type="button" data-tsave>Save draft</button>')+'<span></span><button class="btn red" type="button" data-tstep="0">Next: stations →</button>'}
     else if(typeof step==="number"){var s=W.stations[step]||teNewStation();
       body='<div class="te-sth"><p class="te-q">Station '+(step+1)+' of '+n+'</p>'+(n>1?'<button class="mini red" type="button" data-tdelst>Remove this station</button>':'')+'</div>'+
         '<label class="f">Station name<input type="text" data-tk="sname" maxlength="80" value="'+esc(s.name||"")+'" placeholder="Snowflake gliders"></label>'+
@@ -12923,17 +12943,21 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<fieldset class="te-rows"><legend>Volunteer roles</legend><div class="te-rh r"><span>Role</span><span>How many</span><span>What they do</span><span></span></div>'+
           (s.roles||[]).map(function(r,i){return '<div class="te-row r" data-trr="'+i+'"><input type="text" data-tf="role" maxlength="80" value="'+esc(r.role||"")+'" placeholder="Glue helper" aria-label="Role"><input type="number" data-tf="count" min="1" max="20" inputmode="numeric" value="'+esc(r.count||1)+'" aria-label="How many"><input type="text" data-tf="notes" maxlength="300" value="'+esc(r.notes||"")+'" placeholder="Hands out glue sticks, helps little ones" aria-label="What they do"><button class="te-rx" type="button" data-trx="'+i+'" aria-label="Remove this role">×</button></div>'}).join("")+
           '<button class="mini" type="button" data-tradd>+ Add a role</button></fieldset>';
-      foot='<button class="mini" type="button" data-tstep="'+(step===0?"w":step-1)+'">← Back</button><span class="te-fm"><button class="mini" type="button" data-tsave>Save draft</button><button class="mini" type="button" data-tstep="add">+ Another station</button></span><button class="btn red" type="button" data-tstep="'+(step+1<n?step+1:"r")+'">'+(step+1<n?"Next station →":"Review →")+'</button>'}
+      foot='<button class="mini" type="button" data-tstep="'+(step===0?"w":step-1)+'">← Back</button><span class="te-fm">'+(teTeamEdit()?'':'<button class="mini" type="button" data-tsave>Save draft</button>')+'<button class="mini" type="button" data-tstep="add">+ Another station</button></span><button class="btn red" type="button" data-tstep="'+(step+1<n?step+1:"r")+'">'+(step+1<n?"Next station →":"Review →")+'</button>'}
     else {var st=teClean(W.stations),miss=ro?[]:teMissing(W),need=teNeed(st),have=e?(e.volunteers||[]).length:0;
       body=(W.admin_note&&W.status!=="approved"?'<p class="auth-note">Note from Flint Racing: '+esc(W.admin_note)+'</p>':'')+
-        (ro?'':'<p class="te-q">Check it over, then send it to Flint Racing.</p>')+
+        (W.confirm?'<div class="te-miss"><p><b>You have changes that aren’t resubmitted yet.</b> Resubmit them to the team, or discard them.</p></div>':'')+
+        (ro?'':'<p class="te-q">'+(teTeamEdit()?'Check your changes, then resubmit. Flint Racing and every teacher get an email with the update.':'Check it over, then send it to Flint Racing.')+'</p>')+
+        (W.id&&W.status!=="draft"?'<div class="te-team"><p><b>Version '+W.version+'</b> · sent by '+esc(W.author_name||"a teacher")+(W.edited_by?' · last changed by '+esc(W.edited_by)+(W.edited_at?' on '+fmtDate(W.edited_at,{month:"short",day:"numeric"}):''):'')+'</p><p>'+teSignTxt({id:W.id,version:W.version})+'</p></div>':'')+
         '<div class="te-tot"><span><b>'+st.length+'</b>station'+(st.length===1?'':'s')+'</span><span><b>'+teMatN(st)+'</b>material'+(teMatN(st)===1?'':'s')+'</span><span><b>'+need+'</b>volunteer'+(need===1?'':'s')+' needed</span><span><b>'+(e?have:"–")+'</b>signed up so far</span><span><b>'+(W.kids_expected==null?(e?+e.kids||0:"–"):W.kids_expected)+'</b>kids expected</span></div>'+
         (miss.length?'<div class="te-miss"><p><b>Before you send:</b></p><ul>'+miss.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul></div>':'')+
         '<dl class="te-sum"><dt>Workshop</dt><dd>'+(e?esc(e.title)+'<br><small>'+esc(teWhen(e))+'</small>':'Not picked yet')+'</dd>'+(W.description?'<dt>About</dt><dd>'+esc(W.description)+'</dd>':'')+(W.meeting_dates?'<dt>Free for a planning meeting</dt><dd>'+esc(W.meeting_dates)+'</dd>':'')+'</dl>'+
         st.map(function(s,i){return '<section class="te-stc"><header><b>'+esc(s.name||"Station "+(i+1))+'</b>'+(ro?'':'<button class="mini" type="button" data-tstep="'+i+'">Edit</button>')+'</header>'+(s.activity?'<p>'+esc(s.activity).replace(/\n/g,"<br>")+'</p>':'')+(s.link&&/^https:\/\//i.test(s.link)?'<p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">Activity link ↗</a></p>':'')+
           '<div class="te-stg"><div><p class="qs-k">Materials</p>'+(s.materials.length?'<ul>'+s.materials.map(function(m){return '<li>'+esc(m.item)+(m.qty?' <small>× '+esc(m.qty)+'</small>':'')+'</li>'}).join("")+'</ul>':'<p class="rk-fine">None yet</p>')+'</div>'+
           '<div><p class="qs-k">Volunteers</p>'+(s.roles.length?'<ul>'+s.roles.map(function(r){return '<li>'+esc(r.role)+' <small>× '+r.count+'</small>'+(r.notes?'<br><small>'+esc(r.notes)+'</small>':'')+'</li>'}).join("")+'</ul>':'<p class="rk-fine">None yet</p>')+'</div></div></section>'}).join("");
-      foot=ro?'<button class="mini" type="button" data-tprint>Print</button><span class="te-fm">'+(W.status==="submitted"?'<button class="mini" type="button" data-tpull>Pull back to edit</button>':'<small class="rk-fine">Approved. Contact Flint Racing for changes.</small>')+'</span><button class="btn red" type="button" data-tex>Close</button>'
+      var canOk=W.status==="submitted"&&!W.mine&&ME&&!teIApproved({id:W.id,version:W.version});
+      foot=ro?'<button class="mini" type="button" data-tprint>Print</button><span class="te-fm">'+(W.status==="approved"?'<small class="rk-fine">Approved by Flint Racing. Contact Flint Racing for changes.</small>':'<button class="mini" type="button" data-tedit>Open and edit</button>'+(canOk?'<button class="mini solid" type="button" data-tok>Approve</button>':''))+'</span><button class="btn red" type="button" data-tex>Close</button>'
+        :teTeamEdit()?'<span class="te-fm"><button class="mini" type="button" data-tcancel>'+(W.confirm?'Discard changes':'Cancel')+'</button><button class="mini" type="button" data-tstep="'+(n-1)+'">← Back</button></span><button class="btn red" type="button" data-tresub'+(miss.length?' aria-disabled="true"':'')+'>Resubmit to the team</button>'
         :'<span class="te-fm">'+(W.id?'<button class="mini red" type="button" data-tdel>Delete plan</button>':'')+'<button class="mini" type="button" data-tstep="'+(n-1)+'">← Back</button></span><button class="mini" type="button" data-tsave>Save draft</button><button class="btn red" type="button" data-tsend'+(miss.length?' aria-disabled="true"':'')+'>Send to Flint Racing</button>'}
     d.innerHTML=top+prog+'<div class="q-card te-body">'+body+'</div><div class="te-foot">'+foot+'</div>';
     /* bindings */
@@ -12952,16 +12976,22 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     var dl=$("[data-tdel]",d);if(dl)dl.onclick=function(){if(!coConfirm(dl))return;dl.disabled=true;db.from("teacher_plans").delete().eq("id",W.id).then(function(x){if(okToast(x,"Plan deleted")){TE.W=null;d.close();renderTE()}else dl.disabled=false})};
     var pl=$("[data-tpull]",d);if(pl)pl.onclick=function(){pl.disabled=true;db.from("teacher_plans").update({status:"draft"}).eq("id",W.id).then(function(x){if(okToast(x,"Back to draft. Make your changes and send it again.")){W.status="draft";W.step="r";var p=TE.plans.filter(function(q){return q.id===W.id})[0];if(p)p.status="draft";teWiz();renderTE()}else pl.disabled=false})};
     var pr=$("[data-tprint]",d);if(pr)pr.onclick=function(){tePrint(teRec(),teEv(W.event_id),"all")};
+    var ed=$("[data-tedit]",d);if(ed)ed.onclick=function(){W.editing=true;W.step="r";teWiz();d.scrollTop=0};
+    var ok=$("[data-tok]",d);if(ok)ok.onclick=function(){ok.disabled=true;teApprove({id:W.id,version:W.version})};
+    var rs=$("[data-tresub]",d);if(rs)rs.onclick=function(){var m=teMissing(W);if(m.length){toast(m[0]);return}if(!W.dirty){toast("Nothing has changed yet.");return}teSave("submitted",true)};
+    var cc=$("[data-tcancel]",d);if(cc)cc.onclick=function(){var id=W.id;if(W.dirty){TE.W=null;teOpen(id)}else{W.editing=false;W.confirm=false;teWiz()}if(W.confirm){TE.W=null;d.close()}};
   }
   function teRec(){var W=TE.W,e=teEv(W.event_id);return {event_id:W.event_id||null,month:e?e.start_date.slice(0,7):null,title:String(W.title||"").trim().slice(0,100)||"Untitled plan",description:String(W.description||"").trim().slice(0,1500)||null,
     kids_expected:W.kids_expected==null||W.kids_expected===""?null:+W.kids_expected,meeting_dates:String(W.meeting_dates||"").trim().slice(0,200)||null,stations:teClean(W.stations),materials:null,link_url:null,author_name:W.author_name||(ME?ME.display_name:crewName())}}
   function teSave(to,closeAfter){var W=TE.W;if(!W||TE.busy)return Promise.resolve(false);teGrab();
-    var rec=Object.assign(teRec(),{status:to,updated_at:new Date().toISOString()});if(to==="draft"&&W.status==="returned"&&!W.dirty)rec.status="returned";
+    var team=teTeamEdit(),rec=Object.assign(teRec(),{status:to,updated_at:new Date().toISOString()});if(team)delete rec.author_name;if(to==="draft"&&W.status==="returned"&&!W.dirty)rec.status="returned";
     TE.busy=true;var nid=W.id||FRB.uid(),q=W.id?db.from("teacher_plans").update(rec).eq("id",W.id):db.from("teacher_plans").insert(Object.assign({id:nid,created_by:USER&&USER.id,author_email:(ME&&ME.email)||(USER&&USER.email)||null,member_id:ME?ME.id:null},rec));
-    return q.then(function(x){TE.busy=false;if(!okToast(x,to==="submitted"?"Sent to Flint Racing. Thank you!":"Draft saved"))return false;
+    return q.then(function(x){TE.busy=false;if(!okToast(x,team?"Resubmitted. Flint Racing and the other teachers got the update.":to==="submitted"?"Sent to Flint Racing and the teaching team. Thank you!":"Draft saved"))return false;
       W.dirty=false;W.id=nid;W.status=rec.status;
       if(closeAfter){var d=$("#teDlg");TE.W=null;if(d&&d.open)d.close()}else teWiz();renderTE();return true},function(){TE.busy=false;toast("Couldn’t save. Check your connection and try again.");return false})}
-  function teClose(){var d=$("#teDlg"),W=TE.W;if(!d)return;if(W&&!teRO()){teGrab();if(W.dirty&&(W.event_id||String(W.title||"").trim())){teSave("draft",true);return}}TE.W=null;d.close()}
+  function teClose(){var d=$("#teDlg"),W=TE.W;if(!d)return;
+    if(W&&teTeamEdit()){teGrab();if(W.dirty&&!W.confirm){W.confirm=true;W.step="r";teWiz();d.scrollTop=0;return}TE.W=null;d.close();return}
+    if(W&&!teRO()){teGrab();if(W.dirty&&(W.event_id||String(W.title||"").trim())){teSave("draft",true);return}}TE.W=null;d.close()}
 
   /* ----- printing: station sheets (one page each, for the station leader), shopping list, plan summary ----- */
   function tePrint(p,e,kind){var st=teClean(p.stations||[]),when=e?teWhen(e):"",head=function(sub){return '<header class="tp-h"><p>Flint Racing &amp; STEM · '+esc(e?e.title:"Seasonal workshop")+'</p><h1>'+esc(sub)+'</h1><p>'+esc(p.title||"")+(when?' · '+esc(when):'')+'</p></header>'};
@@ -12987,6 +13017,31 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
     rows=rows.map(function(r){return r.map(function(c){c=c==null?"":String(c);return /^[=+\-@]/.test(c)?"'"+c:c})});
     csv(rows,"shopping-list-"+String(p.title||"plan").toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40)+".csv")}
 
+
+  /* ----- #plan-review/<token>: the "Approve this plan" button in a teacher's email. No sign-in: the personal link is the key.
+     "Open and edit" goes to #teacher/plan/<id> (sign-in needed there). ----- */
+  function prStations(st){return teClean(st||[]).map(function(s,i){return '<section class="te-stc"><header><b>'+esc(s.name||"Station "+(i+1))+'</b></header>'+(s.activity?'<p>'+esc(s.activity).replace(/\n/g,"<br>")+'</p>':'')+(s.link&&/^https:\/\//i.test(s.link)?'<p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">Activity link ↗</a></p>':'')+
+    '<div class="te-stg"><div><p class="qs-k">Materials</p><ul>'+s.materials.map(function(m){return '<li>'+esc(m.item)+(m.qty?' <small>× '+esc(m.qty)+'</small>':'')+'</li>'}).join("")+'</ul></div><div><p class="qs-k">Volunteers</p><ul>'+s.roles.map(function(r){return '<li>'+esc(r.role)+' <small>× '+r.count+'</small>'+(r.notes?'<br><small>'+esc(r.notes)+'</small>':'')+'</li>'}).join("")+'</ul></div></div></section>'}).join("")}
+  addEventListener("hashchange",function(){if(hashBase()!=="plan-review"){var d=$("#prDlg");if(d&&d.open)d.close()}});
+  function renderPlanReview(){if(hashBase()!=="plan-review")return;var tok=(location.hash.split("/")[1]||"").toLowerCase();
+    var d=$("#prDlg");if(!d){d=document.createElement("dialog");d.className="sbd-dlg te-dlg";d.id="prDlg";d.setAttribute("aria-labelledby","prH");document.body.appendChild(d);
+      d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-prx]"))d.close()});
+      d.addEventListener("close",function(){if(hashBase()==="plan-review")history.replaceState(null,"","#home")})}
+    var shell=function(inner){d.innerHTML='<div class="sbd-top"><div><p class="rk-k">Teacher planning</p><h2 id="prH">Workshop plan</h2></div><button class="sbd-x" type="button" data-prx aria-label="Close">×</button></div><div class="q-card te-body">'+inner+'</div>';if(!d.open)d.showModal()};
+    var bad=function(){shell('<p>That link didn’t work. It may be incomplete or out of date.</p><p>Sign in to the Teacher portal to see the plan.</p><div class="row"><a class="btn red" href="#teacher">Open the Teacher portal</a></div>')};
+    if(!/^[0-9a-f]{48}$/.test(tok)||!window.FR_DB&&!window.FR_TEST){bad();return}
+    shell('<p class="rk-fine">Opening the plan…</p>');
+    var draw=function(v,just){var e=v.event,st=teClean(v.stations),mine=v.me&&v.me.approved_version===v.version,cur=(v.signoffs||[]).filter(function(x){return x.version===v.version}),need=teNeed(st);
+      d.innerHTML='<div class="sbd-top">'+teTile(e&&e.start_date)+'<div><p class="rk-k">'+esc(TE_LBL[v.status]||"")+' · by '+esc(v.author_name||"a teacher")+'</p><h2 id="prH">'+esc(v.title||"Workshop plan")+'</h2><p>'+(e?esc(teWhen(e)):"No workshop picked")+'</p></div><button class="sbd-x" type="button" data-prx aria-label="Close">×</button></div>'+
+        '<div class="q-card te-body">'+(just?'<div class="te-done"><b>Thanks'+(v.me?', '+esc(String(v.me.name||"").split(" ")[0]):'')+'! You approved version '+v.version+'.</b> Flint Racing can see your sign-off.</div>':'')+
+        '<div class="te-team"><p><b>Version '+v.version+'</b>'+(v.edited_by?' · last changed by '+esc(v.edited_by):'')+'</p><p>'+(cur.length?'Approved by '+cur.map(function(x){return esc(x.name)}).join(", "):'No teacher sign-offs on this version yet')+'</p></div>'+
+        '<div class="te-tot"><span><b>'+st.length+'</b>stations</span><span><b>'+teMatN(st)+'</b>materials</span><span><b>'+need+'</b>volunteers needed</span><span><b>'+(v.kids_expected==null?"–":v.kids_expected)+'</b>kids expected</span></div>'+
+        (v.description?'<p>'+esc(v.description)+'</p>':'')+prStations(v.stations)+'</div>'+
+        '<div class="te-foot"><button class="mini" type="button" data-prx>Close</button><span class="te-fm"><a class="mini" href="#teacher/plan/'+esc(v.id)+'">Open and edit</a></span>'+
+        (v.status==="submitted"&&!mine?'<button class="btn red" type="button" id="prOk">Approve this plan</button>':v.status==="submitted"?'<span class="te-ok">✓ You approved this version</span>':'<span class="te-ok">'+esc(TE_LBL[v.status]||"")+'</span>')+'</div>';
+      $$("a[href^='#teacher/plan/']",d).forEach(function(a){a.addEventListener("click",function(){d.close()})});
+      var ok=$("#prOk",d);if(ok)ok.onclick=function(){ok.disabled=true;db.rpc("plan_review_approve",{p_token:tok,p_version:v.version}).then(function(x){if(x.error){ok.disabled=false;toast(x.error.message);if(/changed/i.test(x.error.message))load();return}draw(x.data,true)},function(){ok.disabled=false;toast("Couldn’t reach Flint Racing. Try again in a minute.")})}};
+    var load=function(){db.rpc("plan_review_get",{p_token:tok}).then(function(r){if(r.error||!r.data){bad();return}draw(r.data,false)},bad)};load()}
   /* ---------- Public: news, homepage numbers, slideshow ---------- */
   function renderNews(){var pg=$('[data-page="news-page"]');if(!pg)return;var holder=$("#newsList");
     if(!holder){holder=document.createElement("div");holder.id="newsList";holder.className="news-list";var emp=$(".news-empty",pg);emp.parentNode.insertBefore(holder,emp)}
@@ -14852,7 +14907,7 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
 
   /* ---------- Route the new pages ---------- */
   function renderPortals(){var h=hashBase();
-    if(h==="unsubscribe")renderUnsub(); if(h==="parent")renderParentLink(); if(h==="reset")renderReset(); if(h==="program-signin")renderPD(); if(h==="printables")renderPrintables(); if(h==="my-dashboard")renderMe(); if(h==="new-profile")renderReg(); if(RES_MAP[h])renderRes(); if(h==="crew")renderCrew(); if(h==="news-page")renderNews(); if(h==="unsubscribe")renderUnsub();
+    if(h==="unsubscribe")renderUnsub(); if(h==="parent")renderParentLink(); if(h==="plan-review")renderPlanReview(); if(h==="reset")renderReset(); if(h==="program-signin")renderPD(); if(h==="printables")renderPrintables(); if(h==="my-dashboard")renderMe(); if(h==="new-profile")renderReg(); if(RES_MAP[h])renderRes(); if(h==="crew")renderCrew(); if(h==="news-page")renderNews(); if(h==="unsubscribe")renderUnsub();
     renderKiosk();renderCamps();renderWS();renderVol();renderPH();renderTE();renderCO();}
   window.addEventListener("hashchange",renderPortals);
   /* ---------- Admin → Families: private times and places ---------- */
@@ -14882,9 +14937,9 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
   /* ---------- Admin → Reviews: photo albums + teacher plans ---------- */
   var ADM_TP={plans:[],ev:{}};
   function tabReviews(){var P=$("#admPanel");
-    Promise.all([db.from("albums").select("*").order("created_at",{ascending:false}),db.from("teacher_plans").select("*").order("updated_at",{ascending:false}),db.from("events").select("id,start_date,end_date,title"),db.rpc("teacher_events",{p_months:12})]).then(function(r){
+    Promise.all([db.from("albums").select("*").order("created_at",{ascending:false}),db.from("teacher_plans").select("*").order("updated_at",{ascending:false}),db.from("events").select("id,start_date,end_date,title"),db.rpc("teacher_events",{p_months:12}),db.from("teacher_plan_reviews").select("*")]).then(function(r){
       var albums=(r[0].data||[]).filter(function(a){return a.status!=="draft"}),plans=(r[1].data||[]).filter(function(p){return p.status!=="draft"}),EV={};
-      (r[2].data||[]).forEach(function(e){EV[e.id]=e});((!r[3].error&&r[3].data)||[]).forEach(function(e){EV[e.id]=e});ADM_TP={plans:r[1].data||[],ev:EV};
+      (r[2].data||[]).forEach(function(e){EV[e.id]=e});((!r[3].error&&r[3].data)||[]).forEach(function(e){EV[e.id]=e});ADM_TP={plans:r[1].data||[],ev:EV};var SIG=(r[4]&&!r[4].error&&r[4].data)||[];
       var pev=function(p){return EV[p.event_id]||null};plans.sort(function(a,b){var x=(pev(a)||{}).start_date||a.month||"",y=(pev(b)||{}).start_date||b.month||"";return x<y?-1:x>y?1:0});
       var label={submitted:"Waiting for you",approved:"Approved",returned:"Sent back"},isD=function(x){return x.status==="approved"||x.status==="returned"},ALB,PLN;
       var albumsOld=arcFilter(albums,isD,"archive"),plansOld=arcFilter(plans,isD,"archive");albums=arcFilter(albums,isD,"open");plans=arcFilter(plans,isD,"open");
@@ -14893,6 +14948,8 @@ var Q=M.index,L=M.QRErrorCorrectLevel;return function(text){var q=new Q(-1,L.M);
         '<h3 style="font-size:1.3rem;margin-top:22px">Teacher workshop plans</h3><p class="rk-fine" style="margin:0 0 8px">Print a sheet for each station leader and one shopping list for everything you need to buy.</p>'+(plans.length?plans.map(PLN=function(p){var e=pev(p),st=teClean(p.stations||[]),need=teNeed(st);
           return '<div class="inq tp-adm"><header><b>'+esc(p.title||"Untitled plan")+'</b>'+arcTag(p,isD)+'<small>'+(e?esc(e.title)+' · '+fmtDate(e.start_date,{weekday:"short",month:"short",day:"numeric",year:"numeric"}):p.month?new Date(+p.month.slice(0,4),+p.month.slice(5)-1,1).toLocaleDateString([],{month:"long",year:"numeric"}):"No workshop picked")+' · '+esc(p.author_name||p.author_email||"")+' · '+label[p.status]+'</small></header>'+
             '<div class="te-tot"><span><b>'+st.length+'</b>stations</span><span><b>'+teMatN(st)+'</b>materials</span><span><b>'+need+'</b>volunteers needed</span><span><b>'+(e&&e.volunteers?e.volunteers.length:"–")+'</b>signed up</span><span><b>'+(p.kids_expected==null?"–":p.kids_expected)+'</b>kids expected</span></div>'+
+            (function(){var L=SIG.filter(function(x){return x.plan_id===p.id}),cur=L.filter(function(x){return x.version===(p.version||1)}),old=L.length-cur.length;
+              return '<p class="te-sign"><b>Teacher sign-offs:</b> '+(cur.length?cur.map(function(x){return esc(x.name)+' ✓'}).join(", "):'none yet on this version')+(old?' · '+old+' on an earlier version':'')+((p.version||1)>1?' · <b>version '+p.version+'</b>'+(p.edited_by?', last changed by '+esc(p.edited_by):''):'')+'</p>'})()+
             (p.description?'<p>'+esc(p.description)+'</p>':'')+(p.meeting_dates?'<p><b>Free for a planning meeting:</b> '+esc(p.meeting_dates)+'</p>':'')+
             (st.length?'<details class="tp-det"><summary>Stations, materials and volunteer roles</summary>'+st.map(function(s){return '<section class="te-stc"><header><b>'+esc(s.name)+'</b></header>'+(s.activity?'<p>'+esc(s.activity).replace(/\n/g,"<br>")+'</p>':'')+(s.link&&/^https:\/\//i.test(s.link)?'<p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">Activity link ↗</a></p>':'')+
               '<div class="te-stg"><div><p class="qs-k">Materials</p><ul>'+s.materials.map(function(m){return '<li>'+esc(m.item)+(m.qty?' <small>× '+esc(m.qty)+'</small>':'')+'</li>'}).join("")+'</ul></div><div><p class="qs-k">Volunteers</p><ul>'+s.roles.map(function(r){return '<li>'+esc(r.role)+' <small>× '+r.count+'</small>'+(r.notes?'<br><small>'+esc(r.notes)+'</small>':'')+'</li>'}).join("")+'</ul></div></div></section>'}).join("")+'</details>'
