@@ -16126,17 +16126,20 @@ var PRT_SLUG={flyers:"Flyers",registration:"Registration forms",waivers:"Waivers
       if(L.length){html='<div class="mem mem-on mem-dark pass-on"><p class="mem-k">Signed in · '+esc(P.name)+'</p><h2 class="mem-h">'+esc(w.name)+'</h2><p>'+esc(w.sub)+'</p>'+
           (AUTH_NOTE&&k==="staff"?'<p class="auth-note">'+esc(AUTH_NOTE)+'</p>':'')+
           '<div class="pass-go">'+L.map(function(x,i){return '<a class="'+(i?'mem-alt pass-alt':'cs-go')+'" href="'+x[0]+'" data-passgo="'+x[0]+'">'+esc(x[1])+'</a>'}).join("")+'</div>'+
-          (ADMIN_REAL&&MODE!=="member"&&k!=="staff"?'<button class="mem-lnk pass-pv" type="button">See it as a participant</button>':'')+
+          (ADMIN_REAL&&MODE!=="member"?'<button class="mem-lnk pass-pv" type="button">'+(k==="staff"?'See it as a teacher':'See it as a participant')+'</button>':'')+
           '<button class="pass-out" type="button">Sign out of portal</button></div>'}
       else html='<div class="pass-nope"><p><b>You’re signed in as '+esc(w.name)+'.</b> '+(k==="race"?"This account isn’t approved for a race-day job yet. An admin chooses who gets race control, track operations and the volunteer lists in Admin → Race day.":PASS_NOPE[k])+'</p><button class="pass-out" type="button">Sign out of portal</button></div>'+passForm(k);
       box.innerHTML=top+html}
     if(keepV){var nu=$("form.mem input[autocomplete=username]",box);if(nu)nu.value=keepV}
     $$("[data-racejob]",box).forEach(function(b){b.onclick=function(){RACE_JOB=b.getAttribute("data-racejob");try{localStorage.setItem("fr-race-job",RACE_JOB)}catch(e){}box.removeAttribute("data-sig");passBox(box,k)}});
     $$(".pass-out",box).forEach(function(b){b.onclick=signOut});
-    /* Admins: the Admin dashboard always opens in Admin tools; "See it as a participant" opens the card's portal in Participant view */
+    /* Admins only (ADMIN_REAL): the Admin dashboard always opens in Admin tools; "See it as a participant" (or "See it as a teacher" on the
+       Admin Garage) opens the card's portal in Participant view. Hidden for everyone else and while already in Participant view. */
     $$("[data-passgo]",box).forEach(function(a){a.onclick=function(e){if(!ADMIN_REAL)return;var to=a.getAttribute("data-passgo");
       if(to==="#admin"&&MODE==="member"){e.preventDefault();switchMode("admin").then(function(){location.hash="#admin"})}}});
-    var pv=$(".pass-pv",box);if(pv)pv.onclick=function(){var to=L[0][0];switchMode("member").then(function(){location.hash=to})};
+    /* Admin Garage: "See it as a teacher" opens the Teacher portal in Participant view (your own profile, as a teacher sees it).
+       It doesn't add the Teacher role: if your profile doesn't have it, the portal offers "Add Teacher to my profile". */
+    var pv=$(".pass-pv",box);if(pv)pv.onclick=function(){var to=k==="staff"?"#teacher":L[0][0];switchMode("member").then(function(){location.hash=to})};
     if($("form.mem",box)){
       if(k==="staff"){bindMem("staff",passAfter("staff"));$$("[data-staffui]",box).forEach(function(x){x.onclick=function(){STAFFUI=x.getAttribute("data-staffui");box.innerHTML="";box.removeAttribute("data-sig");renderAccess()}})}
       else bindMem(P.px,passAfter(k))}}
