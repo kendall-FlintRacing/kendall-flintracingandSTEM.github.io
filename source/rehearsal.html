@@ -10536,13 +10536,15 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function tpActor(){var m=tpMe();return m?m.display_name:(user&&user.id==="test-admin"?"Flint Racing":"A teacher")}
   function tpShare(p,kind,actorId){var site=SITE,e=(T.events||[]).filter(function(x){return x.id===p.event_id})[0],n=0;T.plan_links=T.plan_links||[];
     var subj={new:"Workshop plan to review: ",update:"Workshop plan updated: ",approved:"Workshop plan approved: ",returned:"Workshop plan sent back: "}[kind]+(p.title||"Untitled");
-    (T.members||[]).forEach(function(m){if(m.status!=="approved"||(m.roles||[]).indexOf("teacher")<0||m.id===actorId||!m.email)return;
+    (T.members||[]).forEach(function(m){if(!tpTeacher(m)||m.id===actorId||!m.email)return;
       var tok="";for(var i=0;i<48;i++)tok+="0123456789abcdef"[Math.floor(Math.random()*16)];T.plan_links.push({token:tok,plan_id:p.id,member_id:m.id});
       eOut({kind:"auto",to:m.email,subject:subj,template:"teacher_plan_team",ref_table:"teacher_plans",ref:p.id,body:(kind==="new"||kind==="update"?"[[Approve this plan|"+site+"/#plan-review/"+tok+"]]\n[[Open and edit|"+site+"/#teacher/plan/"+p.id+"]]":"[[See the plan|"+site+"/#plan-review/"+tok+"]]"),link:"#plan-review/"+tok});n++});
     if(kind==="approved")eAlert("teacher_plan","Approved workshop plan, ready to buy materials: "+(p.title||"Untitled"));
     return n}
+  /* admins manage the teachers; their own participant profile is never one of the approving teachers (026) */
+  function tpTeacher(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0&&(m.email||"")!=="test-admin@flintracing.org"}
   function tpWaiting(p){var cur=(T.teacher_plan_reviews||[]).filter(function(r){return r.plan_id===p.id&&r.version===(p.version||1)}).map(function(r){return r.member_id});
-    return (T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0&&m.id!==p.member_id&&cur.indexOf(m.id)<0})}
+    return (T.members||[]).filter(function(m){return tpTeacher(m)&&m.id!==p.member_id&&cur.indexOf(m.id)<0})}
   function tpHook(olds,rows){var me=tpMe(),O={};olds.forEach(function(r){O[r.id]=r});
     rows.forEach(function(p){var o=O[p.id],kind=null;
       if(!o){p.version=1;p.member_id=me?me.id:null;if(me)p.author_name=me.display_name}
@@ -10562,7 +10564,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function tpSign(planId,memberId,ver){var p=(T.teacher_plans||[]).filter(function(x){return x.id===planId})[0];if(!p)return {e:"That plan isn’t there anymore."};
     if(p.status!=="submitted")return {e:"This plan isn’t waiting for review right now."};if(ver!==(p.version||1))return {e:"This plan changed since you opened it. Take another look at the newest version."};
     if(p.member_id===memberId)return {e:"You wrote this plan, so there’s nothing to approve. The rest of the team will review it."};
-    var m=(T.members||[]).filter(function(x){return x.id===memberId&&x.status==="approved"&&(x.roles||[]).indexOf("teacher")>=0})[0];if(!m)return {e:"Only teachers can approve plans."};
+    var am=(T.members||[]).filter(function(x){return x.id===memberId})[0];if(am&&(am.email||"")==="test-admin@flintracing.org")return {e:"The teachers approve plans. You’ll get an email when they have, ready to buy the materials."};
+    var m=(T.members||[]).filter(function(x){return x.id===memberId&&tpTeacher(x)})[0];if(!m)return {e:"Only teachers can approve plans."};
     T.teacher_plan_reviews=(T.teacher_plan_reviews||[]).filter(function(r){return !(r.plan_id===planId&&r.member_id===memberId)});T.teacher_plan_reviews.push({plan_id:planId,member_id:memberId,name:m.display_name,version:p.version||1,approved_at:new Date().toISOString()});
     if(!tpWaiting(p).length){p.status="approved";p.approved_at=new Date().toISOString();tpShare(p,"approved",null)}
     save();return {v:tpView(planId,memberId)}}
@@ -10950,7 +10953,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(args.p_go){t6.forEach(function(k){T.members.forEach(function(m){if((m.email||"").toLowerCase()===em6)m.email_prefs=(m.email_prefs||[]).filter(function(x){return x!==k})});var r6=LR(em6,k);if(r6){r6.status="off";r6.source="unsubscribed"}else E.lists.push({email:em6,topic:k,status:"off",source:"unsubscribed",at:new Date().toISOString()})});
             (T.inquiries||[]).forEach(function(i){if((i.email||"").toLowerCase()===em6)i.email_updates=false});save()}
           return R({email:em6,topic:args.p_topic,names:t6.map(function(k){return DEF(k).name}),done:!!args.p_go})}}
-      if(fn==="teacher_team")return R((T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0}).map(function(m){return {id:m.id,name:m.display_name}}));
+      if(fn==="teacher_team")return R((T.members||[]).filter(tpTeacher).map(function(m){return {id:m.id,name:m.display_name}}));
       if(fn==="teacher_plan_approve"){var mT=tpMe();if(!mT)return R(null,"Sign in with your teacher account to approve plans.");var sT=tpSign(args.p_plan,mT.id,args.p_version);return sT.e?R(null,sT.e):R(sT.v)}
       if(fn==="plan_review_get"||fn==="plan_review_approve"){var lk=(T.plan_links||[]).filter(function(l){return l.token===args.p_token})[0];if(!lk)return fn==="plan_review_get"?R(null):R(null,"That link has expired. Sign in to the Teacher portal to approve the plan.");
         if(fn==="plan_review_get")return R(tpView(lk.plan_id,lk.member_id));var sR=tpSign(lk.plan_id,lk.member_id,args.p_version);return sR.e?R(null,sR.e):R(sR.v)}
@@ -13694,7 +13697,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           '<button class="mini'+(p.status==="draft"||p.status==="returned"?' solid':'')+'" type="button" data-teopen="'+p.id+'">'+(p.status==="draft"||p.status==="returned"?"Keep planning":"View")+'</button></li>'}).join("")+'</ul>'
       :'<p class="rk-fine">No plans yet. Tap <b>Plan a workshop</b> to start your first one.</p>';
     var team=TE.team.slice().sort(function(a,b){return (a.status==="submitted"?0:1)-(b.status==="submitted"?0:1)||((teEv(a.event_id)||{}).start_date||"9").localeCompare((teEv(b.event_id)||{}).start_date||"9")});
-    var teamList=team.length?'<h4 class="te-sub">Team plans <small>Plans other teachers sent. Approve them, or open one to make changes and resubmit. A plan goes to Flint Racing once every teacher approves it.</small></h4><ul class="te-plans">'+team.map(function(p){var e=teEv(p.event_id),st=p.stations||[],can=p.status==="submitted"&&ME&&!teIApproved(p);
+    var teamList=team.length?'<h4 class="te-sub">Team plans <small>'+(ADMIN_REAL?'Plans the teachers sent. The teachers approve each other’s plans; you get an email when one is approved and ready to buy materials.':'Plans other teachers sent. Approve them, or open one to make changes and resubmit. A plan goes to Flint Racing once every teacher approves it.')+'</small></h4><ul class="te-plans">'+team.map(function(p){var e=teEv(p.event_id),st=p.stations||[],can=p.status==="submitted"&&ME&&!ADMIN_REAL&&!teIApproved(p);
         return '<li>'+teTile(e&&e.start_date)+'<div><b>'+esc(p.title||"Untitled plan")+'</b><small>By '+esc(p.author_name||"a teacher")+(e?' · '+esc(e.title)+' · '+fmtDate(e.start_date,{month:"short",day:"numeric"}):'')+'</small>'+
           '<small><span class="st-'+p.status+'">'+TE_LBL[p.status]+'</span> · '+teN(st.length,"station")+(p.version>1?' · version '+p.version+(p.edited_by?' (changed by '+esc(p.edited_by)+')':''):'')+'</small><small class="te-sign">'+teSignTxt(p)+'</small></div>'+
           '<span class="te-fa">'+(can?'<button class="mini solid" type="button" data-teok="'+p.id+'">Approve</button>':'')+'<button class="mini" type="button" data-teopen="'+p.id+'">Open</button></span></li>'}).join("")+'</ul>':'';
@@ -13799,7 +13802,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
         st.map(function(s,i){return '<section class="te-stc"><header><b>'+esc(s.name||"Station "+(i+1))+'</b>'+(ro?'':'<button class="mini" type="button" data-tstep="'+i+'">Edit</button>')+'</header>'+(s.activity?'<p>'+esc(s.activity).replace(/\n/g,"<br>")+'</p>':'')+(s.link&&/^https:\/\//i.test(s.link)?'<p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">Activity link ↗</a></p>':'')+
           '<div class="te-stg"><div><p class="qs-k">Materials</p>'+(s.materials.length?'<ul>'+s.materials.map(function(m){return '<li>'+esc(m.item)+(m.qty?' <small>× '+esc(m.qty)+'</small>':'')+'</li>'}).join("")+'</ul>':'<p class="rk-fine">None yet</p>')+'</div>'+
           '<div><p class="qs-k">Volunteers</p>'+(s.roles.length?'<ul>'+s.roles.map(function(r){return '<li>'+esc(r.role)+' <small>× '+r.count+'</small>'+(r.notes?'<br><small>'+esc(r.notes)+'</small>':'')+'</li>'}).join("")+'</ul>':'<p class="rk-fine">None yet</p>')+'</div></div></section>'}).join("");
-      var canOk=W.status==="submitted"&&!W.mine&&ME&&!teIApproved({id:W.id,version:W.version});
+      var canOk=W.status==="submitted"&&!W.mine&&ME&&!ADMIN_REAL&&!teIApproved({id:W.id,version:W.version});
       foot=ro?'<button class="mini" type="button" data-tprint>Print</button><span class="te-fm">'+(W.status==="approved"?'<small class="rk-fine">Approved and sent to Flint Racing. Contact Flint Racing for changes.</small>':'<button class="mini" type="button" data-tedit>Open and edit</button>'+(canOk?'<button class="mini solid" type="button" data-tok>Approve</button>':''))+'</span><button class="btn red" type="button" data-tex>Close</button>'
         :teTeamEdit()?'<span class="te-fm"><button class="mini" type="button" data-tcancel>'+(W.confirm?'Discard changes':'Cancel')+'</button><button class="mini" type="button" data-tstep="'+(n-1)+'">← Back</button></span><button class="btn red" type="button" data-tresub'+(miss.length?' aria-disabled="true"':'')+'>Resubmit to the team</button>'
         :'<span class="te-fm">'+(W.id?'<button class="mini red" type="button" data-tdel>Delete plan</button>':'')+'<button class="mini" type="button" data-tstep="'+(n-1)+'">← Back</button></span><button class="mini" type="button" data-tsave>Save draft</button><button class="btn red" type="button" data-tsend'+(miss.length?' aria-disabled="true"':'')+'>Send to the teachers</button>'}

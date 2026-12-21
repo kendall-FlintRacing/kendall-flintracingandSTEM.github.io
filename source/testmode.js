@@ -204,13 +204,15 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function tpActor(){var m=tpMe();return m?m.display_name:(user&&user.id==="test-admin"?"Flint Racing":"A teacher")}
   function tpShare(p,kind,actorId){var site=SITE,e=(T.events||[]).filter(function(x){return x.id===p.event_id})[0],n=0;T.plan_links=T.plan_links||[];
     var subj={new:"Workshop plan to review: ",update:"Workshop plan updated: ",approved:"Workshop plan approved: ",returned:"Workshop plan sent back: "}[kind]+(p.title||"Untitled");
-    (T.members||[]).forEach(function(m){if(m.status!=="approved"||(m.roles||[]).indexOf("teacher")<0||m.id===actorId||!m.email)return;
+    (T.members||[]).forEach(function(m){if(!tpTeacher(m)||m.id===actorId||!m.email)return;
       var tok="";for(var i=0;i<48;i++)tok+="0123456789abcdef"[Math.floor(Math.random()*16)];T.plan_links.push({token:tok,plan_id:p.id,member_id:m.id});
       eOut({kind:"auto",to:m.email,subject:subj,template:"teacher_plan_team",ref_table:"teacher_plans",ref:p.id,body:(kind==="new"||kind==="update"?"[[Approve this plan|"+site+"/#plan-review/"+tok+"]]\n[[Open and edit|"+site+"/#teacher/plan/"+p.id+"]]":"[[See the plan|"+site+"/#plan-review/"+tok+"]]"),link:"#plan-review/"+tok});n++});
     if(kind==="approved")eAlert("teacher_plan","Approved workshop plan, ready to buy materials: "+(p.title||"Untitled"));
     return n}
+  /* admins manage the teachers; their own participant profile is never one of the approving teachers (026) */
+  function tpTeacher(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0&&(m.email||"")!=="test-admin@flintracing.org"}
   function tpWaiting(p){var cur=(T.teacher_plan_reviews||[]).filter(function(r){return r.plan_id===p.id&&r.version===(p.version||1)}).map(function(r){return r.member_id});
-    return (T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0&&m.id!==p.member_id&&cur.indexOf(m.id)<0})}
+    return (T.members||[]).filter(function(m){return tpTeacher(m)&&m.id!==p.member_id&&cur.indexOf(m.id)<0})}
   function tpHook(olds,rows){var me=tpMe(),O={};olds.forEach(function(r){O[r.id]=r});
     rows.forEach(function(p){var o=O[p.id],kind=null;
       if(!o){p.version=1;p.member_id=me?me.id:null;if(me)p.author_name=me.display_name}
@@ -230,7 +232,8 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
   function tpSign(planId,memberId,ver){var p=(T.teacher_plans||[]).filter(function(x){return x.id===planId})[0];if(!p)return {e:"That plan isn’t there anymore."};
     if(p.status!=="submitted")return {e:"This plan isn’t waiting for review right now."};if(ver!==(p.version||1))return {e:"This plan changed since you opened it. Take another look at the newest version."};
     if(p.member_id===memberId)return {e:"You wrote this plan, so there’s nothing to approve. The rest of the team will review it."};
-    var m=(T.members||[]).filter(function(x){return x.id===memberId&&x.status==="approved"&&(x.roles||[]).indexOf("teacher")>=0})[0];if(!m)return {e:"Only teachers can approve plans."};
+    var am=(T.members||[]).filter(function(x){return x.id===memberId})[0];if(am&&(am.email||"")==="test-admin@flintracing.org")return {e:"The teachers approve plans. You’ll get an email when they have, ready to buy the materials."};
+    var m=(T.members||[]).filter(function(x){return x.id===memberId&&tpTeacher(x)})[0];if(!m)return {e:"Only teachers can approve plans."};
     T.teacher_plan_reviews=(T.teacher_plan_reviews||[]).filter(function(r){return !(r.plan_id===planId&&r.member_id===memberId)});T.teacher_plan_reviews.push({plan_id:planId,member_id:memberId,name:m.display_name,version:p.version||1,approved_at:new Date().toISOString()});
     if(!tpWaiting(p).length){p.status="approved";p.approved_at=new Date().toISOString();tpShare(p,"approved",null)}
     save();return {v:tpView(planId,memberId)}}
@@ -618,7 +621,7 @@ T.race_slides=[{id:"sl1",name:"National Anthem",kind:"anthem",bg:"#0b1f4d",effec
           if(args.p_go){t6.forEach(function(k){T.members.forEach(function(m){if((m.email||"").toLowerCase()===em6)m.email_prefs=(m.email_prefs||[]).filter(function(x){return x!==k})});var r6=LR(em6,k);if(r6){r6.status="off";r6.source="unsubscribed"}else E.lists.push({email:em6,topic:k,status:"off",source:"unsubscribed",at:new Date().toISOString()})});
             (T.inquiries||[]).forEach(function(i){if((i.email||"").toLowerCase()===em6)i.email_updates=false});save()}
           return R({email:em6,topic:args.p_topic,names:t6.map(function(k){return DEF(k).name}),done:!!args.p_go})}}
-      if(fn==="teacher_team")return R((T.members||[]).filter(function(m){return m.status==="approved"&&(m.roles||[]).indexOf("teacher")>=0}).map(function(m){return {id:m.id,name:m.display_name}}));
+      if(fn==="teacher_team")return R((T.members||[]).filter(tpTeacher).map(function(m){return {id:m.id,name:m.display_name}}));
       if(fn==="teacher_plan_approve"){var mT=tpMe();if(!mT)return R(null,"Sign in with your teacher account to approve plans.");var sT=tpSign(args.p_plan,mT.id,args.p_version);return sT.e?R(null,sT.e):R(sT.v)}
       if(fn==="plan_review_get"||fn==="plan_review_approve"){var lk=(T.plan_links||[]).filter(function(l){return l.token===args.p_token})[0];if(!lk)return fn==="plan_review_get"?R(null):R(null,"That link has expired. Sign in to the Teacher portal to approve the plan.");
         if(fn==="plan_review_get")return R(tpView(lk.plan_id,lk.member_id));var sR=tpSign(lk.plan_id,lk.member_id,args.p_version);return sR.e?R(null,sR.e):R(sR.v)}
